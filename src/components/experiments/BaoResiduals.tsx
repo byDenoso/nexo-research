@@ -6,6 +6,7 @@ import {baoResiduals} from '@/lib/bao-residuals';
 import type {Cosmology} from '@/lib/expansion';
 import {LIVE_RESULT_SOURCE_LINKS as sources} from '@/lib/live-result';
 import {csvDownload} from './download';
+import {ChartInspector} from '../ChartInspector';
 
 export function BaoResiduals({locale,model}:{locale:Locale;model:Cosmology}) {
   const pt=locale==='pt',f=(n:number,d=2)=>n.toLocaleString(pt?'pt-BR':'en-GB',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -22,17 +23,19 @@ export function BaoResiduals({locale,model}:{locale:Locale;model:Cosmology}) {
     <label className="lab-select">{pt?'Medida BAO':'BAO observable'} <select aria-label={pt?'Medida BAO':'BAO observable'} value={filter} onChange={e=>setFilter(e.target.value)}>
       <option value="all">{pt?'Todas as medidas':'All measurements'}</option>{['DV','DM','DH'].map(v=><option key={v} value={v}>{v} / r_d</option>)}</select></label>
     <div className="lab-columns"><div>
+      <ChartInspector locale={locale} label={pt?'Inspecionar resíduos BAO':'Inspect BAO residuals'}>
       <svg viewBox={'0 0 500 '+height} role="img" aria-label={pt?'Resíduos das distâncias DESI por medida e redshift':'DESI distance residuals by observable and redshift'}>
         <path d={'M'+x(0)+' 17V'+(height-30)} stroke="var(--control-line)" strokeDasharray="3 3"/>
         {rows.map((p,i)=>{
           const y=22+i*19,ref=x(p.standardized),alt=x(p.alt.standardized);
-          return <g key={p.z+p.observable}><text x="4" y={y+4} fontSize="12" fill="currentColor">{p.observable} · {f(p.z,3)}</text>
+          return <g key={p.z+p.observable} data-chart-detail={`${p.observable}/r_d · z = ${f(p.z,3)} · ${pt?'observado':'observed'} ${f(p.value)} ± ${f(p.sigma)} · ΛCDM ${f(p.standardized)}σ · CPL ${f(p.alt.standardized)}σ`}><rect x="0" y={y-9} width="500" height="18" className="chart-hit chart-row-highlight"/><text x="4" y={y+4} fontSize="12" fill="currentColor">{p.observable} · {f(p.z,3)}</text>
             <path d={'M'+ref+' '+y+'H'+alt} stroke="var(--control-line)"/>
             <circle cx={ref} cy={y} r="3.5" fill="var(--accent)"/>
             <path d={'M'+alt+' '+(y-4)+'l4 4 -4 4 -4 -4Z'} fill="var(--surface)" stroke="var(--model-b)" strokeWidth="1.8"/></g>;
         })}
         {[-bound,0,bound].map(n=><text key={n} x={x(n)} y={height-12} textAnchor="middle" fill="currentColor" fontSize="12">{n} σ</text>)}
       </svg>
+      </ChartInspector>
       <p className="lab-legend"><span>● ΛCDM</span><span>◇ CPL</span></p>
       <div className="experiment-tools"><button type="button" onClick={()=>csvDownload('desi-bao-residuals',[
         ['z','observable_over_rd','observed','sigma','prediction_LCDM','residual_LCDM','residual_LCDM_sigma','prediction_CPL','residual_CPL','residual_CPL_sigma','rd_Mpc','Omega_m','H0_km_s_Mpc','w0_CPL','wa_CPL'],

@@ -1,13 +1,13 @@
 'use client';
 import {useEffect, useLayoutEffect, useMemo, useRef} from 'react';
-import {Canvas, useThree, type ThreeEvent} from '@react-three/fiber';
+import {Canvas, useFrame, useThree, type ThreeEvent} from '@react-three/fiber';
 import {BufferAttribute, BufferGeometry, CanvasTexture, Color, DoubleSide, InstancedMesh, Object3D, Spherical, Vector3} from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import type {SurfacePoint} from '@/lib/bao-grid';
 import {comovingDistance} from '@/lib/expansion';
 import {BAO_LEVEL} from '@/lib/live-result-bao';
 import {downloadBlob} from './download';
-import type {SceneData, SceneProps} from './scene-types';
+import type {CameraView, SceneData, SceneProps} from './scene-types';
 
 const rad = Math.PI / 180;
 const skyScale = 3500; // scene units per 3500 comoving Mpc
@@ -104,21 +104,60 @@ function Points({data}:{data:Extract<SceneData,{kind:'sky'|'flow'}>}) {
 function Scene({data,view,onView,onReady,onFail,onCapture}:SceneProps) {
   const {gl,camera,invalidate,scene} = useThree();
   const orbit = useRef<OrbitControls|null>(null);
+  const target = useRef<Spherical|null>(null);
+  const lastGesture = useRef<CameraView|null>(null);
+  const initialized = useRef(false);
+  const visible = useRef(false);
+  const reduced = useRef(true);
+  const spherical = useRef(new Spherical());
   const base = data.kind==='flow'?4.1:5.1;
+  useEffect(()=>{
+    const motion=matchMedia('(prefers-reduced-motion: reduce)');
+    const update=()=>{reduced.current=motion.matches;invalidate();};
+    update();motion.addEventListener('change',update);
+    const io=new IntersectionObserver(([entry])=>{visible.current=Boolean(entry?.isIntersecting);invalidate();});
+    io.observe(gl.domElement);
+    return ()=>{motion.removeEventListener('change',update);io.disconnect();};
+  },[gl,invalidate]);
   useEffect(()=>{
     const controls = new OrbitControls(camera,gl.domElement);
     controls.enablePan=false;controls.enableDamping=false;
     controls.minDistance=base/3.5;controls.maxDistance=base/.65;
     controls.minPolarAngle=15*rad;controls.maxPolarAngle=165*rad;
-    const end=()=>onView({azimuth:Math.round(controls.getAzimuthalAngle()/rad),elevation:Math.round(90-controls.getPolarAngle()/rad),zoom:Number((base/controls.getDistance()).toFixed(2))});
+    const start=()=>{target.current=null;};
+    const end=()=>{
+      // Synchronize the controls without snapping the camera back to rounded slider values.
+      const next={azimuth:Math.round(controls.getAzimuthalAngle()/rad),elevation:Math.round(90-controls.getPolarAngle()/rad),zoom:Number((base/controls.getDistance()).toFixed(2))};
+      lastGesture.current=next;onView(next);
+    };
     const redraw=()=>invalidate();
-    controls.addEventListener('change',redraw);controls.addEventListener('end',end);orbit.current=controls;
-    return ()=>{controls.dispose();controls.removeEventListener('change',redraw);controls.removeEventListener('end',end);orbit.current=null;};
+    controls.addEventListener('start',start);controls.addEventListener('change',redraw);controls.addEventListener('end',end);orbit.current=controls;
+    return ()=>{controls.removeEventListener('start',start);controls.removeEventListener('change',redraw);controls.removeEventListener('end',end);controls.dispose();orbit.current=null;target.current=null;};
   },[camera,gl,base,invalidate,onView]);
   useEffect(()=>{
-    camera.position.setFromSpherical(new Spherical(base/view.zoom,(90-view.elevation)*rad,view.azimuth*rad));
-    camera.lookAt(0,0,0);orbit.current?.update();invalidate();
+    if(lastGesture.current===view){lastGesture.current=null;return;}
+    const next=new Spherical(base/view.zoom,(90-view.elevation)*rad,view.azimuth*rad);
+    if(!initialized.current || reduced.current || !visible.current || document.hidden){
+      camera.position.setFromSpherical(next);camera.lookAt(0,0,0);orbit.current?.update();target.current=null;initialized.current=true;
+    }else target.current=next;
+    invalidate();
   },[camera,view,base,invalidate]);
+  useFrame((_,delta)=>{
+    const next=target.current;if(!next)return;
+    const current=spherical.current.setFromVector3(camera.position);
+    const turn=Math.atan2(Math.sin(next.theta-current.theta),Math.cos(next.theta-current.theta));
+    const finished=reduced.current||!visible.current||document.hidden||(
+      Math.abs(turn)<.001&&Math.abs(next.phi-current.phi)<.001&&Math.abs(next.radius-current.radius)<.003
+    );
+    if(finished){camera.position.setFromSpherical(next);target.current=null;}
+    else {
+      const amount=1-Math.exp(-Math.min(delta,.05)*18);
+      current.theta+=turn*amount;current.phi+=(next.phi-current.phi)*amount;current.radius+=(next.radius-current.radius)*amount;
+      camera.position.setFromSpherical(current);
+    }
+    camera.lookAt(0,0,0);orbit.current?.update();
+    if(!finished)invalidate();
+  });
   useEffect(()=>{
     const canvas=gl.domElement;
     const lost=(e:Event)=>{e.preventDefault();onFail();};

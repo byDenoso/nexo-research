@@ -1,4 +1,11 @@
 import {expect, test} from '@playwright/test';
+import {getManifest, getResults, getUpdates} from '../src/lib/data';
+import {getFamilies} from '../src/lib/families';
+import {PAGE_SIZE} from '../src/lib/search';
+
+const families = getFamilies(getResults()).length;
+const catalogue = getManifest().catalogue;
+const allFamilies = `${families} de ${families}`;
 
 const ROUTES = ['', '/research', '/results', '/publications', '/projects', '/methods', '/data', '/code', '/updates', '/about', '/contact'];
 
@@ -49,7 +56,7 @@ test('results page filters, paginates and links to a detail page', async ({page}
   await page.goto('/pt/results');
   await expect(page.getByRole('status').filter({hasText: 'exibidas'})).toContainText('24 de');
   await page.getByRole('button', {name: 'Mostrar mais'}).click();
-  await expect(page.getByRole('status').filter({hasText: 'exibidas'})).toContainText('37 de 37');
+  await expect(page.getByRole('status').filter({hasText: 'exibidas'})).toContainText(allFamilies);
   await page.getByLabel('Buscar').fill('DESI');
   const shown = page.getByRole('status').filter({hasText: 'exibidas'});
   await expect(shown).toContainText('registros de testes');
@@ -77,7 +84,7 @@ test.describe('catalogue without scripts', () => {
     await page.goto('/pt/results');
     await page.getByRole('link', {name: 'Mostrar mais'}).click();
     await expect(page).toHaveURL(/\/pt\/results\/page\/2$/);
-    await expect(page.getByRole('main').getByRole('article')).toHaveCount(13);
+    await expect(page.getByRole('main').getByRole('article')).toHaveCount(Math.min(PAGE_SIZE, families - PAGE_SIZE));
     await expect(page.locator('h1')).toHaveCount(1);
     await page.getByRole('link', {name: /Página anterior/}).click();
     await expect(page).toHaveURL(/\/pt\/results$/);
@@ -89,7 +96,7 @@ test('search ignores accents and reads the editorial family titles', async ({pag
   await expect(page.getByRole('button', {name: 'Mostrar mais'})).toBeVisible();
   const shown = page.getByRole('status').filter({hasText: 'exibidas'});
   await page.getByLabel('Buscar').fill('tracadores');
-  await expect(shown).not.toContainText('37 de 37');
+  await expect(shown).not.toContainText(allFamilies);
   await expect(page.locator('h3 a[href="/pt/results/families/bao-tracer-exclusion"]')).toHaveText('Diferentes mapas de galáxias contam a mesma história?');
   await page.getByLabel('Buscar').fill('CONCENTRACAO do sinal');
   await expect(page.locator('h3 a[href="/pt/results/families/redshift-concentration"]')).toHaveText('Em que parte da amostra aparece o sinal?');
@@ -123,10 +130,9 @@ test('a highlighted record carries its dossier and its own figure', async ({page
 
 test('the catalogue opens a family or the selected run directly', async ({page}) => {
   await page.goto('/en/results');
-  const first = page.locator('.nx-question-index article').first();
-  await expect(first.getByRole('heading')).toHaveText('How much does the fit change when nearby supernovae are removed?');
-  await expect(first.getByRole('link', {name: /^Read a run for/})).toHaveAttribute('href', '/en/results/t-05ae703af393');
-  await first.getByRole('heading').getByRole('link').click();
+  const family = page.locator('.nx-question-index article').filter({has: page.getByRole('heading', {name: 'How much does the fit change when nearby supernovae are removed?', exact: true})});
+  await expect(family.getByRole('link', {name: /^Read a run for/})).toHaveAttribute('href', '/en/results/t-05ae703af393');
+  await family.getByRole('heading').getByRole('link').click();
   await expect(page).toHaveURL('/en/results/families/redshift-exclusion');
   await expect(page.locator('main .sens-dot')).toHaveCount(34);
 });
@@ -151,7 +157,7 @@ test('institute, projects, data and updates carry the institutional content', as
   await expect(page.getByRole('link', {name: 'Download Tower snapshot (JSON)'})).toHaveAttribute('href', '/atlas-public.json');
   await expect(page.getByRole('link', {name: 'Download additional summaries (JSON)'})).toHaveAttribute('href', '/public-test-summaries.json');
   await page.goto('/pt/updates');
-  await expect(page.locator('.inst-log > li')).toHaveCount(7);
+  await expect(page.locator('.inst-log > li')).toHaveCount(getUpdates().length);
   const feed = await request.get('/feed.xml');
   expect(feed.status()).toBe(200);
   expect(feed.headers()['content-type']).toContain('application/atom+xml');
@@ -185,7 +191,7 @@ test('result filters are labelled and operable from the keyboard', async ({page}
   await survey.focus();
   await survey.selectOption('Planck');
   await expect(page).toHaveURL(/survey=Planck/);
-  await expect(page.getByRole('status').filter({hasText: 'exibidas'})).not.toContainText('37 de 37');
+  await expect(page.getByRole('status').filter({hasText: 'exibidas'})).not.toContainText(allFamilies);
 });
 
 test('line filter from the research page is honoured', async ({page}) => {
@@ -225,7 +231,7 @@ test('home separates catalogue and editorial dates without implying current rese
   const version = facts.filter({hasText: 'Última entrada no catálogo'});
   const revision = facts.filter({hasText: 'Revisão desta página'});
   await expect(version.locator('a')).toHaveAttribute('href', '/pt/data#snap');
-  await expect(version.locator('time')).toHaveAttribute('datetime', '2026-11-25');
+  await expect(version.locator('time')).toHaveAttribute('datetime', catalogue.latestUpdate);
   await expect(revision.locator('time')).toHaveAttribute('datetime', /^\d{4}-\d{2}-\d{2}$/);
   await expect(page.getByRole('main')).not.toContainText(/em andamento|pesquisa ativa/i);
 });
@@ -325,11 +331,11 @@ test('Open Graph image and favicon resolve without locale redirects', async ({re
 test('public editorial summaries remain distinct from the Tower snapshot', async ({page, request}) => {
   const tower = await (await request.get('/atlas-public.json')).json();
   const supplements = await (await request.get('/public-test-summaries.json')).json();
-  expect(tower.tests).toHaveLength(169);
-  expect(supplements).toHaveLength(2);
+  expect(tower.tests).toHaveLength(catalogue.tests - catalogue.supplements);
+  expect(supplements).toHaveLength(catalogue.supplements);
   await page.goto('/pt/data');
-  await expect(page.locator('#snap').locator('..')).toContainText('171 registros públicos');
-  await expect(page.locator('#snap').locator('..')).toContainText('169 no snapshot da Tower');
+  await expect(page.locator('#snap').locator('..')).toContainText(`${catalogue.tests} registros públicos`);
+  await expect(page.locator('#snap').locator('..')).toContainText(`${catalogue.tests - catalogue.supplements} no snapshot da Tower`);
   await page.goto('/pt/results/t-f468ceab845d');
   const source = page.getByRole('complementary', {name: 'Dados e proveniência'});
   await expect(source).toContainText('Resumo editorial de uma fonte pública');

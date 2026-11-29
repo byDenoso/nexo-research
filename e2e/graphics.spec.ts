@@ -1,4 +1,9 @@
 import {expect, test} from '@playwright/test';
+import {getManifest, getPageDates, getResults} from '../src/lib/data';
+import {getFamilies} from '../src/lib/families';
+
+const familyCount = String(getFamilies(getResults()).length);
+const recordCount = String(getResults().length);
 
 test('figures are complete and sit on the published values', async ({page}) => {
   await page.emulateMedia({reducedMotion: 'no-preference'});
@@ -15,8 +20,8 @@ test('figures are complete and sit on the published values', async ({page}) => {
   await expect(erosita.locator('output')).toHaveText('2,18 σ');
 
   const facts = page.locator('.inst-facts dd');
-  await expect(facts.nth(0)).toHaveText('37');
-  await expect(facts.nth(1)).toHaveText('171');
+  await expect(facts.nth(0)).toHaveText(familyCount);
+  await expect(facts.nth(1)).toHaveText(recordCount);
 });
 
 test('reduced motion shows every figure complete at once', async ({page}) => {
@@ -25,7 +30,7 @@ test('reduced motion shows every figure complete at once', async ({page}) => {
   await expect(page.locator('#em-foco .nx-plot')).toBeVisible();
   await expect(page.locator('.journal-erosita output')).toHaveText('2.18 σ');
   expect(await page.locator('.nx-plot-track').first().evaluate(node => getComputedStyle(node).opacity)).toBe('1');
-  await expect(page.locator('.inst-facts dd').nth(1)).toHaveText('171');
+  await expect(page.locator('.inst-facts dd').nth(1)).toHaveText(recordCount);
 });
 
 test.describe('without scripts', () => {
@@ -33,7 +38,7 @@ test.describe('without scripts', () => {
   test('figures and numbers are complete in the served page', async ({page}) => {
     await page.goto('/pt');
     expect(await page.locator('.nx-plot-track').first().evaluate(node => getComputedStyle(node).opacity)).toBe('1');
-    await expect(page.locator('.inst-facts dd').nth(0)).toHaveText('37');
+    await expect(page.locator('.inst-facts dd').nth(0)).toHaveText(familyCount);
     await expect(page.locator('.journal-erosita tbody td')).toHaveText(['2,18', '0,35']);
   });
 });
@@ -112,7 +117,7 @@ test('catalogue version and editorial dates come from their own records', async 
   const dates = await catalogue.locator('time').evaluateAll(nodes => nodes.map(node => node.getAttribute('datetime')));
   const snapshot = await (await page.request.get('/atlas-public.json')).json() as {tests: Array<{updated_at: string}>};
   expect(snapshot.tests.map(row => row.updated_at).sort().at(-1)).toBe('2026-10-09T12:37:10.351Z');
-  expect(dates).toEqual(['2026-11-25', '2026-11-25']);
+  expect(dates).toEqual([getManifest().catalogue.latestUpdate, getPageDates()['/results']]);
   await page.goto('/pt/results/t-05ae703af393');
   const sources = page.getByRole('complementary', {name: 'Fontes e código'});
   await expect(sources.getByText(/Última correção editorial/).locator('time')).toHaveAttribute('datetime', '2026-11-12');

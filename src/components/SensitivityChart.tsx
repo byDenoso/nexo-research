@@ -54,7 +54,7 @@ export function SensitivityChart({rows, series, locale, highlight, title, lead}:
     `${point.id}: ${point.row.compilation}, ${removed(point.row)}, ${pt ? 'redução de' : 'reduction of'} ${number.format(point.value)}%`;
 
   return (
-    <figure className="viz sens" data-inview="" data-story={featured ? '' : undefined} style={{'--sens-last-dot': lastDot} as React.CSSProperties}>
+    <figure className="viz sens motion-reveal" data-story={featured ? '' : undefined} style={{'--sens-last-dot': lastDot} as React.CSSProperties}>
       <figcaption className="viz-head">
         <p className="viz-title">{title}</p>
         {lead && <p className="viz-lead">{lead}</p>}
@@ -77,12 +77,22 @@ export function SensitivityChart({rows, series, locale, highlight, title, lead}:
               <div className="sens-track" style={{blockSize: `${(lanes - 1) * LANE + 22}px`}}>
                 {dots.map(dot => (
                   <button
-                    key={dot.id} type="button" tabIndex={-1} className="sens-dot" data-series={seriesIndex}
+                    key={dot.id} type="button" tabIndex={dot.id===selected.id ? 0 : -1} className="sens-dot" data-series={seriesIndex}
                     data-active={dot.id === selected.id ? '' : undefined}
                     data-featured={dot.id === featured?.id ? '' : undefined}
                     style={{insetInlineStart: `${dot.value}%`, insetBlockEnd: `${dot.lane * LANE + 5}px`, '--i': rowIndex * 3 + dot.lane} as React.CSSProperties}
                     aria-label={describe({...row.points.find(point => point.id === dot.id)!, row})}
+                    aria-pressed={dot.id===selected.id}
                     onMouseEnter={() => setActive(dot.id)} onFocus={() => setActive(dot.id)} onClick={() => setActive(dot.id)}
+                    onKeyDown={event=>{
+                      const keys=['ArrowRight','ArrowDown','ArrowLeft','ArrowUp','Home','End'];
+                      if(!keys.includes(event.key))return;
+                      const buttons=Array.from(event.currentTarget.closest('.sens-plot')?.querySelectorAll<HTMLButtonElement>('.sens-dot')??[]),index=buttons.indexOf(event.currentTarget);
+                      if(index<0)return;
+                      event.preventDefault();
+                      const next=event.key==='Home'?0:event.key==='End'?buttons.length-1:(index+(keys.indexOf(event.key)<2?1:-1)+buttons.length)%buttons.length;
+                      buttons[next]?.focus();
+                    }}
                   />
                 ))}
               </div>

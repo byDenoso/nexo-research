@@ -7,7 +7,7 @@ export function RedshiftPlot({rows, locale}: {rows:{label:string;values:(number|
  const missing=locale==='pt'?'Sem ajuste':'No fit';
  const number=new Intl.NumberFormat(locale==='pt'?'pt-BR':'en',{minimumFractionDigits:2,maximumFractionDigits:2});
  const ticks=[0,2,4,6,8,10], maximum=10;
- return (      <div className="nx-plot" data-emphasis={emphasis ?? selected ?? "both"}>
+ return (      <div className="nx-plot motion-reveal" data-emphasis={emphasis ?? selected ?? "both"}>
         <div className="nx-plot-legend">
           {keyButton(0,"DES-SN5YR")}
           {keyButton(1,"Union3")}
@@ -21,7 +21,7 @@ export function RedshiftPlot({rows, locale}: {rows:{label:string;values:(number|
             <div className="nx-plot-label">{row.label}</div>
             <div className="nx-plot-pair">
               {row.values.map((value, series) => (
-                <div className="nx-plot-track" data-series={series} key={series} onMouseEnter={()=>highlight(series)} onMouseLeave={()=>highlight(null)}>
+                <div className="nx-plot-track" data-series={series} key={series} title={`${series===0?'DES-SN5YR':'Union3'} · ${row.label} · ${value===undefined?missing:'Δχ² = '+number.format(value)}`} onMouseEnter={()=>highlight(series)} onMouseLeave={()=>highlight(null)}>
                   {value === undefined
                     ? <span className="nx-plot-missing">{missing}</span>
                     : <><span className={series === 0 ? 'nx-solid' : 'nx-hatched'} style={{width: `${value / maximum * 100}%`}} /><b>{number.format(value)}</b></>}

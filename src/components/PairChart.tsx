@@ -34,7 +34,7 @@ export function PairChart({item, locale, compact = false, children}: {item: Resu
   const low = Math.min(from, to), high = Math.max(from, to);
   const ticks = [0, max / 2, max];
   return (
-    <figure className="viz pair" data-inview="" data-compact={compact ? '' : undefined}>
+    <figure className="viz pair motion-reveal" data-compact={compact ? '' : undefined}>
       <figcaption className="viz-head">
         <p className="viz-title">{pick(figure.y.label, locale)}{unit ? ` (${unit})` : ''}</p>
       </figcaption>
@@ -48,7 +48,7 @@ export function PairChart({item, locale, compact = false, children}: {item: Resu
       </div>
       <dl className="pair-values">
         {pair.values.map((value, index) => (
-          <div key={index}>
+          <div key={index} data-step={index}>
             <dt><span className="pair-key" data-step={index} aria-hidden="true" />{labels[index]}</dt>
             <dd><CountUp value={value} locale={locale === 'pt' ? 'pt-BR' : 'en-GB'} digits={(String(value).split('.')[1] ?? '').length} />{unit ? ` ${unit}` : ''}</dd>
           </div>

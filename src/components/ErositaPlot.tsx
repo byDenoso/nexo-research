@@ -23,7 +23,7 @@ export function ErositaPlot({rows, locale}: {rows: Fit[]; locale: Locale}) {
       </fieldset>
       <output className="nx-fit-readout" aria-label={locale === 'pt' ? 'Significância nominal selecionada' : 'Selected nominal significance'}>{current.text}</output>
       <div aria-hidden="true">
-        <div className="nx-fit-track"><div className="nx-fit-bar" style={{width: `${100 * current.value / max}%`}} /></div>
+        <div className="nx-fit-track"><div key={selected} className="nx-fit-bar chart-frame" style={{width: `${100 * current.value / max}%`}} /></div>
         <div className="nx-fit-ticks">{Array.from({length: max + 1}, (_, tick) => <span key={tick}>{tick} σ</span>)}</div>
       </div>
     </div>

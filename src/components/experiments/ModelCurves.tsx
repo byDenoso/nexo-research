@@ -33,6 +33,21 @@ export function ModelCurves({locale,desi=false}:{locale:Locale;desi?:boolean}) {
   const ys=data.flatMap(p=>[yv(p,true),yv(p,false)]);
   const y=scaleLinear().domain([Math.min(0,...ys),Math.max(diff?.1:1,...ys)]).nice(4).range([187,24]);
   const path=(alt:boolean)=>line<Row>().x(p=>x(xv(p,alt))).y(p=>y(yv(p,alt)))(data)??'';
+  const selectPoint=(clientX:number,clientY:number)=>{
+    const el=svg.current, matrix=el?.getScreenCTM();
+    if(!el||!matrix)return;
+    const screen=el.createSVGPoint();screen.x=clientX;screen.y=clientY;
+    const p=screen.matrixTransform(matrix.inverse());
+    if(p.x<65||p.x>482||p.y<24||p.y>187)return;
+    if(!axisTime){setIndex(Math.max(0,Math.min(100,Math.round(x.invert(p.x)*50))));return;}
+    // Both models can have different lookback times at the same z. Inspect the nearest actual sample.
+    let nearest=0,distance=Infinity;
+    for(let i=0;i<data.length;i++)for(const alt of [false,true]){
+      const row=data[i]!,d=(x(xv(row,alt))-p.x)**2+(y(yv(row,alt))-p.y)**2;
+      if(d<distance){distance=d;nearest=i;}
+    }
+    setIndex(nearest);
+  };
   useEffect(()=>{
     if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const animations=Array.from(svg.current?.querySelectorAll<SVGPathElement>('[data-curve]')??[])
@@ -58,7 +73,9 @@ export function ModelCurves({locale,desi=false}:{locale:Locale;desi?:boolean}) {
       <p>{pt?'Compare ΛCDM e CPL com a mesma densidade de matéria e o mesmo H₀. As curvas calculam as previsões de cada modelo para os parâmetros escolhidos.':'Compare ΛCDM and CPL at the same matter density and H₀. The curves calculate each model’s predictions at the selected parameters.'}</p></header>
     <div className="lab-columns"><div>
       <label className="lab-select">{pt?'Grandeza':'Observable'} <select aria-label={pt?'Grandeza':'Observable'} value={view} onChange={e=>setView(e.target.value as Observable)}>{(Object.entries(quantities) as [Observable,[string,string,string]][]).map(([id,q])=><option key={id} value={id}>{q[pt?0:1]}</option>)}</select></label>
-      <svg viewBox="0 0 505 232" ref={svg} role="img" aria-label={quantities[view][pt?0:1]+' · '+xLabel}>
+      <svg viewBox="0 0 505 232" ref={svg} role="img" aria-label={quantities[view][pt?0:1]+' · '+xLabel} className="model-curve-inspector"
+        onPointerMove={event=>{if(event.pointerType==='mouse'||event.pointerType==='pen')selectPoint(event.clientX,event.clientY);}}
+        onClick={event=>selectPoint(event.clientX,event.clientY)}>
         <g fontSize="12" fill="currentColor"><text x="6" y="15">{quantities[view][2]}</text>
           {y.ticks(4).map(n=><g key={n}><path d={'M65 '+y(n)+'H482'} stroke="var(--line)" fill="none"/><text x="57" y={y(n)+4} textAnchor="end">{f(n,1)}</text></g>)}
           {x.ticks(5).map(n=><text key={n} x={x(n)} y="206" textAnchor="middle">{f(n,1)}</text>)}

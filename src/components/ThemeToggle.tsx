@@ -2,8 +2,15 @@
 
 export function ThemeToggle({label}: {label: string}) {
   const toggle = () => {
-    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
-    document.documentElement.dataset.theme = next;
+    const root = document.documentElement;
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    // Switch foreground/background together; interpolating only one of them
+    // briefly makes text illegible. Restore hover motion after the new theme paints.
+    root.dataset.themeChanging = '';
+    root.dataset.theme = next;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (root.dataset.theme === next) delete root.dataset.themeChanging;
+    }));
     try {
       localStorage.setItem('nexo-theme', next);
     } catch {

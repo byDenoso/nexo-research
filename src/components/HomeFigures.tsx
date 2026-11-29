@@ -3,6 +3,7 @@ import Link from 'next/link';
 import data from '../../data/curated/home-figures.json';
 import type {Locale} from '@/lib/i18n';
 import {href} from '@/lib/seo';
+import {ChartInspector} from './ChartInspector';
 
 // Three research cards with small figures drawn from real data (scripts/emit-home-figures.py).
 const W = 230, H = 150, L = 34, R = 8, T = 8, B = 26;
@@ -24,12 +25,16 @@ function Hubble({pt}: {pt: boolean}) {
   const y = (m: number) => T + ((26.5 - m) / (26.5 - 13.5)) * (H - T - B);
   const curve = h.lcdm.map((p, i) => `${i ? 'L' : 'M'}${x(p.z).toFixed(1)},${y(p.m).toFixed(1)}`).join('');
   const f = (v: number) => v.toString().replace('.', pt ? ',' : '.');
+  const nf = (v: number, digits = 3) => v.toLocaleString(pt ? 'pt-BR' : 'en-GB', {maximumFractionDigits: digits});
   return <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={pt ? `Diagrama de Hubble de ${h.n_sn} supernovas do Pantheon+ com a curva de ΛCDM` : `Hubble diagram of ${h.n_sn} Pantheon+ supernovae with the ΛCDM curve`}>
     {axes([0.01, 0.1, 1].map(v => ({v, label: f(v)})), [14, 18, 22, 26].map(v => ({v, label: String(v)})), x, y, 'z', <>m<tspan baselineShift="sub" fontSize="6">B</tspan> (mag)</>)}
-    <path d={curve} className="mini-model" />
+    <path d={curve} className="mini-model" data-chart-detail={`ΛCDM · Ωₘ = ${nf(h.omega_m)}`} />
     <g className="mini-point">
-      <path className="mini-err" d={h.bins.map(b => `M${x(b.z).toFixed(1)},${y(b.m - b.err * 3).toFixed(1)}V${y(b.m + b.err * 3).toFixed(1)}`).join('')} />
-      <path className="mini-dots" d={h.bins.map(b => `M${(x(b.z) - 2.6).toFixed(1)},${y(b.m).toFixed(1)}a2.6,2.6 0 1,0 5.2,0a2.6,2.6 0 1,0 -5.2,0`).join('')} />
+      {h.bins.map(b => <g key={b.z} data-chart-detail={`z = ${nf(b.z)} · mᴮ = ${nf(b.m)} ± ${nf(3 * b.err)} mag (3σ) · N = ${b.n}`}>
+        <line x1={x(b.z)} x2={x(b.z)} y1={y(b.m - b.err * 3)} y2={y(b.m + b.err * 3)} />
+        <circle cx={x(b.z)} cy={y(b.m)} r="2.6" />
+        <circle cx={x(b.z)} cy={y(b.m)} r="6" className="chart-hit" />
+      </g>)}
     </g>
   </svg>;
 }
@@ -46,7 +51,7 @@ function Spectrum({pt}: {pt: boolean}) {
   const show = s.lines.filter(l => ['N IV]', '[O III]', 'Hα'].includes(l.name));
   return <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={pt ? `Espectro do ${s.object} em z = ${String(s.z).replace('.', ',')} com N IV], [O III] e Hα` : `Spectrum of ${s.object} at z = ${s.z} with N IV], [O III] and Hα`}>
     {axes([1, 2, 3, 4, 5].map(v => ({v, label: String(v)})), [0, 1, 2].map(v => ({v, label: String(v)})), x, y, pt ? 'λ observado (µm)' : 'observed λ (µm)', <>f<tspan baselineShift="sub" fontSize="6">ν</tspan> (µJy)</>)}
-    {show.map(l => <g key={l.name} className="mini-line"><line x1={x(l.um)} x2={x(l.um)} y1={T + 2} y2={H - B} /><text x={x(l.um) + 2} y={T + 9}>{l.name}</text></g>)}
+    {show.map(l => <g key={l.name} className="mini-line" data-chart-detail={`${l.name} · λ = ${l.um.toLocaleString(pt ? 'pt-BR' : 'en-GB', {maximumFractionDigits: 4})} µm`}><line x1={x(l.um)} x2={x(l.um)} y1={T + 2} y2={H - B} /><text x={x(l.um) + 2} y={T + 9}>{l.name}</text><rect x={x(l.um) - 4} y={T} width="8" height={H - B - T} className="chart-hit" /></g>)}
     <path d={path} className="mini-spectrum" />
   </svg>;
 }
@@ -62,10 +67,10 @@ function Contours({pt}: {pt: boolean}) {
     {axes([-2, -1, 0].map(v => ({v, label: f(v)})), [-1.2, -1, -0.8, -0.6].map(v => ({v, label: f(v)})), x, y, <>w<tspan baselineShift="sub" fontSize="6">a</tspan></>, <>w<tspan baselineShift="sub" fontSize="6">0</tspan></>)}
     <line x1={x(0)} x2={x(0)} y1={T} y2={H - B} className="mini-ref" />
     <line x1={L} x2={W - R} y1={y(-1)} y2={y(-1)} className="mini-ref" />
-    {outer.map((p, i) => <path key={'o' + i} d={d(p.pts)} className="mini-c95" />)}
-    {inner.map((p, i) => <path key={'i' + i} d={d(p.pts)} className="mini-c68" />)}
-    <circle cx={x(c.best.wa)} cy={y(c.best.w0)} r="2.4" className="mini-best" />
-    <g className="mini-lcdm"><circle cx={x(0)} cy={y(-1)} r="3" /><text x={x(0) + 5} y={y(-1) + 11}>ΛCDM</text></g>
+    {outer.map((p, i) => <path key={'o' + i} d={d(p.pts)} className="mini-c95" data-chart-detail={`95% · Δχ² = ${f(p.level)}`} />)}
+    {inner.map((p, i) => <path key={'i' + i} d={d(p.pts)} className="mini-c68" data-chart-detail={`68% · Δχ² = ${f(p.level)}`} />)}
+    <g data-chart-detail={`${pt ? 'Melhor ajuste' : 'Best fit'} · w₀ = ${f(c.best.w0)} · wₐ = ${f(c.best.wa)}`}><circle cx={x(c.best.wa)} cy={y(c.best.w0)} r="2.4" className="mini-best" /><circle cx={x(c.best.wa)} cy={y(c.best.w0)} r="6" className="chart-hit" /></g>
+    <g className="mini-lcdm" data-chart-detail={`ΛCDM · w₀ = −1 · wₐ = 0 · Δχ² = ${f(c.dchi2_lcdm)}`}><circle cx={x(0)} cy={y(-1)} r="3" /><text x={x(0) + 5} y={y(-1) + 11}>ΛCDM</text><circle cx={x(0)} cy={y(-1)} r="6" className="chart-hit" /></g>
   </svg>;
 }
 
@@ -83,7 +88,7 @@ export function HomeFigures({locale}: {locale: Locale}) {
         <h2>{c.title}</h2>
         <p>{c.text}</p>
       </div>
-      <figure className="home-card-fig">{c.fig}</figure>
+      <figure className="home-card-fig"><ChartInspector locale={locale} label={c.title}>{c.fig}</ChartInspector></figure>
       <Link prefetch={false} href={c.to} className="home-card-go"><span className="sr-only">{(pt ? 'Ver: ' : 'Open: ') + c.title}</span><span aria-hidden="true">→</span></Link>
     </article>)}
   </section>;

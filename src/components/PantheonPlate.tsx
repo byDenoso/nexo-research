@@ -8,6 +8,7 @@ import sample from '../../data/source/pantheon-sky-summary.json';
 function SampleDistribution({locale}: {locale: Locale}) {
   const pt = locale === 'pt';
   const [bin, setBin] = useState(0);
+  const [hovered, setHovered] = useState<number | null>(null);
   const number = new Intl.NumberFormat(pt ? 'pt-BR' : 'en-GB');
   const step = sample.redshiftBinWidth;
   const range = number.format(bin * step) + ' ≤ z < ' + number.format((bin + 1) * step);
@@ -20,9 +21,11 @@ function SampleDistribution({locale}: {locale: Locale}) {
   return <div className="plate-distribution">
     <svg viewBox="0 0 534 228" role="img" aria-label={pt ? 'Contagem de supernovas por faixa de redshift do CMB' : 'Supernova count by CMB-frame redshift bin'}>
       {ticks.map(tick => <g key={tick}><line x1={left} x2="510" y1={y(tick)} y2={y(tick)} stroke="#34435a"/><text x={left-8} y={y(tick)+4} textAnchor="end">{tick}</text></g>)}
-      {sample.redshiftCounts.map((value, i) => <g key={i} className="plate-bin" onClick={() => setBin(i)} aria-hidden="true">
-        <rect x={left+i*binWidth} width={binWidth} y="16" height={bottom-16} fill={bin === i ? '#172c48' : 'transparent'}/>
-        <rect x={left+i*binWidth+5} y={y(value)} width={binWidth-10} height={bottom-y(value)} rx="2" fill={bin === i ? '#a6ceff' : '#638df0'}/>
+      {sample.redshiftCounts.map((value, i) => <g key={i} className="plate-bin" data-preview={hovered===i||undefined} onClick={() => setBin(i)}
+        onPointerEnter={event=>{if(event.pointerType==='mouse'||event.pointerType==='pen')setHovered(i);}} onPointerLeave={()=>setHovered(null)} aria-hidden="true">
+        <title>{number.format(i*step)} ≤ z &lt; {number.format((i+1)*step)} · N = {number.format(value)}</title>
+        <rect x={left+i*binWidth} width={binWidth} y="16" height={bottom-16} fill={bin === i || hovered === i ? '#172c48' : 'transparent'}/>
+        <rect x={left+i*binWidth+5} y={y(value)} width={binWidth-10} height={bottom-y(value)} rx="2" fill={bin === i || hovered === i ? '#a6ceff' : '#638df0'}/>
       </g>)}
       {[0,2,4,6,8,10].map(i => <text key={i} x={left+i*binWidth} y="220" textAnchor="middle">{number.format(i*step)}</text>)}
     </svg>

@@ -164,6 +164,8 @@
 .series {fill:currentColor;fill-opacity:.085;stroke:currentColor;stroke-width:1;transition:opacity .16s ease;cursor:pointer}
 .direct,.joint {font:600 11.5px var(--font-sans, sans-serif);stroke:var(--surface);stroke-width:3;paint-order:stroke;fill-opacity:1;pointer-events:none}
 .caption,.shift {font-size:.92rem;padding:.6rem 1rem;color:var(--muted)}.shift {border-inline-start:2px solid var(--accent);padding:.55rem .75rem;margin:.8rem 0}
+.probeReadout {display:block;min-block-size:3.25em;margin:.3rem 1rem .9rem;font: .8rem/1.5 var(--font-mono);color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;border-inline-start:2px solid var(--control-line);padding-inline-start:.65rem}
+.series[data-inspected] {stroke-width:1.6}
 .shift p {color:var(--ink);font-variant-numeric:tabular-nums}.legend button[aria-pressed=true] {outline:1px solid var(--control-line);outline-offset:-1px}.legend button[aria-pressed=false] {opacity:1}
 @media (prefers-reduced-motion:reduce){.series {transition:none}}
 

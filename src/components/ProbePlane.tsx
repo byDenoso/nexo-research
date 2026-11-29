@@ -42,6 +42,15 @@ export function ProbePlane({locale, scenario}: {locale: Locale; scenario: Scenar
     pantheon:[.331,ymin+1.55],ladder:[xmax-.012,73.04]
   };
   const baseline=probes.bao.anchor as PlanePoint;
+  const describe=(id:ProbeId)=>{
+    const a=probes[id].anchor, parts=[probes[id].shortLabel[locale]];
+    if(id==='bao')return `${parts[0]} · Ωₘ = ${f(anchor.omegaM,4)} · H₀ = ${f(anchor.h0,2)} km/s/Mpc`;
+    if(a.omegaM!==undefined)parts.push(`Ωₘ = ${f(a.omegaM,id==='cmb'?4:3)}${a.sigmaOmegaM!==undefined?' ± '+f(a.sigmaOmegaM,3):''}`);
+    if(a.h0!==undefined)parts.push(`H₀ = ${f(a.h0,2)}${a.sigmaH0!==undefined?' ± '+f(a.sigmaH0,2):''} km/s/Mpc`);
+    if(id==='cmb')parts.push(`Ωₘh² = ${f(planck.omegaMh2,4)} ± ${f(planck.sigmaOmegaMh2,4)}`);
+    return parts.join(' · ');
+  };
+  const inspected=focus ?? selected.at(-1);
   return <section className={styles.plot} aria-labelledby="live-plane-title">
     <div className={styles.plotHeader}><div><h2 id="live-plane-title">Ωₘ × H₀</h2><p>ΛCDM · {pt?'geometria plana':'flat geometry'}</p></div>
       <button type="button" className={styles.mode} disabled={scenario==='shortRuler'} aria-pressed={surface && scenario!=='shortRuler'} onClick={()=>setSurface(v=>!v)}>{surface && scenario!=='shortRuler' ? (pt?'Voltar a 2D':'Back to 2D') : '3D · BAO'}</button></div>
@@ -53,10 +62,10 @@ export function ProbePlane({locale, scenario}: {locale: Locale; scenario: Scenar
       {xticks.map((n,i)=><g key={i}><path className={styles.grid} d={'M'+x(n)+' 29V240'}/>{(zoom>0 || i%2===0) && <text x={x(n)} y="255" textAnchor="middle">{f(n,2)}</text>}</g>)}
       <text x="225" y="273" textAnchor="middle" className={styles.axisTitle}>Ωₘ</text>
       <g clipPath={'url(#'+clip+')'}>
-      {(['des','pantheon','ladder','cmb','bao'] as const).map(id=><g key={id} data-series={id} className={styles.series}
+      {(['des','pantheon','ladder','cmb','bao'] as const).map(id=><g key={id} data-series={id} className={styles.series} data-inspected={inspected===id||undefined}
         opacity={(focus && focus!==id) || (!focus && selected.length>0 && !selected.includes(id)) ? .25 : 1}
         style={{color:'var(--'+id+')'}} onMouseEnter={()=>setFocus(id)} onMouseLeave={()=>setFocus(null)} onClick={()=>toggle(id)}>
-        {region(id)}
+        <title>{describe(id)}</title><g key={id==='bao'?scenario:id} className={id==='bao'?'chart-frame':undefined}>{region(id)}</g>
         {id==='bao' && <path d={'M'+x(anchor.omegaM)+' '+(y(anchor.h0)+4)+'L'+x(labelAt.bao[0])+' '+(y(labelAt.bao[1])-5)} strokeWidth=".8" fill="none"/>}
         <text className={styles.direct} x={x(labelAt[id][0])} y={y(labelAt[id][1])} textAnchor="middle">{labels[id]}</text>
 
@@ -70,6 +79,7 @@ export function ProbePlane({locale, scenario}: {locale: Locale; scenario: Scenar
     <div className={styles.toolbar}><button type="button" disabled={zoom===2} onClick={()=>setZoom(v=>v+1)} aria-label={pt?'Aproximar':'Zoom in'}>+</button><button type="button" disabled={!zoom} onClick={()=>setZoom(v=>v-1)} aria-label={pt?'Afastar':'Zoom out'}>−</button><button type="button" disabled={!zoom} onClick={()=>setZoom(0)}>{pt?'Restaurar escala':'Reset scale'}</button></div>
     <p className={styles.caption}>{pt?'DESI · contorno interno de 68% e externo de 95%, conjuntos, com régua fixa. Faixas · ±1σ em uma grandeza. Pontos · valores da síntese.':'DESI · inner 68% and outer 95% joint contours at fixed ruler. Bands · ±1σ in one quantity. Points · synthesis values.'} {scenario!=='baseline' && <strong>{pt?'Tracejado · BAO de referência.':'Dashed · reference BAO.'}</strong>}</p>
     <ul className={styles.legend} aria-label={pt?'Selecionar sondas para comparar':'Select probes to compare'}>{ids.map(id=><li key={id}><button type="button" data-probe={id} aria-pressed={selected.includes(id)} onClick={()=>toggle(id)} onFocus={()=>setFocus(id)} onBlur={()=>setFocus(null)} onMouseEnter={()=>setFocus(id)} onMouseLeave={()=>setFocus(null)}><i aria-hidden="true"/>{probes[id].shortLabel[locale]}</button></li>)}</ul>
+    <output className={styles.probeReadout} role="status">{inspected ? describe(inspected) : (pt?'Passe sobre uma sonda ou selecione a legenda para inspecionar a restrição.':'Hover over a probe or select a legend item to inspect the constraint.')}</output>
     </>}
   </section>;
 }

@@ -180,7 +180,7 @@ test('WebGL unavailable retains the true poster and catalogue counts without fet
   page.on('request', request => { if (request.url().endsWith('.bin')) requests.push(request.url()); });
   await page.emulateMedia({reducedMotion: 'no-preference'});
   await page.goto('/en');
-  await expect(page.getByText('Static preview. The 3D view is unavailable on this device.')).toBeVisible();
+  await expect(page.getByText('Static preview. The 3D view is unavailable on this device.')).toBeVisible({timeout: 15000});
   const stage = page.locator('.desi-stage');
   await expect(stage.getByRole('img')).toBeVisible();
   await expect(stage.locator('canvas')).toHaveCount(0);

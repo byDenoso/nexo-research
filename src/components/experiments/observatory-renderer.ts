@@ -131,6 +131,9 @@ export async function mountObservatory(host: HTMLElement, callbacks: Callbacks, 
     applyTheme();
 
     let yaw = yawStart, pitch = pitchStart, zoom = 1;
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let target: {yaw: number; pitch: number; zoom: number} | null = null;
+    let lastDemandTime = 0;
     let selection: Selection = {min: 0.1, max: 0.4, layers: [true, true]};
     let lastCounts: Counts = [-1, -1], lastCountTime = -Infinity;
     let playing = false, visible = false, running = false, stopped = false;
@@ -192,16 +195,39 @@ export async function mountObservatory(host: HTMLElement, callbacks: Callbacks, 
       draw(performance.now());
     }
 
+    function moveCamera(elapsed: number) {
+      if (!target) return;
+      const angle = Math.atan2(Math.sin(target.yaw - yaw), Math.cos(target.yaw - yaw));
+      const finished = motion.matches || (Math.abs(angle) < 0.0005 && Math.abs(target.pitch - pitch) < 0.0005 && Math.abs(target.zoom - zoom) < 0.002);
+      if (finished) {
+        yaw = target.yaw; pitch = target.pitch; zoom = target.zoom; target = null;
+        lastCountTime = -Infinity;
+      } else {
+        const blend = 1 - Math.exp(-Math.min(elapsed, 65) / 55);
+        yaw += angle * blend; pitch += (target.pitch - pitch) * blend; zoom += (target.zoom - zoom) * blend;
+      }
+    }
+
+    function paintDemand(time: number) {
+      pendingDraw = 0;
+      if (stopped || running || !visible || document.hidden) { lastDemandTime = 0; return; }
+      if (target && lastDemandTime && time - lastDemandTime < frameInterval - 1) {
+        pendingDraw = requestAnimationFrame(paintDemand); return;
+      }
+      moveCamera(lastDemandTime ? time - lastDemandTime : 16);
+      draw(time);
+      if (target) { lastDemandTime = time; pendingDraw = requestAnimationFrame(paintDemand); }
+      else lastDemandTime = 0;
+    }
+
     function requestDraw(exact = false) {
       if (stopped) return;
       if (exact) lastCountTime = -Infinity;
       clearTimeout(settleTimer);
-      settleTimer = window.setTimeout(redraw, 125);
-      if (pendingDraw) return;
-      pendingDraw = requestAnimationFrame(() => {
-        pendingDraw = 0;
-        draw(performance.now());
-      });
+      if (!visible || document.hidden) return;
+      if (!target) settleTimer = window.setTimeout(() => { if (!document.hidden && visible && !running) redraw(); }, 125);
+      if (pendingDraw || running) return;
+      pendingDraw = requestAnimationFrame(paintDemand);
     }
 
     function animate(time: number) {
@@ -210,7 +236,8 @@ export async function mountObservatory(host: HTMLElement, callbacks: Callbacks, 
       const tickInterval = time - lastTick;
       lastTick = time;
       if (elapsed >= frameInterval - 1) {
-        yaw += Math.min(elapsed, 150) * 0.000075;
+        if (target) moveCamera(elapsed);
+        else yaw += Math.min(elapsed, 150) * 0.000075;
         lastFrameTime = time;
         const before = performance.now();
         draw(time);
@@ -239,8 +266,10 @@ export async function mountObservatory(host: HTMLElement, callbacks: Callbacks, 
       callbacks.running(running);
       if (!running) {
         cancelAnimationFrame(frame);
+        requestDraw(true);
         return;
       }
+      cancelAnimationFrame(pendingDraw); pendingDraw = 0; lastDemandTime = 0;
       lastFrameTime = performance.now();
       lastTick = lastFrameTime;
       frame = requestAnimationFrame(animate);
@@ -255,7 +284,7 @@ export async function mountObservatory(host: HTMLElement, callbacks: Callbacks, 
         canvas.height = h;
       }
       gl!.viewport(0, 0, w, h);
-      redraw();
+      if (visible && !document.hidden) requestDraw(true);
     }
 
     function dispose() {
@@ -266,7 +295,9 @@ export async function mountObservatory(host: HTMLElement, callbacks: Callbacks, 
       reconcile();
       resizeObserver.disconnect();
       intersection.disconnect();
-      document.removeEventListener('visibilitychange', reconcile);
+      theme.disconnect();
+      document.removeEventListener('visibilitychange', visibilityChanged);
+      motion.removeEventListener('change', motionChanged);
       canvas.removeEventListener('webglcontextlost', lose);
       for (const buffer of buffers) gl!.deleteBuffer(buffer);
       gl!.deleteProgram(program);
@@ -279,31 +310,52 @@ export async function mountObservatory(host: HTMLElement, callbacks: Callbacks, 
       callbacks.failed();
     }
 
+    function visibilityChanged() {
+      reconcile();
+      if (!visible || document.hidden) {
+        cancelAnimationFrame(pendingDraw); pendingDraw = 0; lastDemandTime = 0;
+        clearTimeout(settleTimer);
+      } else requestDraw(true);
+    }
+    function motionChanged() { if (motion.matches) { moveCamera(0); requestDraw(true); } }
     canvas.addEventListener('webglcontextlost', lose);
-    document.addEventListener('visibilitychange', reconcile);
+    document.addEventListener('visibilitychange', visibilityChanged);
+    motion.addEventListener('change', motionChanged);
     host.append(canvas);
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(host);
     const intersection = new IntersectionObserver(([entry]) => {
       visible = Boolean(entry?.isIntersecting);
-      reconcile();
+      visibilityChanged();
     }, {threshold: 0.01});
     intersection.observe(host);
+    const theme = new MutationObserver(() => requestDraw());
+    theme.observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
     resize();
+    redraw();
     return {
-      rotate(dx: number, dy: number) {
-        yaw += dx * 0.008;
-        pitch = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, pitch + dy * 0.008));
+      rotate(dx: number, dy: number, smooth = false) {
+        const previous = smooth && target ? target : {yaw, pitch, zoom};
+        const next = {yaw: previous.yaw + dx * 0.008, pitch: Math.max(-Math.PI / 2, Math.min(Math.PI / 2, previous.pitch + dy * 0.008)), zoom: previous.zoom};
+        if (smooth && !motion.matches) target = next;
+        else { target = null; yaw = next.yaw; pitch = next.pitch; zoom = next.zoom; }
         requestDraw();
       },
-      zoomBy(factor: number) {
-        zoom = Math.max(0.78, Math.min(8, zoom * factor));
+      zoomBy(factor: number, smooth = true) {
+        const previous = smooth && target ? target : {yaw, pitch, zoom};
+        const next = {yaw: previous.yaw, pitch: previous.pitch, zoom: Math.max(0.78, Math.min(8, previous.zoom * factor))};
+        if (smooth && !motion.matches) target = next;
+        else { target = null; yaw = next.yaw; pitch = next.pitch; zoom = next.zoom; }
         requestDraw();
       },
       reset() {
-        yaw = yawStart;
-        pitch = pitchStart;
-        zoom = 1;
+        if (!motion.matches) target = {yaw: yawStart, pitch: pitchStart, zoom: 1};
+        else { target = null; yaw = yawStart; pitch = pitchStart; zoom = 1; }
+        requestDraw(true);
+      },
+      interruptCamera() {
+        if (!target) return;
+        target = null;
         requestDraw(true);
       },
       select(next: Selection) {

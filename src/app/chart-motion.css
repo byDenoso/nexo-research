@@ -1,0 +1,60 @@
+/* Scientific marks stay at their calculated coordinates. The feedback changes only
+   visual emphasis or reveals a discreet value readout; it never invents samples. */
+.chart-inspector { position: relative; min-width: 0; }
+.chart-inspector:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.chart-inspector .chart-reading {
+  position: absolute; z-index: 2; inset-block-start: .3rem; inset-inline: .3rem;
+  display: block; width: max-content; max-width: calc(100% - .6rem);
+  padding: .4rem .6rem; border: 1px solid var(--control-line); border-radius: .25rem;
+  background: var(--surface); color: var(--ink); font: 500 .75rem/1.4 var(--font-mono);
+  overflow-wrap: anywhere; pointer-events: none; opacity: 0; visibility: hidden;
+}
+.chart-inspector .chart-reading[data-reading] { opacity: 1; visibility: visible; }
+.chart-inspector [data-chart-detail] { cursor: crosshair; }
+.chart-inspector .chart-hit { fill: transparent !important; stroke: none !important; pointer-events: all; }
+.chart-inspector [data-chart-active] > .chart-row-highlight { fill: color-mix(in srgb, var(--accent) 9%, transparent) !important; }
+.chart-inspector .chart-point-highlight[data-chart-active] { stroke: var(--ink) !important; stroke-width: 1.5; }
+.chart-inspector .mini-point [data-chart-active] > circle:not(.chart-hit) { stroke: var(--ink); stroke-width: 1.2; }
+.chart-inspector [data-chart-active].mini-line line { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: none; }
+.chart-inspector [data-chart-active].mini-line text { fill: var(--ink); }
+.chart-inspector :is(.mini-c68,.mini-c95,.mini-model,.hl-curve)[data-chart-active] { stroke: var(--ink); stroke-width: 1.65; }
+.chart-inspector [data-chart-active] > :is(.mini-best,.mini-lcdm circle:not(.chart-hit)) { stroke: var(--ink); stroke-width: 1.5; }
+.chart-inspector .mini-spectrum { pointer-events: none; }
+.model-curve-inspector { cursor: crosshair; }
+.pair:has(.pair-values [data-step="0"]:hover) .pair-dot[data-step="0"],
+.pair:has(.pair-values [data-step="1"]:hover) .pair-dot[data-step="1"] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--ink); }
+/* Discrete recomputed fit frames: no CSS interpolation of the SVG path geometry. */
+.hl-figure .chart-frame path { transition-property: opacity, stroke, stroke-width; }
+@media (prefers-reduced-motion: no-preference) {
+  .chart-inspector .chart-reading { transition: opacity .16s ease-out; }
+  .chart-inspector :is(.mini-model,.mini-c68,.mini-c95,.hl-curve,.mini-line line) { transition: stroke .16s ease, stroke-width .16s ease; }
+  .chart-inspector .chart-row-highlight, .plate-bin rect { transition: fill .16s ease; }
+  html[data-lab-motion] .chart-frame { animation: chart-frame-entry .28s ease-out both !important; }
+  @keyframes chart-frame-entry { from { opacity: .62; } to { opacity: 1; } }
+  html[data-lab-motion] :is(.pair,.sens)[data-scroll-enter] :is(.pair-dot,.pair-link,.sens-dot,.sens-extent-line) {
+    animation: chart-frame-entry .42s ease-out both !important;
+  }
+  .pair-dot { transition: box-shadow .16s ease-out; }
+  .nx-fit-bar { transition: opacity .16s ease; }
+  .nx-plot-track b { transition: color .16s ease; }
+  .nx-plot-track:hover b { color: var(--accent); }
+  .model-curve-inspector [data-curve] { transition: stroke-width .16s ease; }
+  .model-curve-inspector [data-curve]:hover { stroke-width: 3.5; }
+  /* Reveal an already computed bar without changing its actual width, datum or axis. */
+  @keyframes nx-bar-reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  @keyframes nx-bar-reveal-negative { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+  html[data-lab-motion] [data-scroll-enter] :is(.nx-plot-track > .nx-solid, .nx-plot-track > .nx-hatched, .family-chart-track > span) {
+    animation: nx-bar-reveal 480ms var(--nx-cinematic-ease) both !important;
+  }
+  html[data-lab-motion] [data-scroll-enter] .family-chart-track > span[data-negative] {
+    animation-name: nx-bar-reveal-negative !important;
+  }
+  @media (pointer: coarse) {
+    html[data-lab-motion] [data-scroll-enter] :is(.nx-plot-track > span, .family-chart-track > span) {
+      animation-duration: 300ms !important;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chart-inspector *, .plate-bin rect, .chart-frame, .model-curve-inspector [data-curve], .nx-fit-bar { transition: none !important; animation: none !important; }
+}

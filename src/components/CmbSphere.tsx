@@ -51,7 +51,9 @@ export function CmbSphere({locale}: {locale: Locale}) {
   const pt = locale === 'pt';
   const canvas = useRef<HTMLCanvasElement>(null);
   const [state, setState] = useState<'idle' | 'loading' | 'live' | 'failed'>('idle');
-  const view = useRef({yaw: 2.6, pitch: 0.35, zoom: 0.92, drag: null as null | {x: number; y: number; yaw: number; pitch: number}, spin: true});
+  const [spinning, setSpinning] = useState(false);
+  const invalidate = useRef<() => void>(() => {});
+  const view = useRef({yaw: 2.6, pitch: 0.35, zoom: 0.92, drag: null as null | {id: number; x: number; y: number; yaw: number; pitch: number}, spin: false});
   // The canvas exists only in the browser: the served HTML carries the caption and the scale, no empty canvas.
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
@@ -59,34 +61,79 @@ export function CmbSphere({locale}: {locale: Locale}) {
   useEffect(() => {
     const el = canvas.current;
     if (!mounted || !el) return;
-    let stop = false, raf = 0;
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const small = matchMedia('(max-width: 40rem)');
+    let stop = false, started = false, visible = false, raf = 0, last = 0, lastPaint = 0;
+    let dirty = true, draw: (() => void) | undefined;
+    let dispose: (() => void) | undefined;
+    const canDraw = () => !stop && visible && !document.hidden && !!draw;
+    const canSpin = () => canDraw() && view.current.spin && !view.current.drag;
+    const running = () => { el.dataset.running = String(canSpin()); };
+    function frame(now: number) {
+      raf = 0;
+      if (!canDraw()) return;
+      if (canSpin() && last) view.current.yaw += Math.min(80, now - last) * 0.00006;
+      last = now;
+      // A paused sphere has no render loop. On a small screen, limit ambient rotation to 30 FPS.
+      if (dirty || (canSpin() && now - lastPaint >= (small.matches ? 30 : 14))) {
+        draw?.(); dirty = false; lastPaint = now;
+      }
+      if (canSpin()) raf = requestAnimationFrame(frame);
+    }
+    function reconcile() {
+      running();
+      if (!canDraw()) { cancelAnimationFrame(raf); raf = 0; last = 0; return; }
+      if (!raf && (dirty || canSpin())) raf = requestAnimationFrame(frame);
+    }
+    invalidate.current = () => { dirty = true; reconcile(); };
+    function fail() {
+      if (stop) return;
+      cancelAnimationFrame(raf); raf = 0; draw = undefined;
+      dispose?.(); dispose = undefined;
+      view.current.spin = false; setSpinning(false); running(); setState('failed');
+    }
+    function motionChanged() {
+      if (motion.matches) { view.current.spin = false; setSpinning(false); }
+      last = 0; reconcile();
+    }
+    function lost(event: Event) { event.preventDefault(); fail(); }
+    const visibility = new IntersectionObserver(([entry]) => {
+      visible = Boolean(entry?.isIntersecting); reconcile();
+    });
+    visibility.observe(el);
     const io = new IntersectionObserver(entries => {
-      if (!entries.some(e => e.isIntersecting) || state !== 'idle') return;
-      io.disconnect();
-      setState('loading');
-      start();
+      if (!entries.some(e => e.isIntersecting) || started) return;
+      started = true; io.disconnect(); setState('loading'); void start();
     }, {rootMargin: '200px'});
     io.observe(el);
+    const resize = new ResizeObserver(() => invalidate.current()); resize.observe(el);
+    motion.addEventListener('change', motionChanged);
+    small.addEventListener('change', invalidate.current);
+    document.addEventListener('visibilitychange', reconcile);
+    el.addEventListener('webglcontextlost', lost);
 
     async function start() {
-      const gl = el!.getContext('webgl2', {alpha: true, premultipliedAlpha: true, antialias: true});
-      if (!gl) { setState('failed'); return; }
+      const gl = el!.getContext('webgl2', {alpha: true, premultipliedAlpha: true, antialias: true, powerPreference: 'low-power'});
+      if (!gl) { fail(); return; }
       const prog = gl.createProgram()!;
+      let buf: WebGLBuffer | null = null, tex: WebGLTexture | null = null;
+      dispose = () => { gl.deleteTexture(tex); gl.deleteBuffer(buf); gl.deleteProgram(prog); };
       for (const [kind, src] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]] as const) {
         const s = gl.createShader(kind)!; gl.shaderSource(s, src); gl.compileShader(s);
-        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { setState('failed'); return; }
-        gl.attachShader(prog, s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { gl.deleteShader(s); fail(); return; }
+        gl.attachShader(prog, s); gl.deleteShader(s);
       }
-      gl.linkProgram(prog); gl.useProgram(prog);
-      const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { fail(); return; }
+      gl.useProgram(prog);
+      buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
       const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-      const small = window.matchMedia('(max-width: 40rem)').matches;
       const img = new Image();
-      img.src = `/observatory/cmb-smica-${small ? 1024 : 2048}.png`;
-      try { await img.decode(); } catch { setState('failed'); return; }
-      if (stop) return;
-      const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+      img.src = `/observatory/cmb-smica-${small.matches ? 1024 : 2048}.png`;
+      try { await img.decode(); } catch { fail(); return; }
+      if (stop || !dispose) return;
+      tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
       gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, img);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
@@ -94,46 +141,52 @@ export function CmbSphere({locale}: {locale: Locale}) {
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       const uRot = gl.getUniformLocation(prog, 'rot'), uAsp = gl.getUniformLocation(prog, 'aspect'), uZoom = gl.getUniformLocation(prog, 'zoom');
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      view.current.spin = !motion.matches;
+      setSpinning(view.current.spin);
       setState('live');
-      let last = performance.now();
-      const frame = (now: number) => {
-        if (stop) return;
+      draw = () => {
         const v = view.current;
-        if (v.spin && !v.drag && !reduce) v.yaw += (now - last) * 0.00006;
-        last = now;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const w = Math.round(el!.clientWidth * dpr), h = Math.round(el!.clientHeight * dpr);
+        const dpr = Math.min(window.devicePixelRatio || 1, small.matches ? 1.25 : 2);
+        const w = Math.max(1, Math.round(el!.clientWidth * dpr)), h = Math.max(1, Math.round(el!.clientHeight * dpr));
         if (el!.width !== w || el!.height !== h) { el!.width = w; el!.height = h; }
         gl.viewport(0, 0, w, h);
         gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
         gl.uniformMatrix3fv(uRot, false, matrix(v.yaw, v.pitch));
         gl.uniform1f(uAsp, w / h); gl.uniform1f(uZoom, v.zoom);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
-        raf = requestAnimationFrame(frame);
       };
-      raf = requestAnimationFrame(frame);
+      reconcile();
     }
-    return () => { stop = true; cancelAnimationFrame(raf); io.disconnect(); };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    return () => {
+      stop = true; cancelAnimationFrame(raf); io.disconnect(); visibility.disconnect(); resize.disconnect();
+      motion.removeEventListener('change', motionChanged); small.removeEventListener('change', invalidate.current);
+      document.removeEventListener('visibilitychange', reconcile); el.removeEventListener('webglcontextlost', lost);
+      dispose?.(); invalidate.current = () => {}; delete el.dataset.running;
+    };
   }, [mounted]);
 
-  const down = (e: React.PointerEvent) => { const v = view.current; v.drag = {x: e.clientX, y: e.clientY, yaw: v.yaw, pitch: v.pitch}; v.spin = false; (e.target as Element).setPointerCapture(e.pointerId); };
-  const move = (e: React.PointerEvent) => { const v = view.current; if (!v.drag) return; const k = 3.2 / (canvas.current?.clientHeight || 400); v.yaw = v.drag.yaw - (e.clientX - v.drag.x) * k; v.pitch = Math.max(-1.45, Math.min(1.45, v.drag.pitch + (e.clientY - v.drag.y) * k)); };
-  const up = () => { view.current.drag = null; };
-  const key = (e: React.KeyboardEvent) => { const v = view.current; const s = 0.12; v.spin = false;
-    if (e.key === 'ArrowLeft') v.yaw += s; else if (e.key === 'ArrowRight') v.yaw -= s; else if (e.key === 'ArrowUp') v.pitch = Math.min(1.45, v.pitch + s); else if (e.key === 'ArrowDown') v.pitch = Math.max(-1.45, v.pitch - s); else if (e.key === '+' || e.key === '=') v.zoom = Math.min(1.6, v.zoom * 1.1); else if (e.key === '-') v.zoom = Math.max(0.6, v.zoom / 1.1); else return; e.preventDefault(); };
+  const spin = (value: boolean) => { view.current.spin = value; setSpinning(value); invalidate.current(); };
+  const down = (e: React.PointerEvent<HTMLCanvasElement>) => { const v = view.current; if (e.button !== 0 || v.drag) return; v.drag = {id: e.pointerId, x: e.clientX, y: e.clientY, yaw: v.yaw, pitch: v.pitch}; spin(false); e.currentTarget.setPointerCapture(e.pointerId); };
+  const move = (e: React.PointerEvent) => { const v = view.current; if (v.drag?.id !== e.pointerId) return; const k = 3.2 / (canvas.current?.clientHeight || 400); v.yaw = v.drag.yaw - (e.clientX - v.drag.x) * k; v.pitch = Math.max(-1.45, Math.min(1.45, v.drag.pitch + (e.clientY - v.drag.y) * k)); invalidate.current(); };
+  const up = (e: React.PointerEvent) => { if (view.current.drag?.id === e.pointerId) { view.current.drag = null; invalidate.current(); } };
+  const key = (e: React.KeyboardEvent) => { const v = view.current; const s = 0.12;
+    if (e.key === 'ArrowLeft') v.yaw += s; else if (e.key === 'ArrowRight') v.yaw -= s; else if (e.key === 'ArrowUp') v.pitch = Math.min(1.45, v.pitch + s); else if (e.key === 'ArrowDown') v.pitch = Math.max(-1.45, v.pitch - s); else if (e.key === '+' || e.key === '=') v.zoom = Math.min(1.6, v.zoom * 1.1); else if (e.key === '-') v.zoom = Math.max(0.6, v.zoom / 1.1); else return; spin(false); e.preventDefault(); };
   const lim = info.limit_uK;
   return (
     <figure className="cmb-sphere">
       <div className="cmb-stage">
         {mounted && <canvas ref={canvas} tabIndex={0} role="img"
           aria-label={pt ? `Mapa de temperatura da radiação cósmica de fundo do Planck numa esfera, em coordenadas galácticas. Arraste ou use as setas para girar.` : `Planck cosmic microwave background temperature map on a sphere, in galactic coordinates. Drag or use the arrow keys to rotate.`}
-          onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onKeyDown={key} />}
+          onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onLostPointerCapture={up} onKeyDown={key} />}
         {state !== 'live' && <p className="cmb-status" role="status">{!mounted
           ? (pt ? 'A esfera do Planck precisa de JavaScript para girar.' : 'The Planck sphere needs JavaScript to rotate.')
           : state === 'failed' ? (pt ? 'Seu navegador não abriu o WebGL, que a esfera usa.' : 'Your browser could not open WebGL, which the sphere uses.')
           : (pt ? 'Carregando o mapa do Planck…' : 'Loading the Planck map…')}</p>}
+      </div>
+      <div className="experiment-tools" style={{justifyContent: 'center'}}>
+        <button type="button" disabled={state !== 'live'} onClick={() => spin(!spinning)}>{pt
+          ? (spinning ? 'Pausar rotação' : 'Retomar rotação')
+          : (spinning ? 'Pause rotation' : 'Resume rotation')}</button>
       </div>
       <div className="cmb-scale" aria-hidden="true"><span>−{lim} µK</span><i /><span>+{lim} µK</span></div>
       <figcaption>{pt

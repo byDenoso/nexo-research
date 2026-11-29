@@ -1,0 +1,128 @@
+/* Selective motion layer. The older global animation reset stays as a safety net:
+   re-enable only these bounded effects, never all legacy animations at once. */
+:root {
+  --nx-interaction: 180ms;
+  --nx-cinematic: 620ms;
+  --nx-cinematic-ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Interaction feedback retains the existing colors, outlines and glass surfaces. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.primary-nav a, .footer-links a, .text-link, .arrow-link, .menu-groups a, .chapter-nav a, .living-tabs a) {
+    transition: color var(--nx-interaction) ease, background-color var(--nx-interaction) ease,
+      text-decoration-color var(--nx-interaction) ease;
+  }
+  .primary-nav a::after {
+    transition: transform 280ms var(--nx-cinematic-ease);
+  }
+  .primary-nav a:is([aria-current], :hover, :focus-visible)::after { transform: scaleX(1); }
+  :is(.btn, .header-control, .header-living, .nx-primary, .cover-actions a,
+      .home-card-go, .desi-tool, .desi-activate, .desi-layer, .hl-buttons button,
+      .plate-modes button, .living-tabs a, .experiment-tools button, .model-legend button,
+      .results-filters select, .results-filters input, .area-filters select) {
+    transition: translate var(--nx-interaction) var(--nx-cinematic-ease),
+      scale var(--nx-interaction) var(--nx-cinematic-ease),
+      background-color var(--nx-interaction) ease, border-color var(--nx-interaction) ease,
+      color var(--nx-interaction) ease;
+  }
+  :is(.btn, .header-control, .header-living, .nx-primary, .cover-actions a, .home-card-go,
+      .desi-tool, .desi-activate, .hl-buttons button, .plate-modes button, .experiment-tools button):not(:disabled):active {
+    scale: .98; translate: 0 1px;
+  }
+  :is(.home-card, .observatory-call a, .result-card, .nx-question-index article,
+      .research-photo-card, .editorial-featured-card, .project-row, .inst-projects li, .resource-routes a) {
+    transition: translate 300ms var(--nx-cinematic-ease),
+      border-color var(--nx-interaction) ease, background-color var(--nx-interaction) ease;
+  }
+  :is(.home-card-go, .header-living, .arrow-link) > span[aria-hidden] {
+    transition: translate 260ms var(--nx-cinematic-ease);
+  }
+  :is(.home-card-go, .header-living, .arrow-link):is(:hover, :focus-visible) > span[aria-hidden] {
+    translate: 3px 0;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :is(.home-card, .observatory-call a, .result-card, .research-photo-card, .editorial-featured-card):hover {
+      translate: 0 -3px;
+      border-color: var(--accent);
+    }
+    :is(.cover-actions a, .nx-primary, .home-card-go, .header-living):hover { translate: 0 -2px; }
+    :is(.research-photo-frame, .science-cover, .editorial-featured-card figure) { overflow: clip; }
+    :is(.research-photo-frame, .science-cover, .editorial-featured-card figure) img {
+      transition: scale 720ms var(--nx-cinematic-ease);
+    }
+    :is(.research-photo-frame, .science-cover, .editorial-featured-card):hover img { scale: 1.035; }
+  }
+  :is(.home-card, .observatory-call a, .result-card, .research-photo-card, .editorial-featured-card):focus-within {
+    border-color: var(--accent);
+  }
+
+  /* No hidden waiting state: the server-rendered result is always readable.
+     Entrance animates once; scientific graphics move as intact groups. */
+  @keyframes nx-section-entry {
+    from { translate: 0 12px; }
+    to { translate: none; }
+  }
+  @keyframes nx-title-arrive {
+    from { translate: 0 14px; opacity: .84; }
+    to { translate: none; opacity: 1; }
+  }
+  @keyframes nx-menu-arrive {
+    from { translate: 0 -5px; opacity: .78; }
+    to { translate: none; opacity: 1; }
+  }
+  html[data-lab-motion] main [data-scroll-enter] {
+    animation: nx-section-entry var(--nx-cinematic) var(--nx-cinematic-ease) backwards !important;
+    animation-delay: var(--section-delay, 0ms) !important;
+  }
+  html[data-lab-motion] main [data-scroll-enter="1"] { --section-delay: 55ms; }
+  html[data-lab-motion] main [data-scroll-enter="2"] { --section-delay: 110ms; }
+  html[data-lab-motion] main [data-route-enter] {
+    animation: nx-title-arrive 700ms var(--nx-cinematic-ease) backwards !important;
+  }
+  html[data-lab-motion] .cover-copy > :is(.cover-label, p:not(.cover-label), .cover-actions) {
+    animation: nx-title-arrive 620ms var(--nx-cinematic-ease) backwards !important;
+  }
+  html[data-lab-motion] .cover-copy > p:not(.cover-label) { animation-delay: 100ms !important; }
+  html[data-lab-motion] .cover-copy > .cover-actions { animation-delay: 200ms !important; }
+  html[data-lab-motion] .site-menu[open] > .site-menu-panel {
+    animation: nx-menu-arrive 240ms var(--nx-cinematic-ease) both !important;
+  }
+  html[data-lab-motion] details:not(.site-menu)[open] > :is(.activity-table, .pipeline-copy, table, .disclosure-body) {
+    animation: nx-section-entry 300ms var(--nx-cinematic-ease) backwards !important;
+  }
+  /* Native details closes immediately so Escape and Ctrl+K always transfer
+     focus synchronously. The menu icon still transitions between its states. */
+  @supports selector(:active-view-transition-type(nx-catalogue-title)) {
+    :root:active-view-transition-type(nx-catalogue-title) main [data-route-enter] { animation: none !important; }
+  }
+  @media (max-width: 40rem), (pointer: coarse) {
+    :root { --nx-cinematic: 390ms; }
+    @keyframes nx-section-entry { from { translate: 0 6px; } to { translate: none; } }
+    html[data-lab-motion] main [data-route-enter] { animation-duration: 420ms !important; }
+    html[data-lab-motion] .cover-copy > :is(.cover-label, p:not(.cover-label), .cover-actions) {
+      animation-duration: 380ms !important; animation-delay: 0ms !important;
+    }
+    html[data-lab-motion] main [data-scroll-enter] { animation-delay: 0ms !important; }
+  }
+}
+
+/* Only continuous effects pause: one-shot entrances can complete off-screen. */
+html[data-motion-hidden] body::before,
+html[data-motion-hidden] body::after,
+html[data-motion-hidden] .cosmic-field canvas,
+html[data-motion-hidden] .desi-loading > span {
+  animation-play-state: paused !important;
+}
+
+html[data-theme-changing] *, html[data-theme-changing] *::before, html[data-theme-changing] *::after {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-lab-motion] main [data-route-enter],
+  html[data-lab-motion] main [data-scroll-enter],
+  html[data-lab-motion] .cover-copy > *,
+  html[data-lab-motion] .site-menu[open] > .site-menu-panel,
+  html:root[data-theme="dark"] body::before,
+  html:root[data-theme="dark"] body::after { animation: none !important; }
+}

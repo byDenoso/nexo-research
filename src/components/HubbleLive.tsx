@@ -1,6 +1,7 @@
 'use client';
 import {useCallback, useId, useMemo, useRef, useState} from 'react';
 import type {Locale} from '@/lib/i18n';
+import {ChartInspector} from './ChartInspector';
 
 // Interactive Hubble residual diagram. Every position of the control is a full fit computed offline
 // (scripts/emit-hubble-live.py): nothing is fitted or interpolated in the browser. The page ships only
@@ -64,6 +65,7 @@ export function HubbleLive({locale, meta, seed}: {locale: Locale; meta: HubbleMe
         </dl>
       </div>
       <figure className="hl-figure">
+        <ChartInspector locale={locale} label={pt ? 'Inspecionar resíduos de Hubble' : 'Inspect Hubble residuals'}>
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={pt
           ? `Resíduos de Hubble em relação ao ΛCDM. Com correção ${nf(f.delta, 3, true)} mag no DES, w0wa melhora o ajuste em Δχ² = ${nf(f.dchi2, 1)}.`
           : `Hubble residuals relative to ΛCDM. With a ${nf(f.delta, 3, true)} mag DES correction, w0wa improves the fit by Δχ² = ${nf(f.dchi2, 1)}.`}>
@@ -75,11 +77,17 @@ export function HubbleLive({locale, meta, seed}: {locale: Locale; meta: HubbleMe
             <text x={12} y={(T + H - B) / 2} textAnchor="middle" className="mini-label" transform={`rotate(-90 12 ${(T + H - B) / 2})`}>{pt ? 'μ − μ(ΛCDM) (mag)' : 'μ − μ(ΛCDM) (mag)'}</text>
           </g>
           <line x1={L} x2={W - R} y1={y(0)} y2={y(0)} className="hl-zero" />
-          <path d={curve} className="hl-curve" />
-          {/* One path per series keeps the DOM small: error bars, then markers. */}
-          <g className="hl-other"><path className="hl-err" d={bars(f.other)} /><path className="hl-mark-pts" d={f.other.map(([z, r]) => dot(x(z!), y(r!), 3.4)).join('')} /></g>
-          <g className="hl-des"><path className="hl-err" d={bars(f.des)} /><path className="hl-mark-pts" d={f.des.map(([z, r]) => diamond(x(z!), y(r!), 4.6)).join('')} /></g>
+          {/* Display only discrete precomputed frames. Opacity changes are visual; paths never interpolate. */}
+          <g className="chart-frame" key={shown}>
+            <path d={curve} className="hl-curve" data-chart-detail={`w₀wₐ · w₀ = ${nf(f.w0, 2)} · wₐ = ${nf(f.wa, 2)} · Δχ² = ${nf(f.dchi2, 1)}`} />
+            {/* One path per series keeps the drawn DOM small; transparent marks expose bin values on demand. */}
+            <g className="hl-other"><path className="hl-err" d={bars(f.other)} /><path className="hl-mark-pts" d={f.other.map(([z, r]) => dot(x(z!), y(r!), 3.4)).join('')} /></g>
+            <g className="hl-des"><path className="hl-err" d={bars(f.des)} /><path className="hl-mark-pts" d={f.des.map(([z, r]) => diamond(x(z!), y(r!), 4.6)).join('')} /></g>
+            {[{name: pt ? 'Outras pesquisas' : 'Other surveys', rows: f.other}, {name: 'DES', rows: f.des}].flatMap(({name, rows}) => rows.map(([z, r, e]) =>
+              <circle key={`${name}-${z}`} cx={x(z!)} cy={y(r!)} r="7" className="chart-hit chart-point-highlight" data-chart-detail={`${name} · z = ${nf(z!, 3)} · μ − μ(ΛCDM) = ${nf(r!, 3, true)} ± ${nf(e!, 3)} mag`} />))}
+          </g>
         </svg>
+        </ChartInspector>
         <figcaption>
           <span className="hl-key"><i className="hl-key-other" />{pt ? `outras pesquisas (${data.n_sn - data.n_des})` : `other surveys (${data.n_sn - data.n_des})`}</span>
           <span className="hl-key"><i className="hl-key-des" />DES ({data.n_des})</span>

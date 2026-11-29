@@ -140,7 +140,7 @@ export function DesiObservatory({locale}: {locale: Locale}) {
       });
     };
     const onMotion = () => {
-      if (motion.matches) setPlaying(false);
+      if (motion.matches) { observer.current?.play(false); setPlaying(false); }
       else schedule();
     };
     const visibility = new IntersectionObserver(([entry]) => {
@@ -216,6 +216,7 @@ export function DesiObservatory({locale}: {locale: Locale}) {
     pointers.current.set(event.pointerId, {x: event.clientX, y: event.clientY});
     interacting.current = true;
     observer.current.play(false);
+    observer.current.interruptCamera();
   }
 
   function pointerUp(event: PointerEvent<HTMLDivElement>) {
@@ -231,7 +232,7 @@ export function DesiObservatory({locale}: {locale: Locale}) {
     const next = {x: event.clientX, y: event.clientY};
     pointers.current.set(event.pointerId, next);
     const pair = [...pointers.current.entries()].find(([id]) => id !== event.pointerId)?.[1];
-    if (pair) observer.current.zoomBy(Math.hypot(next.x - pair.x, next.y - pair.y) / Math.max(1, Math.hypot(old.x - pair.x, old.y - pair.y)));
+    if (pair) observer.current.zoomBy(Math.hypot(next.x - pair.x, next.y - pair.y) / Math.max(1, Math.hypot(old.x - pair.x, old.y - pair.y)), false);
     else observer.current.rotate(next.x - old.x, next.y - old.y);
   }
 
@@ -239,10 +240,10 @@ export function DesiObservatory({locale}: {locale: Locale}) {
     const orbit = observer.current;
     if (!orbit) return;
     switch (event.key) {
-      case 'ArrowLeft': orbit.rotate(-10, 0); break;
-      case 'ArrowRight': orbit.rotate(10, 0); break;
-      case 'ArrowUp': orbit.rotate(0, -10); break;
-      case 'ArrowDown': orbit.rotate(0, 10); break;
+      case 'ArrowLeft': orbit.rotate(-10, 0, true); break;
+      case 'ArrowRight': orbit.rotate(10, 0, true); break;
+      case 'ArrowUp': orbit.rotate(0, -10, true); break;
+      case 'ArrowDown': orbit.rotate(0, 10, true); break;
       case '+': case '=': orbit.zoomBy(1.22); break;
       case '-': orbit.zoomBy(1 / 1.22); break;
       default: return;

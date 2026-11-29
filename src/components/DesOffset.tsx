@@ -1,5 +1,6 @@
 import data from '../../data/curated/des-offset.json';
 import type {Locale} from '@/lib/i18n';
+import {ChartInspector} from './ChartInspector';
 
 // Lead analysis of 26/11/2026: offset of the whole DES sample against the other supernovae.
 // Values come from data/curated/des-offset.json; the figure is drawn from them, never by hand.
@@ -21,6 +22,7 @@ export function DesOffsetFigure({locale}: {locale: Locale}) {
           ? 'Cada ponto é o deslocamento médio das supernovas do DES em relação às demais, com erro de 1σ. Valor negativo: DES mais brilhante.'
           : 'Each point is the mean shift of the DES supernovae relative to the others, with a 1σ error. Negative: DES brighter.'}</p>
       </figcaption>
+      <ChartInspector locale={locale} label={pt ? 'Deslocamento do DES nas três compilações' : 'DES offset in the three compilations'}>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={pt ? 'Deslocamento do DES nas três compilações' : 'DES offset in the three compilations'} style={{width: '100%', height: 'auto'}}>
         {ticks.map(t => <g key={t}>
           <line x1={x(t)} x2={x(t)} y1={TOP - 10} y2={H - 26} stroke="var(--line)" strokeWidth={t === 0 ? 1.4 : 1} strokeDasharray={t === 0 ? undefined : '2 4'} />
@@ -28,7 +30,8 @@ export function DesOffsetFigure({locale}: {locale: Locale}) {
         </g>)}
         {data.offsets.map((row, i) => {
           const y = TOP + i * ROW + ROW / 2;
-          return <g key={row.compilation}>
+          return <g key={row.compilation} data-chart-detail={`${row.compilation} · ${n.format(row.value)} ± ${row.error.toFixed(3).replace('.', pt ? ',' : '.')} mag (1σ) · Δχ² = ${row.dchi2.toLocaleString(pt ? 'pt-BR' : 'en-GB')}`}>
+            <rect x="0" y={y - 28} width={W} height="56" rx="4" className="chart-hit chart-row-highlight" />
             <text x={0} y={y - 4} fontSize="13" fill="var(--ink)" fontFamily="var(--nx-display)">{row.compilation}</text>
             <text x={0} y={y + 13} className="small" fill="var(--muted)" fontFamily="var(--nx-data)">{row.note[pt ? 'pt-BR' : 'en']}</text>
             <line x1={x(row.value - row.error)} x2={x(row.value + row.error)} y1={y} y2={y} stroke="var(--nx-star)" strokeWidth="1.5" />
@@ -39,6 +42,7 @@ export function DesOffsetFigure({locale}: {locale: Locale}) {
           </g>;
         })}
       </svg>
+      </ChartInspector>
       <p className="nx-figure-note">{data.reference[pt ? 'pt-BR' : 'en']}</p>
       <details className="nx-values">
         <summary>{pt ? 'Ler os valores em tabela' : 'Read values as a table'}</summary>
