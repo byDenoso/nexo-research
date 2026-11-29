@@ -1,6 +1,8 @@
+import {visualText} from '@/lib/visual-language';
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {PageHead} from '@/components/ui';
+import {ExploreCollection} from '@/components/ExploreCollection';
 import {getProfile, getProjects, getResults} from '@/lib/data';
 import {D, tr} from '@/lib/dict';
 import {fmtDate, isLocale, pick} from '@/lib/i18n';
@@ -29,12 +31,13 @@ export default async function ProjectsPage({params}: {params: Promise<{locale: s
     <>
       <PageHead kicker={tr(D.nav.projects, locale)} title={tr(D.projects.title, locale)} lead={tr(D.projects.lead, locale)} />
       <div className="wrap page-body inst-page">
+        <ExploreCollection locale={locale} label={pt?'Explorar projetos':'Explore projects'} categories={[...new Set(projects.map(({project})=>project.line))].map(id=>({id,label:tr(D.lines.items[id].n,locale)}))}>
         <ul className="inst-projects" role="list">
           {projects.map(({project, count, updated, state}) => (
-            <li key={project.id}>
+            <li key={project.id} data-explore-item data-explore-category={project.line}>
               <p className="inst-label">{tr(D.lines.items[project.line].n, locale)} · {tr(D.projects.state[state], locale)}</p>
-              <h2>{pick(project.title, locale)}</h2>
-              <p>{pick(project.summary, locale)}</p>
+              <h2>{visualText(pick(project.title, locale),locale)}</h2>
+              <p>{visualText(pick(project.summary,locale),locale)}</p>{(pick(project.title,locale)!==visualText(pick(project.title,locale),locale)||pick(project.summary,locale)!==visualText(pick(project.summary,locale),locale))&&<details><summary>{pt?'Descrição técnica original':'Original technical description'}</summary><p>{pick(project.title,locale)}</p><p>{pick(project.summary,locale)}</p></details>}
               <dl>
                 <div><dt>{pt ? 'Responsável' : 'Lead'}</dt><dd>{lead}</dd></div>
                 <div><dt>{pt ? 'Registros no catálogo' : 'Records in the catalogue'}</dt><dd>{count > 0
@@ -45,6 +48,7 @@ export default async function ProjectsPage({params}: {params: Promise<{locale: s
             </li>
           ))}
         </ul>
+        </ExploreCollection>
         <p className="inst-note">{pt
           ? 'A contagem representa os registros públicos da linha de pesquisa relacionados ao tema do projeto.'
           : 'Counts represent public records from the research area that relate to the project topic.'}</p>

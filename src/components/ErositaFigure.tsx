@@ -14,7 +14,7 @@ export function ErositaFigure({item, locale}: {item: Result; locale: Locale}) {
   const labels = pt
     ? ['Todos os intervalos', 'Sem o intervalo mais distante']
     : ['All bins', 'Without the highest-redshift bin'];
-  const title = pt ? 'Significância nominal da inclinação de S₈' : 'Nominal significance of the S₈ slope';
+  const title = pt ? 'Significância nominal da inclinação da medida de amplitude das estruturas' : 'Nominal significance of the slope in the structure-amplitude measure';
   const format = new Intl.NumberFormat(pt ? 'pt-BR' : 'en-GB', {maximumFractionDigits: 2});
   const rows = pair.values.map((value, index) => ({label: labels[index]!, value, text: format.format(value) + ' σ'}));
 
@@ -29,7 +29,7 @@ export function ErositaFigure({item, locale}: {item: Result; locale: Locale}) {
             <thead><tr><th scope="col">{pt ? 'Ajuste' : 'Fit'}</th><th scope="col">σ</th></tr></thead>
             <tbody>{rows.map(row => <tr key={row.label}><th scope="row">{row.label}</th><td>{format.format(row.value)}</td></tr>)}</tbody>
           </table>
-          <p className="nx-fit-sources">{pt ? 'Fonte dos valores' : 'Source of the values'} · <Link className="text-link" href={href(locale, '/results/' + item.slug)}>{pt ? 'Análise completa' : 'Full analysis'}</Link> · <a className="text-link" href="/atlas-public.json">{pt ? 'Catálogo (JSON)' : 'Catalogue (JSON)'}</a></p>
+          <details><summary>{pt?'Definição da medida':'Measurement definition'}</summary><p>{pt?'Significância nominal da inclinação de S₈':'Nominal significance of the S₈ slope'}</p></details><p className="nx-fit-sources">{pt ? 'Fonte dos valores' : 'Source of the values'} · <Link className="text-link" href={href(locale, '/results/' + item.slug)}>{pt ? 'Análise completa' : 'Full analysis'}</Link> · <a className="text-link" href="/atlas-public.json">{pt ? 'Catálogo (JSON)' : 'Catalogue (JSON)'}</a></p>
         </div>
       </div>
     </figure>

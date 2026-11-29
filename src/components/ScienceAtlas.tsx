@@ -34,8 +34,8 @@ export function ScienceAtlas({locale}: {locale: Locale}) {
   const yMax = dist ? Math.ceil(Math.max(...sample.redshiftCounts) / 200) * 200 : expansion ? 6 : 1;
   const xticks = sky ? [360,270,180,90,0] : dist ? [0,.5,1,1.5,2,2.5] : expansion ? [0,.5,1,1.5,2] : [600,750,900,1050,1200,1350];
   const yticks = sky ? [-90,-45,0,45,90] : [0,yMax/2,yMax];
-  const xLabel = sky ? (pt ? 'Ascensão reta (°)' : 'Right ascension (°)') : view === 'spectrum' ? (pt ? 'Comprimento de onda (nm)' : 'Wavelength (nm)') : 'Redshift z';
-  const yLabel = sky ? (pt ? 'Declinação (°)' : 'Declination (°)') : dist ? (pt ? 'Supernovas por faixa' : 'Supernovae per bin') : expansion ? 'H(z) / H₀' : (pt ? 'Intensidade relativa' : 'Relative intensity');
+  const xLabel = sky ? (pt ? 'Ascensão reta (°)' : 'Right ascension (°)') : view === 'spectrum' ? (pt ? 'Comprimento de onda (nm)' : 'Wavelength (nm)') : 'Redshift';
+  const yLabel = sky ? (pt ? 'Declinação (°)' : 'Declination (°)') : dist ? (pt ? 'Supernovas por faixa' : 'Supernovae per bin') : expansion ? (pt?'Expansão relativa à atual':'Expansion relative to today') : (pt ? 'Intensidade relativa' : 'Relative intensity');
   const notes = {
     sky: pt ? 'Um ponto por supernova. A projeção equatorial retangular mostra a cobertura angular. Fontes próximas na imagem podem estar a distâncias diferentes.' : 'One point per supernova. The rectangular equatorial projection shows angular coverage. Neighbouring points can be at different distances.',
     distribution: pt ? 'Contagem de objetos únicos por CID, em intervalos de 0,25 de redshift no referencial do CMB. O limite inferior pertence ao intervalo.' : 'Unique objects by CID in bins of width 0.25 in CMB-frame redshift. Each bin includes its lower edge.',
@@ -59,17 +59,17 @@ export function ScienceAtlas({locale}: {locale: Locale}) {
     <div className="atlas-intro"><h2 id="atlas-heading">{pt ? 'Atlas de observáveis' : 'Observable atlas'}</h2>
       <label htmlFor="atlas-view">{pt ? 'Visualização' : 'View'}</label>
       <select id="atlas-view" value={view} onChange={event => setView(event.target.value as View)}>{views.map(entry => <option value={entry[0]} key={entry[0]}>{entry[pt ? 1 : 2]}</option>)}</select>
-      <p>{notes[view]}</p>
+      <p>{expansion?(pt?'Compare um Universo com energia escura constante a outro que contém apenas matéria.': 'Compare a Universe with constant dark energy to one containing only matter.'):view==='spectrum'?(pt?'Desloque o controle para ver como a expansão alonga a luz emitida.':'Move the slider to see how expansion stretches emitted light.'):notes[view]}</p>{(expansion||view==='spectrum')&&<details><summary>{pt?'Parâmetros e definições':'Parameters and definitions'}</summary><p>{notes[view]}</p></details>}
       <a className="text-link" href={source}>{sourceName}</a>
-      <Link className="text-link" href={'/'+locale+'/resultado-vivo'}>{pt ? 'Plano Ωₘ × H₀ e incertezas das sondas' : 'Ωₘ × H₀ plane and probe uncertainties'}</Link>
+      <Link className="text-link" href={'/'+locale+'/resultado-vivo'}>{pt ? 'Comparar as sondas de expansão e matéria' : 'Compare expansion and matter probes'}</Link>
     </div>
-    <figure><figcaption><strong>{title}</strong><span>{sky || dist ? 'Pantheon+ · N = '+f(sample.uniqueCID) : pt ? 'Modelo ilustrativo' : 'Illustrative model'}</span></figcaption>
+    <figure><figcaption><strong>{title}</strong><span>{sky || dist ? 'Pantheon+ · '+f(sample.uniqueCID)+(pt?' supernovas':' supernovae') : pt ? 'Modelo ilustrativo' : 'Illustrative model'}</span></figcaption>
       <p className="axis-note">{yLabel}</p>
       {sky ? <SkyVolume locale={locale}>{chart}</SkyVolume> : chart}
       <p className="axis-note axis-x">{xLabel}</p>
-      {view === 'spectrum' && <label className="spectrum-control"><span>z = {f(z)} · λ = {f(observed)} nm</span><input type="range" min="0" max="1" step=".01" value={z} aria-label="Redshift" onChange={event=>setZ(Number(event.target.value))}/></label>}
-      {expansion && <div className="model-legend">{[.3,1].map(m=><button key={m} type="button" aria-pressed={model===m} onFocus={()=>setHover(m)} onBlur={()=>setHover(null)} onMouseEnter={()=>setHover(m)} onMouseLeave={()=>setHover(null)} onClick={()=>setModel(m===model?null:m)}>Ωₘ = {f(m)}</button>)}</div>}
-      {dist && <label className="spectrum-control"><span>{f(bin*.25)} ≤ z &lt; {f((bin+1)*.25)} · N = {sample.redshiftCounts[bin]}</span><input type="range" min="0" max={sample.redshiftCounts.length-1} step="1" value={bin} aria-label={pt?'Faixa de redshift':'Redshift bin'} onChange={e=>setBin(Number(e.target.value))}/></label>}
+      {view === 'spectrum' && <label className="spectrum-control"><span>Redshift: {f(z)} · {f(observed)} nm</span><input type="range" min="0" max="1" step=".01" value={z} aria-label="Redshift" onChange={event=>setZ(Number(event.target.value))}/></label>}
+      {expansion && <div className="model-legend">{[.3,1].map(m=><button key={m} type="button" aria-pressed={model===m} onFocus={()=>setHover(m)} onBlur={()=>setHover(null)} onMouseEnter={()=>setHover(m)} onMouseLeave={()=>setHover(null)} onClick={()=>setModel(m===model?null:m)}>{m===1?(pt?'Só matéria':'Matter only'):(pt?'Matéria e energia escura':'Matter and dark energy')}</button>)}</div>}
+      {dist && <label className="spectrum-control"><span>{f(bin*.25)}–{f((bin+1)*.25)} · {sample.redshiftCounts[bin]} {pt?'supernovas':'supernovae'}</span><input type="range" min="0" max={sample.redshiftCounts.length-1} step="1" value={bin} aria-label={pt?'Faixa de redshift':'Redshift bin'} onChange={e=>setBin(Number(e.target.value))}/></label>}
       {dist && <details><summary>{pt ? 'Contagens por intervalo' : 'Counts by bin'}</summary><dl>{sample.redshiftCounts.map((n,i)=><div key={i}><dt>{f(i*.25)} ≤ z &lt; {f((i+1)*.25)}</dt><dd>{n}</dd></div>)}</dl></details>}
     </figure>
   </section>;

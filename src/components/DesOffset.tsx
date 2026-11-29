@@ -21,8 +21,8 @@ export function DesOffsetFigure({locale}: {locale: Locale}) {
         <p className="nx-eyebrow">{pt ? 'Figura · três compilações' : 'Figure · three compilations'}</p>
         <h2 id="des-offset-title">{pt ? 'Deslocamento do DES, em magnitude' : 'DES offset, in magnitudes'}</h2>
         <p>{pt
-          ? 'Cada ponto é o deslocamento médio das supernovas do DES em relação às demais, com erro de 1σ. Valor negativo: DES mais brilhante.'
-          : 'Each point is the mean shift of the DES supernovae relative to the others, with a 1σ error. Negative: DES brighter.'}</p>
+          ? 'Cada ponto é o deslocamento médio das supernovas do DES em relação às demais, com incerteza de um desvio-padrão. Valor negativo: DES mais brilhante.'
+          : 'Each point is the mean shift of the DES supernovae relative to the others, with an uncertainty of one standard deviation. Negative: DES brighter.'}</p>
       </figcaption>
       <ChartInspector locale={locale} label={pt ? 'Deslocamento do DES nas três compilações' : 'DES offset in the three compilations'}>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={pt ? 'Deslocamento do DES nas três compilações' : 'DES offset in the three compilations'} style={{width: '100%', height: 'auto'}}>
@@ -63,14 +63,14 @@ export function DesOffsetLead({locale}: {locale: Locale}) {
   return <>
     <p className="nx-eyebrow">{pt ? '01 · Expansão / supernovas Ia' : '01 · Expansion / Type Ia supernovae'}</p>
     <h2 id="cover-title">{pt ? 'As supernovas do DES estão 0,035 mag mais brilhantes que as demais' : 'The DES supernovae are 0.035 mag brighter than the rest'}</h2>
-    <p className="nx-status">{pt ? '2,7–3,3σ · 3 compilações' : '2.7–3.3σ · 3 compilations'}</p>
+    <p className="nx-status">{pt ? '2,7–3,3 desvios-padrão · 3 compilações' : '2.7–3.3 standard deviations · 3 compilations'}</p>
     <p className="star-value">{pt ? '−0,035 ± 0,012' : '−0.035 ± 0.012'} <small>mag · Pantheon+</small></p>
     <p className="nx-deck">{pt
       ? 'O deslocamento é compatível entre Pantheon+, DES-SN5YR e DES-Dovekie. Dentro da sensibilidade do teste, permanece constante com massa da galáxia hospedeira, cor, forma da curva de luz, poeira, época, campo e redshift; a constante ajusta os dados melhor que um gradiente. O perfil favorece a leitura de um ponto zero fotométrico comum à amostra.'
       : 'The shift is consistent across Pantheon+, DES-SN5YR and DES-Dovekie. Within the sensitivity of the test, it remains constant with host mass, colour, light-curve shape, dust, epoch, field and redshift; a constant fits the data better than a gradient. This profile favours the interpretation of a photometric zero point shared by the sample.'}</p>
     <p>{pt
-      ? 'Ao retirar as supernovas com z abaixo de 0,15, o ganho de ajuste do modelo com energia escura variável cai 94% no DES-SN5YR e 54% no Union3: o baixo z concentra a preferência, sobretudo no DES-SN5YR. A leitura em termos de ponto zero fotométrico é compatível com a absorção desse deslocamento pelo ajuste cosmológico quando se retira a âncora de baixo z.'
-      : 'Removing the supernovae below z = 0.15 reduces the fit improvement of the evolving dark-energy model by 94% in DES-SN5YR and 54% in Union3: the preference is concentrated at low redshift, especially in DES-SN5YR. The photometric zero-point interpretation is consistent with the cosmological fit absorbing the shift when the low-redshift anchor is removed.'}</p>
+      ? 'Ao retirar as supernovas com redshift abaixo de 0,15, o ganho de ajuste do modelo com energia escura variável cai 94% no DES-SN5YR e 54% no Union3: o baixo z concentra a preferência, sobretudo no DES-SN5YR. A leitura em termos de ponto zero fotométrico é compatível com a absorção desse deslocamento pelo ajuste cosmológico quando se retira a âncora de baixo z.'
+      : 'Removing the supernovae below a redshift of 0.15 reduces the fit improvement of the evolving dark-energy model by 94% in DES-SN5YR and 54% in Union3: the preference is concentrated at low redshift, especially in DES-SN5YR. The photometric zero-point interpretation is consistent with the cosmological fit absorbing the shift when the low-redshift anchor is removed.'}</p>
     <div className="nx-limit" id="scope">
       <h2>{pt ? 'Sensibilidade do teste' : 'Test sensitivity'}</h2>
       <p>{pt

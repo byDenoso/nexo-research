@@ -6,6 +6,7 @@ import {DATASETS} from './data.ts';
 import type {ResultCardData} from '../components/ui.tsx';
 import {familyQuestion, familyEntry, readResult, isNegative} from './editorial.ts';
 import {fold} from './search.ts';
+import {visualText} from './visual-language.ts';
 
 export function toResultCard(item: Result, locale: Locale): ResultCardData {
   return {
@@ -18,7 +19,8 @@ export function toResultCard(item: Result, locale: Locale): ResultCardData {
 export function toFamilyRows(families: Family[], locale: Locale): FamilyRow[] {
   return families.map(family => ({
     slug: pathSlug(family, locale),
-    title: familyQuestion(family, locale),
+    title: visualText(familyQuestion(family, locale),locale),
+    technicalTitle: familyQuestion(family, locale),
     entrySlug: pathSlug(familyEntry(family), locale),
     finding: readResult(familyEntry(family), locale).finding,
     negative: family.records.some(r => isNegative(r.id)),

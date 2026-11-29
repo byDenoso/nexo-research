@@ -26,13 +26,13 @@ fn hash(v:vec2f)->f32{return fract(sin(dot(v,vec2f(127.1,311.7)))*43758.5453);}
  let haze=.5+.5*sin(q.x*3.+q.y*4.+.42*sin(q.y*7.+frame.y*.024)+frame.y*.03);
  return vec4f(vec3f(.020,.040,.078)*haze*haze+vec3f(.55,.71,.95)*min(stars,1.),1.);}`;
 
-export type FieldRenderer={canvas:HTMLCanvasElement; draw:(v:Float32Array<ArrayBuffer>)=>void; dispose:()=>void; backend:string; software:boolean};
-async function webgpu():Promise<FieldRenderer|null> {
+export type FieldEngine={canvas:HTMLCanvasElement|OffscreenCanvas; draw:(v:Float32Array<ArrayBuffer>)=>void; dispose:()=>void; backend:string; software:boolean};
+async function webgpu(canvas:HTMLCanvasElement|OffscreenCanvas):Promise<FieldEngine|null> {
   const adapter=await navigator.gpu?.requestAdapter({powerPreference:'low-power'});
   if(!adapter) return null;
-  const device=await adapter.requestDevice(), canvas=document.createElement('canvas');
+  const device=await adapter.requestDevice();
   try {
-    const context=canvas.getContext('webgpu');
+    const context=canvas.getContext('webgpu') as GPUCanvasContext|null;
     if(!context){device.destroy();return null;}
     const format=navigator.gpu.getPreferredCanvasFormat();
     context.configure({device,format,alphaMode:'opaque'});
@@ -48,8 +48,8 @@ async function webgpu():Promise<FieldRenderer|null> {
     },dispose(){context.unconfigure();uniform.destroy();device.destroy();}};
   } catch {device.destroy();return null;}
 }
-function webgl():FieldRenderer|null {
-  const canvas=document.createElement('canvas'),gl=canvas.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'low-power'});
+function webgl(canvas:HTMLCanvasElement|OffscreenCanvas):FieldEngine|null {
+  const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'low-power'}) as WebGL2RenderingContext|null;
   if(!gl)return null;
   const program=gl.createProgram()!;
   for(const [kind,src] of [[gl.VERTEX_SHADER,glVertex],[gl.FRAGMENT_SHADER,glFragment]] as const){
@@ -64,6 +64,6 @@ function webgl():FieldRenderer|null {
   return {canvas,backend:'webgl2',software,draw(v){gl.viewport(0,0,canvas.width,canvas.height);gl.uniform4fv(uniform,v);gl.drawArrays(gl.TRIANGLES,0,3);},
     dispose(){gl.deleteProgram(program);gl.getExtension('WEBGL_lose_context')?.loseContext();}};
 }
-export async function createField():Promise<FieldRenderer|null> {
-  return (await webgpu().catch(()=>null))??webgl();
+export async function createFieldEngine(canvas:HTMLCanvasElement|OffscreenCanvas,backend:'webgpu'|'webgl2') {
+  return backend==='webgpu'?await webgpu(canvas).catch(()=>null):webgl(canvas);
 }

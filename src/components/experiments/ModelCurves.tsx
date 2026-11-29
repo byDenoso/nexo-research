@@ -9,10 +9,10 @@ import {captureSvg, csvDownload} from './download';
 
 type Observable = 'h'|'distance'|'a'|'residual';
 const quantities:Record<Observable,[string,string,string]> = {
-  h:['Taxa de expansão H(z)','Expansion rate H(z)','km/s/Mpc'],
+  h:['Taxa de expansão','Expansion rate','km/s/Mpc'],
   distance:['Distância comóvel','Comoving distance','Mpc'],
-  a:['Fator de escala','Scale factor','a'],
-  residual:['Diferença em H(z)','H(z) difference','%'],
+  a:['Fator de escala','Scale factor',''],
+  residual:['Diferença na expansão','Expansion difference','%'],
 };
 export function ModelCurves({locale,desi=false}:{locale:Locale;desi?:boolean}) {
   const pt=locale==='pt', title=useId(), svg=useRef<SVGSVGElement>(null);
@@ -54,12 +54,12 @@ export function ModelCurves({locale,desi=false}:{locale:Locale;desi?:boolean}) {
       .map(el=>el.animate([{opacity:.48},{opacity:1}],{duration:220,easing:'ease-out'}));
     return ()=>animations.forEach(a=>a.cancel());
   },[view,model]);
-  const xLabel=axisTime?(pt?'Tempo de retrospecto (Gyr)':'Lookback time (Gyr)'):'Redshift z';
+  const xLabel=axisTime?(pt?'Tempo de retrospecto (Gyr)':'Lookback time (Gyr)'):'Redshift';
   const rows=[
-    ['H(z) (km/s/Mpc)',point.ref.h,point.alt.h],
-    ['D꜀ (Mpc)',point.ref.distance,point.alt.distance],
+    [pt?'Expansão (km/s/Mpc)':'Expansion (km/s/Mpc)',point.ref.h,point.alt.h],
+    [pt?'Distância comóvel (Mpc)':'Comoving distance (Mpc)',point.ref.distance,point.alt.distance],
     [pt?'Retrospecto (Gyr)':'Lookback (Gyr)',point.ref.lookback,point.alt.lookback],
-    ['a',point.ref.a,point.alt.a],
+    [pt?'Escala':'Scale',point.ref.a,point.alt.a],
   ] as const;
   function saveCsv() {
     csvDownload('nexo-expansion-models',[
@@ -70,7 +70,7 @@ export function ModelCurves({locale,desi=false}:{locale:Locale;desi?:boolean}) {
   return <section id="expansion-models" className="model-lab" aria-labelledby={title}>
     <header><p className="nx-eyebrow">{pt?'Simulação ilustrativa':'Illustrative simulation'}</p>
       <h2 id={title}>{pt?'Como a energia escura muda a curva de expansão?':'How does dark energy change the expansion curve?'}</h2>
-      <p>{pt?'Compare ΛCDM e CPL com a mesma densidade de matéria e o mesmo H₀. As curvas calculam as previsões de cada modelo para os parâmetros escolhidos.':'Compare ΛCDM and CPL at the same matter density and H₀. The curves calculate each model’s predictions at the selected parameters.'}</p></header>
+      <p>{pt?'Compare dois modelos: energia escura constante e energia escura que muda com o tempo. Experimente os controles para ver como cada hipótese altera a expansão.':'Compare two models: constant and evolving dark energy. Try the controls to see how each hypothesis changes expansion.'}</p></header>
     <div className="lab-columns"><div>
       <label className="lab-select">{pt?'Grandeza':'Observable'} <select aria-label={pt?'Grandeza':'Observable'} value={view} onChange={e=>setView(e.target.value as Observable)}>{(Object.entries(quantities) as [Observable,[string,string,string]][]).map(([id,q])=><option key={id} value={id}>{q[pt?0:1]}</option>)}</select></label>
       <svg viewBox="0 0 505 232" ref={svg} role="img" aria-label={quantities[view][pt?0:1]+' · '+xLabel} className="model-curve-inspector"
@@ -84,16 +84,16 @@ export function ModelCurves({locale,desi=false}:{locale:Locale;desi?:boolean}) {
           <path data-curve="" d={path(alt)} strokeWidth="2.5" strokeDasharray={alt?'7 4':undefined}/>
           <circle cx={x(xv(point,alt))} cy={y(yv(point,alt))} r="4" strokeWidth="2" fill="var(--surface)"/></g>)}
       </svg>
-      <p className="lab-legend"><span>━ ΛCDM</span><span>┄ CPL</span></p>
+      <p className="lab-legend"><span>━ {pt?'Energia escura constante':'Constant dark energy'}</span><span>┄ {pt?'Energia escura variável':'Evolving dark energy'}</span></p>
       <div className="experiment-sliders">
-        <label>z = {f(point.z)} <input aria-label="Redshift z" type="range" min="0" max="100" step="1" value={index} onChange={e=>setIndex(Number(e.target.value))}/></label>
-        {([['omegaM','Ωₘ',.15,.5,.01],['h0','H₀ (km/s/Mpc)',55,85,1],['w0','w₀',-1.5,-.5,.05],['wa','wₐ',-1,1,.05]] as const).map(([id,label,min,max,step])=><label key={id}>{label} = {f(model[id])}
+        <label>Redshift: {f(point.z)} <input aria-label="Redshift z" type="range" min="0" max="100" step="1" value={index} onChange={e=>setIndex(Number(e.target.value))}/></label>
+        {([['omegaM','Ωₘ',.15,.5,.01],['h0','H₀ (km/s/Mpc)',55,85,1],['w0','w₀',-1.5,-.5,.05],['wa','wₐ',-1,1,.05]] as const).map(([id,label,min,max,step])=><label key={id}>{({omegaM:pt?'Fração de matéria':'Matter fraction',h0:pt?'Expansão atual':'Expansion today',w0:pt?'Energia escura hoje (pressão/densidade)':'Dark energy today (pressure/density)',wa:pt?'Variação da energia escura':'Dark energy evolution'})[id]}: {f(model[id])}
           <input type="range" aria-label={label} min={min} max={max} step={step} value={model[id]} onChange={e=>setModel({...model,[id]:Number(e.target.value)})}/></label>)}
       </div></div>
-      <aside><table className="lab-table"><caption>{pt?'Previsões em':'Predictions at'} z = {f(point.z)}</caption><thead><tr><th>{pt?'Grandeza':'Quantity'}</th><th>ΛCDM</th><th>CPL</th></tr></thead>
+      <aside><table className="lab-table"><caption>{pt?'Previsões para redshift':'Predictions at redshift'} {f(point.z)}</caption><thead><tr><th>{pt?'Grandeza':'Quantity'}</th><th>{pt?'Constante':'Constant'}</th><th>{pt?'Variável':'Evolving'}</th></tr></thead>
       <tbody>{rows.map(([label,a,b])=><tr key={label}><th scope="row">{label}</th><td>{f(a,3)}</td><td>{f(b,3)}</td></tr>)}</tbody></table>
-      <p className="lab-reading">ΔH/H<sub>ΛCDM</sub> = {f(point.residual,3)}%</p>
-      <p>{pt?'Geometria plana, matéria e energia escura. CPL usa w(a) = w₀ + wₐ(1 − a). A diferença percentual usa ΛCDM como referência.':'Flat geometry, matter and dark energy. CPL uses w(a) = w₀ + wₐ(1 − a). The percentage difference is relative to ΛCDM.'}</p>
+      <p className="lab-reading">{pt?'Diferença na expansão':'Expansion difference'} = {f(point.residual,3)}%</p>
+      <details><summary>{pt?'Modelo físico e parâmetros':'Physical model and parameters'}</summary><p>{pt?'Geometria plana, matéria e energia escura. CPL usa w(a) = w₀ + wₐ(1 − a). A diferença percentual usa ΛCDM como referência.':'Flat geometry, matter and dark energy. CPL uses w(a) = w₀ + wₐ(1 − a). The percentage difference is relative to ΛCDM.'}</p></details>
       <p className="lab-sources"><a href="https://arxiv.org/abs/astro-ph/9905116">{pt?'Distâncias · Hogg':'Distances · Hogg'}</a> · <a href="https://arxiv.org/abs/astro-ph/0208512">CPL · Linder</a></p>
       <div className="experiment-tools"><button type="button" onClick={saveCsv}>{pt?'Exportar dados (CSV)':'Export data (CSV)'}</button>
       <button type="button" onClick={()=>{if(svg.current)captureSvg(svg.current,'nexo-expansion').catch(()=>setCaptureError(true));}}>{pt?'Capturar figura':'Save figure'}</button></div>

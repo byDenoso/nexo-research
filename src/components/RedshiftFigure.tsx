@@ -12,8 +12,8 @@ const union = expected.compilations.find(entry => entry.compilation === 'Union3'
 const firstCut = [des.holds[0]!.fraction_removed!, union.holds[0]!.fraction_removed!] as const;
 
 export const redshiftLimit = {
-  'pt-BR': 'A fração de Δχ² removida quantifica a contribuição do recorte ao ganho de ajuste. O baixo redshift concentra a preferência, sobretudo no DES-SN5YR.',
-  en: 'The fraction of Δχ² removed quantifies the contribution of the cut to the fit improvement. The preference is concentrated at low redshift, especially in DES-SN5YR.',
+  'pt-BR': 'A queda do ganho de ajuste quantifica a contribuição do recorte. O baixo redshift concentra a preferência, sobretudo no DES-SN5YR.',
+  en: 'The decrease in fit improvement quantifies the contribution of the cut. The preference is concentrated at low redshift, especially in DES-SN5YR.',
 };
 
 export function RedshiftFigure({locale}: {locale: Locale}) {
@@ -36,7 +36,7 @@ export function RedshiftFigure({locale}: {locale: Locale}) {
       <figcaption>
         <p className="nx-eyebrow">{pt ? 'Figura · DES-SN5YR × Union3' : 'Figure · DES-SN5YR × Union3'}</p>
         <h2 id="redshift-figure-title">{pt ? 'Ganho de ajuste por corte' : 'Fit improvement by cut'}</h2>
-        <p>{pt ? 'Δχ² mede quanto o modelo com energia escura variável melhora o ajuste em relação a ΛCDM plano. Cada faixa é retirada separadamente.' : 'Δχ² measures how much the evolving dark-energy model improves the fit over flat ΛCDM. Each interval is removed separately.'}</p>
+        <p>{pt ? 'A altura das barras mede quanto a energia escura variável melhora o ajuste em relação ao modelo padrão. Cada faixa é retirada separadamente.' : 'Bar height measures how much evolving dark energy improves the fit over the standard model. Each interval is removed separately.'}</p>
       </figcaption>
       <RedshiftPlot locale={locale} rows={rows}/>
       <p className="nx-figure-note">{pt ? 'Barras mais curtas indicam menor ganho de ajuste. Union3 fica com menos de 10 pontos no último corte.' : 'Shorter bars indicate a smaller improvement. Fewer than 10 Union3 points remain after the final cut.'}</p>
@@ -62,13 +62,13 @@ export function RedshiftFinding({locale, precise = false}: {locale: Locale; prec
   const percent = new Intl.NumberFormat(pt ? 'pt-BR' : 'en-GB', {style: 'percent', minimumFractionDigits: precise ? 1 : 0, maximumFractionDigits: precise ? 1 : 0});
   const [value, comparison] = firstCut.map(fraction => percent.format(fraction));
   return pt
-    ? <>Retirar <b>z = 0,01–0,15</b> reduziu o ganho de ajuste em <strong>{value}</strong> no DES-SN5YR e em <strong>{comparison}</strong> no Union3. Ambos os ajustes usam BAO do DESI DR2 e prior Ωm = 0,3 ± 0,01.</>
-    : <>Removing <b>z = 0.01–0.15</b> reduced the fit improvement by <strong>{value}</strong> in DES-SN5YR and <strong>{comparison}</strong> in Union3. Both fits use DESI DR2 BAO and the prior Ωm = 0.3 ± 0.01.</>;
+    ? <>Retirar as supernovas entre <b>redshift 0,01–0,15</b> reduziu o ganho de ajuste em <strong>{value}</strong> no DES-SN5YR e em <strong>{comparison}</strong> no Union3. Ambos os ajustes usam BAO do DESI DR2 com a mesma condição de densidade de matéria.</>
+    : <>Removing supernovae between <b>redshift 0.01–0.15</b> reduced the fit improvement by <strong>{value}</strong> in DES-SN5YR and <strong>{comparison}</strong> in Union3. Both fits use DESI DR2 BAO with the same matter-density prior.</>;
 }
 
 export function RedshiftLimit({locale}: {locale: Locale}) {
   return <div className="nx-limit" id="limits">
     <h2>{locale === 'pt' ? 'Leitura do ajuste' : 'Fit interpretation'}</h2>
-    <p>{pick(redshiftLimit, locale)}</p>
+    <p>{pick(redshiftLimit, locale)}</p><details><summary>{locale==='pt'?'Definição da redução':'Definition of the reduction'}</summary><p>{locale==='pt'?'A fração de Δχ² removida quantifica a contribuição do recorte ao ganho de ajuste.':'The fraction of Δχ² removed quantifies the contribution of the cut to the fit improvement.'}</p></details>
   </div>;
 }

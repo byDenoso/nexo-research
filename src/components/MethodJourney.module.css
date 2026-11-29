@@ -1,0 +1,5 @@
+.journey { margin-block: 1.5rem 2.5rem; padding: clamp(1rem, 3vw, 2rem); }
+.journey :global(.experiment-tools) { flex-wrap: wrap; gap: .6rem; margin-block: 1rem; }
+.journey :global(.experiment-tools) button[aria-pressed=true] { border-color: var(--accent); color: var(--accent); }
+.reading { border-inline-start: 3px solid var(--accent); padding: .75rem 1rem; margin-block: 1rem; }
+.reading p { margin-block: .5rem 0; }

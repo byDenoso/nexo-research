@@ -203,20 +203,22 @@ test('line filter from the research page is honoured', async ({page}) => {
   await expect(page.getByRole('heading', {name: /Milky Way–Andromeda/})).toBeVisible();
 });
 
-test('methods page renders equations with KaTeX', async ({page}) => {
+test('methods page presents a visual guided investigation without equations', async ({page}) => {
   await page.goto('/en/methods');
-  await expect(page.locator('.katex').first()).toBeVisible();
-  expect(await page.locator('.katex').count()).toBeGreaterThanOrEqual(4);
+  await expect(page.locator('.katex')).toHaveCount(0);
+  const journey=page.getByRole('region',{name:'Follow the path of an investigation'});
+  await expect(journey.getByRole('button',{name:'Imagine a question'})).toHaveAttribute('aria-pressed','true');
+  await journey.getByRole('button',{name:'Next stage'}).click();
+  await expect(journey.getByRole('button',{name:'Choose observations'})).toHaveAttribute('aria-pressed','true');
 });
 
-test('wide equations on mobile scroll with the keyboard', async ({page}) => {
+test('guided investigation works on mobile with the keyboard', async ({page}) => {
   await page.setViewportSize({width: 360, height: 800});
   await page.goto('/en/methods');
-  const equation = page.getByRole('group', {name: 'Equation', exact: true}).nth(1);
-  await equation.focus();
-  await expect(equation).toBeFocused();
-  await page.keyboard.press('ArrowRight');
-  await expect.poll(() => equation.evaluate(node => node.scrollLeft)).toBeGreaterThan(0);
+  const next=page.getByRole('button',{name:'Next stage'});
+  await next.focus(); await page.keyboard.press('Enter');
+  await expect(page.getByRole('button',{name:'Choose observations'})).toHaveAttribute('aria-pressed','true');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBe(0);
 });
 
 test('the methods index opens the existing test section by keyboard', async ({page}) => {
@@ -252,7 +254,7 @@ test('public update dates are consistent across the site and independent of the 
 test('the DES-SN5YR interval result is clearly presented as exploratory', async ({page}) => {
   await page.goto('/pt');
   await expect(page.locator('.nx-primary')).toHaveAttribute('href', '/pt/results/t-05ae703af393');
-  await expect(page.locator('#em-foco .nx-status')).toContainText('2,7–3,3σ · 3 compilações');
+  await expect(page.locator('#em-foco .nx-status')).toContainText('2,7–3,3 desvios-padrão · 3 compilações');
   await page.goto('/pt/results/t-05ae703af393');
   await expect(page.getByRole('main')).toContainText('94,2%');
   await expect(page.getByText(/Data do registro público/).first()).toBeVisible();

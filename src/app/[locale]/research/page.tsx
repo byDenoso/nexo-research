@@ -1,3 +1,4 @@
+import {visualText} from '@/lib/visual-language';
 import {ResearchAreas} from '@/components/ResearchAreas';
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
@@ -47,7 +48,7 @@ export default async function ResearchPage({params}: {params: Promise<{locale: s
                 <div>
                   <p className="kicker">{tr(D.lines.items[line].n, locale)}</p>
                   <h2 id={line + '-title'}>{questions[line][pt ? 0 : 1]}</h2>
-                  <p>{tr(D.lines.items[line].d, locale)}</p>
+                  <p>{visualText(tr(D.lines.items[line].d, locale),locale)}</p>
                   {count > 0 ? (
                     <Link prefetch={false} className="text-link arrow-link" href={href(locale, '/results') + '?line=' + line}>
                       {pt ? 'Consultar os resultados' : 'Browse the results'}

@@ -8,25 +8,13 @@ Os testes usam conjuntos públicos (BAO, supernovas, cronômetros cósmicos, CMB
 
 <h2 id="model">Modelagem</h2>
 
-O modelo de referência é o ΛCDM plano, com a expansão
-
-<Tex display tex={String.raw`E^2(z)=\frac{H^2(z)}{H_0^2}=\Omega_m(1+z)^3+1-\Omega_m`} />
-
-e a extensão mais usada para energia escura evolutiva, a parametrização CPL,
-
-<Tex display tex={String.raw`w(a)=w_0+w_a(1-a),\qquad \frac{\rho_{\rm DE}(z)}{\rho_{\rm DE,0}}=(1+z)^{3(1+w_0+w_a)}\exp\!\left(-\frac{3w_a z}{1+z}\right)`} />
+O modelo de referência combina matéria e uma forma constante de energia escura. Uma alternativa permite que a energia escura mude ao longo da história do Universo. As duas histórias fazem previsões diferentes sobre a distância das galáxias e a velocidade com que elas se afastam.
 
 Cada teste declara os parâmetros livres e fixos, além das distribuições a priori. Uma calibração fixa que absorve parte do sinal é tratada como hipótese do modelo e testada à parte.
 
 <h2 id="tests">Testes</h2>
 
-A melhora do ajuste de um modelo sobre a hipótese nula é medida por
-
-<Tex display tex={String.raw`\Delta\chi^2=\chi^2_{\Lambda{\rm CDM}}-\chi^2_{\rm modelo}`} />
-
-e, quando há amostragem aninhada, pelo fator de Bayes
-
-<Tex display tex={String.raw`\ln B=\ln Z_{\rm modelo}-\ln Z_{\Lambda{\rm CDM}}`} />
+Comparamos o quanto cada história acompanha os dados. Uma melhora no ajuste deve ser avaliada em relação ao modelo de referência e ao número de escolhas disponíveis no modelo alternativo. Quando a evidência bayesiana é calculada, ela também permite comparar o apoio aos modelos sob as hipóteses declaradas.
 
 A comparação da evidência bayesiana entre execuções exige cálculos concluídos com os mesmos dados, distribuições a priori e verossimilhança. Verificações de convergência, sementes independentes e casos-limite antecedem o registro dos resultados.
 

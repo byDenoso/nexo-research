@@ -68,6 +68,7 @@ test('narrow redshift submits only the exact canonical subset to WebGL, full ran
 });
 
 test('CMB sphere still renders with analytical edge antialiasing and no redundant framebuffer allocations', async ({page}) => {
+  await forceMainRenderer(page);
   await page.addInitScript(() => {
     const original = WebGL2RenderingContext.prototype.drawArrays;
     WebGL2RenderingContext.prototype.drawArrays = function(mode, first, count) {

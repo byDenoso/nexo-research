@@ -36,15 +36,16 @@ export function SkyVolume({locale,children}:{locale:Locale;children:ReactNode}) 
         <path d="M35 22V190H545" stroke="currentColor" fill="none"/>
         <path d={projection} stroke="var(--accent)" strokeWidth="2.6" strokeLinecap="round"/>
         <circle cx={project(selected)[0]} cy={project(selected)[1]} r="4" stroke="currentColor" fill="none"/>
-        <g fontSize="12" fill="currentColor"><text x="30" y="16">δ +90°</text><text x="35" y="211">α 360°</text><text x="510" y="211">α 0°</text></g>
+        <g fontSize="12" fill="currentColor"><text x="30" y="16">{pt?'Norte':'North'} +90°</text><text x="35" y="211">360°</text><text x="510" y="211">0°</text></g>
       </svg>:children}</ExperimentFrame>
     {active && error && <button type="button" onClick={()=>setRetry(n=>n+1)}>{pt?'Recarregar catálogo':'Reload catalogue'}</button>}
-    {active && <><p className="experiment-note">{pt?'Cada ponto é uma supernova observada. O raio representa a distância comóvel calculada em ΛCDM plano, Ωₘ = 0,3 e H₀ = 70 km/s/Mpc. Os anéis equatoriais marcam z = 0,1, 0,5, 1 e 2.':'Each point is an observed supernova. Radius is comoving distance in flat ΛCDM with Ωₘ = 0.3 and H₀ = 70 km/s/Mpc. Equatorial rings mark z = 0.1, 0.5, 1 and 2.'}</p>
+    {active && <><p className="experiment-note">{pt?'Cada ponto é uma supernova observada. Quanto mais longe do centro, maior a distância comóvel estimada pelo modelo padrão.':'Each point is an observed supernova. Farther from the centre means a larger comoving distance estimated by the standard model.'}</p>
     {selected && <div className="lab-columns"><div className="experiment-sliders">
-      <label>z ≤ {f(maxZ)} <input type="range" aria-label={pt?'Redshift máximo':'Maximum redshift'} min=".05" max="2.3" step=".05" value={maxZ} onChange={e=>{const v=Number(e.target.value);setMaxZ(v);if(selected.z>v)setIndex(objects.findIndex(o=>o.z<=v));}}/></label>
+      <label>{pt?'Redshift máximo':'Maximum redshift'}: {f(maxZ)} <input type="range" aria-label={pt?'Redshift máximo':'Maximum redshift'} min=".05" max="2.3" step=".05" value={maxZ} onChange={e=>{const v=Number(e.target.value);setMaxZ(v);if(selected.z>v)setIndex(objects.findIndex(o=>o.z<=v));}}/></label>
       <label>{pt?'Supernova selecionada':'Selected supernova'} <select value={index} onChange={e=>setIndex(Number(e.target.value))}>{visible.map(i=><option key={i} value={i}>{objects[i]!.cid}</option>)}</select></label>
       <p>{pt?'Visíveis':'Visible'} · {f(visible.length)}</p>
-    </div><table className="lab-table"><caption>{selected.cid}</caption><tbody>{[['α',f(selected.ra,5)+'°'],['δ',f(selected.dec,5)+'°'],['z (CMB)',f(selected.z,5)],['D꜀',f(selected.distance,2)+' Mpc']].map(([a,b])=><tr key={a}><th scope="row">{a}</th><td>{b}</td></tr>)}</tbody></table></div>}
+    </div><table className="lab-table"><caption>{selected.cid}</caption><tbody>{[[pt?'Ascensão reta':'Right ascension',f(selected.ra,5)+'°'],[pt?'Declinação':'Declination',f(selected.dec,5)+'°'],['Redshift (CMB)',f(selected.z,5)],[pt?'Distância comóvel':'Comoving distance',f(selected.distance,2)+' Mpc']].map(([a,b])=><tr key={a}><th scope="row">{a}</th><td>{b}</td></tr>)}</tbody></table></div>}
+    <details><summary>{pt?'Modelo e escala':'Model and scale'}</summary><p>ΛCDM · Ωₘ = 0.3 · H₀ = 70 km/s/Mpc · z = 0.1, 0.5, 1, 2.</p></details>
     <a className="text-link" href="/pantheon-positions.csv" download>{pt?'Coordenadas do catálogo (CSV)':'Catalogue coordinates (CSV)'}</a></>}
   </div>;
 }

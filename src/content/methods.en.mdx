@@ -8,25 +8,13 @@ Tests use public data sets (BAO, supernovae, cosmic chronometers, the CMB, astro
 
 <h2 id="model">Modelling</h2>
 
-The reference model is flat ΛCDM, with expansion
-
-<Tex display tex={String.raw`E^2(z)=\frac{H^2(z)}{H_0^2}=\Omega_m(1+z)^3+1-\Omega_m`} />
-
-and the most common extension for evolving dark energy, the CPL parametrisation,
-
-<Tex display tex={String.raw`w(a)=w_0+w_a(1-a),\qquad \frac{\rho_{\rm DE}(z)}{\rho_{\rm DE,0}}=(1+z)^{3(1+w_0+w_a)}\exp\!\left(-\frac{3w_a z}{1+z}\right)`} />
+The reference model combines matter and a constant form of dark energy. An alternative allows dark energy to change over cosmic history. The two histories make different predictions for galaxy distances and how quickly galaxies recede.
 
 Each test specifies its free and fixed parameters, along with their priors. A fixed calibration that absorbs part of the signal is treated as a model assumption and tested separately.
 
 <h2 id="tests">Tests</h2>
 
-The fit improvement of a model over the null hypothesis is measured by
-
-<Tex display tex={String.raw`\Delta\chi^2=\chi^2_{\Lambda{\rm CDM}}-\chi^2_{\rm model}`} />
-
-and, when nested sampling is used, by the Bayes factor
-
-<Tex display tex={String.raw`\ln B=\ln Z_{\rm model}-\ln Z_{\Lambda{\rm CDM}}`} />
+We compare how closely each history follows the data. An improved fit must be assessed against the reference model and the number of choices available to the alternative. When Bayesian evidence is calculated, it also compares support for models under the stated assumptions.
 
 Comparisons of Bayesian evidence across runs require completed calculations using the same data, priors and likelihood. Convergence checks, independent seeds and limiting cases precede the recording of results.
 

@@ -1,3 +1,4 @@
+import {visualText} from '@/lib/visual-language';
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {CatalogueHeading} from '@/components/CatalogueHeading';
@@ -36,8 +37,8 @@ export default async function FamilyPage({params}: {params: Promise<{locale: str
         <div className="wrap record-head-inner">
           <Link className="text-link record-back" href={href(locale, '/results')}>← {locale === 'pt' ? 'Todas as perguntas' : 'All questions'}</Link>
           <p className="kicker">{locale === 'pt' ? 'Pergunta científica' : 'Research question'}</p>
-          <CatalogueTitle slug={family.slug}><CatalogueHeading title={familyQuestion(family, locale)} /></CatalogueTitle>
-          <p className="record-status-note">{pick(family.description, locale)}</p>
+          <CatalogueTitle slug={family.slug}><CatalogueHeading title={visualText(familyQuestion(family, locale),locale)} /></CatalogueTitle>
+          <p className="record-status-note">{visualText(pick(family.description, locale),locale)}</p>{pick(family.description,locale)!==visualText(pick(family.description,locale),locale)&&<details><summary>{pt?'Descrição técnica':'Technical description'}</summary><p>{pick(family.description,locale)}</p></details>}
           <p className="family-subhead">{family.records.length} {locale === 'pt' ?
             (family.records.length === 1 ? 'registro' : 'registros') :
             (family.records.length === 1 ? 'record' : 'records')} · {locale === 'pt' ? 'Último registro' : 'Latest record'}: {fmtDate(family.updatedAt, locale)}</p>
@@ -47,10 +48,10 @@ export default async function FamilyPage({params}: {params: Promise<{locale: str
         <p className="card family-method-note">{locale === 'pt' ?
           'Os testes respondem à mesma pergunta e são apresentados individualmente, com seus dados, priors, métodos e estado científico. As medidas e a significância correspondem à configuração de cada execução.' :
           'Tests address the same question and are presented individually with their data, priors, methods and scientific status. Measurements and significance correspond to the configuration of each run.'}</p>
-        <section className="family-entry"><div><p className="kicker">{pt ? 'Resultado selecionado' : 'Selected result'}</p><h2>{reading.finding}</h2><p>{reading.why}</p><Link className="journal-button" href={href(locale, '/results/'+pathSlug(entry, locale))}>{pt ? 'Consultar análise' : 'Read the analysis'} →</Link></div><div className="visible-limit"><strong>{pt ? 'Leitura desta execução' : 'Interpretation of this run'}</strong><p>{reading.limit}</p><p className="evidence-explained">{tr(D.status[entry.status].d, locale)}</p></div></section>
+        <section className="family-entry"><div><p className="kicker">{pt ? 'Resultado selecionado' : 'Selected result'}</p><h2>{visualText(reading.finding,locale)}</h2><p>{visualText(reading.why,locale)}</p>{[reading.finding,reading.why,reading.limit].some(value=>visualText(value,locale)!==value)&&<details><summary>{pt?'Definições e leitura original':'Definitions and original interpretation'}</summary><p>{reading.finding}</p><p>{reading.why}</p><p>{reading.limit}</p></details>}<Link className="journal-button" href={href(locale, '/results/'+pathSlug(entry, locale))}>{pt ? 'Consultar análise' : 'Read the analysis'} →</Link></div><div className="visible-limit"><strong>{pt ? 'Leitura desta execução' : 'Interpretation of this run'}</strong><p>{visualText(reading.limit,locale)}</p><p className="evidence-explained">{tr(D.status[entry.status].d, locale)}</p></div></section>
         <nav className="reading-jumps" aria-label={pt ? 'Nesta família' : 'In this family'}><a href="#family-figure">{pt ? 'Compare os valores' : 'Compare the values'} ↓</a><a href="#variants-heading">{pt ? 'Todas as execuções' : 'All runs'} ↓</a></nav>
         {family.slug === 'bao-tracer-exclusion' && (
-          <p><Link className="text-link arrow-link" href={href(locale, '/results/' + desiTracerId.toLowerCase()) + '#' + desiTracerAnchor}>{pt ? 'Comparar o Δχ² após retirar cada traçador do DESI DR2' : 'Compare Δχ² after removing each DESI DR2 tracer'}</Link></p>
+          <p><Link className="text-link arrow-link" href={href(locale, '/results/' + desiTracerId.toLowerCase()) + '#' + desiTracerAnchor}>{pt ? 'Comparar os ajustes após retirar cada traçador do DESI DR2' : 'Compare fits after removing each DESI DR2 tracer'}</Link></p>
         )}
         <div id="family-figure"><FamilyFigure family={family} locale={locale} /></div>
         <section aria-labelledby="variants-heading">
@@ -59,8 +60,8 @@ export default async function FamilyPage({params}: {params: Promise<{locale: str
             {family.records.map(item => (
               <li className="card family-record" key={isNamed(item) ? item.slug : item.id}>
                 {!isNamed(item) && <div className="family-record-meta"><span>{locale === 'pt' ? 'Execução individual' : 'Individual run'}</span></div>}
-                <h3>{pick(item.question, locale)}</h3>
-                <p className="family-record-result">{pick(item.result, locale)}</p>
+                <h3>{visualText(pick(item.question, locale),locale)}</h3>
+                <p className="family-record-result">{visualText(pick(item.result, locale),locale)}</p>{(visualText(pick(item.question,locale),locale)!==pick(item.question,locale)||visualText(pick(item.result,locale),locale)!==pick(item.result,locale))&&<details><summary>{pt?'Texto da medida original':'Original measurement wording'}</summary><p>{pick(item.question,locale)}</p><p>{pick(item.result,locale)}</p></details>}
                 <div className="family-record-foot">
                   <time dateTime={item.updatedAt}>{fmtDate(item.updatedAt, locale)}</time>
                   <Link prefetch={false} className="text-link" href={href(locale, '/results/' + pathSlug(item, locale))}>{locale === 'pt' ? 'Detalhes da análise' : 'Analysis details'}</Link>

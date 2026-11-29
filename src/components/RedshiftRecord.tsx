@@ -43,8 +43,8 @@ export function RedshiftRecord({item, dossier, locale}: {item: Result; dossier: 
         <div className="nx-record-body">
           <section className="nx-method" id="method">
             <h2>{pt ? 'Condições e método' : 'Conditions and method'}</h2>
-            <p>{pick(dossier.method ?? item.method, locale)}</p>
-            <p>{pt ? 'A fração removida é 1 − Δχ² após o corte / Δχ² da amostra completa, em cada compilação. Repetições com diferentes recortes e priors compartilham dados.' : 'The fraction removed is 1 − Δχ² after the cut / full-sample Δχ², for each compilation. Repeated analyses with different cuts and priors share data.'}</p>
+            <p>{pt?'Comparamos o ajuste à amostra completa com o ajuste depois de retirar uma faixa de redshift, preservando as demais condições.':'We compare the fit to the full sample with the fit after excluding a redshift band, keeping the other conditions fixed.'}</p><details className="nx-archive"><summary>{pt?'Configuração e cálculo':'Configuration and calculation'}</summary><p>{pick(dossier.method ?? item.method, locale)}</p><p>Ωm = 0.3 ± 0.01</p>
+            <p>{pt ? 'A fração removida é 1 − Δχ² após o corte / Δχ² da amostra completa, em cada compilação. Repetições com diferentes recortes e priors compartilham dados.' : 'The fraction removed is 1 − Δχ² after the cut / full-sample Δχ², for each compilation. Repeated analyses with different cuts and priors share data.'}</p></details>
             {dossier.corrections?.map(entry => (
               <div key={entry.date} className="record-correction nx-correction">
                 <h3>{pt ? 'Correção sobre o CMB' : 'CMB correction'} · <time dateTime={entry.date}>{fmtDate(entry.date, locale)}</time></h3>

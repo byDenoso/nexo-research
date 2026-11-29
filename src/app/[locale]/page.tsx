@@ -6,6 +6,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {ErositaFigure, erositaId} from '@/components/ErositaFigure';
+import {visualText} from '@/lib/visual-language';
 import {RedshiftFigure, RedshiftFinding, RedshiftLimit, redshiftSlug} from '@/components/RedshiftFigure';
 import {getBuildDate, getResults, getPublications} from '@/lib/data';
 import {getFamilies} from '@/lib/families';
@@ -58,7 +59,7 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
         </div>
         <ul role="list">
           <li><Link prefetch={false} href={href(locale, '/observatorio') + '#cmb'}><strong>{pt ? 'Céu de micro-ondas' : 'Microwave sky'}</strong><span>{pt ? 'O mapa SMICA do Planck numa esfera, em coordenadas galácticas.' : 'The Planck SMICA map on a sphere, in galactic coordinates.'}</span></Link></li>
-          <li><Link prefetch={false} href={href(locale, '/observatorio') + '#hubble'}><strong>{pt ? 'Diagrama de Hubble' : 'Hubble diagram'}</strong><span>{pt ? '19 ajustes completos de ΛCDM e w0wa, um para cada correção do DES.' : '19 full ΛCDM and w0wa fits, one for each DES correction.'}</span></Link></li>
+          <li><Link prefetch={false} href={href(locale, '/observatorio') + '#hubble'}><strong>{pt ? 'Diagrama de Hubble' : 'Hubble diagram'}</strong><span>{pt ? 'Compare duas histórias da expansão ao modificar a correção das supernovas do DES.' : 'Compare two expansion histories while changing the DES supernova correction.'}</span></Link></li>
         </ul>
       </section>
       <ChapterNav locale={locale}/>
@@ -66,14 +67,14 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
         <div className="nx-lead-copy">
           <DesOffsetLead locale={locale} />
           <div className="nx-actions">
-            <Link prefetch={false} className="nx-primary" href={href(locale, '/results/' + redshiftSlug)}>{pt ? 'Ver o corte de baixo z' : 'See the low-redshift cut'} <span aria-hidden="true">→</span></Link>
+            <Link prefetch={false} className="nx-primary" href={href(locale, '/results/' + redshiftSlug)}>{pt ? 'Ver o efeito das supernovas próximas' : 'See the effect of nearby supernovae'} <span aria-hidden="true">→</span></Link>
             <Link prefetch={false} className="text-link arrow-link" href={href(locale, '/results')}>{pt ? 'Consultar o catálogo' : 'Browse the catalogue'}</Link>
           </div>
         </div>
         <DesOffsetFigure locale={locale} />
         <div className="nx-lead-followup">
           <div className="nx-lead-copy">
-            <p className="nx-eyebrow">{pt ? 'O corte de baixo z, lido de novo' : 'The low-redshift cut, read again'}</p>
+            <p className="nx-eyebrow">{pt ? 'O papel das supernovas próximas' : 'The role of nearby supernovae'}</p>
             <p className="nx-deck"><RedshiftFinding locale={locale} /></p>
             <RedshiftLimit locale={locale} />
           </div>
@@ -105,10 +106,10 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
             const isErosita = item.id === erositaId;
             return (
               <article key={item.id} className={isErosita ? 'journal-erosita' : undefined}>
-                <h3><Link prefetch={false} href={href(locale, '/results/' + item.slug)}>{story.question}</Link></h3>
-                <p>{story.finding}</p>
+                <h3><Link prefetch={false} href={href(locale, '/results/' + item.slug)}>{visualText(story.question,locale)}</Link></h3>
+                <p>{visualText(story.finding,locale)}</p>
                 {isErosita && <ErositaFigure item={item} locale={locale} />}
-                <p className="story-limit">{story.limit}</p>
+                <p className="story-limit">{visualText(story.limit,locale)}</p>
               </article>
             );
           })}

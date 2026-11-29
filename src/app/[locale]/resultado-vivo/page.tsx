@@ -9,12 +9,12 @@ import {pageMeta} from '@/lib/seo';
 const copy: Record<Locale, {title:string; lead:string; section:string}> = {
   pt: {
     title:'Resultado vivo',
-    lead:'Compare, no mesmo plano de parâmetros cosmológicos, as medidas do Planck, do DESI, das supernovas e da escada de distâncias. Os cenários mostram o efeito de diferentes hipóteses.',
+    lead:'Explore como quatro formas de observar o Universo concordam ou divergem. Experimente diferentes hipóteses e veja o efeito nas medidas.',
     section:'Expansão do Universo',
   },
   en: {
     title:'Living result',
-    lead:'Compare measurements from Planck, DESI, supernovae and the distance ladder on a common cosmological parameter plane. The scenarios illustrate the effects of different assumptions.',
+    lead:'Explore where four ways of observing the Universe agree or differ. Try different assumptions and see their effects on the measurements.',
     section:'Cosmic expansion',
   },
 };

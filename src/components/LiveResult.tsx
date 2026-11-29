@@ -42,6 +42,13 @@ export function LiveResult({locale}: {locale: Locale}) {
     if(id==='baseline') url.searchParams.delete('scenario'); else url.searchParams.set('scenario',id);
     history.replaceState(history.state,'',url);
   }
+  const readings: Record<ScenarioId, [string,string]> = {
+    baseline: ['Compare as faixas de cada observação: regiões em comum indicam parâmetros compatíveis.','Compare each observation’s range: shared regions indicate compatible parameters.'],
+    desOffset: ['Ao ajustar a calibração das supernovas DES, diminui a preferência por uma energia escura variável.','Adjusting the DES supernova calibration reduces the preference for evolving dark energy.'],
+    withoutLrg2: ['Ao retirar o bin LRG2 do DESI, diminui a vantagem de uma energia escura variável neste teste.','Removing the DESI LRG2 bin reduces the preference for evolving dark energy in this test.'],
+    shortRuler: ['A régua encurtada aproxima DESI da escada de distâncias, mas aumenta o desacordo com a densidade medida pelo Planck.','A shorter ruler brings DESI closer to the distance ladder but increases disagreement with Planck’s matter density.'],
+    masslessNeutrinos: ['O ajuste conjunto melhora neste cenário, que considera neutrinos sem massa.','The joint fit improves in this scenario, which assumes massless neutrinos.'],
+  };
   const planck = LIVE_RESULT_PLANCK_REFERENCE;
   const references = [...new Set<LiveResultSourceId>([...LIVE_RESULT_PROBE_IDS.flatMap(id=>LIVE_RESULT_PROBES[id].sourceIds),...current.sourceIds])];
   return <div className={styles.experience}>
@@ -52,7 +59,8 @@ export function LiveResult({locale}: {locale: Locale}) {
         <div className={styles.effect} aria-live="polite" data-scenario={scenario}>
           <h2>{pt ? 'Detalhes do cenário' : 'Scenario details'}</h2>
           <p className={styles.status} data-status={current.status}>{LIVE_RESULT_STATUS[current.status][locale]}</p>
-          <p className={styles.consequence}>{current.consequence[locale]}</p>
+          <p className={styles.consequence}>{readings[scenario][pt?0:1]}</p>
+          <details><summary>{pt?'Valores e condições deste teste':'Values and conditions of this test'}</summary><p>{current.consequence[locale]}</p>
           {(current.bao || current.joint) && <p className={styles.changedAnchor}>
             {current.joint ? 'Planck + DESI' : 'BAO'} <span>{readAnchor(current.bao ?? current.joint!,locale)}</span>
           </p>}
@@ -70,15 +78,15 @@ export function LiveResult({locale}: {locale: Locale}) {
           {scenario==='shortRuler' && <p className={styles.adjustment}>{pt ? 'BAO × escada' : 'BAO × ladder'} <strong>
             {f(LIVE_RESULT_COMPARISONS.find(item=>item.scenario==='baseline' && item.label.en==='BAO × ladder')!.sigma,2)} → {f(LIVE_RESULT_COMPARISONS.find(item=>item.scenario==='shortRuler')!.sigma,2)} σ
           </strong></p>}
-          <p className={styles.variantDetail}>{current.description[locale]}</p>
+          <p className={styles.variantDetail}>{current.description[locale]}</p></details>
         </div>
       </section>
     </div>
     <div className={styles.documentation}>
-      <div className={styles.paramNote}>
+      <details className={styles.paramNote}><summary>{pt?'Como foram construídas as faixas':'How the ranges were constructed'}</summary>
         <p>{LIVE_RESULT_BAO_CONTOUR_NOTE[locale]}</p>
         <p>{pt?'Planck restringe Ωₘh², com h = H₀/100. As supernovas restringem Ωₘ e a escada SH0ES mede H₀.':'Planck constrains Ωₘh², with h = H₀/100. Supernovae constrain Ωₘ and the SH0ES ladder measures H₀.'}</p>
-      </div>
+      </details>
       <details>
         <summary>{pt ? 'Valores, faixas e comparações' : 'Values, bands and comparisons'}</summary>
         <div className={styles.detailsBody}>

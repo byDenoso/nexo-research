@@ -6,7 +6,7 @@ for (const locale of ['pt', 'en']) {
   test(`${locale}: the question leads to the result, limits, method and public sources`, async ({page}) => {
     const pt = locale === 'pt';
     await page.goto('/' + locale);
-    const compare = page.getByRole('link', {name: pt ? 'Ver o corte de baixo z' : 'See the low-redshift cut'});
+    const compare = page.getByRole('link', {name: pt ? 'Ver o efeito das supernovas próximas' : 'See the effect of nearby supernovae'});
     await expect(compare).toBeVisible();
     await compare.focus();
     await page.keyboard.press('Enter');

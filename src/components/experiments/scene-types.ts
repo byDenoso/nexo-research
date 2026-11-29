@@ -6,4 +6,5 @@ export type SceneData =
   | {kind:'flow'; scale:number};
 export type CameraView = {azimuth:number; elevation:number; zoom:number};
 export const initialCamera: CameraView = {azimuth:35, elevation:39, zoom:1};
-export type SceneProps = {data:SceneData; view:CameraView; onView:(view:CameraView)=>void; onReady:()=>void; onFail:()=>void; onCapture:(fn:(()=>void)|null)=>void};
+import type {Locale} from '@/lib/i18n';
+export type SceneProps = {locale:Locale;data:SceneData; view:CameraView; onView:(view:CameraView)=>void; onReady:()=>void; onFail:()=>void; onCapture:(fn:(()=>void)|null)=>void};

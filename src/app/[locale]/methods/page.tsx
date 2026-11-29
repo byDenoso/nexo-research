@@ -1,7 +1,6 @@
 import {notFound} from 'next/navigation';
-import type {ComponentProps} from 'react';
 import {MethodsSequence} from '@/components/EditorialFigures';
-import {Tex} from '@/components/Math';
+import {MethodJourney} from '@/components/MethodJourney';
 import {PageHead} from '@/components/ui';
 import {D, tr} from '@/lib/dict';
 import {isLocale} from '@/lib/i18n';
@@ -18,12 +17,10 @@ export default async function MethodsPage({params}: {params: Promise<{locale: st
   if (!isLocale(locale)) notFound();
   const Content = locale === 'pt' ? (await import('@/content/methods.pt.mdx')).default : (await import('@/content/methods.en.mdx')).default;
   const contents = tr(D.methods.contents, locale);
-  const equationLabel = tr(D.methods.equation, locale);
-  const Equation = (props: ComponentProps<typeof Tex>) => <Tex {...props} label={equationLabel} />;
   return (
     <>
       <PageHead kicker={tr(D.nav.methods, locale)} title={tr(D.methods.title, locale)} lead={tr(D.methods.lead, locale)} />
-      <div className="wrap page-body"><MethodsSequence locale={locale} /></div>
+      <div className="wrap page-body"><MethodJourney locale={locale} /><MethodsSequence locale={locale} /></div>
       <div className="wrap page-body methods-layout">
         <nav className="card methods-index" aria-labelledby="methods-index-title">
           <p className="kicker" id="methods-index-title">{contents}</p>
@@ -32,7 +29,7 @@ export default async function MethodsPage({params}: {params: Promise<{locale: st
             <li><a href="#repro">{tr(D.lines.items.reproducibility.n, locale)}</a></li>
           </ol>
         </nav>
-        <article className="prose-nx methods-article"><Content components={{Tex: Equation}} /></article>
+        <article className="prose-nx methods-article"><Content /></article>
       </div>
     </>
   );

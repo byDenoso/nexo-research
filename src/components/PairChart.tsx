@@ -1,3 +1,4 @@
+import {visualText} from '@/lib/visual-language';
 import type {ReactNode} from 'react';
 import {CountUp} from '@/components/Motion';
 import {pick, type Locale} from '@/lib/i18n';
@@ -36,7 +37,7 @@ export function PairChart({item, locale, compact = false, children}: {item: Resu
   return (
     <figure className="viz pair motion-reveal" data-compact={compact ? '' : undefined}>
       <figcaption className="viz-head">
-        <p className="viz-title">{pick(figure.y.label, locale)}{unit ? ` (${unit})` : ''}</p>
+        <p className="viz-title">{visualText(pick(figure.y.label, locale),locale)}{unit ? ` (${unit})` : ''}</p>
       </figcaption>
       <div className="pair-plot" aria-hidden="true">
         <div className="pair-track">
@@ -49,11 +50,12 @@ export function PairChart({item, locale, compact = false, children}: {item: Resu
       <dl className="pair-values">
         {pair.values.map((value, index) => (
           <div key={index} data-step={index}>
-            <dt><span className="pair-key" data-step={index} aria-hidden="true" />{labels[index]}</dt>
+            <dt><span className="pair-key" data-step={index} aria-hidden="true" />{visualText(labels[index]!,locale)}</dt>
             <dd><CountUp value={value} locale={locale === 'pt' ? 'pt-BR' : 'en-GB'} digits={(String(value).split('.')[1] ?? '').length} />{unit ? ` ${unit}` : ''}</dd>
           </div>
         ))}
       </dl>
+      <details><summary>{locale==='pt'?'Definição da medida':'Measurement definition'}</summary><p>{pick(figure.y.label,locale)} · {labels.join(' / ')}</p></details>
       {children}
     </figure>
   );

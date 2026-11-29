@@ -1,6 +1,8 @@
+import {visualText} from '@/lib/visual-language';
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {PageHead} from '@/components/ui';
+import {ExploreCollection} from '@/components/ExploreCollection';
 import {getUpdates} from '@/lib/data';
 import {D, tr} from '@/lib/dict';
 import {fmtDate, isLocale, pick} from '@/lib/i18n';
@@ -24,16 +26,18 @@ export default async function UpdatesPage({params}: {params: Promise<{locale: st
   return <>
     <PageHead kicker={tr(D.nav.updates, locale)} title={tr(D.updates.title, locale)} lead={tr(D.updates.lead, locale)} />
     <div className="wrap page-body inst-page">
+      <ExploreCollection locale={locale} label={pt?'Explorar atualizações':'Explore updates'} categories={Object.entries(kinds).map(([id,names])=>({id,label:names[locale]}))}>
       <ol className="inst-log" role="list">
         {getUpdates().map(entry => (
-          <li key={entry.date + entry.title.en}>
+          <li key={entry.date + entry.title.en} data-explore-item data-explore-category={entry.kind}>
             <p className="inst-label"><time dateTime={entry.date}>{fmtDate(entry.date, locale)}</time> · {kinds[entry.kind][locale]}</p>
-            <h2>{pick(entry.title, locale)}</h2>
-            <p>{pick(entry.body, locale)}</p>
+            <h2>{visualText(pick(entry.title, locale),locale)}</h2>
+            <p>{visualText(pick(entry.body,locale),locale)}</p>{(pick(entry.title,locale)!==visualText(pick(entry.title,locale),locale)||pick(entry.body,locale)!==visualText(pick(entry.body,locale),locale))&&<details><summary>{pt?'Descrição técnica original':'Original technical description'}</summary><p>{pick(entry.title,locale)}</p><p>{pick(entry.body,locale)}</p></details>}
             {entry.url && <p><a className="text-link" href={entry.url} target="_blank" rel="noopener noreferrer">{pt ? 'Ver no repositório' : 'View in the repository'}</a></p>}
           </li>
         ))}
       </ol>
+      </ExploreCollection>
       <p className="inst-note">{pt ? 'Para acompanhar, assine o ' : 'To follow, subscribe to the '}<a className="text-link" href="/feed.xml">{pt ? 'feed de atualizações' : 'updates feed'}</a>.</p>
       <p className="inst-actions"><Link className="text-link" href={href(locale, '/results')}>{pt ? 'Abrir o catálogo' : 'Open the catalogue'}</Link><Link className="text-link" href={href(locale, '/data')}>{pt ? 'Dados e fontes' : 'Data and sources'}</Link></p>
     </div>

@@ -52,15 +52,15 @@ export function ProbePlane({locale, scenario}: {locale: Locale; scenario: Scenar
   };
   const inspected=focus ?? selected.at(-1);
   return <section className={styles.plot} aria-labelledby="live-plane-title">
-    <div className={styles.plotHeader}><div><h2 id="live-plane-title">Ωₘ × H₀</h2><p>ΛCDM · {pt?'geometria plana':'flat geometry'}</p></div>
+    <div className={styles.plotHeader}><div><h2 id="live-plane-title">{pt?'Onde as medidas se encontram?':'Where do the measurements meet?'}</h2><p>{pt?'Modelo cosmológico padrão · espaço plano':'Standard cosmological model · flat space'}</p></div>
       <button type="button" className={styles.mode} disabled={scenario==='shortRuler'} aria-pressed={surface && scenario!=='shortRuler'} onClick={()=>setSurface(v=>!v)}>{surface && scenario!=='shortRuler' ? (pt?'Voltar a 2D':'Back to 2D') : '3D · BAO'}</button></div>
     {surface && scenario!=='shortRuler' ? <BaoSurface key={String(scenario==='withoutLrg2')} locale={locale} cut={scenario==='withoutLrg2'}/> : <>
-    <svg className={styles.plane} viewBox="0 0 418 277" role="img" aria-label={pt?'Restrições em Ωₘ e H₀ por sonda, vista superior':'Probe constraints in Ωₘ and H₀, top view'}>
+    <svg className={styles.plane} viewBox="0 0 418 277" role="img" aria-label={pt?'Faixas de expansão e matéria por sonda, vista superior':'Expansion and matter ranges by probe, top view'}>
       <defs><clipPath id={clip}><rect x="51" y="29" width="348" height="211"/></clipPath></defs>
-      <text x="51" y="17" className={styles.axisTitle}>H₀ (km/s/Mpc)</text>
+      <text x="51" y="17" className={styles.axisTitle}>{pt?'Ritmo de expansão atual':'Expansion rate today'}</text>
       {yticks.map(n=><g key={n}><path className={styles.grid} d={'M51 '+y(n)+'H399'}/><text x="44" y={y(n)+4} textAnchor="end">{n}</text></g>)}
       {xticks.map((n,i)=><g key={i}><path className={styles.grid} d={'M'+x(n)+' 29V240'}/>{(zoom>0 || i%2===0) && <text x={x(n)} y="255" textAnchor="middle">{f(n,2)}</text>}</g>)}
-      <text x="225" y="273" textAnchor="middle" className={styles.axisTitle}>Ωₘ</text>
+      <text x="225" y="273" textAnchor="middle" className={styles.axisTitle}>{pt?'Fração de matéria':'Matter fraction'}</text>
       <g clipPath={'url(#'+clip+')'}>
       {(['des','pantheon','ladder','cmb','bao'] as const).map(id=><g key={id} data-series={id} className={styles.series} data-inspected={inspected===id||undefined}
         opacity={(focus && focus!==id) || (!focus && selected.length>0 && !selected.includes(id)) ? .25 : 1}
@@ -77,7 +77,7 @@ export function ProbePlane({locale, scenario}: {locale: Locale; scenario: Scenar
       </g><path d="M51 29V240H399" stroke="currentColor" fill="none"/>
     </svg>
     <div className={styles.toolbar}><button type="button" disabled={zoom===2} onClick={()=>setZoom(v=>v+1)} aria-label={pt?'Aproximar':'Zoom in'}>+</button><button type="button" disabled={!zoom} onClick={()=>setZoom(v=>v-1)} aria-label={pt?'Afastar':'Zoom out'}>−</button><button type="button" disabled={!zoom} onClick={()=>setZoom(0)}>{pt?'Restaurar escala':'Reset scale'}</button></div>
-    <p className={styles.caption}>{pt?'DESI · contorno interno de 68% e externo de 95%, conjuntos, com régua fixa. Faixas · ±1σ em uma grandeza. Pontos · valores da síntese.':'DESI · inner 68% and outer 95% joint contours at fixed ruler. Bands · ±1σ in one quantity. Points · synthesis values.'} {scenario!=='baseline' && <strong>{pt?'Tracejado · BAO de referência.':'Dashed · reference BAO.'}</strong>}</p>
+    <p className={styles.caption}>{pt?'Áreas coloridas representam as faixas de valores compatíveis com as medidas de cada sonda. Os pontos marcam valores de referência.':'Coloured areas represent ranges compatible with each probe’s measurements. Dots mark reference values.'} {scenario!=='baseline' && <strong>{pt?'Tracejado · BAO de referência.':'Dashed · reference BAO.'}</strong>}</p>
     <ul className={styles.legend} aria-label={pt?'Selecionar sondas para comparar':'Select probes to compare'}>{ids.map(id=><li key={id}><button type="button" data-probe={id} aria-pressed={selected.includes(id)} onClick={()=>toggle(id)} onFocus={()=>setFocus(id)} onBlur={()=>setFocus(null)} onMouseEnter={()=>setFocus(id)} onMouseLeave={()=>setFocus(null)}><i aria-hidden="true"/>{probes[id].shortLabel[locale]}</button></li>)}</ul>
     <output className={styles.probeReadout} role="status">{inspected ? describe(inspected) : (pt?'Passe sobre uma sonda ou selecione a legenda para inspecionar a restrição.':'Hover over a probe or select a legend item to inspect the constraint.')}</output>
     </>}

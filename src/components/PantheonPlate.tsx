@@ -11,7 +11,7 @@ function SampleDistribution({locale}: {locale: Locale}) {
   const [hovered, setHovered] = useState<number | null>(null);
   const number = new Intl.NumberFormat(pt ? 'pt-BR' : 'en-GB');
   const step = sample.redshiftBinWidth;
-  const range = number.format(bin * step) + ' ≤ z < ' + number.format((bin + 1) * step);
+  const range = number.format(bin * step) + '–' + number.format((bin + 1) * step);
   const ticks = [0, 300, 600, 900];
   const binWidth = 46, left = 50, bottom = 200;
   const y = (count: number) => bottom - 0.17 * count;

@@ -1,8 +1,10 @@
+import {forceMainRenderer} from './desi-test-support';
 import AxeBuilder from '@axe-core/playwright';
 import {expect,test, type Page} from '@playwright/test';
 
 const storyId='#expansao-em-etapas', desi='/pt/results/t-28160180cded';
 async function disableGpu(page:Page){
+  await forceMainRenderer(page);
   await page.addInitScript(()=>{
     Object.defineProperty(navigator,'gpu',{value:undefined,configurable:true});
     const original=HTMLCanvasElement.prototype.getContext;
@@ -93,7 +95,7 @@ test('BAO fallback exposes the exact minimum and posterior with its prior and ex
   await expect(panel.getByRole('row',{name:/Δχ²/})).toContainText('0,0000');
   await panel.getByRole('slider',{name:'H₀ (km/s/Mpc)'}).press('End');
   await expect(panel.getByRole('row',{name:/Δχ²/})).not.toContainText('0,0000');
-  await panel.getByText('Posterior marginal de Ωₘ',{exact:true}).click();
+  await panel.getByText('Distribuição de confiança da matéria (detalhes técnicos)',{exact:true}).click();
   await expect(panel.getByRole('table',{name:'Posterior na grade'})).toBeVisible();
   await expect(panel).toContainText('55 a 85');
   const file=page.waitForEvent('download');await panel.getByRole('button',{name:'Exportar posterior (CSV)'}).click();
@@ -104,6 +106,7 @@ test('BAO fallback exposes the exact minimum and posterior with its prior and ex
 });
 
 test('3D expansion exports a frame and recovers after losing the graphics context',async({page,isMobile})=>{
+  await forceMainRenderer(page);
   await page.goto('/pt');
   await expect(page.locator('.expansion-story')).toHaveCount(0);
   await page.getByRole('navigation',{name:'Capítulos'}).getByRole('link',{name:'Experimento de expansão'}).click();

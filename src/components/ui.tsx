@@ -66,7 +66,7 @@ export function ResultCard({item, locale}: {item: ResultCardData; locale: Locale
   );
 }
 
-export function FamilyCard({item, locale}: {item: {slug: string; title: string; description: string; finding?: string; negative?: boolean; statuses?: Status[]; recordCount: number; updated: string}; locale: Locale}) {
+export function FamilyCard({item, locale}: {item: {slug: string; title: string; technicalTitle?:string; description: string; finding?: string; negative?: boolean; statuses?: Status[]; recordCount: number; updated: string; surveys?: string[]}; locale: Locale}) {
   return (
     <article className="card result-card family-card">
       <div className="result-card-meta">
@@ -77,8 +77,8 @@ export function FamilyCard({item, locale}: {item: {slug: string; title: string; 
           <Link href={href(locale, '/results/families/' + item.slug)} prefetch={false} transitionTypes={[catalogueTitleTransition]}>{item.title}</Link>
         </CatalogueTitle>
       </h3>
-      <p className="family-context">{item.description}</p>
-      {item.finding && <p className="family-finding"><strong>{locale === 'pt' ? 'Uma execução documentada' : 'One documented run'}</strong>{item.finding}</p>}
+      <p className="family-context">{item.surveys?.length ? (locale==='pt'?'Observações mencionadas: ':'Observations mentioned: ')+item.surveys.join(' · ') : locale==='pt'?'Explore os testes e as condições da análise.':'Explore the tests and analysis conditions.'}</p>
+      <details className="nx-catalogue-detail"><summary>{locale==='pt'?'Contexto científico':'Scientific context'}</summary>{item.technicalTitle!==item.title && <p>{item.technicalTitle}</p>}<p>{item.description}</p>{item.finding && <p className="family-finding"><strong>{locale === 'pt' ? 'Uma execução documentada' : 'One documented run'}</strong>{item.finding}</p>}</details>
       <p className="result-card-date">{locale === 'pt' ? 'Último registro' : 'Latest record'}: {item.updated}</p>
     </article>
   );

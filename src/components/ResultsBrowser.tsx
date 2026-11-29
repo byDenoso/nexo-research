@@ -12,6 +12,7 @@ import {EmptyState} from './ui';
 export type FamilyRow = {
   slug: string;
   title: string;
+  technicalTitle?: string;
   description: string;
   finding: string;
   entrySlug: string;
@@ -126,6 +127,13 @@ export function ResultsBrowser({rows, locale}: {rows: FamilyRow[]; locale: Local
 
   return (
     <div>
+      <section className="nx-explore-topics" aria-label={locale==='pt'?'Explorar linhas de investigação':'Explore research areas'}>
+        <p>{locale==='pt'?'Escolha uma linha para explorar as perguntas e as evidências.':'Choose an area to explore its questions and evidence.'}</p>
+        <div className="nx-explore-categories" role="group" aria-label={locale==='pt'?'Áreas de pesquisa':'Research areas'}>
+          <button type="button" aria-pressed={line==='all'} onClick={()=>change(setLine)('all')}>{locale==='pt'?'Todas as áreas':'All areas'}</button>
+          {availableLines.map(code=><button key={code} type="button" aria-pressed={line===code} onClick={()=>change(setLine)(code)}>{tr(D.lines.items[code].n,locale)}</button>)}
+        </div>
+      </section>
       <form onChangeCapture={event => {if (event.target instanceof HTMLSelectElement) remember();}} role="search" onSubmit={event => event.preventDefault()} className="results-filters nx-filters">
         <label className="wide-filter">{tr(f.search, locale)}
           <input placeholder={locale === 'pt' ? 'Pergunta, levantamento ou identificador…' : 'Question, survey or identifier…'} type="search" value={query} onChange={event => change(setQuery)(event.target.value)} autoComplete="off" />
@@ -184,7 +192,8 @@ export function ResultsBrowser({rows, locale}: {rows: FamilyRow[]; locale: Local
               <article>
                 <div>
                   <h3><Link prefetch={false} href={href(locale, '/results/families/' + row.slug)}>{row.title}</Link></h3>
-                  <p>{row.description}</p>
+                  <p>{row.surveys.length ? (locale==='pt'?'Observações mencionadas: ':'Observations mentioned: ')+row.surveys.join(' · ') : locale==='pt'?'Explore os testes e as condições da análise.':'Explore the tests and analysis conditions.'}</p>
+                  <details className="nx-catalogue-detail"><summary>{locale==='pt'?'Contexto científico':'Scientific context'}</summary>{row.technicalTitle!==row.title && <p>{row.technicalTitle}</p>}<p>{row.description}</p></details>
                 </div>
                 <div className="nx-question-run">
                   <p>{row.recordCount} {locale === 'pt' ? (row.recordCount === 1 ? 'execução' : 'execuções') : (row.recordCount === 1 ? 'run' : 'runs')}</p>

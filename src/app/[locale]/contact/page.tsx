@@ -1,9 +1,11 @@
 import {notFound} from 'next/navigation';
+import Link from 'next/link';
 import {PageHead} from '@/components/ui';
+import {CopyText} from '@/components/ExploreCollection';
 import {getProfile} from '@/lib/data';
 import {D, tr} from '@/lib/dict';
 import {isLocale} from '@/lib/i18n';
-import {pageMeta} from '@/lib/seo';
+import {href, pageMeta} from '@/lib/seo';
 
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}) {
   const {locale} = await params;
@@ -35,7 +37,13 @@ export default async function ContactPage({params}: {params: Promise<{locale: st
             <dd>{profile.profileUrl ? <a className="text-link" href={profile.profileUrl} rel="noopener noreferrer">{profile.profileUrl}</a> : <span className="text-muted">{pending}</span>}</dd>
           </div>
         </dl>
+        {profile.email && <CopyText text={profile.email} locale={locale} label={locale==='pt'?'Copiar endereço de e-mail':'Copy email address'}/>}
         {!profile.email && <p className="mt-6 text-muted">{tr(D.contact.none, locale)}</p>}
+        <nav className="resource-routes" aria-label={locale==='pt'?'Conhecer o trabalho antes de entrar em contato':'Explore our work before getting in touch'}>
+          <Link href={href(locale,'/research')}>{locale==='pt'?'Linhas de investigação':'Research areas'} <span aria-hidden="true">→</span></Link>
+          <Link href={href(locale,'/methods')}>{locale==='pt'?'Como trabalhamos':'How we work'} <span aria-hidden="true">→</span></Link>
+          <Link href={href(locale,'/results')}>{locale==='pt'?'Resultados e evidências':'Results and evidence'} <span aria-hidden="true">→</span></Link>
+        </nav>
       </div>
     </>
   );

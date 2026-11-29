@@ -55,14 +55,13 @@ export function HubbleLive({locale, meta, seed}: {locale: Locale; meta: HubbleMe
         </div>
         <div className="hl-buttons">
           <button type="button" onClick={() => pick(zeroIndex)} aria-pressed={i === zeroIndex}>{pt ? 'Dados publicados' : 'Published data'}</button>
-          <button type="button" onClick={() => pick(measuredIndex)} aria-pressed={i === measuredIndex}>{pt ? `Offset medido (${nf(data.measured.delta, 3, true)} ± ${nf(data.measured.err, 3)})` : `Measured offset (${nf(data.measured.delta, 3, true)} ± ${nf(data.measured.err, 3)})`}</button>
+          <button type="button" onClick={() => pick(measuredIndex)} aria-pressed={i === measuredIndex}>{pt ? 'Offset medido' : 'Measured offset'}</button>
         </div>
         <dl className="hl-readout" aria-live="polite" aria-busy={pending} data-pending={pending || undefined}>
-          <div><dt>Δχ² (ΛCDM − w0wa)</dt><dd className="star-value">{nf(f.dchi2, 1)}</dd></div>
-          <div><dt>{pt ? 'Equivale a' : 'Equivalent to'}</dt><dd>{nf(f.sigma, 1)}σ</dd></div>
-          <div><dt>w<sub>0</sub></dt><dd>{nf(f.w0, 2)}</dd></div>
-          <div><dt>w<sub>a</sub></dt><dd>{nf(f.wa, 2)}</dd></div>
-        </dl>
+          <div><dt>{pt?'Ganho do ajuste':'Fit improvement'}</dt><dd className="star-value">{nf(f.dchi2, 1)}</dd></div>
+          <div><dt>{pt ? 'Significância equivalente' : 'Equivalent significance'}</dt><dd>{nf(f.sigma, 1)} {pt?'desvios-padrão':'standard deviations'}</dd></div>
+
+        </dl><details><summary>{pt?'Valores e parâmetros do ajuste':'Fit values and parameters'}</summary><p>Δχ² (ΛCDM − w0wa) · {nf(f.dchi2,1)}; w₀ = {nf(f.w0,2)}; wₐ = {nf(f.wa,2)}; {nf(data.measured.delta, 3, true)} ± {nf(data.measured.err, 3)} mag</p></details>
       </div>
       <figure className="hl-figure">
         <ChartInspector locale={locale} label={pt ? 'Inspecionar resíduos de Hubble' : 'Inspect Hubble residuals'}>
@@ -73,8 +72,8 @@ export function HubbleLive({locale, meta, seed}: {locale: Locale; meta: HubbleMe
             <rect x={L} y={T} width={W - L - R} height={H - T - B} />
             {ticksZ.map(t => <g key={t}><line x1={x(t)} x2={x(t)} y1={H - B} y2={H - B + 4} /><text x={x(t)} y={H - B + 16} textAnchor="middle">{nf(t, t < 0.1 ? 2 : t < 1 ? 1 : 0)}</text></g>)}
             {ticksY.map(t => <g key={t}><line x1={L - 4} x2={L} y1={y(t)} y2={y(t)} /><text x={L - 7} y={y(t) + 4} textAnchor="end">{nf(t, 2)}</text></g>)}
-            <text x={(L + W - R) / 2} y={H - 4} textAnchor="middle" className="mini-label">{pt ? 'redshift z' : 'redshift z'}</text>
-            <text x={12} y={(T + H - B) / 2} textAnchor="middle" className="mini-label" transform={`rotate(-90 12 ${(T + H - B) / 2})`}>{pt ? 'μ − μ(ΛCDM) (mag)' : 'μ − μ(ΛCDM) (mag)'}</text>
+            <text x={(L + W - R) / 2} y={H - 4} textAnchor="middle" className="mini-label">{pt ? 'Redshift (época)' : 'Redshift (epoch)'}</text>
+            <text x={12} y={(T + H - B) / 2} textAnchor="middle" className="mini-label" transform={`rotate(-90 12 ${(T + H - B) / 2})`}>{pt ? 'Diferença de brilho (mag)' : 'Brightness difference (mag)'}</text>
           </g>
           <line x1={L} x2={W - R} y1={y(0)} y2={y(0)} className="hl-zero" />
           {/* Display only discrete precomputed frames. Opacity changes are visual; paths never interpolate. */}
@@ -91,7 +90,7 @@ export function HubbleLive({locale, meta, seed}: {locale: Locale; meta: HubbleMe
         <figcaption>
           <span className="hl-key"><i className="hl-key-other" />{pt ? `outras pesquisas (${data.n_sn - data.n_des})` : `other surveys (${data.n_sn - data.n_des})`}</span>
           <span className="hl-key"><i className="hl-key-des" />DES ({data.n_des})</span>
-          <span className="hl-key"><i className="hl-key-curve" />{pt ? 'melhor w0wa' : 'best w0wa'}</span>
+          <span className="hl-key"><i className="hl-key-curve" />{pt ? 'melhor energia escura variável' : 'best evolving dark energy'}</span>
         </figcaption>
       </figure>
     </div>

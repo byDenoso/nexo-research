@@ -58,7 +58,7 @@ export function ExpansionStory({locale}:{locale:Locale}) {
   return <section className="expansion-story wrap" ref={section} aria-labelledby="expansion-story-title">
     <header><p className="nx-eyebrow">{pt?'Experimento de expansão':'Expansion experiment'}</p>
       <h2 id="expansion-story-title">{pt?'O que acontece com a luz no caminho?':'What happens to light along the way?'}</h2>
-      <p>{pt?'Acompanhe uma linha espectral emitida em z = 2. O diagrama usa ΛCDM plano, Ωₘ = 0,3 e H₀ = 70 km/s/Mpc.':'Follow a spectral line emitted at z = 2. The diagram uses flat ΛCDM, Ωₘ = 0.3 and H₀ = 70 km/s/Mpc.'}</p></header>
+      <p>{pt?'Acompanhe uma linha espectral enquanto o Universo se expande: o espaço entre galáxias aumenta e a onda de luz se alonga.':'Follow a spectral line as the Universe expands: space between galaxies grows and the light wave stretches.'}</p></header>
     <div className="story-grid">
     <figure className="story-figure"><figcaption><strong>{pt?'Expansão de um volume comóvel':'Expansion of a comoving volume'}</strong>
       <button className="experiment-mode" type="button" aria-pressed={orbit} onClick={()=>setOrbit(!orbit)}>{orbit?(pt?'Voltar a 2D':'Back to 2D'):'3D · '+(pt?'Volume':'Volume')}</button></figcaption>
@@ -73,7 +73,7 @@ export function ExpansionStory({locale}:{locale:Locale}) {
               <circle cx={px} cy={py} r="4" fill="var(--accent)"/></g>;
           })}<circle cx="240" cy="79" r="4" fill="currentColor"/>
           <polyline points={svgWave} fill="none" stroke="var(--model-b)" strokeWidth="2"/>
-          <text x="40" y="197" fill="currentColor" fontSize="13">λ = {format(wavelength,0)} nm</text>
+          <text x="40" y="197" fill="currentColor" fontSize="13">{pt?'Comprimento de onda':'Wavelength'}: {format(wavelength,0)} nm</text>
         </svg>
       </ExperimentFrame>
       <p className="experiment-note">{pt?'Simulação ilustrativa. As setas indicam a recessão relativa. O anel de referência cresce com a distância física.':'Illustrative simulation. Arrows indicate relative recession. The reference ring expands with physical distance.'}</p>
@@ -83,8 +83,9 @@ export function ExpansionStory({locale}:{locale:Locale}) {
         <label>{pt?'Velocidade':'Speed'} <select value={speed} onChange={e=>setSpeed(Number(e.target.value))}>{[.5,1,2].map(v=><option key={v} value={v}>{format(v)}×</option>)}</select></label>
         {!reduced && <button type="button" aria-pressed={follow} onClick={()=>{play(false);setFollow(!follow);}}>{pt?'Seguir rolagem':'Follow scroll'}</button>}
       </div>
-      <table className="lab-table"><caption>{pt?'Época selecionada':'Selected epoch'}</caption><thead><tr><th>a</th><th>z</th><th>{pt?'Distância¹':'Distance¹'}</th><th>λ</th></tr></thead>
+      <table className="lab-table"><caption>{pt?'Época selecionada':'Selected epoch'}</caption><thead><tr><th>{pt?'Escala':'Scale'}</th><th>Redshift</th><th>{pt?'Distância¹':'Distance¹'}</th><th>{pt?'Onda':'Wavelength'}</th></tr></thead>
         <tbody><tr><td>{format(a,3)}</td><td>{format(z,3)}</td><td>{format(10*a)} Mpc</td><td>{format(wavelength,1)} nm</td></tr></tbody></table>
+      <details><summary>{pt?'Configuração física':'Physical configuration'}</summary><p>{pt?'Emissão em z = 2. ΛCDM plano, Ωₘ = 0,3 e H₀ = 70 km/s/Mpc.':'Emission at z = 2. Flat ΛCDM, Ωₘ = 0.3 and H₀ = 70 km/s/Mpc.'}</p></details>
       <p className="lab-sources">{pt?'¹ Par com separação comóvel de 10 Mpc.':'¹ Pair with comoving separation of 10 Mpc.'} <a href="https://arxiv.org/abs/astro-ph/9905116">Hogg (1999)</a></p>
     </figure>
     <div className="story-steps">{stages.map((s,i)=><article key={i} data-epoch={i} data-selected={current===i}>

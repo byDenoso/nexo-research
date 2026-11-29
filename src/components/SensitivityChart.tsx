@@ -47,7 +47,7 @@ export function SensitivityChart({rows, series, locale, highlight, title, lead}:
   const min = Math.min(...all.map(point => point.value));
   const max = Math.max(...all.map(point => point.value));
   const number = new Intl.NumberFormat(pt ? 'pt-BR' : 'en-GB', {maximumFractionDigits: 3});
-  const range = (row: SensitivityRow) => `z = ${number.format(row.zLow)}–${number.format(row.zHigh)}`;
+  const range = (row: SensitivityRow) => `Redshift ${number.format(row.zLow)}–${number.format(row.zHigh)}`;
   const removed = (row: SensitivityRow) => (pt ? `sem ${range(row)}` : `without ${range(row)}`);
   const runs = (count: number) => (pt ? (count === 1 ? '1 execução' : `${count} execuções`) : (count === 1 ? '1 run' : `${count} runs`));
   const describe = (point: (typeof all)[number]) =>
@@ -149,8 +149,8 @@ export function SensitivityChart({rows, series, locale, highlight, title, lead}:
       </details>
       <p className="viz-source">
         {pt
-          ? `${all.length} execuções públicas. Cada ponto é o valor-chave publicado para uma execução: o corte que mais reduziu a melhora do ajuste naquela configuração de dados e priors. As execuções compartilham dados; a porcentagem representa a fração de Δχ² removida pelo corte. `
-          : `${all.length} public runs. Each dot is the key figure published for one run: the cut that most reduced the fit improvement in that configuration of data and priors. Runs share data; the percentage represents the fraction of Δχ² removed by the cut. `}
+          ? `${all.length} execuções públicas. Cada ponto é o valor-chave publicado para uma execução: o corte que mais reduziu a melhora do ajuste naquela configuração de dados e priors. As execuções compartilham dados; a porcentagem representa quanto do ganho de ajuste se perde com o corte. `
+          : `${all.length} public runs. Each dot is the key figure published for one run: the cut that most reduced the fit improvement in that configuration of data and priors. Runs share data; the percentage represents how much of the fit improvement is lost after the cut. `}
         <Link className="text-link" href={href(locale, '/data')} prefetch={false}>{pt ? 'Fonte: catálogo público' : 'Source: public catalogue'}</Link>
       </p>
     </figure>

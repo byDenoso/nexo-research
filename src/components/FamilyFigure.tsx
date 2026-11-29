@@ -1,3 +1,4 @@
+import {visualText} from '@/lib/visual-language';
 import Link from 'next/link';
 import type {ReactNode} from 'react';
 import {PairChart, pairOf} from '@/components/PairChart';
@@ -33,7 +34,7 @@ export function FamilyFigure({family, locale}: {family: Family; locale: Locale})
     return (
       <div className="card family-figure">
         <PairChart item={item} locale={locale}>
-          {item.figure.limitations.map(limit => pick(limit, locale)).filter((limit, index, entries) => !sameText(limit, readResult(item, locale).limit) && !entries.slice(0, index).some(previous => sameText(previous, limit))).map((limit, index) => <p className="viz-source" key={index}>{limit}</p>)}
+          {item.figure.limitations.map(limit => pick(limit, locale)).filter((limit, index, entries) => !sameText(limit, readResult(item, locale).limit) && !entries.slice(0, index).some(previous => sameText(previous, limit))).map((limit, index) => <p className="viz-source" key={index}>{visualText(limit,locale)}</p>)}
           <Link href={href(locale, '/results/' + item.slug)} className="text-link" prefetch={false}>
             {pt ? 'Método, condições e fontes' : 'Method, conditions and sources'}
           </Link>
@@ -77,7 +78,7 @@ function ChiSquareFigure({family, locale}: {family: Family; locale: Locale}): Re
   return (
     <figure className="card family-figure" style={{'--family-zero': `${zero}%`} as React.CSSProperties}>
       <figcaption>
-        <h2>Δχ² = {pt ? 'χ² da referência − χ² da alternativa' : 'reference χ² − alternative χ²'}</h2>
+        <h2>{pt?'Qual descrição acompanha melhor as observações?':'Which description fits the observations better?'}</h2>
         <p>{growth
           ? (pt ? 'Comparações de crescimento com a expansão fixada em cada execução.' : 'Growth comparisons with expansion held fixed in each run.')
           : (pt ? 'Comparações de pontos CPL fixos com a constante cosmológica no DESI DR1.' : 'DESI DR1 comparisons of fixed CPL points with the cosmological constant.')}</p>
@@ -89,7 +90,7 @@ function ChiSquareFigure({family, locale}: {family: Family; locale: Locale}): Re
             <li key={item.id}>
               <div>
                 <Link href={href(locale, '/results/' + item.slug)} className="family-chart-label" prefetch={false}>{context}<span className="sr-only"> · {model}</span></Link>
-                <p className="family-chart-model">{model}</p>
+                <details className="family-chart-model"><summary>{pt?'Configuração física':'Physical configuration'}</summary><p>{model}</p></details>
               </div>
               <div className="family-chart-track" aria-hidden="true">
                 <span data-negative={value < 0 ? '' : undefined} style={{insetInlineStart: `${Math.min(zero, end)}%`, inlineSize: `${Math.abs(end - zero)}%`}} />
@@ -105,8 +106,9 @@ function ChiSquareFigure({family, locale}: {family: Family; locale: Locale}): Re
         </li>
       </ul>
       <p className="family-chart-note">{pt
-        ? 'Cada Δχ² compara os dois ajustes da sua própria execução. Valores positivos indicam χ² menor para a alternativa. Cada registro detalha a comparação e suas condições.'
-        : 'Each Δχ² compares the two fits within its own run. Positive values indicate a lower χ² for the alternative. Each record details the comparison and its conditions.'}</p>
+        ? 'Cada barra compara dois ajustes do mesmo teste. Valores positivos favorecem o ajuste da alternativa; negativos favorecem o ajuste de referência. Cada registro detalha as condições.'
+        : 'Each bar compares two fits within the same test. Positive values favour the alternative fit; negative values favour the reference fit. Each record details the conditions.'}</p>
+      <details><summary>{pt?'Definição da medida':'Measurement definition'}</summary><p>Δχ² = {pt?'χ² da referência − χ² da alternativa':'reference χ² − alternative χ²'}</p></details>
     </figure>
   );
 }

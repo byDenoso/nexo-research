@@ -87,7 +87,7 @@ test('the eROSITA plot switches with the keyboard and keeps the values and sourc
 
 test('the DESI dossier exposes all seven omissions and signed changes with their source', async ({page}) => {
   await page.goto('/pt/results/families/bao-tracer-exclusion');
-  const comparisonLink = page.getByRole('link', {name: 'Comparar o Δχ² após retirar cada traçador do DESI DR2'});
+  const comparisonLink = page.getByRole('link', {name: 'Comparar os ajustes após retirar cada traçador do DESI DR2'});
   await comparisonLink.focus();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/t-28160180cded#desi-tracer-exclusion$/);

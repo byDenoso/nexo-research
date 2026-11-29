@@ -45,7 +45,7 @@ export function ExperimentFrame({locale, name, label, active, scene, children, d
       <div ref={staticView} className="experiment-static" aria-hidden={ready || undefined}>{children}</div>
       {active && scene && !failed && <div className="experiment-canvas" style={{visibility:ready?'visible':'hidden'}} role="img" aria-label={label}>
         <SceneBoundary key={attempt} onFail={onFail}><Suspense fallback={null}>
-          <OrbitScene data={scene} view={view} onView={setView} onReady={onReady} onFail={onFail} onCapture={keepCapture}/>
+          <OrbitScene locale={locale} data={scene} view={view} onView={setView} onReady={onReady} onFail={onFail} onCapture={keepCapture}/>
         </Suspense></SceneBoundary>
       </div>}
       {active && !ready && <span role="status" className="experiment-status">{failed ?

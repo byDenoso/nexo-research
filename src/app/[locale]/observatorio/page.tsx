@@ -50,8 +50,9 @@ export default async function ObservatoryPage({params}: {params: Promise<{locale
           <p className="nx-eyebrow">{pt ? 'Diagrama de Hubble' : 'Hubble diagram'}</p>
           <h2 id="hl-title">{pt ? 'Mova o ponto zero do DES e veja a energia escura responder' : 'Move the DES zero point and watch dark energy respond'}</h2>
           <p>{pt
-            ? 'Cada posição do controle é um ajuste completo de ΛCDM e de w0wa às supernovas do Pantheon+, ao BAO do DESI e à radiação cósmica de fundo, com as supernovas do DES deslocadas pelo valor escolhido. Os pontos são médias por faixa de redshift, em relação ao ΛCDM do mesmo ajuste.'
-            : 'Every position of the control is a full fit of ΛCDM and w0wa to the Pantheon+ supernovae, DESI BAO and the cosmic microwave background, with the DES supernovae shifted by the chosen value. Points are averages per redshift range, relative to the ΛCDM of the same fit.'}</p>
+            ? 'Imagine que o brilho registrado de parte das supernovas esteja ligeiramente deslocado. Mova o controle e compare como muda a preferência entre uma energia escura constante e uma que evolui com o tempo. As curvas usam ajustes completos às observações combinadas.'
+            : 'Imagine that the recorded brightness of part of the supernova sample is slightly shifted. Move the control to compare how the preference changes between constant and evolving dark energy. The curves use full fits to the combined observations.'}</p>
+          <details className="nx-catalogue-detail"><summary>{pt?'Abrir método e dados':'View method and data'}</summary><p>{pt?'Cada posição do controle é um ajuste completo de ΛCDM e de w0wa às supernovas do Pantheon+, ao BAO do DESI e à radiação cósmica de fundo, com as supernovas do DES deslocadas pelo valor escolhido. Os pontos são médias por faixa de redshift, em relação ao ΛCDM do mesmo ajuste.':'Every position of the control is a full fit of ΛCDM and w0wa to the Pantheon+ supernovae, DESI BAO and the cosmic microwave background, with the DES supernovae shifted by the chosen value. Points are averages per redshift range, relative to the ΛCDM of the same fit.'}</p></details>
         </div>
         <HubbleLive locale={locale} meta={hubbleMeta} seed={hubbleSeed} />
       </section>

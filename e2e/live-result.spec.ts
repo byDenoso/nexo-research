@@ -51,7 +51,7 @@ test('compares published references and each sensitivity scenario, with readable
 test('opens in the labelled plane and enables a quantitative 3D surface on request',async({page})=>{
   await page.goto(route);
   const plane=page.getByRole('img',{name:/vista superior/});
-  await expect(plane).toContainText('H₀ (km/s/Mpc)');
+  await expect(plane).toContainText('Ritmo de expansão atual');
   await page.getByRole('button',{name:'Aproximar'}).click();
   await expect(page.getByRole('button',{name:'Restaurar escala'})).toBeEnabled();
   await page.getByRole('button',{name:'Restaurar escala'}).click();
@@ -60,7 +60,7 @@ test('opens in the labelled plane and enables a quantitative 3D surface on reque
     await expect(button).toHaveAttribute('aria-pressed','true');
   }
   await page.getByRole('button',{name:'3D · BAO'}).click();
-  await expect(page.getByRole('img',{name:/altura em Δχ²/})).toBeVisible();
+  await expect(page.getByRole('img',{name:/qualidade do ajuste/})).toBeVisible();
   const angle=page.getByRole('slider',{name:'Rotação'});await angle.focus();await angle.press('ArrowRight');await expect(angle).toHaveValue('36');
   await page.getByRole('button',{name:'Recentrar'}).click();await expect(angle).toHaveValue('35');
   await page.getByRole('button',{name:'Voltar a 2D'}).click();await expect(plane).toBeVisible();

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {BibtexButton} from '@/components/Bibtex';
+import {ExploreCollection} from '@/components/ExploreCollection';
 import {PantheonPlate} from '@/components/PantheonPlate';
 import {ScienceAtlas} from '@/components/ScienceAtlas';
 import {DataSequence} from '@/components/EditorialFigures';
@@ -84,16 +85,18 @@ export default async function DataPage({params}: {params: Promise<{locale: strin
         </section>
         <section aria-labelledby="mentioned">
           <h2 id="mentioned" className="motion-reveal text-xl font-semibold">{tr(d.mentioned, locale)}</h2>
+          <ExploreCollection locale={locale} label={pt?'Encontrar conjunto de dados':'Find a dataset'}>
           <table className="card mt-4 w-full text-left text-sm">
             <caption className="sr-only">{tr(d.mentioned, locale)}</caption>
             <thead><tr className="border-b border-line"><th scope="col" className="p-3 font-medium">{pt ? 'Conjunto de dados' : 'Dataset'}</th><th scope="col" className="p-3 font-medium">{tr(d.count, locale)}</th></tr></thead>
             <tbody>{mentions.map(entry => (
-              <tr key={entry.name} id={datasetMentionId(entry.name)} tabIndex={-1} className="data-mention border-t border-line">
+              <tr key={entry.name} id={datasetMentionId(entry.name)} tabIndex={-1} className="data-mention border-t border-line" data-explore-item>
                 <th scope="row" className="p-3 font-normal"><span className="data-mention-name">{entry.name}</span></th>
                 <td className="p-3 font-mono">{entry.count}</td>
               </tr>
             ))}</tbody>
           </table>
+          </ExploreCollection>
           <p className="mt-3 text-sm text-muted">{tr(d.note, locale)}</p>
         </section>
       </div>

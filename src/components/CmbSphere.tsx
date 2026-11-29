@@ -2,49 +2,8 @@
 import {useEffect, useRef, useState} from 'react';
 import info from '../../data/curated/cmb.json';
 import type {Locale} from '@/lib/i18n';
-
-// The Planck SMICA temperature map on a sphere. One full-screen triangle; each fragment casts a ray
-// at the unit sphere, turns the hit point into galactic (l, b), samples the equirectangular texture
-// (grey = ΔT between −limit and +limit µK) and applies a diverging scale. No library, no meshes.
-const vertex = `#version 300 es
-in vec2 p; out vec2 uv;
-void main(){ uv = p; gl_Position = vec4(p, 0.0, 1.0); }`;
-
-const fragment = `#version 300 es
-precision highp float;
-in vec2 uv; out vec4 o;
-uniform sampler2D map; uniform mat3 rot; uniform float aspect, zoom;
-const float PI = 3.141592653589793;
-vec3 scale(float t){
-  vec3 c0 = vec3(0.09,0.16,0.52), c1 = vec3(0.25,0.45,1.0), c2 = vec3(0.95,0.96,0.98), c3 = vec3(0.96,0.62,0.27), c4 = vec3(0.70,0.16,0.12);
-  t = clamp(t,0.0,1.0)*4.0;
-  if(t<1.0) return mix(c0,c1,t); if(t<2.0) return mix(c1,c2,t-1.0); if(t<3.0) return mix(c2,c3,t-2.0); return mix(c3,c4,t-3.0);
-}
-void main(){
-  vec2 q = uv * vec2(aspect, 1.0) / zoom;
-  float r2 = dot(q,q);
-  if(r2 > 1.0){ o = vec4(0.0); return; }
-  vec3 n = vec3(q, sqrt(1.0 - r2));
-  vec3 d = rot * n;
-  float l = atan(d.y, d.x), b = asin(clamp(d.z,-1.0,1.0));
-  vec2 st = vec2(fract(0.5 - l/(2.0*PI)), 0.5 - b/PI);
-  float g = texture(map, st).r;
-  vec3 c = scale(g);
-  float rim = smoothstep(1.0, 0.92, sqrt(r2));
-  float light = 0.82 + 0.18*n.z;
-  o = vec4(c*light, rim);
-  o.rgb *= o.a;
-}`;
-
-function matrix(yaw: number, pitch: number, target: Float32Array<ArrayBuffer>) {
-  // camera looks along -z; columns map screen axes to galactic xyz
-  const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
-  // screen x → east, screen y → north, screen z → out of the sphere toward the viewer
-  target[0] = -sy; target[1] = cy; target[2] = 0;
-  target[3] = -sp * cy; target[4] = -sp * sy; target[5] = cp;
-  target[6] = cp * cy; target[7] = cp * sy; target[8] = sp;
-  return target;
-}
+import {createCmbEngine, type CmbFrame} from './experiments/cmb-engine';
+import {openRasterWorker} from './experiments/raster-host';
 
 export function CmbSphere({locale}: {locale: Locale}) {
   const pt = locale === 'pt';
@@ -55,11 +14,14 @@ export function CmbSphere({locale}: {locale: Locale}) {
   const view = useRef({yaw: 2.6, pitch: 0.35, zoom: 0.92, drag: null as null | {id: number; x: number; y: number; yaw: number; pitch: number; active: boolean}, spin: false});
   // The canvas exists only in the browser: the served HTML carries the caption and the scale, no empty canvas.
   const [mounted, setMounted] = useState(false);
+  const [attempt,setAttempt]=useState(0);
+  const mainOnly=useRef(false);
   useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     const el = canvas.current;
     if (!mounted || !el) return;
+    const abort=new AbortController();
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const small = matchMedia('(max-width: 40rem)');
     let stop = false, started = false, visible = false, raf = 0, last = 0, lastPaint = 0;
@@ -115,69 +77,32 @@ export function CmbSphere({locale}: {locale: Locale}) {
     el.addEventListener('webglcontextlost', lost);
 
     async function start() {
-      // One full-screen triangle replaces every pixel, even outside the sphere.
-      // The edge is antialiased analytically in the shader; no geometry uses
-      // the depth buffer, so don't allocate MSAA or depth attachments.
-      const gl = el!.getContext('webgl2', {alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power'});
-      if (!gl) { fail(); return; }
-      const prog = gl.createProgram()!;
-      let buf: WebGLBuffer | null = null, tex: WebGLTexture | null = null;
-      dispose = () => { gl.deleteTexture(tex); gl.deleteBuffer(buf); gl.deleteProgram(prog); };
-      for (const [kind, src] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]] as const) {
-        const s = gl.createShader(kind)!; gl.shaderSource(s, src); gl.compileShader(s);
-        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { gl.deleteShader(s); fail(); return; }
-        gl.attachShader(prog, s); gl.deleteShader(s);
-      }
-      gl.linkProgram(prog);
-      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { fail(); return; }
-      gl.useProgram(prog);
-      buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-      const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-      const img = new Image();
-      img.src = `/observatory/cmb-smica-${small.matches ? 1024 : 2048}.png`;
-      try { await img.decode(); } catch { fail(); return; }
-      if (stop || !dispose) return;
-      tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
-      gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, img);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      const uRot = gl.getUniformLocation(prog, 'rot'), uAsp = gl.getUniformLocation(prog, 'aspect'), uZoom = gl.getUniformLocation(prog, 'zoom');
-      const rotation = new Float32Array(9);
-      let lastDpr = -1, lastZoom = -1;
-      view.current.spin = !motion.matches;
-      setSpinning(view.current.spin);
-      setState('live');
-      draw = () => {
-        const v = view.current;
-        const dpr = Math.min(window.devicePixelRatio || 1, small.matches ? 1.25 : 2);
-        if (sizeDirty || dpr !== lastDpr) {
-          // Geometry is read on resize, not for every animation frame.
-          const w = Math.max(1, Math.round(el!.clientWidth * dpr)), h = Math.max(1, Math.round(el!.clientHeight * dpr));
-          if (el!.width !== w || el!.height !== h) { el!.width = w; el!.height = h; }
-          gl.viewport(0, 0, w, h);
-          gl.uniform1f(uAsp, w / h);
-          lastDpr = dpr; sizeDirty = false;
-        }
-        gl.uniformMatrix3fv(uRot, false, matrix(v.yaw, v.pitch, rotation));
-        if (lastZoom !== v.zoom) { gl.uniform1f(uZoom, v.zoom); lastZoom = v.zoom; }
-        // No separate clear: the triangle writes transparent RGBA outside the
-        // sphere and premultiplied color inside it.
-        gl.drawArrays(gl.TRIANGLES, 0, 3);
-      };
+      let engine:{draw:(frame:CmbFrame)=>void;dispose:()=>void};
+      const useWorker=!mainOnly.current && typeof Worker==='function' && typeof el!.transferControlToOffscreen==='function';
+      try {
+        if(useWorker){
+          const worker=await openRasterWorker(el!,{kind:'cmb',small:small.matches},fail,abort.signal);
+          engine={draw:frame=>worker.draw(frame),dispose:worker.dispose};
+          el!.dataset.renderer='worker';
+        }else {engine=await createCmbEngine(el!,small.matches);el!.dataset.renderer='main';}
+      }catch {if(stop)return;if(useWorker){mainOnly.current=true;setAttempt(n=>n+1);}else fail();return;}
+      if(stop){engine.dispose();return;}
+      dispose=engine.dispose;
+      let width=1,height=1,lastDpr=-1;
+      view.current.spin=!motion.matches;setSpinning(view.current.spin);setState('live');
+      draw=()=>{const v=view.current;const dpr=Math.min(window.devicePixelRatio||1,small.matches?1.25:2);
+        if(sizeDirty||lastDpr!==dpr){width=Math.max(1,Math.round(el!.clientWidth*dpr));height=Math.max(1,Math.round(el!.clientHeight*dpr));lastDpr=dpr;sizeDirty=false;}
+        engine.draw({width,height,yaw:v.yaw,pitch:v.pitch,zoom:v.zoom});};
       reconcile();
     }
     return () => {
-      stop = true; cancelAnimationFrame(raf); io.disconnect(); visibility.disconnect(); resize.disconnect();
+      stop = true; abort.abort(); cancelAnimationFrame(raf); io.disconnect(); visibility.disconnect(); resize.disconnect();
       motion.removeEventListener('change', motionChanged); small.removeEventListener('change', resized);
       window.removeEventListener('resize', resized);
       document.removeEventListener('visibilitychange', reconcile); el.removeEventListener('webglcontextlost', lost);
       dispose?.(); invalidate.current = () => {}; delete el.dataset.running;
     };
-  }, [mounted]);
+  }, [mounted,attempt]);
 
   const spin = (value: boolean) => { view.current.spin = value; setSpinning(value); invalidate.current(); };
   const down = (e: React.PointerEvent<HTMLCanvasElement>) => {
@@ -210,7 +135,7 @@ export function CmbSphere({locale}: {locale: Locale}) {
   return (
     <figure className="cmb-sphere">
       <div className="cmb-stage">
-        {mounted && <canvas ref={canvas} tabIndex={0} role="img"
+        {mounted && <canvas key={attempt} ref={canvas} tabIndex={0} role="img"
           aria-label={pt ? `Mapa de temperatura da radiação cósmica de fundo do Planck numa esfera, em coordenadas galácticas. Arraste ou use as setas para girar.` : `Planck cosmic microwave background temperature map on a sphere, in galactic coordinates. Drag or use the arrow keys to rotate.`}
           onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onLostPointerCapture={up} onKeyDown={key} />}
         {state !== 'live' && <p className="cmb-status" role="status">{!mounted

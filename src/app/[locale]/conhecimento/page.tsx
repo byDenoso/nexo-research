@@ -2,6 +2,8 @@ import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {isLocale} from '@/lib/i18n';
 import {href, pageMeta} from '@/lib/seo';
+import {ExploreCollection} from '@/components/ExploreCollection';
+import {KnowledgeComparison} from '@/components/KnowledgeComparison';
 import styles from './page.module.css';
 
 const texts = {
@@ -50,6 +52,14 @@ const sources = {
   ]
 } as const;
 
+const accessibleFindings = {
+  expansao: {pt:'Os dados combinados favorecem diferentes histórias para a aceleração do Universo. A força dessa preferência depende do conjunto de supernovas usado.', en:'The combined observations favour different histories of cosmic acceleration. The strength of that preference depends on the supernova sample used.'},
+  supernovas: {pt:'A luz das supernovas de tipo Ia permite estimar a quantidade de matéria no Universo ao comparar distâncias observadas com a expansão prevista.', en:'Type Ia supernova light helps estimate how much matter the universe contains by comparing measured distances with predicted expansion.'},
+  cmb: {pt:'A gravidade das estruturas cósmicas desvia a luz mais antiga do Universo. A reconstrução conjunta compara a intensidade desse efeito com a previsão do modelo de referência.', en:'Gravity from cosmic structures bends the oldest light in the universe. The joint reconstruction compares the strength of that effect with the reference model.'},
+  aglomerados: {pt:'A distância entre a galáxia central brilhante e o pico de raios X ajuda a distinguir aglomerados mais relaxados de sistemas perturbados, segundo os cortes adotados no estudo.', en:'The separation between the brightest central galaxy and the X-ray peak helps distinguish more relaxed from disturbed clusters under the study’s specified cuts.'},
+  'grupo-local': {pt:'O destino da Via Láctea e de Andrômeda depende de como medimos os movimentos das galáxias vizinhas. Os estudos citados obtiveram probabilidades diferentes com dados astrométricos distintos.', en:'The fate of the Milky Way and Andromeda depends on how we measure nearby galaxies’ motions. The cited studies obtained different merger probabilities with different astrometric inputs.'},
+} as const;
+
 type Props = {params: Promise<{locale: string}>};
 
 export async function generateMetadata({params}: Props) {
@@ -80,18 +90,20 @@ export default async function KnowledgePage({params}: Props) {
           {content.studies.map(study => <a key={study.id} href={`#${study.id}`}>{study.area}</a>)}
           <Link className="text-link" href={href(locale, '/results')}>{content.catalogue} →</Link>
         </nav>
-        <div>
+        <ExploreCollection locale={locale} label={locale==='pt'?'Explorar perguntas do Universo':'Explore questions about the universe'} categories={content.studies.map(study=>({id:study.id,label:study.area}))}>
           {content.studies.map(study => (
-            <article key={study.id} id={study.id} className={styles.study}>
+            <article key={study.id} id={study.id} className={styles.study} data-explore-item data-explore-category={study.id}>
               <p className="kicker">{study.area}</p>
               <h2>{study.title}</h2>
-              <p>{study.result}</p>
+              <p>{accessibleFindings[study.id][locale]}</p>
+              <KnowledgeComparison topic={study.id} locale={locale}/>
+              <details><summary>{locale==='pt'?'Ver medida e contexto do estudo':'View measurement and study context'}</summary><p>{study.result}</p></details>
               <div className={styles.sources}>
                 {sources[study.id].map(([label, url]) => <a key={url} href={url} className="text-link">{label} ↗</a>)}
               </div>
             </article>
           ))}
-        </div>
+        </ExploreCollection>
       </div>
     </div>
   );

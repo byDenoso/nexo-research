@@ -44,6 +44,7 @@ type SceneWindow=Window & {flowDraws?:number; slowScene?:boolean};
 
 test('expansion clock continues without painting an offscreen 3D canvas, then resumes visible drawing',async({page,isMobile})=>{
   test.skip(!isMobile,'mobile viewport keeps controls visible while canvas leaves the viewport');
+  await forceMainRenderer(page);
   await page.setViewportSize({width:390,height:844});
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.addInitScript(()=>{
