@@ -63,7 +63,7 @@ export default async function FamilyPage({params}: {params: Promise<{locale: str
                 <p className="family-record-result">{pick(item.result, locale)}</p>
                 <div className="family-record-foot">
                   <time dateTime={item.updatedAt}>{fmtDate(item.updatedAt, locale)}</time>
-                  <Link className="text-link" href={href(locale, '/results/' + pathSlug(item, locale))}>{locale === 'pt' ? 'Detalhes da análise' : 'Analysis details'}{!isNamed(item) && <span className="sr-only"> · {item.id}</span>}</Link>
+                  <Link prefetch={false} className="text-link" href={href(locale, '/results/' + pathSlug(item, locale))}>{locale === 'pt' ? 'Detalhes da análise' : 'Analysis details'}{!isNamed(item) && <span className="sr-only"> · {item.id}</span>}</Link>
                 </div>
               </li>
             ))}

@@ -49,7 +49,7 @@ export default async function ResearchPage({params}: {params: Promise<{locale: s
                   <h2 id={line + '-title'}>{questions[line][pt ? 0 : 1]}</h2>
                   <p>{tr(D.lines.items[line].d, locale)}</p>
                   {count > 0 ? (
-                    <Link className="text-link arrow-link" href={href(locale, '/results') + '?line=' + line}>
+                    <Link prefetch={false} className="text-link arrow-link" href={href(locale, '/results') + '?line=' + line}>
                       {pt ? 'Consultar os resultados' : 'Browse the results'}
                       <span className="sr-only"> · {tr(D.lines.items[line].n, locale)}</span>
                     </Link>
@@ -71,7 +71,7 @@ export default async function ResearchPage({params}: {params: Promise<{locale: s
           <section id="scientific-output" className="research-question">
             <h2>{pt ? 'Publicações' : 'Publications'}</h2>
             {publications.length > 0 ? (
-              <ul>{publications.map(pub => <li key={pub.id}><Link className="text-link" href={href(locale, '/publications') + '#' + pub.id}>{pub.title}</Link></li>)}</ul>
+              <ul>{publications.map(pub => <li key={pub.id}><Link prefetch={false} className="text-link" href={href(locale, '/publications') + '#' + pub.id}>{pub.title}</Link></li>)}</ul>
             ) : <p>{pt ? 'Os testes e as fontes estão disponíveis no catálogo. Os manuscritos autorizados para divulgação são listados em Publicações.' : 'Tests and sources are available in the catalogue. Manuscripts authorised for public release are listed under Publications.'}</p>}
             <Link className="text-link arrow-link" href={href(locale, '/methods')}>{pt ? 'Como avaliamos a evidência' : 'How we assess evidence'}</Link>
           </section>}/>

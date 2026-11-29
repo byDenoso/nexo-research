@@ -103,18 +103,31 @@ export async function mountObservatory(host: HTMLElement, callbacks: Callbacks, 
 
   const program = createProgram(gl);
   const buffers: WebGLBuffer[] = [];
+  const vaos: WebGLVertexArrayObject[] = [];
+  const indexBuffers: (WebGLBuffer | null)[] = [null, null];
+  const releaseGeometry = () => {
+    for (const vao of vaos) gl.deleteVertexArray(vao);
+    for (const buffer of buffers) gl.deleteBuffer(buffer);
+    for (const buffer of indexBuffers) if (buffer) gl.deleteBuffer(buffer);
+  };
   try {
     const points = await Promise.all(manifest.parts.map((parts, i) => readLayer(parts, totals[i]!, manifest.payload_sha256[i]!, signal)));
     signal.throwIfAborted();
     gl.useProgram(program);
     const point = gl.getAttribLocation(program, 'point');
-    gl.enableVertexAttribArray(point);
     for (const pointsOfLayer of points) {
+      const vao = gl.createVertexArray();
+      if (!vao) throw Error('Observatory vertex array unavailable');
+      vaos.push(vao);
+      gl.bindVertexArray(vao);
       const buffer = gl.createBuffer();
       buffers.push(buffer);
       gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
       gl.bufferData(gl.ARRAY_BUFFER, pointsOfLayer, gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(point);
+      gl.vertexAttribPointer(point, 4, gl.FLOAT, false, 16, 0);
     }
+    gl.bindVertexArray(null);
     if (gl.getError() !== gl.NO_ERROR) throw Error('Observatory data upload failed');
 
     const names = ['center', 'right', 'up', 'forward', 'scale', 'range', 'size', 'tint', 'weight'] as const;
@@ -141,6 +154,38 @@ export async function mountObservatory(host: HTMLElement, callbacks: Callbacks, 
     let quality = 1, frameInterval = 33;
     let slowFrames = 0, fastFrames = 0, lastTick = -Infinity;
     const [cx, cy, cz] = manifest.camera_center_Mpc as [number, number, number];
+    type Filter = {low: number; high: number; indices: Uint32Array; count: number};
+    const filters: (Filter | undefined)[] = [];
+    const indexUnavailable = [false, false];
+
+    // The full catalogue is already within the manifest range. Narrow selections
+    // retain the original point order but avoid submitting rejected vertices to
+    // the GPU every frame. The index is rebuilt only when the redshift changes.
+    function filterLayer(i: number, low: number, high: number): Filter | undefined {
+      if (indexUnavailable[i] || (selection.min <= manifest.redshift[0]! && selection.max >= manifest.redshift[1]!)) return;
+      const cached = filters[i];
+      if (cached?.low === low && cached.high === high) return cached;
+      const values = points[i]!;
+      const indices = cached?.indices ?? new Uint32Array(totals[i]!);
+      // Keep the union of the JS interval and the float32 shader interval so
+      // rounding at a boundary cannot remove a visible or counted record.
+      const lower = Math.min(low, Math.fround(low)), upper = Math.max(high, Math.fround(high));
+      let count = 0;
+      for (let j = 3; j < values.length; j += 4) {
+        const z = values[j]!;
+        if (z >= lower && z <= upper) indices[count++] = (j - 3) / 4;
+      }
+      const filter = {low, high, indices, count};
+      if (count > 0) {
+        const buffer = indexBuffers[i] ?? (indexBuffers[i] = gl!.createBuffer());
+        if (!buffer) { indexUnavailable[i] = true; return; }
+        gl!.bindBuffer(gl!.ELEMENT_ARRAY_BUFFER, buffer);
+        gl!.bufferData(gl!.ELEMENT_ARRAY_BUFFER, indices.subarray(0, count), gl!.DYNAMIC_DRAW);
+        if (gl!.getError() !== gl!.NO_ERROR) { indexUnavailable[i] = true; return; }
+      }
+      filters[i] = filter;
+      return filter;
+    }
 
     function draw(time: number) {
       const cyaw = Math.cos(yaw), syaw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
@@ -158,19 +203,22 @@ export async function mountObservatory(host: HTMLElement, callbacks: Callbacks, 
 
       const recount = time - lastCountTime >= 500;
       const counts: Counts = [0, 0];
-      for (const [i, buffer] of buffers.entries()) {
+      for (let i = 0; i < buffers.length; i++) {
         if (!selection.layers[i]) continue;
-        gl!.bindBuffer(gl!.ARRAY_BUFFER, buffer);
-        gl!.vertexAttribPointer(point, 4, gl!.FLOAT, false, 16, 0);
+        gl!.bindVertexArray(vaos[i]!);
+        const filter = filterLayer(i, low, high);
         gl!.uniform3fv(uniforms.tint, (light ? lightColors : colors)[i]!);
         gl!.uniform1f(uniforms.weight, i === 0 ? (light ? 0.24 : 0.48) : 0.95);
         gl!.uniform1f(uniforms.size, Math.max(1, (i === 0 ? 1.9 : 4.7) * dpr));
-        gl!.drawArrays(gl!.POINTS, 0, totals[i]!);
+        if (!filter) gl!.drawArrays(gl!.POINTS, 0, totals[i]!);
+        else if (filter.count > 0) gl!.drawElements(gl!.POINTS, filter.count, gl!.UNSIGNED_INT, 0);
         if (!recount) continue;
 
         const values = points[i]!;
         let count = 0;
-        for (let j = 0; j < values.length; j += 4) {
+        const length = filter?.count ?? totals[i]!;
+        for (let k = 0; k < length; k++) {
+          const j = (filter ? filter.indices[k]! : k) * 4;
           const redshift = values[j + 3]!;
           if (redshift < low || redshift > high) continue;
           const x = values[j]! - cx, y = values[j + 1]! - cy, z = values[j + 2]! - cz;
@@ -220,12 +268,16 @@ export async function mountObservatory(host: HTMLElement, callbacks: Callbacks, 
       else lastDemandTime = 0;
     }
 
-    function requestDraw(exact = false) {
+    function requestDraw(exact = false, settle = true) {
       if (stopped) return;
       if (exact) lastCountTime = -Infinity;
-      clearTimeout(settleTimer);
+      if (settle || exact) clearTimeout(settleTimer);
       if (!visible || document.hidden) return;
-      if (!target) settleTimer = window.setTimeout(() => { if (!document.hidden && visible && !running) redraw(); }, 125);
+      // A draw with an exact recount already has the final values. Only
+      // coalesced manual gestures need an additional settled recount.
+      if (settle && !target && !exact && !running) settleTimer = window.setTimeout(() => {
+        if (!document.hidden && visible && !running) requestDraw(true);
+      }, 125);
       if (pendingDraw || running) return;
       pendingDraw = requestAnimationFrame(paintDemand);
     }
@@ -299,7 +351,7 @@ export async function mountObservatory(host: HTMLElement, callbacks: Callbacks, 
       document.removeEventListener('visibilitychange', visibilityChanged);
       motion.removeEventListener('change', motionChanged);
       canvas.removeEventListener('webglcontextlost', lose);
-      for (const buffer of buffers) gl!.deleteBuffer(buffer);
+      releaseGeometry();
       gl!.deleteProgram(program);
       canvas.remove();
     }
@@ -329,7 +381,7 @@ export async function mountObservatory(host: HTMLElement, callbacks: Callbacks, 
       visibilityChanged();
     }, {threshold: 0.01});
     intersection.observe(host);
-    const theme = new MutationObserver(() => requestDraw());
+    const theme = new MutationObserver(() => requestDraw(false, false));
     theme.observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
     resize();
     redraw();
@@ -359,6 +411,7 @@ export async function mountObservatory(host: HTMLElement, callbacks: Callbacks, 
         requestDraw(true);
       },
       select(next: Selection) {
+        if (next.min === selection.min && next.max === selection.max && next.layers[0] === selection.layers[0] && next.layers[1] === selection.layers[1]) return;
         selection = next;
         requestDraw(true);
       },
@@ -373,7 +426,7 @@ export async function mountObservatory(host: HTMLElement, callbacks: Callbacks, 
       dispose,
     };
   } catch (error) {
-    for (const buffer of buffers) gl.deleteBuffer(buffer);
+    releaseGeometry();
     gl.deleteProgram(program);
     throw error;
   }

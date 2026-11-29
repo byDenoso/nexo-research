@@ -36,15 +36,14 @@ void main(){
   o.rgb *= o.a;
 }`;
 
-function matrix(yaw: number, pitch: number) {
+function matrix(yaw: number, pitch: number, target: Float32Array<ArrayBuffer>) {
   // camera looks along -z; columns map screen axes to galactic xyz
   const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
   // screen x → east, screen y → north, screen z → out of the sphere toward the viewer
-  return new Float32Array([
-    -sy, cy, 0,
-    -sp * cy, -sp * sy, cp,
-    cp * cy, cp * sy, sp,
-  ]);
+  target[0] = -sy; target[1] = cy; target[2] = 0;
+  target[3] = -sp * cy; target[4] = -sp * sy; target[5] = cp;
+  target[6] = cp * cy; target[7] = cp * sy; target[8] = sp;
+  return target;
 }
 
 export function CmbSphere({locale}: {locale: Locale}) {
@@ -65,6 +64,7 @@ export function CmbSphere({locale}: {locale: Locale}) {
     const small = matchMedia('(max-width: 40rem)');
     let stop = false, started = false, visible = false, raf = 0, last = 0, lastPaint = 0;
     let dirty = true, draw: (() => void) | undefined;
+    let sizeDirty = true;
     let dispose: (() => void) | undefined;
     const canDraw = () => !stop && visible && !document.hidden && !!draw;
     const canSpin = () => canDraw() && view.current.spin && !view.current.drag;
@@ -106,14 +106,19 @@ export function CmbSphere({locale}: {locale: Locale}) {
       started = true; io.disconnect(); setState('loading'); void start();
     }, {rootMargin: '200px'});
     io.observe(el);
-    const resize = new ResizeObserver(() => invalidate.current()); resize.observe(el);
+    const resized = () => { sizeDirty = true; invalidate.current(); };
+    const resize = new ResizeObserver(resized); resize.observe(el);
     motion.addEventListener('change', motionChanged);
-    small.addEventListener('change', invalidate.current);
+    small.addEventListener('change', resized);
+    window.addEventListener('resize', resized);
     document.addEventListener('visibilitychange', reconcile);
     el.addEventListener('webglcontextlost', lost);
 
     async function start() {
-      const gl = el!.getContext('webgl2', {alpha: true, premultipliedAlpha: true, antialias: true, powerPreference: 'low-power'});
+      // One full-screen triangle replaces every pixel, even outside the sphere.
+      // The edge is antialiased analytically in the shader; no geometry uses
+      // the depth buffer, so don't allocate MSAA or depth attachments.
+      const gl = el!.getContext('webgl2', {alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power'});
       if (!gl) { fail(); return; }
       const prog = gl.createProgram()!;
       let buf: WebGLBuffer | null = null, tex: WebGLTexture | null = null;
@@ -141,25 +146,34 @@ export function CmbSphere({locale}: {locale: Locale}) {
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       const uRot = gl.getUniformLocation(prog, 'rot'), uAsp = gl.getUniformLocation(prog, 'aspect'), uZoom = gl.getUniformLocation(prog, 'zoom');
+      const rotation = new Float32Array(9);
+      let lastDpr = -1, lastZoom = -1;
       view.current.spin = !motion.matches;
       setSpinning(view.current.spin);
       setState('live');
       draw = () => {
         const v = view.current;
         const dpr = Math.min(window.devicePixelRatio || 1, small.matches ? 1.25 : 2);
-        const w = Math.max(1, Math.round(el!.clientWidth * dpr)), h = Math.max(1, Math.round(el!.clientHeight * dpr));
-        if (el!.width !== w || el!.height !== h) { el!.width = w; el!.height = h; }
-        gl.viewport(0, 0, w, h);
-        gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-        gl.uniformMatrix3fv(uRot, false, matrix(v.yaw, v.pitch));
-        gl.uniform1f(uAsp, w / h); gl.uniform1f(uZoom, v.zoom);
+        if (sizeDirty || dpr !== lastDpr) {
+          // Geometry is read on resize, not for every animation frame.
+          const w = Math.max(1, Math.round(el!.clientWidth * dpr)), h = Math.max(1, Math.round(el!.clientHeight * dpr));
+          if (el!.width !== w || el!.height !== h) { el!.width = w; el!.height = h; }
+          gl.viewport(0, 0, w, h);
+          gl.uniform1f(uAsp, w / h);
+          lastDpr = dpr; sizeDirty = false;
+        }
+        gl.uniformMatrix3fv(uRot, false, matrix(v.yaw, v.pitch, rotation));
+        if (lastZoom !== v.zoom) { gl.uniform1f(uZoom, v.zoom); lastZoom = v.zoom; }
+        // No separate clear: the triangle writes transparent RGBA outside the
+        // sphere and premultiplied color inside it.
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       };
       reconcile();
     }
     return () => {
       stop = true; cancelAnimationFrame(raf); io.disconnect(); visibility.disconnect(); resize.disconnect();
-      motion.removeEventListener('change', motionChanged); small.removeEventListener('change', invalidate.current);
+      motion.removeEventListener('change', motionChanged); small.removeEventListener('change', resized);
+      window.removeEventListener('resize', resized);
       document.removeEventListener('visibilitychange', reconcile); el.removeEventListener('webglcontextlost', lost);
       dispose?.(); invalidate.current = () => {}; delete el.dataset.running;
     };

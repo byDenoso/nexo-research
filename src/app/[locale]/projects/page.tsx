@@ -38,7 +38,7 @@ export default async function ProjectsPage({params}: {params: Promise<{locale: s
               <dl>
                 <div><dt>{pt ? 'Responsável' : 'Lead'}</dt><dd>{lead}</dd></div>
                 <div><dt>{pt ? 'Registros no catálogo' : 'Records in the catalogue'}</dt><dd>{count > 0
-                  ? <Link className="text-link" href={href(locale, '/results') + '?line=' + project.line}>{count}</Link>
+                  ? <Link prefetch={false} className="text-link" href={href(locale, '/results') + '?line=' + project.line}>{count}</Link>
                   : (pt ? 'Sem registro público' : 'No public record')}</dd></div>
                 {updated && <div><dt>{pt ? 'Último registro' : 'Latest record'}</dt><dd><time dateTime={updated}>{fmtDate(updated, locale)}</time></dd></div>}
               </dl>

@@ -178,12 +178,12 @@ export function ResultsBrowser({rows, locale}: {rows: FamilyRow[]; locale: Local
             <li data-family={row.slug} key={row.slug}>
               <article>
                 <div>
-                  <h3><Link href={href(locale, '/results/families/' + row.slug)}>{row.title}</Link></h3>
+                  <h3><Link prefetch={false} href={href(locale, '/results/families/' + row.slug)}>{row.title}</Link></h3>
                   <p>{row.description}</p>
                 </div>
                 <div className="nx-question-run">
                   <p>{row.recordCount} {locale === 'pt' ? (row.recordCount === 1 ? 'execução' : 'execuções') : (row.recordCount === 1 ? 'run' : 'runs')}</p>
-                  <Link className="text-link arrow-link" href={href(locale, '/results/' + row.entrySlug)}
+                  <Link prefetch={false} className="text-link arrow-link" href={href(locale, '/results/' + row.entrySlug)}
                     aria-label={(locale === 'pt' ? 'Ler uma execução de ' : 'Read a run for ') + row.title}>
                     {locale === 'pt' ? 'Ler uma execução' : 'Read a run'}
                   </Link>

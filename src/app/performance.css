@@ -1,0 +1,10 @@
+/* The header and observatory already blur the sky behind the glass. Blurring
+   their small child controls again makes a second backdrop pass on each frame
+   without adding useful depth. Keep their tint, rim, shadow and motion. */
+@media (min-width: 40.01rem) {
+  .site-header .header-living,
+  .desi-observatory :is(.desi-tool, .desi-layer) {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}

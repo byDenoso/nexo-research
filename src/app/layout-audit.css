@@ -1,0 +1,16 @@
+/* Glass panels have an independent inner gutter; .wrap only defines the outer frame. */
+.nx-home :is(.catalogue-note, .publication-strip) {
+  padding-inline: clamp(1rem, 3.4vw, 2.8rem);
+}
+.catalogue-note > * { min-inline-size: 0; }
+.catalogue-note .inst-actions a { min-inline-size: 0; max-inline-size: 100%; overflow-wrap: anywhere; }
+.catalogue-note .inst-facts > div { min-inline-size: 0; }
+.catalogue-note .inst-facts :is(dt, dd) { min-inline-size: 0; overflow-wrap: anywhere; }
+
+@media (max-width: 38rem) {
+  .catalogue-note .inst-facts > div:nth-child(n+3) {
+    flex-direction: column;
+    gap: .25rem;
+  }
+  .catalogue-note .inst-facts > div:nth-child(n+3) dd { text-align: start; }
+}
