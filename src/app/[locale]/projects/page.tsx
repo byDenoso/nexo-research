@@ -46,8 +46,8 @@ export default async function ProjectsPage({params}: {params: Promise<{locale: s
           ))}
         </ul>
         <p className="inst-note">{pt
-          ? 'A contagem inclui registros da linha de pesquisa relacionados ao tema do projeto. Projetos em preparação ainda não têm registros públicos.'
-          : 'Counts include records from the research area that relate to the project topic. Projects in preparation have no public records yet.'}</p>
+          ? 'A contagem representa os registros públicos da linha de pesquisa relacionados ao tema do projeto.'
+          : 'Counts represent public records from the research area that relate to the project topic.'}</p>
       </div>
     </>
   );

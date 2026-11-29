@@ -442,7 +442,7 @@
 }
 .family-card .outcome-tag { align-self: start; }
 .result-grid .family-card .result-card-date { margin-block-start: auto; padding-block-start: .5rem; font-size: .77rem; }
-.snapshot-disclosure { margin-block-start: 1.35rem; color: var(--muted); font-size: .89rem; }
+.catalogue-note { margin-block-start: 1.35rem; color: var(--muted); font-size: .89rem; }
 
 @media (min-width: 44rem) {
   .results-filters.card { grid-template-columns: repeat(3, minmax(0, 1fr)); }

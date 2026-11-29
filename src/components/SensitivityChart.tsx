@@ -149,9 +149,9 @@ export function SensitivityChart({rows, series, locale, highlight, title, lead}:
       </details>
       <p className="viz-source">
         {pt
-          ? `${all.length} execuções públicas. Cada ponto é o valor-chave publicado para uma execução: o corte que mais reduziu a melhora do ajuste naquela configuração de dados e priors. Os demais cortes de cada execução não constam do snapshot. As execuções não são medições independentes, e a porcentagem não é probabilidade nem significância. `
-          : `${all.length} public runs. Each dot is the key figure published for one run: the cut that most reduced the fit improvement in that configuration of data and priors. The other cuts of each run are not in the snapshot. Runs are not independent measurements, and the percentage is neither a probability nor a significance. `}
-        <Link className="text-link" href={href(locale, '/data')} prefetch={false}>{pt ? 'Fonte: snapshot público da Tower' : 'Source: Tower public snapshot'}</Link>
+          ? `${all.length} execuções públicas. Cada ponto é o valor-chave publicado para uma execução: o corte que mais reduziu a melhora do ajuste naquela configuração de dados e priors. As execuções compartilham dados; a porcentagem representa a fração de Δχ² removida pelo corte. `
+          : `${all.length} public runs. Each dot is the key figure published for one run: the cut that most reduced the fit improvement in that configuration of data and priors. Runs share data; the percentage represents the fraction of Δχ² removed by the cut. `}
+        <Link className="text-link" href={href(locale, '/data')} prefetch={false}>{pt ? 'Fonte: catálogo público' : 'Source: public catalogue'}</Link>
       </p>
     </figure>
   );

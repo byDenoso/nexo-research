@@ -1,0 +1,2584 @@
+[
+  {
+    "before": "A exclusão de z = 0,01–0,15 em DES-SN5YR reduziu em cerca de 94% a melhora do ajuste, a maior redução entre as exclusões testadas. A influência variou entre as faixas, sem estabelecer dependência exclusiva de uma delas. A conclusão vale para as compilações, faixas e hipóteses examinadas.",
+    "after": "A exclusão de z = 0,01–0,15 em DES-SN5YR reduziu em cerca de 94% a melhora do ajuste, a maior redução entre as exclusões testadas. A resposta variou por faixa nos ajustes examinados.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[1].result.pt-BR",
+      "data/source/atlas-public.json:.tests[5].result.pt-BR",
+      "data/source/atlas-public.json:.tests[10].result.pt-BR",
+      "data/source/atlas-public.json:.tests[38].result.pt-BR",
+      "data/source/atlas-public.json:.tests[43].result.pt-BR",
+      "data/source/atlas-public.json:.visuals[0].subject.result.pt-BR",
+      "data/source/atlas-public.json:.visuals[4].subject.result.pt-BR",
+      "data/source/atlas-public.json:.visuals[9].subject.result.pt-BR",
+      "data/source/atlas-public.json:.visuals[22].subject.result.pt-BR",
+      "data/source/atlas-public.json:.visuals[27].subject.result.pt-BR"
+    ]
+  },
+  {
+    "before": "Excluding z = 0.01–0.15 from DES-SN5YR reduced the fit improvement by about 94%, the largest reduction among the exclusions tested. The ranges had unequal influence, without establishing exclusive dependence on any one of them. The conclusion applies to the compilations, ranges and assumptions examined.",
+    "after": "Excluding z = 0.01–0.15 from DES-SN5YR reduced the fit improvement by about 94%, the largest reduction among the exclusions tested. The response varied across redshift ranges in the fits examined.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[1].result.en",
+      "data/source/atlas-public.json:.tests[5].result.en",
+      "data/source/atlas-public.json:.tests[10].result.en",
+      "data/source/atlas-public.json:.tests[38].result.en",
+      "data/source/atlas-public.json:.tests[43].result.en",
+      "data/source/atlas-public.json:.visuals[0].subject.result.en",
+      "data/source/atlas-public.json:.visuals[4].subject.result.en",
+      "data/source/atlas-public.json:.visuals[9].subject.result.en",
+      "data/source/atlas-public.json:.visuals[22].subject.result.en",
+      "data/source/atlas-public.json:.visuals[27].subject.result.en"
+    ]
+  },
+  {
+    "before": "A exclusão de z = 0,01–0,1 em DES-SN5YR reduziu em cerca de 93% a melhora do ajuste, a maior redução entre as exclusões testadas. A influência variou entre as faixas, sem estabelecer dependência exclusiva de uma delas. A conclusão vale para as compilações, faixas e hipóteses examinadas.",
+    "after": "A exclusão de z = 0,01–0,1 em DES-SN5YR reduziu em cerca de 93% a melhora do ajuste, a maior redução entre as exclusões testadas. A resposta variou por faixa nos ajustes examinados.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[2].result.pt-BR",
+      "data/source/atlas-public.json:.tests[6].result.pt-BR",
+      "data/source/atlas-public.json:.tests[9].result.pt-BR",
+      "data/source/atlas-public.json:.tests[11].result.pt-BR",
+      "data/source/atlas-public.json:.tests[52].result.pt-BR",
+      "data/source/atlas-public.json:.tests[53].result.pt-BR",
+      "data/source/atlas-public.json:.visuals[1].subject.result.pt-BR",
+      "data/source/atlas-public.json:.visuals[5].subject.result.pt-BR",
+      "data/source/atlas-public.json:.visuals[8].subject.result.pt-BR",
+      "data/source/atlas-public.json:.visuals[10].subject.result.pt-BR",
+      "data/source/atlas-public.json:.visuals[36].subject.result.pt-BR",
+      "data/source/atlas-public.json:.visuals[37].subject.result.pt-BR"
+    ]
+  },
+  {
+    "before": "Excluding z = 0.01–0.1 from DES-SN5YR reduced the fit improvement by about 93%, the largest reduction among the exclusions tested. The ranges had unequal influence, without establishing exclusive dependence on any one of them. The conclusion applies to the compilations, ranges and assumptions examined.",
+    "after": "Excluding z = 0.01–0.1 from DES-SN5YR reduced the fit improvement by about 93%, the largest reduction among the exclusions tested. The response varied across redshift ranges in the fits examined.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[2].result.en",
+      "data/source/atlas-public.json:.tests[6].result.en",
+      "data/source/atlas-public.json:.tests[9].result.en",
+      "data/source/atlas-public.json:.tests[11].result.en",
+      "data/source/atlas-public.json:.tests[52].result.en",
+      "data/source/atlas-public.json:.tests[53].result.en",
+      "data/source/atlas-public.json:.visuals[1].subject.result.en",
+      "data/source/atlas-public.json:.visuals[5].subject.result.en",
+      "data/source/atlas-public.json:.visuals[8].subject.result.en",
+      "data/source/atlas-public.json:.visuals[10].subject.result.en",
+      "data/source/atlas-public.json:.visuals[36].subject.result.en",
+      "data/source/atlas-public.json:.visuals[37].subject.result.en"
+    ]
+  },
+  {
+    "before": "A exclusão de z = 0,01–0,15 em DES-SN5YR reduziu em cerca de 95% a melhora do ajuste, a maior redução entre as exclusões testadas. A influência variou entre as faixas, sem estabelecer dependência exclusiva de uma delas. A conclusão vale para as compilações, faixas e hipóteses examinadas.",
+    "after": "A exclusão de z = 0,01–0,15 em DES-SN5YR reduziu em cerca de 95% a melhora do ajuste, a maior redução entre as exclusões testadas. A resposta variou por faixa nos ajustes examinados.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[3].result.pt-BR",
+      "data/source/atlas-public.json:.tests[7].result.pt-BR",
+      "data/source/atlas-public.json:.tests[12].result.pt-BR",
+      "data/source/atlas-public.json:.visuals[2].subject.result.pt-BR",
+      "data/source/atlas-public.json:.visuals[6].subject.result.pt-BR",
+      "data/source/atlas-public.json:.visuals[11].subject.result.pt-BR"
+    ]
+  },
+  {
+    "before": "Excluding z = 0.01–0.15 from DES-SN5YR reduced the fit improvement by about 95%, the largest reduction among the exclusions tested. The ranges had unequal influence, without establishing exclusive dependence on any one of them. The conclusion applies to the compilations, ranges and assumptions examined.",
+    "after": "Excluding z = 0.01–0.15 from DES-SN5YR reduced the fit improvement by about 95%, the largest reduction among the exclusions tested. The response varied across redshift ranges in the fits examined.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[3].result.en",
+      "data/source/atlas-public.json:.tests[7].result.en",
+      "data/source/atlas-public.json:.tests[12].result.en",
+      "data/source/atlas-public.json:.visuals[2].subject.result.en",
+      "data/source/atlas-public.json:.visuals[6].subject.result.en",
+      "data/source/atlas-public.json:.visuals[11].subject.result.en"
+    ]
+  },
+  {
+    "before": "A exclusão de z = 0,01–0,15 em Union3 reduziu em cerca de 54% a melhora do ajuste, a maior redução entre as exclusões testadas. A influência variou entre as faixas, sem estabelecer dependência exclusiva de uma delas. A conclusão vale para as compilações, faixas e hipóteses examinadas.",
+    "after": "A exclusão de z = 0,01–0,15 em Union3 reduziu em cerca de 54% a melhora do ajuste, a maior redução entre as exclusões testadas. A resposta variou por faixa nos ajustes examinados.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[15].result.pt-BR",
+      "data/source/atlas-public.json:.tests[47].result.pt-BR",
+      "data/source/atlas-public.json:.tests[49].result.pt-BR",
+      "data/source/atlas-public.json:.visuals[14].subject.result.pt-BR",
+      "data/source/atlas-public.json:.visuals[31].subject.result.pt-BR",
+      "data/source/atlas-public.json:.visuals[33].subject.result.pt-BR"
+    ]
+  },
+  {
+    "before": "Excluding z = 0.01–0.15 from Union3 reduced the fit improvement by about 54%, the largest reduction among the exclusions tested. The ranges had unequal influence, without establishing exclusive dependence on any one of them. The conclusion applies to the compilations, ranges and assumptions examined.",
+    "after": "Excluding z = 0.01–0.15 from Union3 reduced the fit improvement by about 54%, the largest reduction among the exclusions tested. The response varied across redshift ranges in the fits examined.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[15].result.en",
+      "data/source/atlas-public.json:.tests[47].result.en",
+      "data/source/atlas-public.json:.tests[49].result.en",
+      "data/source/atlas-public.json:.visuals[14].subject.result.en",
+      "data/source/atlas-public.json:.visuals[31].subject.result.en",
+      "data/source/atlas-public.json:.visuals[33].subject.result.en"
+    ]
+  },
+  {
+    "before": "A exclusão de z = 0,1–0,3 em Union3 reduziu em cerca de 50% a melhora do ajuste, a maior redução entre as exclusões testadas. A influência variou entre as faixas, sem estabelecer dependência exclusiva de uma delas. A conclusão vale para as compilações, faixas e hipóteses examinadas.",
+    "after": "A exclusão de z = 0,1–0,3 em Union3 reduziu em cerca de 50% a melhora do ajuste, a maior redução entre as exclusões testadas. A resposta variou por faixa nos ajustes examinados.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[16].result.pt-BR",
+      "data/source/atlas-public.json:.visuals[15].subject.result.pt-BR"
+    ]
+  },
+  {
+    "before": "Excluding z = 0.1–0.3 from Union3 reduced the fit improvement by about 50%, the largest reduction among the exclusions tested. The ranges had unequal influence, without establishing exclusive dependence on any one of them. The conclusion applies to the compilations, ranges and assumptions examined.",
+    "after": "Excluding z = 0.1–0.3 from Union3 reduced the fit improvement by about 50%, the largest reduction among the exclusions tested. The response varied across redshift ranges in the fits examined.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[16].result.en",
+      "data/source/atlas-public.json:.visuals[15].subject.result.en"
+    ]
+  },
+  {
+    "before": "A exclusão de z = 0,01–0,15 em Union3 reduziu em cerca de 53% a melhora do ajuste, a maior redução entre as exclusões testadas. A influência variou entre as faixas, sem estabelecer dependência exclusiva de uma delas. A conclusão vale para as compilações, faixas e hipóteses examinadas.",
+    "after": "A exclusão de z = 0,01–0,15 em Union3 reduziu em cerca de 53% a melhora do ajuste, a maior redução entre as exclusões testadas. A resposta variou por faixa nos ajustes examinados.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[17].result.pt-BR",
+      "data/source/atlas-public.json:.visuals[16].subject.result.pt-BR"
+    ]
+  },
+  {
+    "before": "Excluding z = 0.01–0.15 from Union3 reduced the fit improvement by about 53%, the largest reduction among the exclusions tested. The ranges had unequal influence, without establishing exclusive dependence on any one of them. The conclusion applies to the compilations, ranges and assumptions examined.",
+    "after": "Excluding z = 0.01–0.15 from Union3 reduced the fit improvement by about 53%, the largest reduction among the exclusions tested. The response varied across redshift ranges in the fits examined.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[17].result.en",
+      "data/source/atlas-public.json:.visuals[16].subject.result.en"
+    ]
+  },
+  {
+    "before": "A exclusão de z = 0,01–0,15 em DES-SN5YR reduziu em cerca de 75% a melhora do ajuste, a maior redução observada nessa comparação. As faixas tiveram influência desigual, sem estabelecer dependência exclusiva de uma delas.",
+    "after": "A exclusão de z = 0,01–0,15 em DES-SN5YR reduziu em cerca de 75% a melhora do ajuste, a maior redução observada nessa comparação. A resposta variou por faixa.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[31].result.pt-BR",
+      "data/source/atlas-public.json:.visuals[18].subject.result.pt-BR"
+    ]
+  },
+  {
+    "before": "Excluding z = 0.01–0.15 from DES-SN5YR reduced the fit improvement by about 75%, the largest reduction in this comparison. The ranges had unequal influence, without establishing exclusive dependence on any one of them.",
+    "after": "Excluding z = 0.01–0.15 from DES-SN5YR reduced the fit improvement by about 75%, the largest reduction in this comparison. The response varied across redshift ranges in the fits examined.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[31].result.en",
+      "data/source/atlas-public.json:.visuals[18].subject.result.en"
+    ]
+  },
+  {
+    "before": "A exclusão de z = 0,01–0,1 em DES-SN5YR reduziu em cerca de 91% a melhora do ajuste, a maior redução entre as exclusões testadas. A influência variou entre as faixas, sem estabelecer dependência exclusiva de uma delas. A conclusão vale para as compilações, faixas e hipóteses examinadas.",
+    "after": "A exclusão de z = 0,01–0,1 em DES-SN5YR reduziu em cerca de 91% a melhora do ajuste, a maior redução entre as exclusões testadas. A resposta variou por faixa nos ajustes examinados.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[36].result.pt-BR",
+      "data/source/atlas-public.json:.tests[41].result.pt-BR",
+      "data/source/atlas-public.json:.visuals[20].subject.result.pt-BR",
+      "data/source/atlas-public.json:.visuals[25].subject.result.pt-BR"
+    ]
+  },
+  {
+    "before": "Excluding z = 0.01–0.1 from DES-SN5YR reduced the fit improvement by about 91%, the largest reduction among the exclusions tested. The ranges had unequal influence, without establishing exclusive dependence on any one of them. The conclusion applies to the compilations, ranges and assumptions examined.",
+    "after": "Excluding z = 0.01–0.1 from DES-SN5YR reduced the fit improvement by about 91%, the largest reduction among the exclusions tested. The response varied across redshift ranges in the fits examined.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[36].result.en",
+      "data/source/atlas-public.json:.tests[41].result.en",
+      "data/source/atlas-public.json:.visuals[20].subject.result.en",
+      "data/source/atlas-public.json:.visuals[25].subject.result.en"
+    ]
+  },
+  {
+    "before": "A exclusão de z = 0,01–0,15 em DES-SN5YR reduziu em cerca de 92% a melhora do ajuste, a maior redução entre as exclusões testadas. A influência variou entre as faixas, sem estabelecer dependência exclusiva de uma delas. A conclusão vale para as compilações, faixas e hipóteses examinadas.",
+    "after": "A exclusão de z = 0,01–0,15 em DES-SN5YR reduziu em cerca de 92% a melhora do ajuste, a maior redução entre as exclusões testadas. A resposta variou por faixa nos ajustes examinados.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[37].result.pt-BR",
+      "data/source/atlas-public.json:.tests[42].result.pt-BR",
+      "data/source/atlas-public.json:.visuals[21].subject.result.pt-BR",
+      "data/source/atlas-public.json:.visuals[26].subject.result.pt-BR"
+    ]
+  },
+  {
+    "before": "Excluding z = 0.01–0.15 from DES-SN5YR reduced the fit improvement by about 92%, the largest reduction among the exclusions tested. The ranges had unequal influence, without establishing exclusive dependence on any one of them. The conclusion applies to the compilations, ranges and assumptions examined.",
+    "after": "Excluding z = 0.01–0.15 from DES-SN5YR reduced the fit improvement by about 92%, the largest reduction among the exclusions tested. The response varied across redshift ranges in the fits examined.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[37].result.en",
+      "data/source/atlas-public.json:.tests[42].result.en",
+      "data/source/atlas-public.json:.visuals[21].subject.result.en",
+      "data/source/atlas-public.json:.visuals[26].subject.result.en"
+    ]
+  },
+  {
+    "before": "A exclusão de z = 0,01–0,15 em DES-SN5YR reduziu em cerca de 75% a melhora do ajuste, a maior redução entre as exclusões testadas. A influência variou entre as faixas, sem estabelecer dependência exclusiva de uma delas. A conclusão vale para as compilações, faixas e hipóteses examinadas.",
+    "after": "A exclusão de z = 0,01–0,15 em DES-SN5YR reduziu em cerca de 75% a melhora do ajuste, a maior redução entre as exclusões testadas. A resposta variou por faixa nos ajustes examinados.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[39].result.pt-BR",
+      "data/source/atlas-public.json:.tests[44].result.pt-BR",
+      "data/source/atlas-public.json:.visuals[23].subject.result.pt-BR",
+      "data/source/atlas-public.json:.visuals[28].subject.result.pt-BR"
+    ]
+  },
+  {
+    "before": "Excluding z = 0.01–0.15 from DES-SN5YR reduced the fit improvement by about 75%, the largest reduction among the exclusions tested. The ranges had unequal influence, without establishing exclusive dependence on any one of them. The conclusion applies to the compilations, ranges and assumptions examined.",
+    "after": "Excluding z = 0.01–0.15 from DES-SN5YR reduced the fit improvement by about 75%, the largest reduction among the exclusions tested. The response varied across redshift ranges in the fits examined.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[39].result.en",
+      "data/source/atlas-public.json:.tests[44].result.en",
+      "data/source/atlas-public.json:.visuals[23].subject.result.en",
+      "data/source/atlas-public.json:.visuals[28].subject.result.en"
+    ]
+  },
+  {
+    "before": "A exclusão de z = 0,1–0,3 em Union3 reduziu em cerca de 52% a melhora do ajuste, a maior redução entre as exclusões testadas. A influência variou entre as faixas, sem estabelecer dependência exclusiva de uma delas. A conclusão vale para as compilações, faixas e hipóteses examinadas.",
+    "after": "A exclusão de z = 0,1–0,3 em Union3 reduziu em cerca de 52% a melhora do ajuste, a maior redução entre as exclusões testadas. A resposta variou por faixa nos ajustes examinados.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[46].result.pt-BR",
+      "data/source/atlas-public.json:.visuals[30].subject.result.pt-BR"
+    ]
+  },
+  {
+    "before": "Excluding z = 0.1–0.3 from Union3 reduced the fit improvement by about 52%, the largest reduction among the exclusions tested. The ranges had unequal influence, without establishing exclusive dependence on any one of them. The conclusion applies to the compilations, ranges and assumptions examined.",
+    "after": "Excluding z = 0.1–0.3 from Union3 reduced the fit improvement by about 52%, the largest reduction among the exclusions tested. The response varied across redshift ranges in the fits examined.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[46].result.en",
+      "data/source/atlas-public.json:.visuals[30].subject.result.en"
+    ]
+  },
+  {
+    "before": "A exclusão de z = 0,1–0,3 em Union3 reduziu em cerca de 49% a melhora do ajuste, a maior redução entre as exclusões testadas. A influência variou entre as faixas, sem estabelecer dependência exclusiva de uma delas. A conclusão vale para as compilações, faixas e hipóteses examinadas.",
+    "after": "A exclusão de z = 0,1–0,3 em Union3 reduziu em cerca de 49% a melhora do ajuste, a maior redução entre as exclusões testadas. A resposta variou por faixa nos ajustes examinados.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[48].result.pt-BR",
+      "data/source/atlas-public.json:.visuals[32].subject.result.pt-BR"
+    ]
+  },
+  {
+    "before": "Excluding z = 0.1–0.3 from Union3 reduced the fit improvement by about 49%, the largest reduction among the exclusions tested. The ranges had unequal influence, without establishing exclusive dependence on any one of them. The conclusion applies to the compilations, ranges and assumptions examined.",
+    "after": "Excluding z = 0.1–0.3 from Union3 reduced the fit improvement by about 49%, the largest reduction among the exclusions tested. The response varied across redshift ranges in the fits examined.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[48].result.en",
+      "data/source/atlas-public.json:.visuals[32].subject.result.en"
+    ]
+  },
+  {
+    "before": "A exclusão de z = 0,01–0,2 em DES-SN5YR reduziu em cerca de 84% a melhora do ajuste, a maior redução entre as exclusões testadas. A influência variou entre as faixas, sem estabelecer dependência exclusiva de uma delas. A conclusão vale para as compilações, faixas e hipóteses examinadas.",
+    "after": "A exclusão de z = 0,01–0,2 em DES-SN5YR reduziu em cerca de 84% a melhora do ajuste, a maior redução entre as exclusões testadas. A resposta variou por faixa nos ajustes examinados.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[54].result.pt-BR",
+      "data/source/atlas-public.json:.visuals[38].subject.result.pt-BR"
+    ]
+  },
+  {
+    "before": "Excluding z = 0.01–0.2 from DES-SN5YR reduced the fit improvement by about 84%, the largest reduction among the exclusions tested. The ranges had unequal influence, without establishing exclusive dependence on any one of them. The conclusion applies to the compilations, ranges and assumptions examined.",
+    "after": "Excluding z = 0.01–0.2 from DES-SN5YR reduced the fit improvement by about 84%, the largest reduction among the exclusions tested. The response varied across redshift ranges in the fits examined.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[54].result.en",
+      "data/source/atlas-public.json:.visuals[38].subject.result.en"
+    ]
+  },
+  {
+    "before": "A exclusão de z = 0,01–0,3 em DES-SN5YR reduziu em cerca de 69% a melhora do ajuste, a maior redução entre as exclusões testadas. A influência variou entre as faixas, sem estabelecer dependência exclusiva de uma delas. A conclusão vale para as compilações, faixas e hipóteses examinadas.",
+    "after": "A exclusão de z = 0,01–0,3 em DES-SN5YR reduziu em cerca de 69% a melhora do ajuste, a maior redução entre as exclusões testadas. A resposta variou por faixa nos ajustes examinados.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[55].result.pt-BR",
+      "data/source/atlas-public.json:.visuals[39].subject.result.pt-BR"
+    ]
+  },
+  {
+    "before": "Excluding z = 0.01–0.3 from DES-SN5YR reduced the fit improvement by about 69%, the largest reduction among the exclusions tested. The ranges had unequal influence, without establishing exclusive dependence on any one of them. The conclusion applies to the compilations, ranges and assumptions examined.",
+    "after": "Excluding z = 0.01–0.3 from DES-SN5YR reduced the fit improvement by about 69%, the largest reduction among the exclusions tested. The response varied across redshift ranges in the fits examined.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[55].result.en",
+      "data/source/atlas-public.json:.visuals[39].subject.result.en"
+    ]
+  },
+  {
+    "before": "A exclusão de z = 0,01–0,08 em DES-SN5YR reduziu em cerca de 70% a melhora do ajuste, a maior redução entre as exclusões testadas. A influência variou entre as faixas, sem estabelecer dependência exclusiva de uma delas. A conclusão vale para as compilações, faixas e hipóteses examinadas.",
+    "after": "A exclusão de z = 0,01–0,08 em DES-SN5YR reduziu em cerca de 70% a melhora do ajuste, a maior redução entre as exclusões testadas. A resposta variou por faixa nos ajustes examinados.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[56].result.pt-BR",
+      "data/source/atlas-public.json:.visuals[40].subject.result.pt-BR"
+    ]
+  },
+  {
+    "before": "Excluding z = 0.01–0.08 from DES-SN5YR reduced the fit improvement by about 70%, the largest reduction among the exclusions tested. The ranges had unequal influence, without establishing exclusive dependence on any one of them. The conclusion applies to the compilations, ranges and assumptions examined.",
+    "after": "Excluding z = 0.01–0.08 from DES-SN5YR reduced the fit improvement by about 70%, the largest reduction among the exclusions tested. The response varied across redshift ranges in the fits examined.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[56].result.en",
+      "data/source/atlas-public.json:.visuals[40].subject.result.en"
+    ]
+  },
+  {
+    "before": "A exclusão de z = 0,01–0,1 em DES-SN5YR reduziu em cerca de 75% a melhora do ajuste, a maior redução entre as exclusões testadas. A influência variou entre as faixas, sem estabelecer dependência exclusiva de uma delas. A conclusão vale para as compilações, faixas e hipóteses examinadas.",
+    "after": "A exclusão de z = 0,01–0,1 em DES-SN5YR reduziu em cerca de 75% a melhora do ajuste, a maior redução entre as exclusões testadas. A resposta variou por faixa nos ajustes examinados.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[57].result.pt-BR",
+      "data/source/atlas-public.json:.tests[58].result.pt-BR",
+      "data/source/atlas-public.json:.tests[59].result.pt-BR",
+      "data/source/atlas-public.json:.visuals[41].subject.result.pt-BR",
+      "data/source/atlas-public.json:.visuals[42].subject.result.pt-BR",
+      "data/source/atlas-public.json:.visuals[43].subject.result.pt-BR"
+    ]
+  },
+  {
+    "before": "Excluding z = 0.01–0.1 from DES-SN5YR reduced the fit improvement by about 75%, the largest reduction among the exclusions tested. The ranges had unequal influence, without establishing exclusive dependence on any one of them. The conclusion applies to the compilations, ranges and assumptions examined.",
+    "after": "Excluding z = 0.01–0.1 from DES-SN5YR reduced the fit improvement by about 75%, the largest reduction among the exclusions tested. The response varied across redshift ranges in the fits examined.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[57].result.en",
+      "data/source/atlas-public.json:.tests[58].result.en",
+      "data/source/atlas-public.json:.tests[59].result.en",
+      "data/source/atlas-public.json:.visuals[41].subject.result.en",
+      "data/source/atlas-public.json:.visuals[42].subject.result.en",
+      "data/source/atlas-public.json:.visuals[43].subject.result.en"
+    ]
+  },
+  {
+    "before": "A exclusão de z = 0,01–0,2 em DES-SN5YR reduziu em cerca de 63% a melhora do ajuste, a maior redução entre as exclusões testadas. A influência variou entre as faixas, sem estabelecer dependência exclusiva de uma delas. A conclusão vale para as compilações, faixas e hipóteses examinadas.",
+    "after": "A exclusão de z = 0,01–0,2 em DES-SN5YR reduziu em cerca de 63% a melhora do ajuste, a maior redução entre as exclusões testadas. A resposta variou por faixa nos ajustes examinados.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[60].result.pt-BR",
+      "data/source/atlas-public.json:.tests[61].result.pt-BR",
+      "data/source/atlas-public.json:.visuals[44].subject.result.pt-BR",
+      "data/source/atlas-public.json:.visuals[45].subject.result.pt-BR"
+    ]
+  },
+  {
+    "before": "Excluding z = 0.01–0.2 from DES-SN5YR reduced the fit improvement by about 63%, the largest reduction among the exclusions tested. The ranges had unequal influence, without establishing exclusive dependence on any one of them. The conclusion applies to the compilations, ranges and assumptions examined.",
+    "after": "Excluding z = 0.01–0.2 from DES-SN5YR reduced the fit improvement by about 63%, the largest reduction among the exclusions tested. The response varied across redshift ranges in the fits examined.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[60].result.en",
+      "data/source/atlas-public.json:.tests[61].result.en",
+      "data/source/atlas-public.json:.visuals[44].subject.result.en",
+      "data/source/atlas-public.json:.visuals[45].subject.result.en"
+    ]
+  },
+  {
+    "before": "A exclusão de z = 0,023–0,15 em DES-SN5YR reduziu em cerca de 75% a melhora do ajuste, a maior redução entre as exclusões testadas. A influência variou entre as faixas, sem estabelecer dependência exclusiva de uma delas. A conclusão vale para as compilações, faixas e hipóteses examinadas.",
+    "after": "A exclusão de z = 0,023–0,15 em DES-SN5YR reduziu em cerca de 75% a melhora do ajuste, a maior redução entre as exclusões testadas. A resposta variou por faixa nos ajustes examinados.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[64].result.pt-BR",
+      "data/source/atlas-public.json:.visuals[48].subject.result.pt-BR"
+    ]
+  },
+  {
+    "before": "Excluding z = 0.023–0.15 from DES-SN5YR reduced the fit improvement by about 75%, the largest reduction among the exclusions tested. The ranges had unequal influence, without establishing exclusive dependence on any one of them. The conclusion applies to the compilations, ranges and assumptions examined.",
+    "after": "Excluding z = 0.023–0.15 from DES-SN5YR reduced the fit improvement by about 75%, the largest reduction among the exclusions tested. The response varied across redshift ranges in the fits examined.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[64].result.en",
+      "data/source/atlas-public.json:.visuals[48].subject.result.en"
+    ]
+  },
+  {
+    "before": "Δχ² = 1,52: o ponto alternativo tem χ² menor, mas a melhora não alcança os critérios prévios de decisão. O resultado não estabelece preferência pela alternativa nessa comparação de pontos fixos.",
+    "after": "Δχ² = 1,52: o ponto alternativo tem χ² menor, abaixo do limiar de melhora fixado para essa comparação de pontos cosmológicos.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[152].result.pt-BR",
+      "data/source/atlas-public.json:.visuals[60].subject.result.pt-BR",
+      "data/source/atlas-public.json:.visuals[60].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "Δχ² = 1.52: the alternative point has a lower χ², but the improvement falls short of the prespecified decision criteria. The result does not establish a preference for the alternative in this fixed-point comparison.",
+    "after": "Δχ² = 1.52: the alternative point has a lower χ², falling below the improvement threshold for this fixed-point comparison.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[152].result.en",
+      "data/source/atlas-public.json:.visuals[60].subject.result.en",
+      "data/source/atlas-public.json:.visuals[60].caption.en"
+    ]
+  },
+  {
+    "before": "Δχ² = 0,23: o ponto alternativo tem χ² menor, mas a melhora não alcança os critérios prévios de decisão. O resultado não estabelece preferência pela alternativa nessa comparação de pontos fixos.",
+    "after": "Δχ² = 0,23: o ponto alternativo tem χ² menor, abaixo do limiar de melhora fixado para essa comparação de pontos cosmológicos.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[154].result.pt-BR",
+      "data/source/atlas-public.json:.visuals[62].subject.result.pt-BR",
+      "data/source/atlas-public.json:.visuals[62].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "Δχ² = 0.23: the alternative point has a lower χ², but the improvement falls short of the prespecified decision criteria. The result does not establish a preference for the alternative in this fixed-point comparison.",
+    "after": "Δχ² = 0.23: the alternative point has a lower χ², falling below the improvement threshold for this fixed-point comparison.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[154].result.en",
+      "data/source/atlas-public.json:.visuals[62].subject.result.en",
+      "data/source/atlas-public.json:.visuals[62].caption.en"
+    ]
+  },
+  {
+    "before": "Δχ² = 0,64: a alternativa de crescimento correspondente à constante cosmológica reduz o χ², mas não satisfaz os critérios prévios de melhora. A comparação não estabelece preferência por essa alternativa, condicionada à expansão fixada.",
+    "after": "Δχ² = 0,64: a alternativa de crescimento correspondente à constante cosmológica reduz o χ² abaixo do limiar de melhora fixado, com a expansão mantida fixa.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[161].result.pt-BR",
+      "data/source/atlas-public.json:.visuals[66].subject.result.pt-BR",
+      "data/source/atlas-public.json:.visuals[66].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "Δχ² = 0.64: the growth alternative associated with the cosmological constant lowers χ² but fails the prespecified improvement criteria. The comparison does not establish a preference for this alternative, conditional on the fixed expansion history.",
+    "after": "Δχ² = 0.64: the growth alternative associated with the cosmological constant lowers χ², falling short of the improvement threshold with the expansion history held fixed.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[161].result.en",
+      "data/source/atlas-public.json:.visuals[66].subject.result.en",
+      "data/source/atlas-public.json:.visuals[66].caption.en"
+    ]
+  },
+  {
+    "before": "Δχ² = 0,81: a alternativa de crescimento correspondente à constante cosmológica reduz o χ², mas não satisfaz os critérios prévios de melhora. A comparação não estabelece preferência por essa alternativa, condicionada à expansão fixada.",
+    "after": "Δχ² = 0,81: a alternativa de crescimento correspondente à constante cosmológica reduz o χ² abaixo do limiar de melhora fixado, com a expansão mantida fixa.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[162].result.pt-BR",
+      "data/source/atlas-public.json:.visuals[67].subject.result.pt-BR",
+      "data/source/atlas-public.json:.visuals[67].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "Δχ² = 0.81: the growth alternative associated with the cosmological constant lowers χ² but fails the prespecified improvement criteria. The comparison does not establish a preference for this alternative, conditional on the fixed expansion history.",
+    "after": "Δχ² = 0.81: the growth alternative associated with the cosmological constant lowers χ², falling short of the improvement threshold with the expansion history held fixed.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[162].result.en",
+      "data/source/atlas-public.json:.visuals[67].subject.result.en",
+      "data/source/atlas-public.json:.visuals[67].caption.en"
+    ]
+  },
+  {
+    "before": "Δχ² = 0,12: a alternativa de crescimento correspondente à constante cosmológica reduz o χ², mas não satisfaz os critérios prévios de melhora. A comparação não estabelece preferência por essa alternativa, condicionada à expansão fixada.",
+    "after": "Δχ² = 0,12: a alternativa de crescimento correspondente à constante cosmológica reduz o χ² abaixo do limiar de melhora fixado, com a expansão mantida fixa.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[163].result.pt-BR",
+      "data/source/atlas-public.json:.visuals[68].subject.result.pt-BR",
+      "data/source/atlas-public.json:.visuals[68].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "Δχ² = 0.12: the growth alternative associated with the cosmological constant lowers χ² but fails the prespecified improvement criteria. The comparison does not establish a preference for this alternative, conditional on the fixed expansion history.",
+    "after": "Δχ² = 0.12: the growth alternative associated with the cosmological constant lowers χ², falling short of the improvement threshold with the expansion history held fixed.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[163].result.en",
+      "data/source/atlas-public.json:.visuals[68].subject.result.en",
+      "data/source/atlas-public.json:.visuals[68].caption.en"
+    ]
+  },
+  {
+    "before": "Retirar a faixa de redshift 0,01–0,15 reduziu em cerca de 94% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. O resultado se limita aos dados, faixas e priors testados e não estabelece dependência exclusiva de uma única faixa.",
+    "after": "Retirar a faixa de redshift 0,01–0,15 reduziu em cerca de 94% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[0].caption.pt-BR",
+      "data/source/atlas-public.json:.visuals[4].caption.pt-BR",
+      "data/source/atlas-public.json:.visuals[9].caption.pt-BR",
+      "data/source/atlas-public.json:.visuals[22].caption.pt-BR",
+      "data/source/atlas-public.json:.visuals[27].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "Removing redshifts 0.01–0.15 reduced the fit improvement in DES-SN5YR by about 94%, the largest reduction in this comparison. The result is limited to the tested data, bands and priors and does not establish exclusive dependence on a single band.",
+    "after": "Removing redshifts 0.01–0.15 reduced the fit improvement in DES-SN5YR by about 94%, the largest reduction in this comparison.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[0].caption.en",
+      "data/source/atlas-public.json:.visuals[4].caption.en",
+      "data/source/atlas-public.json:.visuals[9].caption.en",
+      "data/source/atlas-public.json:.visuals[22].caption.en",
+      "data/source/atlas-public.json:.visuals[27].caption.en"
+    ]
+  },
+  {
+    "before": "Retirar a faixa de redshift 0,01–0,1 reduziu em cerca de 93% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. O resultado se limita aos dados, faixas e priors testados e não estabelece dependência exclusiva de uma única faixa.",
+    "after": "Retirar a faixa de redshift 0,01–0,1 reduziu em cerca de 93% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[1].caption.pt-BR",
+      "data/source/atlas-public.json:.visuals[5].caption.pt-BR",
+      "data/source/atlas-public.json:.visuals[8].caption.pt-BR",
+      "data/source/atlas-public.json:.visuals[10].caption.pt-BR",
+      "data/source/atlas-public.json:.visuals[36].caption.pt-BR",
+      "data/source/atlas-public.json:.visuals[37].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "Removing redshifts 0.01–0.1 reduced the fit improvement in DES-SN5YR by about 93%, the largest reduction in this comparison. The result is limited to the tested data, bands and priors and does not establish exclusive dependence on a single band.",
+    "after": "Removing redshifts 0.01–0.1 reduced the fit improvement in DES-SN5YR by about 93%, the largest reduction in this comparison.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[1].caption.en",
+      "data/source/atlas-public.json:.visuals[5].caption.en",
+      "data/source/atlas-public.json:.visuals[8].caption.en",
+      "data/source/atlas-public.json:.visuals[10].caption.en",
+      "data/source/atlas-public.json:.visuals[36].caption.en",
+      "data/source/atlas-public.json:.visuals[37].caption.en"
+    ]
+  },
+  {
+    "before": "Retirar a faixa de redshift 0,01–0,15 reduziu em cerca de 95% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. O resultado se limita aos dados, faixas e priors testados e não estabelece dependência exclusiva de uma única faixa.",
+    "after": "Retirar a faixa de redshift 0,01–0,15 reduziu em cerca de 95% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[2].caption.pt-BR",
+      "data/source/atlas-public.json:.visuals[6].caption.pt-BR",
+      "data/source/atlas-public.json:.visuals[11].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "Removing redshifts 0.01–0.15 reduced the fit improvement in DES-SN5YR by about 95%, the largest reduction in this comparison. The result is limited to the tested data, bands and priors and does not establish exclusive dependence on a single band.",
+    "after": "Removing redshifts 0.01–0.15 reduced the fit improvement in DES-SN5YR by about 95%, the largest reduction in this comparison.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[2].caption.en",
+      "data/source/atlas-public.json:.visuals[6].caption.en",
+      "data/source/atlas-public.json:.visuals[11].caption.en"
+    ]
+  },
+  {
+    "before": "Retirar a faixa de redshift 0,01–0,15 reduziu em cerca de 58% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. A preferência persistiu em todas as retiradas testadas. O resultado se limita aos dados, faixas e priors testados e não estabelece dependência exclusiva de uma única faixa.",
+    "after": "Retirar a faixa de redshift 0,01–0,15 reduziu em cerca de 58% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. A preferência persistiu em todas as retiradas testadas.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[3].caption.pt-BR",
+      "data/source/atlas-public.json:.visuals[7].caption.pt-BR",
+      "data/source/atlas-public.json:.visuals[13].caption.pt-BR",
+      "data/source/atlas-public.json:.visuals[24].caption.pt-BR",
+      "data/source/atlas-public.json:.visuals[29].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "Removing redshifts 0.01–0.15 reduced the fit improvement in DES-SN5YR by about 58%, the largest reduction in this comparison. The preference persisted in every tested removal. The result is limited to the tested data, bands and priors and does not establish exclusive dependence on a single band.",
+    "after": "Removing redshifts 0.01–0.15 reduced the fit improvement in DES-SN5YR by about 58%, the largest reduction in this comparison. The preference persisted in every tested removal.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[3].caption.en",
+      "data/source/atlas-public.json:.visuals[7].caption.en",
+      "data/source/atlas-public.json:.visuals[13].caption.en",
+      "data/source/atlas-public.json:.visuals[24].caption.en",
+      "data/source/atlas-public.json:.visuals[29].caption.en"
+    ]
+  },
+  {
+    "before": "Retirar a faixa de redshift 0,01–0,1 reduziu em cerca de 59% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. A preferência persistiu em todas as retiradas testadas. O resultado se limita aos dados, faixas e priors testados e não estabelece dependência exclusiva de uma única faixa.",
+    "after": "Retirar a faixa de redshift 0,01–0,1 reduziu em cerca de 59% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. A preferência persistiu em todas as retiradas testadas.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[12].caption.pt-BR",
+      "data/source/atlas-public.json:.visuals[49].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "Removing redshifts 0.01–0.1 reduced the fit improvement in DES-SN5YR by about 59%, the largest reduction in this comparison. The preference persisted in every tested removal. The result is limited to the tested data, bands and priors and does not establish exclusive dependence on a single band.",
+    "after": "Removing redshifts 0.01–0.1 reduced the fit improvement in DES-SN5YR by about 59%, the largest reduction in this comparison. The preference persisted in every tested removal.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[12].caption.en",
+      "data/source/atlas-public.json:.visuals[49].caption.en"
+    ]
+  },
+  {
+    "before": "Retirar a faixa de redshift 0,01–0,15 reduziu em cerca de 54% a melhora do ajuste em Union3, a maior redução desta comparação. O resultado se limita aos dados, faixas e priors testados e não estabelece dependência exclusiva de uma única faixa.",
+    "after": "Retirar a faixa de redshift 0,01–0,15 reduziu em cerca de 54% a melhora do ajuste em Union3, a maior redução desta comparação.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[14].caption.pt-BR",
+      "data/source/atlas-public.json:.visuals[31].caption.pt-BR",
+      "data/source/atlas-public.json:.visuals[33].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "Removing redshifts 0.01–0.15 reduced the fit improvement in Union3 by about 54%, the largest reduction in this comparison. The result is limited to the tested data, bands and priors and does not establish exclusive dependence on a single band.",
+    "after": "Removing redshifts 0.01–0.15 reduced the fit improvement in Union3 by about 54%, the largest reduction in this comparison.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[14].caption.en",
+      "data/source/atlas-public.json:.visuals[31].caption.en",
+      "data/source/atlas-public.json:.visuals[33].caption.en"
+    ]
+  },
+  {
+    "before": "Retirar a faixa de redshift 0,1–0,3 reduziu em cerca de 50% a melhora do ajuste em Union3, a maior redução desta comparação. O resultado se limita aos dados, faixas e priors testados e não estabelece dependência exclusiva de uma única faixa.",
+    "after": "Retirar a faixa de redshift 0,1–0,3 reduziu em cerca de 50% a melhora do ajuste em Union3, a maior redução desta comparação.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[15].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "Removing redshifts 0.1–0.3 reduced the fit improvement in Union3 by about 50%, the largest reduction in this comparison. The result is limited to the tested data, bands and priors and does not establish exclusive dependence on a single band.",
+    "after": "Removing redshifts 0.1–0.3 reduced the fit improvement in Union3 by about 50%, the largest reduction in this comparison.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[15].caption.en"
+    ]
+  },
+  {
+    "before": "Retirar a faixa de redshift 0,01–0,15 reduziu em cerca de 53% a melhora do ajuste em Union3, a maior redução desta comparação. O resultado se limita aos dados, faixas e priors testados e não estabelece dependência exclusiva de uma única faixa.",
+    "after": "Retirar a faixa de redshift 0,01–0,15 reduziu em cerca de 53% a melhora do ajuste em Union3, a maior redução desta comparação.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[16].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "Removing redshifts 0.01–0.15 reduced the fit improvement in Union3 by about 53%, the largest reduction in this comparison. The result is limited to the tested data, bands and priors and does not establish exclusive dependence on a single band.",
+    "after": "Removing redshifts 0.01–0.15 reduced the fit improvement in Union3 by about 53%, the largest reduction in this comparison.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[16].caption.en"
+    ]
+  },
+  {
+    "before": "Retirar a faixa de redshift 0,01–0,15 reduziu em cerca de 33% a melhora do ajuste em Union3, a maior redução desta comparação. A preferência persistiu em todas as retiradas testadas. O resultado se limita aos dados, faixas e priors testados e não estabelece dependência exclusiva de uma única faixa.",
+    "after": "Retirar a faixa de redshift 0,01–0,15 reduziu em cerca de 33% a melhora do ajuste em Union3, a maior redução desta comparação. A preferência persistiu em todas as retiradas testadas.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[17].caption.pt-BR",
+      "data/source/atlas-public.json:.visuals[35].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "Removing redshifts 0.01–0.15 reduced the fit improvement in Union3 by about 33%, the largest reduction in this comparison. The preference persisted in every tested removal. The result is limited to the tested data, bands and priors and does not establish exclusive dependence on a single band.",
+    "after": "Removing redshifts 0.01–0.15 reduced the fit improvement in Union3 by about 33%, the largest reduction in this comparison. The preference persisted in every tested removal.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[17].caption.en",
+      "data/source/atlas-public.json:.visuals[35].caption.en"
+    ]
+  },
+  {
+    "before": "Retirar a faixa de redshift 0,01–0,15 reduziu em cerca de 75% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. O resultado se limita aos dados, faixas e priors testados e não estabelece dependência exclusiva de uma única faixa.",
+    "after": "Retirar a faixa de redshift 0,01–0,15 reduziu em cerca de 75% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[18].caption.pt-BR",
+      "data/source/atlas-public.json:.visuals[23].caption.pt-BR",
+      "data/source/atlas-public.json:.visuals[28].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "Removing redshifts 0.01–0.15 reduced the fit improvement in DES-SN5YR by about 75%, the largest reduction in this comparison. The result is limited to the tested data, bands and priors and does not establish exclusive dependence on a single band.",
+    "after": "Removing redshifts 0.01–0.15 reduced the fit improvement in DES-SN5YR by about 75%, the largest reduction in this comparison.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[18].caption.en",
+      "data/source/atlas-public.json:.visuals[23].caption.en",
+      "data/source/atlas-public.json:.visuals[28].caption.en"
+    ]
+  },
+  {
+    "before": "Retirar a faixa de redshift 0,01–0,1 reduziu em cerca de 91% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. O resultado se limita aos dados, faixas e priors testados e não estabelece dependência exclusiva de uma única faixa.",
+    "after": "Retirar a faixa de redshift 0,01–0,1 reduziu em cerca de 91% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[20].caption.pt-BR",
+      "data/source/atlas-public.json:.visuals[25].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "Removing redshifts 0.01–0.1 reduced the fit improvement in DES-SN5YR by about 91%, the largest reduction in this comparison. The result is limited to the tested data, bands and priors and does not establish exclusive dependence on a single band.",
+    "after": "Removing redshifts 0.01–0.1 reduced the fit improvement in DES-SN5YR by about 91%, the largest reduction in this comparison.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[20].caption.en",
+      "data/source/atlas-public.json:.visuals[25].caption.en"
+    ]
+  },
+  {
+    "before": "Retirar a faixa de redshift 0,01–0,15 reduziu em cerca de 92% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. O resultado se limita aos dados, faixas e priors testados e não estabelece dependência exclusiva de uma única faixa.",
+    "after": "Retirar a faixa de redshift 0,01–0,15 reduziu em cerca de 92% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[21].caption.pt-BR",
+      "data/source/atlas-public.json:.visuals[26].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "Removing redshifts 0.01–0.15 reduced the fit improvement in DES-SN5YR by about 92%, the largest reduction in this comparison. The result is limited to the tested data, bands and priors and does not establish exclusive dependence on a single band.",
+    "after": "Removing redshifts 0.01–0.15 reduced the fit improvement in DES-SN5YR by about 92%, the largest reduction in this comparison.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[21].caption.en",
+      "data/source/atlas-public.json:.visuals[26].caption.en"
+    ]
+  },
+  {
+    "before": "Retirar a faixa de redshift 0,1–0,3 reduziu em cerca de 52% a melhora do ajuste em Union3, a maior redução desta comparação. O resultado se limita aos dados, faixas e priors testados e não estabelece dependência exclusiva de uma única faixa.",
+    "after": "Retirar a faixa de redshift 0,1–0,3 reduziu em cerca de 52% a melhora do ajuste em Union3, a maior redução desta comparação.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[30].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "Removing redshifts 0.1–0.3 reduced the fit improvement in Union3 by about 52%, the largest reduction in this comparison. The result is limited to the tested data, bands and priors and does not establish exclusive dependence on a single band.",
+    "after": "Removing redshifts 0.1–0.3 reduced the fit improvement in Union3 by about 52%, the largest reduction in this comparison.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[30].caption.en"
+    ]
+  },
+  {
+    "before": "Retirar a faixa de redshift 0,1–0,3 reduziu em cerca de 49% a melhora do ajuste em Union3, a maior redução desta comparação. O resultado se limita aos dados, faixas e priors testados e não estabelece dependência exclusiva de uma única faixa.",
+    "after": "Retirar a faixa de redshift 0,1–0,3 reduziu em cerca de 49% a melhora do ajuste em Union3, a maior redução desta comparação.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[32].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "Removing redshifts 0.1–0.3 reduced the fit improvement in Union3 by about 49%, the largest reduction in this comparison. The result is limited to the tested data, bands and priors and does not establish exclusive dependence on a single band.",
+    "after": "Removing redshifts 0.1–0.3 reduced the fit improvement in Union3 by about 49%, the largest reduction in this comparison.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[32].caption.en"
+    ]
+  },
+  {
+    "before": "Retirar a faixa de redshift 0,01–0,15 reduziu em cerca de 42% a melhora do ajuste em Union3, a maior redução desta comparação. A preferência persistiu em todas as retiradas testadas. O resultado se limita aos dados, faixas e priors testados e não estabelece dependência exclusiva de uma única faixa.",
+    "after": "Retirar a faixa de redshift 0,01–0,15 reduziu em cerca de 42% a melhora do ajuste em Union3, a maior redução desta comparação. A preferência persistiu em todas as retiradas testadas.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[34].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "Removing redshifts 0.01–0.15 reduced the fit improvement in Union3 by about 42%, the largest reduction in this comparison. The preference persisted in every tested removal. The result is limited to the tested data, bands and priors and does not establish exclusive dependence on a single band.",
+    "after": "Removing redshifts 0.01–0.15 reduced the fit improvement in Union3 by about 42%, the largest reduction in this comparison. The preference persisted in every tested removal.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[34].caption.en"
+    ]
+  },
+  {
+    "before": "Retirar a faixa de redshift 0,01–0,2 reduziu em cerca de 84% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. O resultado se limita aos dados, faixas e priors testados e não estabelece dependência exclusiva de uma única faixa.",
+    "after": "Retirar a faixa de redshift 0,01–0,2 reduziu em cerca de 84% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[38].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "Removing redshifts 0.01–0.2 reduced the fit improvement in DES-SN5YR by about 84%, the largest reduction in this comparison. The result is limited to the tested data, bands and priors and does not establish exclusive dependence on a single band.",
+    "after": "Removing redshifts 0.01–0.2 reduced the fit improvement in DES-SN5YR by about 84%, the largest reduction in this comparison.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[38].caption.en"
+    ]
+  },
+  {
+    "before": "Retirar a faixa de redshift 0,01–0,3 reduziu em cerca de 69% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. O resultado se limita aos dados, faixas e priors testados e não estabelece dependência exclusiva de uma única faixa.",
+    "after": "Retirar a faixa de redshift 0,01–0,3 reduziu em cerca de 69% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[39].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "Removing redshifts 0.01–0.3 reduced the fit improvement in DES-SN5YR by about 69%, the largest reduction in this comparison. The result is limited to the tested data, bands and priors and does not establish exclusive dependence on a single band.",
+    "after": "Removing redshifts 0.01–0.3 reduced the fit improvement in DES-SN5YR by about 69%, the largest reduction in this comparison.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[39].caption.en"
+    ]
+  },
+  {
+    "before": "Retirar a faixa de redshift 0,01–0,08 reduziu em cerca de 70% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. O resultado se limita aos dados, faixas e priors testados e não estabelece dependência exclusiva de uma única faixa.",
+    "after": "Retirar a faixa de redshift 0,01–0,08 reduziu em cerca de 70% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[40].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "Removing redshifts 0.01–0.08 reduced the fit improvement in DES-SN5YR by about 70%, the largest reduction in this comparison. The result is limited to the tested data, bands and priors and does not establish exclusive dependence on a single band.",
+    "after": "Removing redshifts 0.01–0.08 reduced the fit improvement in DES-SN5YR by about 70%, the largest reduction in this comparison.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[40].caption.en"
+    ]
+  },
+  {
+    "before": "Retirar a faixa de redshift 0,01–0,1 reduziu em cerca de 75% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. O resultado se limita aos dados, faixas e priors testados e não estabelece dependência exclusiva de uma única faixa.",
+    "after": "Retirar a faixa de redshift 0,01–0,1 reduziu em cerca de 75% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[41].caption.pt-BR",
+      "data/source/atlas-public.json:.visuals[42].caption.pt-BR",
+      "data/source/atlas-public.json:.visuals[43].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "Removing redshifts 0.01–0.1 reduced the fit improvement in DES-SN5YR by about 75%, the largest reduction in this comparison. The result is limited to the tested data, bands and priors and does not establish exclusive dependence on a single band.",
+    "after": "Removing redshifts 0.01–0.1 reduced the fit improvement in DES-SN5YR by about 75%, the largest reduction in this comparison.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[41].caption.en",
+      "data/source/atlas-public.json:.visuals[42].caption.en",
+      "data/source/atlas-public.json:.visuals[43].caption.en"
+    ]
+  },
+  {
+    "before": "Retirar a faixa de redshift 0,01–0,2 reduziu em cerca de 63% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. O resultado se limita aos dados, faixas e priors testados e não estabelece dependência exclusiva de uma única faixa.",
+    "after": "Retirar a faixa de redshift 0,01–0,2 reduziu em cerca de 63% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[44].caption.pt-BR",
+      "data/source/atlas-public.json:.visuals[45].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "Removing redshifts 0.01–0.2 reduced the fit improvement in DES-SN5YR by about 63%, the largest reduction in this comparison. The result is limited to the tested data, bands and priors and does not establish exclusive dependence on a single band.",
+    "after": "Removing redshifts 0.01–0.2 reduced the fit improvement in DES-SN5YR by about 63%, the largest reduction in this comparison.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[44].caption.en",
+      "data/source/atlas-public.json:.visuals[45].caption.en"
+    ]
+  },
+  {
+    "before": "Retirar a faixa de redshift 0,01–0,3 reduziu em cerca de 44% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. A preferência persistiu em todas as retiradas testadas. O resultado se limita aos dados, faixas e priors testados e não estabelece dependência exclusiva de uma única faixa.",
+    "after": "Retirar a faixa de redshift 0,01–0,3 reduziu em cerca de 44% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. A preferência persistiu em todas as retiradas testadas.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[46].caption.pt-BR",
+      "data/source/atlas-public.json:.visuals[47].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "Removing redshifts 0.01–0.3 reduced the fit improvement in DES-SN5YR by about 44%, the largest reduction in this comparison. The preference persisted in every tested removal. The result is limited to the tested data, bands and priors and does not establish exclusive dependence on a single band.",
+    "after": "Removing redshifts 0.01–0.3 reduced the fit improvement in DES-SN5YR by about 44%, the largest reduction in this comparison. The preference persisted in every tested removal.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[46].caption.en",
+      "data/source/atlas-public.json:.visuals[47].caption.en"
+    ]
+  },
+  {
+    "before": "Retirar a faixa de redshift 0,023–0,15 reduziu em cerca de 75% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. O resultado se limita aos dados, faixas e priors testados e não estabelece dependência exclusiva de uma única faixa.",
+    "after": "Retirar a faixa de redshift 0,023–0,15 reduziu em cerca de 75% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[48].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "Removing redshifts 0.023–0.15 reduced the fit improvement in DES-SN5YR by about 75%, the largest reduction in this comparison. The result is limited to the tested data, bands and priors and does not establish exclusive dependence on a single band.",
+    "after": "Removing redshifts 0.023–0.15 reduced the fit improvement in DES-SN5YR by about 75%, the largest reduction in this comparison.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[48].caption.en"
+    ]
+  },
+  {
+    "before": "Retirar a faixa de redshift 0,01–0,2 reduziu em cerca de 43% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. A preferência persistiu em todas as retiradas testadas. O resultado se limita aos dados, faixas e priors testados e não estabelece dependência exclusiva de uma única faixa.",
+    "after": "Retirar a faixa de redshift 0,01–0,2 reduziu em cerca de 43% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. A preferência persistiu em todas as retiradas testadas.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[50].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "Removing redshifts 0.01–0.2 reduced the fit improvement in DES-SN5YR by about 43%, the largest reduction in this comparison. The preference persisted in every tested removal. The result is limited to the tested data, bands and priors and does not establish exclusive dependence on a single band.",
+    "after": "Removing redshifts 0.01–0.2 reduced the fit improvement in DES-SN5YR by about 43%, the largest reduction in this comparison. The preference persisted in every tested removal.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[50].caption.en"
+    ]
+  },
+  {
+    "before": "Retirar a faixa de redshift 0,01–0,3 reduziu em cerca de 18% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. A preferência persistiu em todas as retiradas testadas. O resultado se limita aos dados, faixas e priors testados e não estabelece dependência exclusiva de uma única faixa.",
+    "after": "Retirar a faixa de redshift 0,01–0,3 reduziu em cerca de 18% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. A preferência persistiu em todas as retiradas testadas.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[51].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "Removing redshifts 0.01–0.3 reduced the fit improvement in DES-SN5YR by about 18%, the largest reduction in this comparison. The preference persisted in every tested removal. The result is limited to the tested data, bands and priors and does not establish exclusive dependence on a single band.",
+    "after": "Removing redshifts 0.01–0.3 reduced the fit improvement in DES-SN5YR by about 18%, the largest reduction in this comparison. The preference persisted in every tested removal.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[51].caption.en"
+    ]
+  },
+  {
+    "before": "Uma busca bibliográfica pode identificar precedentes, mas a ausência de um resultado em uma busca não exaustiva não demonstra novidade nem validade física.",
+    "after": "A busca bibliográfica compara os precedentes encontrados com os componentes da formulação examinada.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[0].answers.pt-BR"
+    ]
+  },
+  {
+    "before": "Foram encontrados precedentes para os componentes, mas nenhum para a cadeia completa na literatura examinada. A combinação permanece potencialmente nova; a busca não estabelece prioridade absoluta nem validade física.",
+    "after": "Foram encontrados precedentes para os componentes, enquanto a cadeia completa permaneceu ausente da literatura examinada.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[0].result.pt-BR"
+    ]
+  },
+  {
+    "before": "Os grupos de traçadores tiveram influência desigual sobre o ajuste. A comparação não mostrou que a preferência fosse independente de todos os grupos, nem que dependesse exclusivamente de um deles.",
+    "after": "Os grupos de traçadores tiveram influência desigual sobre o ajuste.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[19].result.pt-BR",
+      "data/source/atlas-public.json:.tests[20].result.pt-BR",
+      "data/source/atlas-public.json:.tests[21].result.pt-BR",
+      "data/source/atlas-public.json:.tests[22].result.pt-BR",
+      "data/source/atlas-public.json:.tests[23].result.pt-BR",
+      "data/source/atlas-public.json:.tests[25].result.pt-BR",
+      "data/source/atlas-public.json:.tests[68].result.pt-BR",
+      "data/source/atlas-public.json:.tests[71].result.pt-BR",
+      "data/source/atlas-public.json:.tests[75].result.pt-BR",
+      "data/source/atlas-public.json:.tests[76].result.pt-BR",
+      "data/source/atlas-public.json:.tests[80].result.pt-BR",
+      "data/source/atlas-public.json:.tests[81].result.pt-BR",
+      "data/source/atlas-public.json:.tests[82].result.pt-BR"
+    ]
+  },
+  {
+    "before": "A direção da preferência por energia escura variável persistiu após a exclusão de cada grupo. O resultado demonstra robustez interna para os dados e agrupamentos examinados, sem estabelecer uma detecção global.",
+    "after": "A direção da preferência por energia escura variável persistiu após a exclusão de cada grupo de traçadores nos dados examinados.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[24].result.pt-BR",
+      "data/source/atlas-public.json:.tests[27].result.pt-BR",
+      "data/source/atlas-public.json:.tests[30].result.pt-BR",
+      "data/source/atlas-public.json:.tests[69].result.pt-BR",
+      "data/source/atlas-public.json:.tests[70].result.pt-BR",
+      "data/source/atlas-public.json:.tests[72].result.pt-BR",
+      "data/source/atlas-public.json:.tests[73].result.pt-BR",
+      "data/source/atlas-public.json:.tests[77].result.pt-BR",
+      "data/source/atlas-public.json:.tests[78].result.pt-BR",
+      "data/source/atlas-public.json:.tests[83].result.pt-BR",
+      "data/source/atlas-public.json:.tests[84].result.pt-BR"
+    ]
+  },
+  {
+    "before": "The direction of the preference for evolving dark energy persisted after each group was excluded. The result demonstrates internal robustness for the data and groupings examined, without establishing a global detection.",
+    "after": "The direction of the preference for evolving dark energy persisted after each tracer group was excluded in the data examined.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[24].result.en",
+      "data/source/atlas-public.json:.tests[27].result.en",
+      "data/source/atlas-public.json:.tests[30].result.en",
+      "data/source/atlas-public.json:.tests[69].result.en",
+      "data/source/atlas-public.json:.tests[70].result.en",
+      "data/source/atlas-public.json:.tests[72].result.en",
+      "data/source/atlas-public.json:.tests[73].result.en",
+      "data/source/atlas-public.json:.tests[77].result.en",
+      "data/source/atlas-public.json:.tests[78].result.en",
+      "data/source/atlas-public.json:.tests[83].result.en",
+      "data/source/atlas-public.json:.tests[84].result.en"
+    ]
+  },
+  {
+    "before": "Grande parte da melhora do ajuste ficou concentrada em um grupo de traçadores, para os dados e a divisão examinados. Essa concentração não identifica sua causa nem demonstra um efeito sistemático específico.",
+    "after": "Grande parte da melhora do ajuste ficou concentrada em um grupo de traçadores na divisão examinada.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[26].result.pt-BR",
+      "data/source/atlas-public.json:.tests[28].result.pt-BR",
+      "data/source/atlas-public.json:.tests[29].result.pt-BR",
+      "data/source/atlas-public.json:.tests[74].result.pt-BR",
+      "data/source/atlas-public.json:.tests[79].result.pt-BR"
+    ]
+  },
+  {
+    "before": "A large share of the fit improvement was concentrated in one tracer group for the data and grouping examined. This concentration does not identify its cause or demonstrate a specific systematic effect.",
+    "after": "A large share of the fit improvement was concentrated in one tracer group in the grouping examined.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[26].result.en",
+      "data/source/atlas-public.json:.tests[28].result.en",
+      "data/source/atlas-public.json:.tests[29].result.en",
+      "data/source/atlas-public.json:.tests[74].result.en",
+      "data/source/atlas-public.json:.tests[79].result.en"
+    ]
+  },
+  {
+    "before": "O teste mede a influência de cada faixa de redshift sobre a preferência. Essa comparação não identifica uma causa física ou instrumental.",
+    "after": "O teste quantifica a contribuição de cada faixa de redshift à preferência do ajuste.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[31].answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[18].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[18].limitations[0].pt-BR"
+    ]
+  },
+  {
+    "before": "The test measures the influence of each redshift range on the preference. This comparison does not identify a physical or instrumental cause.",
+    "after": "The test quantifies each redshift range’s contribution to the fit preference.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[31].answers.en",
+      "data/source/atlas-public.json:.visuals[18].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[18].limitations[0].en"
+    ]
+  },
+  {
+    "before": "Uma preferência por uma escala de corte não identifica, por si só, a partícula de matéria escura.",
+    "after": "O ajuste estima a preferência por uma escala fenomenológica de corte de matéria escura.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[32].answers.pt-BR"
+    ]
+  },
+  {
+    "before": "Uma previsão independente exige que a escala não seja fixada pelos próprios dados de expansão e de energia escura que se pretende explicar.",
+    "after": "A independência da previsão requer uma escala derivada de dados distintos daqueles de expansão e energia escura que ela explica.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[33].answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[19].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[19].limitations[0].pt-BR"
+    ]
+  },
+  {
+    "before": "An independent prediction requires that the scale not be fixed by the very expansion and dark-energy data it is intended to explain.",
+    "after": "An independent prediction requires a scale derived separately from the expansion and dark-energy data it is meant to explain.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[33].answers.en",
+      "data/source/atlas-public.json:.visuals[19].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[19].limitations[0].en"
+    ]
+  },
+  {
+    "before": "A derivação fornece 2,283 meV ao usar H₀ e a densidade observada de energia escura. Nessa formulação, o valor é recuperado das observações e não constitui uma previsão independente.",
+    "after": "A derivação recupera 2,283 meV das observações de H₀ e da densidade de energia escura usadas como entrada.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[33].result.pt-BR",
+      "data/source/atlas-public.json:.visuals[19].subject.result.pt-BR"
+    ]
+  },
+  {
+    "before": "The derivation gives 2.283 meV when H₀ and the observed dark-energy density are used. In this formulation, the value is recovered from observations and is not an independent prediction.",
+    "after": "The derivation recovers 2.283 meV from the observed H₀ and dark-energy density used as inputs.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[33].result.en",
+      "data/source/atlas-public.json:.visuals[19].subject.result.en"
+    ]
+  },
+  {
+    "before": "O teste considera uma família simples de interações dependentes da velocidade, procurando compatibilidade com interações fortes em galáxias anãs e fracas em aglomerados. Seu alcance não abrange todas as possibilidades microfísicas ou efeitos bariônicos.",
+    "after": "O teste compara uma família simples de interações dependentes da velocidade com os regimes de interação forte em galáxias anãs e fraca em aglomerados.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[34].answers.pt-BR"
+    ]
+  },
+  {
+    "before": "The test considers a simple family of velocity-dependent interactions, seeking compatibility with strong interactions in dwarf galaxies and weak interactions in clusters. Its scope does not cover all microphysical possibilities or baryonic effects.",
+    "after": "The test compares a simple family of velocity-dependent interactions with the regimes of strong interactions in dwarf galaxies and weak interactions in clusters.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[34].answers.en"
+    ]
+  },
+  {
+    "before": "The method expresses public constraints from dwarf galaxies, groups and clusters through a common velocity-dependent law. The full comparison requires propagation of baryonic and halo uncertainties, joint analysis and exclusion of each probe.",
+    "after": "The method expresses public constraints from dwarf galaxies, groups and clusters through a common velocity-dependent law. The comparison uses these summary ranges.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[34].method.en"
+    ]
+  },
+  {
+    "before": "A exclusão de cada faixa mede sua influência sobre a preferência por energia escura variável. Essa comparação, por si só, não identifica uma origem física ou instrumental.",
+    "after": "A exclusão de cada faixa quantifica sua contribuição à preferência por energia escura variável no ajuste.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[52].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[53].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[54].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[55].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[56].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[57].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[58].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[59].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[60].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[61].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[62].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[63].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[64].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[65].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[66].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[67].answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[36].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[36].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[37].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[37].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[38].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[38].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[39].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[39].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[40].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[40].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[41].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[41].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[42].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[42].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[43].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[43].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[44].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[44].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[45].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[45].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[46].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[46].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[47].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[47].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[48].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[48].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[49].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[49].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[50].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[50].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[51].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[51].limitations[0].pt-BR"
+    ]
+  },
+  {
+    "before": "O teste mede quanto cada grupo de traçadores BAO contribui para a preferência cosmológica. A sensibilidade a um grupo, por si só, não identifica sua causa física ou observacional.",
+    "after": "O teste quantifica a contribuição de cada grupo de traçadores BAO à preferência cosmológica no ajuste.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[85].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[86].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[87].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[88].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[89].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[90].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[91].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[92].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[93].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[94].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[95].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[96].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[97].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[98].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[99].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[100].answers.pt-BR"
+    ]
+  },
+  {
+    "before": "This test measures how much each BAO tracer group contributes to the cosmological preference. Sensitivity to a group alone does not identify its physical or observational cause.",
+    "after": "This test quantifies each BAO tracer group’s contribution to the cosmological preference in the fit.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[85].answers.en",
+      "data/source/atlas-public.json:.tests[86].answers.en",
+      "data/source/atlas-public.json:.tests[87].answers.en",
+      "data/source/atlas-public.json:.tests[88].answers.en",
+      "data/source/atlas-public.json:.tests[89].answers.en",
+      "data/source/atlas-public.json:.tests[90].answers.en",
+      "data/source/atlas-public.json:.tests[91].answers.en",
+      "data/source/atlas-public.json:.tests[92].answers.en",
+      "data/source/atlas-public.json:.tests[93].answers.en",
+      "data/source/atlas-public.json:.tests[94].answers.en",
+      "data/source/atlas-public.json:.tests[95].answers.en",
+      "data/source/atlas-public.json:.tests[96].answers.en",
+      "data/source/atlas-public.json:.tests[97].answers.en",
+      "data/source/atlas-public.json:.tests[98].answers.en",
+      "data/source/atlas-public.json:.tests[99].answers.en",
+      "data/source/atlas-public.json:.tests[100].answers.en"
+    ]
+  },
+  {
+    "before": "A preferência por energia escura dinâmica manteve a mesma direção em todas as exclusões de grupos testadas. Essa estabilidade se restringe aos dados, priors e agrupamentos analisados; não estabelece uma detecção com significância global.",
+    "after": "A preferência por energia escura dinâmica manteve a mesma direção em todas as exclusões de grupos testadas, para os dados e priors do ajuste.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[85].result.pt-BR",
+      "data/source/atlas-public.json:.tests[87].result.pt-BR",
+      "data/source/atlas-public.json:.tests[88].result.pt-BR",
+      "data/source/atlas-public.json:.tests[90].result.pt-BR",
+      "data/source/atlas-public.json:.tests[92].result.pt-BR",
+      "data/source/atlas-public.json:.tests[94].result.pt-BR",
+      "data/source/atlas-public.json:.tests[95].result.pt-BR",
+      "data/source/atlas-public.json:.tests[96].result.pt-BR",
+      "data/source/atlas-public.json:.tests[97].result.pt-BR",
+      "data/source/atlas-public.json:.tests[99].result.pt-BR",
+      "data/source/atlas-public.json:.tests[100].result.pt-BR",
+      "data/source/atlas-public.json:.tests[115].result.pt-BR",
+      "data/source/atlas-public.json:.tests[116].result.pt-BR",
+      "data/source/atlas-public.json:.tests[119].result.pt-BR",
+      "data/source/atlas-public.json:.tests[120].result.pt-BR",
+      "data/source/atlas-public.json:.tests[124].result.pt-BR",
+      "data/source/atlas-public.json:.tests[125].result.pt-BR",
+      "data/source/atlas-public.json:.tests[126].result.pt-BR",
+      "data/source/atlas-public.json:.tests[130].result.pt-BR",
+      "data/source/atlas-public.json:.tests[131].result.pt-BR",
+      "data/source/atlas-public.json:.tests[132].result.pt-BR",
+      "data/source/atlas-public.json:.tests[135].result.pt-BR",
+      "data/source/atlas-public.json:.tests[136].result.pt-BR",
+      "data/source/atlas-public.json:.tests[139].result.pt-BR",
+      "data/source/atlas-public.json:.tests[140].result.pt-BR",
+      "data/source/atlas-public.json:.tests[158].result.pt-BR",
+      "data/source/atlas-public.json:.tests[159].result.pt-BR"
+    ]
+  },
+  {
+    "before": "The preference for dynamical dark energy retained the same direction in every tested group exclusion. This stability is limited to the analyzed data, priors and groupings; it does not establish a globally significant detection.",
+    "after": "The preference for dynamical dark energy retained the same direction in every tested group exclusion, for the data and priors used in the fit.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[85].result.en",
+      "data/source/atlas-public.json:.tests[87].result.en",
+      "data/source/atlas-public.json:.tests[88].result.en",
+      "data/source/atlas-public.json:.tests[90].result.en",
+      "data/source/atlas-public.json:.tests[92].result.en",
+      "data/source/atlas-public.json:.tests[94].result.en",
+      "data/source/atlas-public.json:.tests[95].result.en",
+      "data/source/atlas-public.json:.tests[96].result.en",
+      "data/source/atlas-public.json:.tests[97].result.en",
+      "data/source/atlas-public.json:.tests[99].result.en",
+      "data/source/atlas-public.json:.tests[100].result.en",
+      "data/source/atlas-public.json:.tests[115].result.en",
+      "data/source/atlas-public.json:.tests[116].result.en",
+      "data/source/atlas-public.json:.tests[119].result.en",
+      "data/source/atlas-public.json:.tests[120].result.en",
+      "data/source/atlas-public.json:.tests[124].result.en",
+      "data/source/atlas-public.json:.tests[125].result.en",
+      "data/source/atlas-public.json:.tests[126].result.en",
+      "data/source/atlas-public.json:.tests[130].result.en",
+      "data/source/atlas-public.json:.tests[131].result.en",
+      "data/source/atlas-public.json:.tests[132].result.en",
+      "data/source/atlas-public.json:.tests[135].result.en",
+      "data/source/atlas-public.json:.tests[136].result.en",
+      "data/source/atlas-public.json:.tests[139].result.en",
+      "data/source/atlas-public.json:.tests[140].result.en",
+      "data/source/atlas-public.json:.tests[158].result.en",
+      "data/source/atlas-public.json:.tests[159].result.en"
+    ]
+  },
+  {
+    "before": "As exclusões de grupos produziram respostas desiguais no ajuste. A comparação não demonstrou que a preferência fosse independente de todos os grupos, nem que dependesse exclusivamente de um deles.",
+    "after": "A amplitude da resposta do ajuste variou entre as exclusões de grupos de traçadores.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[86].result.pt-BR",
+      "data/source/atlas-public.json:.tests[89].result.pt-BR",
+      "data/source/atlas-public.json:.tests[91].result.pt-BR",
+      "data/source/atlas-public.json:.tests[93].result.pt-BR",
+      "data/source/atlas-public.json:.tests[98].result.pt-BR",
+      "data/source/atlas-public.json:.tests[101].result.pt-BR",
+      "data/source/atlas-public.json:.tests[102].result.pt-BR",
+      "data/source/atlas-public.json:.tests[103].result.pt-BR",
+      "data/source/atlas-public.json:.tests[104].result.pt-BR",
+      "data/source/atlas-public.json:.tests[105].result.pt-BR",
+      "data/source/atlas-public.json:.tests[106].result.pt-BR",
+      "data/source/atlas-public.json:.tests[107].result.pt-BR",
+      "data/source/atlas-public.json:.tests[108].result.pt-BR",
+      "data/source/atlas-public.json:.tests[109].result.pt-BR",
+      "data/source/atlas-public.json:.tests[110].result.pt-BR",
+      "data/source/atlas-public.json:.tests[111].result.pt-BR",
+      "data/source/atlas-public.json:.tests[112].result.pt-BR",
+      "data/source/atlas-public.json:.tests[113].result.pt-BR",
+      "data/source/atlas-public.json:.tests[114].result.pt-BR",
+      "data/source/atlas-public.json:.tests[117].result.pt-BR",
+      "data/source/atlas-public.json:.tests[118].result.pt-BR",
+      "data/source/atlas-public.json:.tests[121].result.pt-BR",
+      "data/source/atlas-public.json:.tests[122].result.pt-BR",
+      "data/source/atlas-public.json:.tests[123].result.pt-BR",
+      "data/source/atlas-public.json:.tests[127].result.pt-BR",
+      "data/source/atlas-public.json:.tests[128].result.pt-BR",
+      "data/source/atlas-public.json:.tests[129].result.pt-BR",
+      "data/source/atlas-public.json:.tests[133].result.pt-BR",
+      "data/source/atlas-public.json:.tests[134].result.pt-BR",
+      "data/source/atlas-public.json:.tests[137].result.pt-BR",
+      "data/source/atlas-public.json:.tests[138].result.pt-BR"
+    ]
+  },
+  {
+    "before": "A comparação avalia a sensibilidade à versão dos dados BAO e à exclusão de grupos de traçadores. Ela não identifica, isoladamente, um efeito sistemático específico.",
+    "after": "A comparação quantifica a sensibilidade do ajuste à versão dos dados BAO e à exclusão de grupos de traçadores.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[101].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[102].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[103].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[104].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[105].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[106].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[107].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[108].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[109].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[110].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[111].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[112].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[113].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[114].answers.pt-BR"
+    ]
+  },
+  {
+    "before": "The comparison assesses sensitivity to the BAO data release and to the exclusion of tracer groups. By itself, it does not identify a specific systematic effect.",
+    "after": "The comparison quantifies fit sensitivity to the BAO data release and the exclusion of tracer groups.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[101].answers.en",
+      "data/source/atlas-public.json:.tests[102].answers.en",
+      "data/source/atlas-public.json:.tests[103].answers.en",
+      "data/source/atlas-public.json:.tests[104].answers.en",
+      "data/source/atlas-public.json:.tests[105].answers.en",
+      "data/source/atlas-public.json:.tests[106].answers.en",
+      "data/source/atlas-public.json:.tests[107].answers.en",
+      "data/source/atlas-public.json:.tests[108].answers.en",
+      "data/source/atlas-public.json:.tests[109].answers.en",
+      "data/source/atlas-public.json:.tests[110].answers.en",
+      "data/source/atlas-public.json:.tests[111].answers.en",
+      "data/source/atlas-public.json:.tests[112].answers.en",
+      "data/source/atlas-public.json:.tests[113].answers.en",
+      "data/source/atlas-public.json:.tests[114].answers.en"
+    ]
+  },
+  {
+    "before": "O teste avalia a influência de cada intervalo BAO sobre a conclusão obtida com as mesmas supernovas e as mesmas hipóteses cosmológicas. As exclusões não acrescentam observações independentes.",
+    "after": "O teste quantifica a influência de cada intervalo BAO repetindo o ajuste com as mesmas supernovas e hipóteses cosmológicas.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[115].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[116].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[158].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[159].answers.pt-BR"
+    ]
+  },
+  {
+    "before": "This test assesses the influence of each BAO bin on the conclusion obtained with the same supernova data and cosmological assumptions. The exclusions add no independent observations.",
+    "after": "This test quantifies each BAO bin’s influence by repeating the fit with the same supernova data and cosmological assumptions.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[115].answers.en",
+      "data/source/atlas-public.json:.tests[116].answers.en",
+      "data/source/atlas-public.json:.tests[158].answers.en",
+      "data/source/atlas-public.json:.tests[159].answers.en"
+    ]
+  },
+  {
+    "before": "A análise mede a sensibilidade à largura do prior da régua acústica no modelo adotado. Esse teste não fornece uma calibração física da régua nem uma restrição independente sobre o Universo primordial.",
+    "after": "A análise mede quanto o ajuste varia com a largura do prior da régua acústica adotado no modelo.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[117].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[118].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[119].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[120].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[121].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[122].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[123].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[124].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[125].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[126].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[127].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[128].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[129].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[130].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[131].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[132].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[133].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[134].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[135].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[136].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[137].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[138].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[139].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[140].answers.pt-BR"
+    ]
+  },
+  {
+    "before": "The analysis measures sensitivity to the width of the acoustic-ruler prior in the adopted model. This test provides neither a physical calibration of the ruler nor an independent constraint on the early Universe.",
+    "after": "The analysis measures how the fit varies with the width of the acoustic-ruler prior adopted in the model.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[117].answers.en",
+      "data/source/atlas-public.json:.tests[118].answers.en",
+      "data/source/atlas-public.json:.tests[119].answers.en",
+      "data/source/atlas-public.json:.tests[120].answers.en",
+      "data/source/atlas-public.json:.tests[121].answers.en",
+      "data/source/atlas-public.json:.tests[122].answers.en",
+      "data/source/atlas-public.json:.tests[123].answers.en",
+      "data/source/atlas-public.json:.tests[124].answers.en",
+      "data/source/atlas-public.json:.tests[125].answers.en",
+      "data/source/atlas-public.json:.tests[126].answers.en",
+      "data/source/atlas-public.json:.tests[127].answers.en",
+      "data/source/atlas-public.json:.tests[128].answers.en",
+      "data/source/atlas-public.json:.tests[129].answers.en",
+      "data/source/atlas-public.json:.tests[130].answers.en",
+      "data/source/atlas-public.json:.tests[131].answers.en",
+      "data/source/atlas-public.json:.tests[132].answers.en",
+      "data/source/atlas-public.json:.tests[133].answers.en",
+      "data/source/atlas-public.json:.tests[134].answers.en",
+      "data/source/atlas-public.json:.tests[135].answers.en",
+      "data/source/atlas-public.json:.tests[136].answers.en",
+      "data/source/atlas-public.json:.tests[137].answers.en",
+      "data/source/atlas-public.json:.tests[138].answers.en",
+      "data/source/atlas-public.json:.tests[139].answers.en",
+      "data/source/atlas-public.json:.tests[140].answers.en"
+    ]
+  },
+  {
+    "before": "A análise verifica a conversão de coordenadas e os efeitos da seleção do levantamento. Uma validação geométrica, por si só, não demonstra uma anomalia cosmológica.",
+    "after": "A análise quantifica a precisão da conversão de coordenadas e compara a seleção do levantamento.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[141].answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[52].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[52].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[53].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[53].limitations[0].pt-BR"
+    ]
+  },
+  {
+    "before": "The analysis checks coordinate conversion and survey-selection effects. Geometric validation alone does not demonstrate a cosmological anomaly.",
+    "after": "The analysis quantifies coordinate-conversion accuracy and compares survey selection.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[141].answers.en",
+      "data/source/atlas-public.json:.visuals[52].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[52].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[53].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[53].limitations[0].en"
+    ]
+  },
+  {
+    "before": "Verificar de forma independente a transformação das posições angulares e dos redshifts em coordenadas tridimensionais. Comparar as distribuições radiais e examinar os pesos e as correções oficiais de seleção. A avaliação da janela tridimensional exige os catálogos completos e os respectivos catálogos aleatórios.",
+    "after": "Verificar independentemente a transformação das posições angulares e dos redshifts em coordenadas tridimensionais. Comparar as distribuições radiais e examinar os pesos e as correções oficiais de seleção.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[141].method.pt-BR",
+      "data/source/atlas-public.json:.visuals[52].subject.method.pt-BR",
+      "data/source/atlas-public.json:.visuals[53].subject.method.pt-BR"
+    ]
+  },
+  {
+    "before": "Independently check the transformation from angular positions and redshifts to three-dimensional coordinates. Compare radial distributions and examine the official selection weights and corrections. Testing the three-dimensional survey window requires complete catalogs and the corresponding random catalogs.",
+    "after": "Independently check the transformation from angular positions and redshifts to three-dimensional coordinates. Compare radial distributions and examine the official selection weights and corrections.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[141].method.en",
+      "data/source/atlas-public.json:.visuals[52].subject.method.en",
+      "data/source/atlas-public.json:.visuals[53].subject.method.en"
+    ]
+  },
+  {
+    "before": "O erro angular da conversão foi 4,72 × 10⁻¹⁶ rad, e a correlação entre as distribuições radiais comparadas foi 0,9502. Esses diagnósticos não completam a validação da janela tridimensional, que permanece pendente por falta dos catálogos completos e das amostras aleatórias.",
+    "after": "A conversão apresentou erro angular de 4,72 × 10⁻¹⁶ rad; as distribuições radiais comparadas apresentaram correlação de 0,9502. São diagnósticos da conversão e da distribuição radial.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[141].result.pt-BR",
+      "data/source/atlas-public.json:.visuals[52].subject.result.pt-BR",
+      "data/source/atlas-public.json:.visuals[52].caption.pt-BR",
+      "data/source/atlas-public.json:.visuals[53].subject.result.pt-BR",
+      "data/source/atlas-public.json:.visuals[53].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "The coordinate conversion had an angular error of 4.72 × 10⁻¹⁶ rad, and the correlation between the compared radial distributions was 0.9502. These diagnostics do not complete validation of the three-dimensional survey window, which remains pending because the complete catalogs and random samples were unavailable.",
+    "after": "The coordinate conversion had an angular error of 4.72 × 10⁻¹⁶ rad; the compared radial distributions had a correlation of 0.9502. These diagnostics characterize the coordinate conversion and radial distribution.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[141].result.en",
+      "data/source/atlas-public.json:.visuals[52].subject.result.en",
+      "data/source/atlas-public.json:.visuals[52].caption.en",
+      "data/source/atlas-public.json:.visuals[53].subject.result.en",
+      "data/source/atlas-public.json:.visuals[53].caption.en"
+    ]
+  },
+  {
+    "before": "A comparação utiliza resumos publicados de calibração. Um ajuste global ruim em um levantamento não demonstra, isoladamente, discordância entre calibradores em alto redshift.",
+    "after": "A comparação usa resumos publicados de calibração e examina a qualidade global dos ajustes por levantamento.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[143].answers.pt-BR"
+    ]
+  },
+  {
+    "before": "Os resumos examinados não estabelecem uma discrepância específica de alto redshift de pelo menos 3σ. Para avaliar essa hipótese de forma conclusiva, ainda é necessária uma comparação hierárquica completa entre as calibrações.",
+    "after": "Nos resumos de calibração examinados, a existência de uma discrepância específica de alto redshift de pelo menos 3σ permaneceu indeterminada.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[143].result.pt-BR"
+    ]
+  },
+  {
+    "before": "A busca avalia a originalidade da combinação na literatura examinada. A ausência de um precedente nessa amostra não demonstra novidade absoluta.",
+    "after": "A busca compara a formulação com os precedentes identificados na amostra bibliográfica examinada.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[145].answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[54].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[54].limitations[0].pt-BR"
+    ]
+  },
+  {
+    "before": "The search assesses the originality of the combination within the literature examined. The absence of a precedent in this sample does not establish absolute novelty.",
+    "after": "The search compares the formulation with precedents identified in the literature sample examined.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[145].answers.en",
+      "data/source/atlas-public.json:.visuals[54].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[54].limitations[0].en"
+    ]
+  },
+  {
+    "before": "The search found partial precedents, but no paper in the sample combined the three required stages. The combination remains potentially novel within this comparison, without establishing absolute priority.",
+    "after": "The search found partial precedents; the full combination of the three required stages was absent from the literature sample examined.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[146].result.en"
+    ]
+  },
+  {
+    "before": "A comparação envolve dois pontos fixos do espaço de parâmetros. Ela não explora toda a distribuição de parâmetros e não mede a significância global de uma alternativa à constante cosmológica.",
+    "after": "A comparação avalia a diferença de ajuste entre dois pontos fixos do espaço de parâmetros.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[147].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[148].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[149].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[150].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[151].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[152].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[153].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[154].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[155].answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[55].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[55].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[56].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[56].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[57].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[57].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[58].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[58].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[59].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[59].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[60].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[60].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[61].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[61].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[62].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[62].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[63].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[63].limitations[0].pt-BR"
+    ]
+  },
+  {
+    "before": "O resultado é clássico e retrospectivo. Ele não demonstra estabilidade quântica, a origem da escala ou a viabilidade cosmológica do modelo.",
+    "after": "O resultado corresponde à derivação clássica e retrospectiva do modelo efetivo.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[156].answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[64].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[64].limitations[0].pt-BR"
+    ]
+  },
+  {
+    "before": "The result is classical and retrospective. It does not establish quantum stability, the origin of the scale or the cosmological viability of the model.",
+    "after": "The result corresponds to the classical, retrospective derivation of the effective model.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[156].answers.en",
+      "data/source/atlas-public.json:.visuals[64].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[64].limitations[0].en"
+    ]
+  },
+  {
+    "before": "Na derivação clássica, uma mesma escala determina os três coeficientes e resulta em R = 1. Esse cálculo estabelece a relação no limite analisado, mas não demonstra que ela resista às correções quânticas.",
+    "after": "Na derivação clássica, uma mesma escala determina os três coeficientes e resulta em R = 1, no limite clássico do modelo.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[156].result.pt-BR",
+      "data/source/atlas-public.json:.visuals[64].subject.result.pt-BR",
+      "data/source/atlas-public.json:.visuals[64].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "Este é um diagnóstico retrospectivo de influência nos cinco intervalos publicados, usando apenas os erros diagonais. A significância obtida não inclui uma correção por múltiplos testes e não identifica uma causa física.",
+    "after": "O diagnóstico retrospectivo mede a influência nos cinco intervalos publicados usando os erros diagonais, e reporta significância nominal.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[157].answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[65].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[65].limitations[0].pt-BR"
+    ]
+  },
+  {
+    "before": "This is a retrospective influence diagnostic for the five published bins, using only diagonal errors. The resulting significance includes no multiple-testing correction and does not identify a physical cause.",
+    "after": "The retrospective diagnostic measures influence across the five published bins using diagonal errors and reports nominal significance.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[157].answers.en",
+      "data/source/atlas-public.json:.visuals[65].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[65].limitations[0].en"
+    ]
+  },
+  {
+    "before": "Os resumos comparados não estabelecem duas anomalias independentes que exijam a mesma nova propriedade da matéria escura. A conclusão permanece condicionada às calibrações e ao tratamento dos dados.",
+    "after": "A comparação dos resumos publicados deixou indeterminada a necessidade de uma mesma propriedade da matéria escura para explicar duas anomalias independentes.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[160].result.pt-BR"
+    ]
+  },
+  {
+    "before": "The summaries compared do not establish two independent anomalies requiring the same new dark-matter property. The conclusion remains conditional on calibrations and data treatment.",
+    "after": "The comparison of published summaries left the need for a shared dark-matter property across two independent anomalies undetermined.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[160].result.en"
+    ]
+  },
+  {
+    "before": "O ajuste testa uma descrição fenomenológica da supressão do crescimento. Ele não identifica uma partícula nem demonstra um mecanismo específico de matéria escura.",
+    "after": "O ajuste quantifica uma descrição fenomenológica da supressão do crescimento.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[166].answers.pt-BR"
+    ]
+  },
+  {
+    "before": "Uma supressão comum melhora o ajuste aos resumos gaussianos de S8 analisados. Esse resultado permanece fenomenológico: a ligação com um modelo físico e a aplicação equivalente dos limites de Lyman-alfa ainda não foram estabelecidas.",
+    "after": "Uma supressão fenomenológica comum melhora o ajuste aos resumos gaussianos de S8 analisados.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[166].result.pt-BR"
+    ]
+  },
+  {
+    "before": "A common suppression improves the fit to the analyzed Gaussian S8 summaries. The result remains phenomenological: the link to a physical model and an equivalent application of Lyman-alpha bounds have not yet been established.",
+    "after": "A common phenomenological suppression improves the fit to the analyzed Gaussian S8 summaries.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[166].result.en"
+    ]
+  },
+  {
+    "before": "A análise testa uma descrição fenomenológica de supressão tardia do crescimento. Mesmo uma preferência por essa descrição não identificaria uma partícula ou interação específica.",
+    "after": "A análise testa uma descrição fenomenológica de supressão tardia do crescimento.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[167].answers.pt-BR"
+    ]
+  },
+  {
+    "before": "Avaliar a dependência da autointeração com a velocidade usando as faixas galácticas e os limites publicados de aglomerados. A comparação com uma explicação bariônica requer ajustar os modelos de halos a cada galáxia e realizar a comparação hierárquica, que ainda não foi concluída.",
+    "after": "Avaliar a dependência da autointeração com a velocidade usando as faixas galácticas e os limites publicados de aglomerados. A comparação bariônica requer modelos de halos ajustados a cada galáxia em uma análise hierárquica.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[168].method.pt-BR",
+      "data/source/atlas-public.json:.visuals[71].subject.method.pt-BR"
+    ]
+  },
+  {
+    "before": "Assess the velocity dependence of self-interaction using the galactic ranges and published cluster limits. Comparison with a baryonic explanation requires fitting the halo models to each galaxy and performing a hierarchical comparison, which has not yet been completed.",
+    "after": "Assess the velocity dependence of self-interaction using the galactic ranges and published cluster limits. The baryonic comparison requires halo models fitted to each galaxy in a hierarchical analysis.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[168].method.en",
+      "data/source/atlas-public.json:.visuals[71].subject.method.en"
+    ]
+  },
+  {
+    "before": "A dependência aproximadamente inversa com a velocidade é compatível com as faixas examinadas: expoente mediano −0,973 e intervalo de 95% de −1,921 a −0,476. Como a comparação decisiva entre os modelos não foi calculada, esses valores não estabelecem preferência pela autointeração em relação à alternativa bariônica.",
+    "after": "A dependência aproximadamente inversa com a velocidade é compatível com as faixas examinadas: expoente mediano −0,973 e intervalo de 95% de −1,921 a −0,476. Os valores medem compatibilidade com as faixas, e a comparação com a alternativa bariônica permanece indeterminada.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[168].result.pt-BR",
+      "data/source/atlas-public.json:.visuals[71].subject.result.pt-BR",
+      "data/source/atlas-public.json:.visuals[71].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "O ponto representa a maior redução da melhora do ajuste informada para este teste; não há valores disponíveis para os demais cortes. O resultado depende da faixa de redshift e do prior adotados. Repetições da análise não são medições independentes, e a porcentagem não expressa probabilidade ou significância estatística.",
+    "after": "O ponto mostra a maior redução da melhora do ajuste reportada para o corte de redshift e prior adotados; a porcentagem é uma redução relativa de ajuste. Repetições reutilizam a mesma análise.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[0].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[1].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[2].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[3].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[4].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[5].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[6].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[7].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[8].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[9].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[10].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[11].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[12].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[13].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[14].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[15].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[16].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[17].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[18].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[20].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[21].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[22].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[23].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[24].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[25].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[26].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[27].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[28].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[29].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[30].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[31].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[32].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[33].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[34].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[35].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[36].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[37].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[38].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[39].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[40].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[41].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[42].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[43].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[44].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[45].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[46].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[47].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[48].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[49].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[50].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[51].limitations[1].pt-BR"
+    ]
+  },
+  {
+    "before": "The point represents the largest reported reduction in fit improvement for this test; values for the other cuts are unavailable. The result depends on the redshift bin and prior used. Repeated analyses are not independent measurements, and the percentage is not a probability or statistical significance.",
+    "after": "The point shows the largest reported reduction in fit improvement for the redshift cut and prior used; the percentage is a relative fit reduction. Repeated runs reuse the same analysis.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[0].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[1].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[2].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[3].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[4].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[5].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[6].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[7].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[8].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[9].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[10].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[11].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[12].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[13].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[14].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[15].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[16].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[17].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[18].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[20].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[21].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[22].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[23].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[24].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[25].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[26].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[27].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[28].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[29].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[30].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[31].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[32].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[33].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[34].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[35].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[36].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[37].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[38].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[39].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[40].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[41].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[42].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[43].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[44].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[45].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[46].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[47].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[48].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[49].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[50].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[51].limitations[1].en"
+    ]
+  },
+  {
+    "before": "A derivação reproduz 2,283 meV ao usar H₀ e a densidade de energia escura observada. Portanto, nessa formulação, a escala é recuperada dos dados, sem previsão independente.",
+    "after": "A derivação recupera 2,283 meV das observações de H₀ e da densidade de energia escura tomadas como entrada.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[19].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "The derivation reproduces 2.283 meV using H₀ and the observed dark-energy density. In this formulation, the scale is therefore recovered from the data rather than independently predicted.",
+    "after": "The derivation recovers 2.283 meV from the observed H₀ and dark-energy density used as inputs.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[19].caption.en"
+    ]
+  },
+  {
+    "before": "Escala recuperada usando H₀ e a densidade observada de energia escura. Não é previsão independente, nem intervalo de incerteza.",
+    "after": "Escala algébrica pontual recuperada usando H₀ e a densidade observada de energia escura.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[19].limitations[1].pt-BR"
+    ]
+  },
+  {
+    "before": "Scale recovered using H₀ and observed dark-energy density. This is neither an independent prediction nor an uncertainty interval.",
+    "after": "Single algebraic scale recovered using H₀ and observed dark-energy density.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[19].limitations[1].en"
+    ]
+  },
+  {
+    "before": "Contagem limitada aos 20 artigos examinados em três redes de citações. Zero nesta amostra não estabelece inexistência global nem prioridade.",
+    "after": "Contagem dos 20 artigos examinados em três redes de citações. Zero corresponde à ausência de coincidências completas nessa amostra.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[54].limitations[1].pt-BR"
+    ]
+  },
+  {
+    "before": "Count limited to 20 papers examined in three citation networks. Zero in this sample does not establish global absence or priority.",
+    "after": "Count of 20 papers examined in three citation networks. Zero corresponds to the absence of full matches in that sample.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[54].limitations[1].en"
+    ]
+  },
+  {
+    "before": "R = 1 is an algebraic result of the classical derivation, rather than an observational estimate with measured uncertainty. This calculation does not establish stability under quantum corrections.",
+    "after": "R = 1 is the algebraic value from the classical derivation.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[64].limitations[1].en"
+    ]
+  },
+  {
+    "before": "Os valores representam a significância nominal da inclinação de S8 com o redshift, calculada a partir dos resumos publicados e dos erros diagonais. Eles não são medidas de S8, não incluem uma significância global corrigida por múltiplos testes e não identificam a causa da sensibilidade.",
+    "after": "Os valores representam a significância nominal da inclinação de S8 com o redshift, calculada a partir dos resumos publicados de S8 e dos erros diagonais.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[65].limitations[1].pt-BR"
+    ]
+  },
+  {
+    "before": "O gráfico apresenta a mediana e o intervalo de 95% do expoente. A fonte não informa se o intervalo é frequentista ou bayesiano. Sem a normalização e os dados individuais, não é possível determinar a curva de interação em função da velocidade. A comparação decisiva entre os modelos permanece pendente.",
+    "after": "O gráfico apresenta a mediana e o intervalo de 95% reportado para o expoente da dependência de velocidade. A classificação do intervalo e a comparação quantitativa entre as curvas ficam indeterminadas com os resumos disponíveis.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[71].limitations[1].pt-BR"
+    ]
+  },
+  {
+    "before": "The plot shows the median and 95% interval of the exponent. The source does not specify whether the interval is frequentist or Bayesian. Without the normalization and individual data, the interaction curve as a function of velocity cannot be determined. The decisive model comparison remains pending.",
+    "after": "The plot shows the median and reported 95% interval for the velocity-dependence exponent. The interval’s classification and quantitative curve comparison remain undetermined from the available summaries.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[71].limitations[1].en"
+    ]
+  },
+  {
+    "before": "A literature search can identify precedents, but failing to find one in a non-exhaustive search establishes neither novelty nor physical validity.",
+    "after": "The literature search compares the precedents found with the components of the formulation examined.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[0].answers.en"
+    ]
+  },
+  {
+    "before": "Precedents were found for the components, but none for the full chain in the literature examined. The combination remains potentially novel; the search establishes neither absolute priority nor physical validity.",
+    "after": "Precedents were found for the components, while the full chain was absent from the literature examined.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[0].result.en"
+    ]
+  },
+  {
+    "before": "A exclusão de faixas de supernovas mostra como a preferência depende da distribuição dos dados em redshift e do prior de densidade de matéria. Esse diagnóstico não substitui uma análise completa da radiação cósmica de fundo.",
+    "after": "A exclusão de faixas de supernovas quantifica como a preferência do ajuste depende da distribuição em redshift e do prior de densidade de matéria, com as restrições da radiação cósmica de fundo fixas.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[1].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[2].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[3].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[4].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[5].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[6].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[7].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[8].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[9].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[10].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[11].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[12].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[13].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[14].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[15].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[16].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[17].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[18].answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[0].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[0].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[1].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[1].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[2].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[2].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[3].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[3].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[4].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[4].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[5].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[5].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[6].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[6].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[7].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[7].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[8].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[8].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[9].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[9].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[10].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[10].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[11].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[11].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[12].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[12].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[13].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[13].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[14].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[14].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[15].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[15].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[16].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[16].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[17].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[17].limitations[0].pt-BR"
+    ]
+  },
+  {
+    "before": "Removing supernova redshift ranges tests how the preference depends on the redshift distribution of the data and the matter-density prior. This diagnostic does not replace a full cosmic microwave background analysis.",
+    "after": "Removing supernova redshift ranges quantifies how the fit preference depends on the redshift distribution and matter-density prior, with cosmic microwave background constraints held fixed.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[1].answers.en",
+      "data/source/atlas-public.json:.tests[2].answers.en",
+      "data/source/atlas-public.json:.tests[3].answers.en",
+      "data/source/atlas-public.json:.tests[4].answers.en",
+      "data/source/atlas-public.json:.tests[5].answers.en",
+      "data/source/atlas-public.json:.tests[6].answers.en",
+      "data/source/atlas-public.json:.tests[7].answers.en",
+      "data/source/atlas-public.json:.tests[8].answers.en",
+      "data/source/atlas-public.json:.tests[9].answers.en",
+      "data/source/atlas-public.json:.tests[10].answers.en",
+      "data/source/atlas-public.json:.tests[11].answers.en",
+      "data/source/atlas-public.json:.tests[12].answers.en",
+      "data/source/atlas-public.json:.tests[13].answers.en",
+      "data/source/atlas-public.json:.tests[14].answers.en",
+      "data/source/atlas-public.json:.tests[15].answers.en",
+      "data/source/atlas-public.json:.tests[16].answers.en",
+      "data/source/atlas-public.json:.tests[17].answers.en",
+      "data/source/atlas-public.json:.tests[18].answers.en",
+      "data/source/atlas-public.json:.visuals[0].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[0].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[1].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[1].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[2].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[2].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[3].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[3].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[4].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[4].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[5].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[5].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[6].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[6].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[7].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[7].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[8].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[8].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[9].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[9].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[10].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[10].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[11].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[11].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[12].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[12].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[13].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[13].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[14].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[14].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[15].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[15].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[16].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[16].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[17].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[17].limitations[0].en"
+    ]
+  },
+  {
+    "before": "The tracer groups had unequal influence on the fit. The comparison showed neither independence from every group nor exclusive dependence on a single group.",
+    "after": "The tracer groups had unequal influence on the fit.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[19].result.en",
+      "data/source/atlas-public.json:.tests[20].result.en",
+      "data/source/atlas-public.json:.tests[21].result.en",
+      "data/source/atlas-public.json:.tests[22].result.en",
+      "data/source/atlas-public.json:.tests[23].result.en",
+      "data/source/atlas-public.json:.tests[25].result.en",
+      "data/source/atlas-public.json:.tests[68].result.en",
+      "data/source/atlas-public.json:.tests[71].result.en",
+      "data/source/atlas-public.json:.tests[75].result.en",
+      "data/source/atlas-public.json:.tests[76].result.en",
+      "data/source/atlas-public.json:.tests[80].result.en",
+      "data/source/atlas-public.json:.tests[81].result.en",
+      "data/source/atlas-public.json:.tests[82].result.en"
+    ]
+  },
+  {
+    "before": "A preference for a cutoff scale does not by itself identify the dark-matter particle.",
+    "after": "The fit estimates the preference for a phenomenological dark-matter cutoff scale.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[32].answers.en"
+    ]
+  },
+  {
+    "before": "As aproximações dos resumos publicados sugerem uma preferência local por uma escala de corte. O resultado depende, porém, da conversão de limites unilaterais em gaussianas. Sem a inferência conjunta e a correção pela busca em parâmetros, não há detecção estabelecida.",
+    "after": "As aproximações dos resumos publicados sugerem uma preferência local por uma escala de corte, condicionada à representação gaussiana dos limites unilaterais.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[32].result.pt-BR"
+    ]
+  },
+  {
+    "before": "A comparação parcial foi compatível com a família de interações examinada, mas uma das classes de observação necessárias não foi incluída. A compatibilidade com o conjunto completo de sondas permanece indeterminada.",
+    "after": "As classes de observação incluídas na comparação parcial foram compatíveis com a família de interações examinada. A compatibilidade de todas as sondas permanece indeterminada.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[34].result.pt-BR"
+    ]
+  },
+  {
+    "before": "The partial comparison was compatible with the interaction family examined, but one required class of observations was not included. Compatibility with the full set of probes remains undetermined.",
+    "after": "The observation classes included in the partial comparison were compatible with the interaction family examined. Compatibility across all probes remains undetermined.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[34].result.en"
+    ]
+  },
+  {
+    "before": "Foram encontrados precedentes parciais, mas a cobertura bibliográfica necessária não foi concluída. A novidade da combinação permanece indeterminada.",
+    "after": "A busca identificou precedentes parciais; a originalidade da combinação completa permanece indeterminada na amostra examinada.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[35].result.pt-BR"
+    ]
+  },
+  {
+    "before": "Partial precedents were found, but the required bibliographic coverage was not completed. The novelty of the combination remains undetermined.",
+    "after": "The search identified partial precedents; originality of the complete combination remains undetermined in the sample examined.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[35].result.en"
+    ]
+  },
+  {
+    "before": "A comparação mostra a sensibilidade do ajuste à compilação de supernovas e às faixas de redshift incluídas. Ela não substitui uma análise completa da radiação cósmica de fundo.",
+    "after": "A comparação quantifica a sensibilidade do ajuste à compilação de supernovas e às faixas de redshift incluídas, com as restrições da radiação cósmica de fundo fixas.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[36].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[37].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[38].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[39].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[40].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[41].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[42].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[43].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[44].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[45].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[46].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[47].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[48].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[49].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[50].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[51].answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[20].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[20].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[21].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[21].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[22].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[22].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[23].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[23].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[24].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[24].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[25].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[25].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[26].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[26].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[27].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[27].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[28].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[28].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[29].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[29].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[30].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[30].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[31].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[31].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[32].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[32].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[33].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[33].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[34].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[34].limitations[0].pt-BR",
+      "data/source/atlas-public.json:.visuals[35].subject.answers.pt-BR",
+      "data/source/atlas-public.json:.visuals[35].limitations[0].pt-BR"
+    ]
+  },
+  {
+    "before": "The comparison tests the sensitivity of the fit to the supernova compilation and the redshift ranges included. It does not replace a full cosmic microwave background analysis.",
+    "after": "The comparison quantifies fit sensitivity to the supernova compilation and included redshift ranges, with cosmic microwave background constraints held fixed.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[36].answers.en",
+      "data/source/atlas-public.json:.tests[37].answers.en",
+      "data/source/atlas-public.json:.tests[38].answers.en",
+      "data/source/atlas-public.json:.tests[39].answers.en",
+      "data/source/atlas-public.json:.tests[40].answers.en",
+      "data/source/atlas-public.json:.tests[41].answers.en",
+      "data/source/atlas-public.json:.tests[42].answers.en",
+      "data/source/atlas-public.json:.tests[43].answers.en",
+      "data/source/atlas-public.json:.tests[44].answers.en",
+      "data/source/atlas-public.json:.tests[45].answers.en",
+      "data/source/atlas-public.json:.tests[46].answers.en",
+      "data/source/atlas-public.json:.tests[47].answers.en",
+      "data/source/atlas-public.json:.tests[48].answers.en",
+      "data/source/atlas-public.json:.tests[49].answers.en",
+      "data/source/atlas-public.json:.tests[50].answers.en",
+      "data/source/atlas-public.json:.tests[51].answers.en",
+      "data/source/atlas-public.json:.visuals[20].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[20].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[21].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[21].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[22].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[22].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[23].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[23].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[24].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[24].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[25].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[25].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[26].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[26].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[27].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[27].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[28].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[28].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[29].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[29].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[30].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[30].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[31].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[31].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[32].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[32].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[33].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[33].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[34].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[34].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[35].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[35].limitations[0].en"
+    ]
+  },
+  {
+    "before": "A exclusão de grupos de traçadores revela onde se concentra a melhora do ajuste. O teste não determina a causa dessa concentração.",
+    "after": "A exclusão de grupos de traçadores quantifica a concentração da melhora do ajuste por grupo.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[69].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[70].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[71].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[72].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[73].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[74].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[75].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[76].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[77].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[78].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[79].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[80].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[81].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[82].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[83].answers.pt-BR",
+      "data/source/atlas-public.json:.tests[84].answers.pt-BR"
+    ]
+  },
+  {
+    "before": "Excluding tracer groups reveals where the fit improvement is concentrated. The test does not determine the cause of that concentration.",
+    "after": "Excluding tracer groups quantifies how the fit improvement is concentrated across groups.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[69].answers.en",
+      "data/source/atlas-public.json:.tests[70].answers.en",
+      "data/source/atlas-public.json:.tests[71].answers.en",
+      "data/source/atlas-public.json:.tests[72].answers.en",
+      "data/source/atlas-public.json:.tests[73].answers.en",
+      "data/source/atlas-public.json:.tests[74].answers.en",
+      "data/source/atlas-public.json:.tests[75].answers.en",
+      "data/source/atlas-public.json:.tests[76].answers.en",
+      "data/source/atlas-public.json:.tests[77].answers.en",
+      "data/source/atlas-public.json:.tests[78].answers.en",
+      "data/source/atlas-public.json:.tests[79].answers.en",
+      "data/source/atlas-public.json:.tests[80].answers.en",
+      "data/source/atlas-public.json:.tests[81].answers.en",
+      "data/source/atlas-public.json:.tests[82].answers.en",
+      "data/source/atlas-public.json:.tests[83].answers.en",
+      "data/source/atlas-public.json:.tests[84].answers.en"
+    ]
+  },
+  {
+    "before": "The group exclusions produced unequal responses in the fit. The comparison established neither independence of the preference from every group nor exclusive dependence on any one group.",
+    "after": "The magnitude of the fit response varied across tracer-group exclusions.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[86].result.en",
+      "data/source/atlas-public.json:.tests[89].result.en",
+      "data/source/atlas-public.json:.tests[91].result.en",
+      "data/source/atlas-public.json:.tests[93].result.en",
+      "data/source/atlas-public.json:.tests[98].result.en",
+      "data/source/atlas-public.json:.tests[101].result.en",
+      "data/source/atlas-public.json:.tests[102].result.en",
+      "data/source/atlas-public.json:.tests[103].result.en",
+      "data/source/atlas-public.json:.tests[104].result.en",
+      "data/source/atlas-public.json:.tests[105].result.en",
+      "data/source/atlas-public.json:.tests[106].result.en",
+      "data/source/atlas-public.json:.tests[107].result.en",
+      "data/source/atlas-public.json:.tests[108].result.en",
+      "data/source/atlas-public.json:.tests[109].result.en",
+      "data/source/atlas-public.json:.tests[110].result.en",
+      "data/source/atlas-public.json:.tests[111].result.en",
+      "data/source/atlas-public.json:.tests[112].result.en",
+      "data/source/atlas-public.json:.tests[113].result.en",
+      "data/source/atlas-public.json:.tests[114].result.en",
+      "data/source/atlas-public.json:.tests[117].result.en",
+      "data/source/atlas-public.json:.tests[118].result.en",
+      "data/source/atlas-public.json:.tests[121].result.en",
+      "data/source/atlas-public.json:.tests[122].result.en",
+      "data/source/atlas-public.json:.tests[123].result.en",
+      "data/source/atlas-public.json:.tests[127].result.en",
+      "data/source/atlas-public.json:.tests[128].result.en",
+      "data/source/atlas-public.json:.tests[129].result.en",
+      "data/source/atlas-public.json:.tests[133].result.en",
+      "data/source/atlas-public.json:.tests[134].result.en",
+      "data/source/atlas-public.json:.tests[137].result.en",
+      "data/source/atlas-public.json:.tests[138].result.en"
+    ]
+  },
+  {
+    "before": "O teste trata da estabilidade da relação na teoria efetiva local. Ele não determina a origem holográfica da escala nem a teoria fundamental.",
+    "after": "O teste examina a estabilidade da relação na teoria efetiva local.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[142].answers.pt-BR"
+    ]
+  },
+  {
+    "before": "This test concerns the stability of the relation in the local effective theory. It does not determine the holographic origin of the scale or the fundamental theory.",
+    "after": "This test examines the stability of the relation in the local effective theory.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[142].answers.en"
+    ]
+  },
+  {
+    "before": "A estrutura supersimétrica mínima não é suficiente para demonstrar a proteção de R = 1. É necessário especificar os termos de Kähler, a quebra de supersimetria e os efeitos gravitacionais antes de concluir se a relação permanece estável.",
+    "after": "A proteção supersimétrica de R = 1 permanece indeterminada na estrutura mínima; depende dos termos de Kähler, da quebra de supersimetria e dos efeitos gravitacionais.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[142].result.pt-BR"
+    ]
+  },
+  {
+    "before": "The comparison uses published calibration summaries. A poor overall fit in one survey does not by itself demonstrate disagreement between calibrators at high redshift.",
+    "after": "The comparison uses published calibration summaries and examines global fit quality by survey.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[143].answers.en"
+    ]
+  },
+  {
+    "before": "The summaries examined do not establish a high-redshift-specific discrepancy of at least 3σ. A full hierarchical comparison of the calibrations is still required for a conclusive assessment.",
+    "after": "In the calibration summaries examined, the existence of a high-redshift-specific discrepancy of at least 3σ remained undetermined.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[143].result.en"
+    ]
+  },
+  {
+    "before": "A conclusão se restringe ao modelo bosônico mínimo. Ela não exclui extensões em que uma simetria proteja a relação.",
+    "after": "A conclusão corresponde ao modelo bosônico mínimo; extensões com simetria protetora constituem modelos distintos.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[144].answers.pt-BR"
+    ]
+  },
+  {
+    "before": "The conclusion is restricted to the minimal bosonic model. It does not rule out extensions in which a symmetry protects the relation.",
+    "after": "The conclusion applies to the minimal bosonic model; extensions with protective symmetries constitute different models.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[144].answers.en"
+    ]
+  },
+  {
+    "before": "As correções de um laço alteram os três coeficientes em proporções diferentes. Portanto, a forma clássica do potencial bosônico mínimo não protege R = 1 contra essas correções.",
+    "after": "As correções de um laço alteram os três coeficientes em proporções diferentes e deslocam R = 1 do potencial bosônico clássico mínimo.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[144].result.pt-BR"
+    ]
+  },
+  {
+    "before": "The one-loop corrections change the three coefficients in different proportions. The classical form of the minimal bosonic potential therefore does not protect R = 1 against these corrections.",
+    "after": "The one-loop corrections change the three coefficients in different proportions and shift R = 1 from the minimal classical bosonic potential.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[144].result.en"
+    ]
+  },
+  {
+    "before": "Nenhum dos 20 trabalhos examinados em três redes de citações reuniu simultaneamente as três condições exigidas. Foram identificados precedentes parciais; a busca não exclui a existência de um precedente completo fora dessa amostra.",
+    "after": "Entre os 20 trabalhos examinados em três redes de citações, foram identificados precedentes parciais e zero combinações simultâneas das três condições exigidas.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[145].result.pt-BR",
+      "data/source/atlas-public.json:.visuals[54].subject.result.pt-BR",
+      "data/source/atlas-public.json:.visuals[54].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "None of the 20 papers examined across three citation networks met all three required conditions simultaneously. Partial precedents were identified; the search does not exclude a complete precedent outside this sample.",
+    "after": "Among the 20 papers examined across three citation networks, the search identified partial precedents and zero simultaneous matches of the three required conditions.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[145].result.en",
+      "data/source/atlas-public.json:.visuals[54].subject.result.en",
+      "data/source/atlas-public.json:.visuals[54].caption.en"
+    ]
+  },
+  {
+    "before": "The comparison involves two fixed points in parameter space. It does not explore the full parameter distribution or measure the global significance of an alternative to the cosmological constant.",
+    "after": "The comparison evaluates the difference in fit between two fixed points in parameter space.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[147].answers.en",
+      "data/source/atlas-public.json:.tests[148].answers.en",
+      "data/source/atlas-public.json:.tests[149].answers.en",
+      "data/source/atlas-public.json:.tests[150].answers.en",
+      "data/source/atlas-public.json:.tests[151].answers.en",
+      "data/source/atlas-public.json:.tests[152].answers.en",
+      "data/source/atlas-public.json:.tests[153].answers.en",
+      "data/source/atlas-public.json:.tests[154].answers.en",
+      "data/source/atlas-public.json:.tests[155].answers.en",
+      "data/source/atlas-public.json:.visuals[55].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[55].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[56].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[56].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[57].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[57].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[58].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[58].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[59].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[59].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[60].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[60].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[61].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[61].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[62].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[62].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[63].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[63].limitations[0].en"
+    ]
+  },
+  {
+    "before": "Δχ² = −215,07: o ponto alternativo apresenta χ² maior que o da referência e não satisfaz os critérios prévios de melhora do ajuste. Essa conclusão vale para os dois pontos e o intervalo de redshift comparados; não exclui toda a família de modelos de energia escura dinâmica.",
+    "after": "Δχ² = −215,07: o ponto alternativo apresenta χ² maior que o da referência e fica abaixo do critério de melhora para os dois pontos cosmológicos e o intervalo de redshift comparados.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[147].result.pt-BR",
+      "data/source/atlas-public.json:.visuals[55].subject.result.pt-BR",
+      "data/source/atlas-public.json:.visuals[55].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "Δχ² = −215.07: the alternative point has a higher χ² than the reference and fails the prespecified fit-improvement criteria. This conclusion applies to the two points and redshift bin compared; it does not rule out the full family of dynamical dark-energy models.",
+    "after": "Δχ² = −215.07: the alternative point has a higher χ² than the reference and falls below the improvement criterion for the two cosmological points and redshift bin compared.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[147].result.en",
+      "data/source/atlas-public.json:.visuals[55].subject.result.en",
+      "data/source/atlas-public.json:.visuals[55].caption.en"
+    ]
+  },
+  {
+    "before": "Δχ² = −1,37: o ponto alternativo apresenta χ² maior que o da referência e não satisfaz os critérios prévios de melhora do ajuste. Essa conclusão vale para os dois pontos e o intervalo de redshift comparados; não exclui toda a família de modelos de energia escura dinâmica.",
+    "after": "Δχ² = −1,37: o ponto alternativo apresenta χ² maior que o da referência e fica abaixo do critério de melhora para os dois pontos cosmológicos e o intervalo de redshift comparados.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[148].result.pt-BR",
+      "data/source/atlas-public.json:.visuals[56].subject.result.pt-BR",
+      "data/source/atlas-public.json:.visuals[56].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "Δχ² = −1.37: the alternative point has a higher χ² than the reference and fails the prespecified fit-improvement criteria. This conclusion applies to the two points and redshift bin compared; it does not rule out the full family of dynamical dark-energy models.",
+    "after": "Δχ² = −1.37: the alternative point has a higher χ² than the reference and falls below the improvement criterion for the two cosmological points and redshift bin compared.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[148].result.en",
+      "data/source/atlas-public.json:.visuals[56].subject.result.en",
+      "data/source/atlas-public.json:.visuals[56].caption.en"
+    ]
+  },
+  {
+    "before": "Δχ² = −211,71: o ponto alternativo apresenta χ² maior que o da referência e não satisfaz os critérios prévios de melhora do ajuste. Essa conclusão vale para os dois pontos e o intervalo de redshift comparados; não exclui toda a família de modelos de energia escura dinâmica.",
+    "after": "Δχ² = −211,71: o ponto alternativo apresenta χ² maior que o da referência e fica abaixo do critério de melhora para os dois pontos cosmológicos e o intervalo de redshift comparados.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[149].result.pt-BR",
+      "data/source/atlas-public.json:.visuals[57].subject.result.pt-BR",
+      "data/source/atlas-public.json:.visuals[57].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "Δχ² = −211.71: the alternative point has a higher χ² than the reference and fails the prespecified fit-improvement criteria. This conclusion applies to the two points and redshift bin compared; it does not rule out the full family of dynamical dark-energy models.",
+    "after": "Δχ² = −211.71: the alternative point has a higher χ² than the reference and falls below the improvement criterion for the two cosmological points and redshift bin compared.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[149].result.en",
+      "data/source/atlas-public.json:.visuals[57].subject.result.en",
+      "data/source/atlas-public.json:.visuals[57].caption.en"
+    ]
+  },
+  {
+    "before": "Δχ² = −204,84: o ponto alternativo apresenta χ² maior que o da referência e não satisfaz os critérios prévios de melhora do ajuste. Essa conclusão vale para os dois pontos e o intervalo de redshift comparados; não exclui toda a família de modelos de energia escura dinâmica.",
+    "after": "Δχ² = −204,84: o ponto alternativo apresenta χ² maior que o da referência e fica abaixo do critério de melhora para os dois pontos cosmológicos e o intervalo de redshift comparados.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[150].result.pt-BR",
+      "data/source/atlas-public.json:.visuals[58].subject.result.pt-BR",
+      "data/source/atlas-public.json:.visuals[58].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "Δχ² = −204.84: the alternative point has a higher χ² than the reference and fails the prespecified fit-improvement criteria. This conclusion applies to the two points and redshift bin compared; it does not rule out the full family of dynamical dark-energy models.",
+    "after": "Δχ² = −204.84: the alternative point has a higher χ² than the reference and falls below the improvement criterion for the two cosmological points and redshift bin compared.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[150].result.en",
+      "data/source/atlas-public.json:.visuals[58].subject.result.en",
+      "data/source/atlas-public.json:.visuals[58].caption.en"
+    ]
+  },
+  {
+    "before": "Δχ² = −214,53: o ponto alternativo apresenta χ² maior que o da referência e não satisfaz os critérios prévios de melhora do ajuste. Essa conclusão vale para os dois pontos e o intervalo de redshift comparados; não exclui toda a família de modelos de energia escura dinâmica.",
+    "after": "Δχ² = −214,53: o ponto alternativo apresenta χ² maior que o da referência e fica abaixo do critério de melhora para os dois pontos cosmológicos e o intervalo de redshift comparados.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[151].result.pt-BR",
+      "data/source/atlas-public.json:.visuals[59].subject.result.pt-BR",
+      "data/source/atlas-public.json:.visuals[59].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "Δχ² = −214.53: the alternative point has a higher χ² than the reference and fails the prespecified fit-improvement criteria. This conclusion applies to the two points and redshift bin compared; it does not rule out the full family of dynamical dark-energy models.",
+    "after": "Δχ² = −214.53: the alternative point has a higher χ² than the reference and falls below the improvement criterion for the two cosmological points and redshift bin compared.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[151].result.en",
+      "data/source/atlas-public.json:.visuals[59].subject.result.en",
+      "data/source/atlas-public.json:.visuals[59].caption.en"
+    ]
+  },
+  {
+    "before": "Δχ² = −210,46: o ponto alternativo apresenta χ² maior que o da referência e não satisfaz os critérios prévios de melhora do ajuste. Essa conclusão vale para os dois pontos e o intervalo de redshift comparados; não exclui toda a família de modelos de energia escura dinâmica.",
+    "after": "Δχ² = −210,46: o ponto alternativo apresenta χ² maior que o da referência e fica abaixo do critério de melhora para os dois pontos cosmológicos e o intervalo de redshift comparados.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[155].result.pt-BR",
+      "data/source/atlas-public.json:.visuals[63].subject.result.pt-BR",
+      "data/source/atlas-public.json:.visuals[63].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "Δχ² = −210.46: the alternative point has a higher χ² than the reference and fails the prespecified fit-improvement criteria. This conclusion applies to the two points and redshift bin compared; it does not rule out the full family of dynamical dark-energy models.",
+    "after": "Δχ² = −210.46: the alternative point has a higher χ² than the reference and falls below the improvement criterion for the two cosmological points and redshift bin compared.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[155].result.en",
+      "data/source/atlas-public.json:.visuals[63].subject.result.en",
+      "data/source/atlas-public.json:.visuals[63].caption.en"
+    ]
+  },
+  {
+    "before": "In the classical derivation, one scale determines all three coefficients and yields R = 1. This calculation establishes the relation in the limit examined, but does not show that it survives quantum corrections.",
+    "after": "In the classical derivation, one scale determines all three coefficients and yields R = 1 in the classical limit of the model.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[156].result.en",
+      "data/source/atlas-public.json:.visuals[64].subject.result.en",
+      "data/source/atlas-public.json:.visuals[64].caption.en"
+    ]
+  },
+  {
+    "before": "A exclusão do intervalo de maior redshift reduz a significância nominal da inclinação de 2,18σ para 0,35σ. A tendência é, portanto, sensível a esse intervalo no ajuste aos resumos publicados; esses valores não representam uma significância global corrigida por múltiplos testes.",
+    "after": "A exclusão do intervalo de maior redshift reduz a significância nominal da inclinação de 2,18σ para 0,35σ no ajuste aos resumos publicados.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[157].result.pt-BR",
+      "data/source/atlas-public.json:.visuals[65].subject.result.pt-BR",
+      "data/source/atlas-public.json:.visuals[65].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "Excluding the highest-redshift bin reduces the nominal slope significance from 2.18σ to 0.35σ. The trend is therefore sensitive to that bin in the fit to published summaries; these values are not a global significance corrected for multiple testing.",
+    "after": "Excluding the highest-redshift bin reduces the nominal slope significance from 2.18σ to 0.35σ in the fit to published summaries.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[157].result.en",
+      "data/source/atlas-public.json:.visuals[65].subject.result.en",
+      "data/source/atlas-public.json:.visuals[65].caption.en"
+    ]
+  },
+  {
+    "before": "A análise compara a independência e a compatibilidade das anomalias. Ela não constitui uma detecção de uma nova propriedade da matéria escura.",
+    "after": "A análise compara a independência e a compatibilidade das anomalias nos resumos disponíveis.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[160].answers.pt-BR"
+    ]
+  },
+  {
+    "before": "The analysis compares the independence and compatibility of the anomalies. It does not constitute a detection of a new dark-matter property.",
+    "after": "The analysis compares the independence and compatibility of the anomalies in the available summaries.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[160].answers.en"
+    ]
+  },
+  {
+    "before": "Δχ² = −0,57: a alternativa de crescimento correspondente à constante cosmológica aumenta o χ² e não satisfaz os critérios prévios de melhora. A conclusão se restringe às duas previsões de crescimento comparadas, com a expansão fixada.",
+    "after": "Δχ² = −0,57: a alternativa de crescimento correspondente à constante cosmológica aumenta o χ² e fica abaixo do critério de melhora para as duas previsões comparadas, com a expansão fixada.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[164].result.pt-BR",
+      "data/source/atlas-public.json:.visuals[69].subject.result.pt-BR",
+      "data/source/atlas-public.json:.visuals[69].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "Δχ² = −0,74: a alternativa de crescimento correspondente à constante cosmológica aumenta o χ² e não satisfaz os critérios prévios de melhora. A conclusão se restringe às duas previsões de crescimento comparadas, com a expansão fixada.",
+    "after": "Δχ² = −0,74: a alternativa de crescimento correspondente à constante cosmológica aumenta o χ² e fica abaixo do critério de melhora para as duas previsões comparadas, com a expansão fixada.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[165].result.pt-BR",
+      "data/source/atlas-public.json:.visuals[70].subject.result.pt-BR",
+      "data/source/atlas-public.json:.visuals[70].caption.pt-BR"
+    ]
+  },
+  {
+    "before": "The fit tests a phenomenological description of growth suppression. It neither identifies a particle nor establishes a specific dark-matter mechanism.",
+    "after": "The fit quantifies a phenomenological description of growth suppression.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[166].answers.en"
+    ]
+  },
+  {
+    "before": "The analysis tests a phenomenological description of late-time growth suppression. Even a preference for that description would not identify a specific particle or interaction.",
+    "after": "The analysis tests a phenomenological description of late-time growth suppression.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[167].answers.en"
+    ]
+  },
+  {
+    "before": "Os resumos analisados apontam para menor crescimento em baixo redshift, mas não permitem localizar com segurança o início de uma supressão física. O resultado não determina se a origem da diferença é tardia ou já estava presente em alto redshift.",
+    "after": "Os resumos analisados apontam menor crescimento em baixo redshift. O redshift de início da diferença permanece indeterminado.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[167].result.pt-BR"
+    ]
+  },
+  {
+    "before": "The summaries analyzed point to reduced growth at low redshift, but do not reliably locate the onset of a physical suppression. The result does not determine whether the difference originated at late times or was already present at high redshift.",
+    "after": "The summaries analyzed point to reduced growth at low redshift. The onset redshift of the difference remains undetermined.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[167].result.en"
+    ]
+  },
+  {
+    "before": "An approximately inverse dependence on velocity is compatible with the ranges examined: median exponent −0.973 and a 95% interval from −1.921 to −0.476. Because the decisive model comparison was not calculated, these values do not establish a preference for self-interaction over the baryonic alternative.",
+    "after": "An approximately inverse dependence on velocity is compatible with the ranges examined: median exponent −0.973 and a 95% interval from −1.921 to −0.476. The values quantify compatibility with those ranges; the comparison with the baryonic alternative remains undetermined.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[168].result.en",
+      "data/source/atlas-public.json:.visuals[71].subject.result.en",
+      "data/source/atlas-public.json:.visuals[71].caption.en"
+    ]
+  },
+  {
+    "before": "Erro angular e correlação são métricas distintas e usam painéis separados. Não há distribuição dos erros, incerteza da correlação ou teste completo da janela 3D.",
+    "after": "Erro angular e correlação são diagnósticos distintos da transformação para coordenadas 3D, apresentados em painéis separados. A correlação resume a distribuição radial; o erro resume a conversão angular.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[52].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[53].limitations[1].pt-BR"
+    ]
+  },
+  {
+    "before": "Δχ² = χ² da referência − χ² da alternativa. Um valor positivo indica um ajuste com χ² menor para a alternativa. A comparação envolve pontos cosmológicos fixos: Δχ², isoladamente, não fornece uma significância em σ nem uma probabilidade. A conclusão depende dos dados e dos critérios adotados.",
+    "after": "Δχ² = χ² da referência − χ² da alternativa. Um valor positivo indica um ajuste com χ² menor para a alternativa. Δχ² é calculado entre pontos cosmológicos fixos, com os dados e critérios adotados.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[55].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[56].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[57].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[58].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[59].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[60].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[61].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[62].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[63].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[66].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[67].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[68].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[69].limitations[1].pt-BR",
+      "data/source/atlas-public.json:.visuals[70].limitations[1].pt-BR"
+    ]
+  },
+  {
+    "before": "Δχ² = reference χ² − alternative χ². A positive value indicates a lower-χ² fit for the alternative. The comparison involves fixed cosmological points: Δχ² alone does not provide a significance in σ or a probability. The conclusion depends on the data and criteria used.",
+    "after": "Δχ² = reference χ² − alternative χ². A positive value indicates a lower-χ² fit for the alternative. Δχ² is calculated between fixed cosmological points with the data and criteria used.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[55].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[56].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[57].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[58].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[59].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[60].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[61].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[62].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[63].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[66].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[67].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[68].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[69].limitations[1].en",
+      "data/source/atlas-public.json:.visuals[70].limitations[1].en"
+    ]
+  },
+  {
+    "before": "R = 1 é um resultado algébrico da derivação clássica, não uma estimativa observacional com incerteza medida. A estabilidade da relação sob correções quânticas não é estabelecida por esse cálculo.",
+    "after": "R = 1 é o resultado algébrico da derivação clássica.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[64].limitations[1].pt-BR"
+    ]
+  },
+  {
+    "before": "The values give the nominal significance of the S8–redshift slope, calculated from published summaries and diagonal errors. They are not S8 measurements, do not provide a global significance corrected for multiple testing, and do not identify the cause of the sensitivity.",
+    "after": "The values give the nominal significance of the S8–redshift slope, calculated from published S8 summaries and diagonal errors.",
+    "paths": [
+      "data/source/atlas-public.json:.visuals[65].limitations[1].en"
+    ]
+  },
+  {
+    "before": "Excluding each range measures its influence on the preference for evolving dark energy. This comparison alone cannot identify a physical or instrumental origin.",
+    "after": "Excluding each range measures the contribution of that part of the sample to the fit preference for evolving dark energy.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[52].answers.en",
+      "data/source/atlas-public.json:.tests[53].answers.en",
+      "data/source/atlas-public.json:.tests[54].answers.en",
+      "data/source/atlas-public.json:.tests[55].answers.en",
+      "data/source/atlas-public.json:.tests[56].answers.en",
+      "data/source/atlas-public.json:.tests[57].answers.en",
+      "data/source/atlas-public.json:.tests[58].answers.en",
+      "data/source/atlas-public.json:.tests[59].answers.en",
+      "data/source/atlas-public.json:.tests[60].answers.en",
+      "data/source/atlas-public.json:.tests[61].answers.en",
+      "data/source/atlas-public.json:.tests[62].answers.en",
+      "data/source/atlas-public.json:.tests[63].answers.en",
+      "data/source/atlas-public.json:.tests[64].answers.en",
+      "data/source/atlas-public.json:.tests[65].answers.en",
+      "data/source/atlas-public.json:.tests[66].answers.en",
+      "data/source/atlas-public.json:.tests[67].answers.en",
+      "data/source/atlas-public.json:.visuals[36].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[36].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[37].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[37].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[38].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[38].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[39].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[39].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[40].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[40].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[41].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[41].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[42].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[42].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[43].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[43].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[44].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[44].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[45].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[45].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[46].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[46].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[47].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[47].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[48].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[48].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[49].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[49].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[50].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[50].limitations[0].en",
+      "data/source/atlas-public.json:.visuals[51].subject.answers.en",
+      "data/source/atlas-public.json:.visuals[51].limitations[0].en"
+    ]
+  }
+]

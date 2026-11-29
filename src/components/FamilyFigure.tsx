@@ -3,7 +3,8 @@ import type {ReactNode} from 'react';
 import {PairChart, pairOf} from '@/components/PairChart';
 import {SensitivityChart} from '@/components/SensitivityChart';
 import type {Family} from '@/lib/families';
-import {scientificText} from '@/lib/format';
+import {scientificText, sameText} from '@/lib/format';
+import {readResult} from '@/lib/editorial';
 import {pick, type Locale} from '@/lib/i18n';
 import {href} from '@/lib/seo';
 import {compilations, sensitivityPoints, sensitivityRows} from '@/lib/sensitivity';
@@ -32,9 +33,9 @@ export function FamilyFigure({family, locale}: {family: Family; locale: Locale})
     return (
       <div className="card family-figure">
         <PairChart item={item} locale={locale}>
-          {item.figure.limitations.map(limit => <p className="viz-source" key={limit.en}>{pick(limit, locale)}</p>)}
+          {item.figure.limitations.map(limit => pick(limit, locale)).filter((limit, index, entries) => !sameText(limit, readResult(item, locale).limit) && !entries.slice(0, index).some(previous => sameText(previous, limit))).map((limit, index) => <p className="viz-source" key={index}>{limit}</p>)}
           <Link href={href(locale, '/results/' + item.slug)} className="text-link" prefetch={false}>
-            {pt ? 'Método, limites e proveniência' : 'Method, limits and provenance'} · {item.id}
+            {pt ? 'Método, condições e fontes' : 'Method, conditions and sources'}
           </Link>
         </PairChart>
       </div>
@@ -56,7 +57,7 @@ function ChiSquareFigure({family, locale}: {family: Family; locale: Locale}): Re
     if (!figure || figure.y.label.en !== 'Reference χ² − alternative χ²' || figure.y.unit !== '') return [];
     const [series] = figure.series;
     const point = series?.points[0];
-    const context = tracer.exec(pick(item.question, locale))?.[1];
+    const context = tracer.exec(pt ? item.question['pt-BR'] : item.question.en)?.[1];
     if (figure.series.length !== 1 || !series || series.points.length !== 1 || !point || !context) return [];
     if (point.low !== undefined || point.high !== undefined || !Number.isFinite(point.y)) return [];
     return [{item, value: point.y, context, model: scientificText(pick(series.label, locale), locale)}];
@@ -87,7 +88,7 @@ function ChiSquareFigure({family, locale}: {family: Family; locale: Locale}): Re
           return (
             <li key={item.id}>
               <div>
-                <Link href={href(locale, '/results/' + item.slug)} className="family-chart-label" prefetch={false}>{context}<span className="sr-only"> · {model} · {item.id}</span></Link>
+                <Link href={href(locale, '/results/' + item.slug)} className="family-chart-label" prefetch={false}>{context}<span className="sr-only"> · {model}</span></Link>
                 <p className="family-chart-model">{model}</p>
               </div>
               <div className="family-chart-track" aria-hidden="true">
@@ -104,8 +105,8 @@ function ChiSquareFigure({family, locale}: {family: Family; locale: Locale}): Re
         </li>
       </ul>
       <p className="family-chart-note">{pt
-        ? 'Cada Δχ² compara os dois ajustes da sua própria execução. Valores positivos indicam χ² menor para a alternativa. Cada registro detalha a comparação e seus limites.'
-        : 'Each Δχ² compares the two fits within its own run. Positive values indicate a lower χ² for the alternative. Each record details the comparison and its limits.'}</p>
+        ? 'Cada Δχ² compara os dois ajustes da sua própria execução. Valores positivos indicam χ² menor para a alternativa. Cada registro detalha a comparação e suas condições.'
+        : 'Each Δχ² compares the two fits within its own run. Positive values indicate a lower χ² for the alternative. Each record details the comparison and its conditions.'}</p>
     </figure>
   );
 }

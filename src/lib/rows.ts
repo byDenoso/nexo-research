@@ -34,8 +34,8 @@ export function toFamilyRows(families: Family[], locale: Locale): FamilyRow[] {
     haystack: fold([
       familyQuestion(family, 'pt'), familyQuestion(family, 'en'),
       readResult(familyEntry(family), 'pt').finding, readResult(familyEntry(family), 'en').finding,
-      family.title['pt-BR'], family.title.en, family.description['pt-BR'], family.description.en, family.slug,
-      ...family.records.flatMap(item => [item.question['pt-BR'], item.question.en, item.result['pt-BR'], item.result.en, ...(isNamed(item) ? [] : [item.id])])
+      pick(family.title, 'pt'), pick(family.title, 'en'), pick(family.description, 'pt'), pick(family.description, 'en'), family.slug,
+      ...family.records.flatMap(item => [pick(item.question, 'pt'), pick(item.question, 'en'), pick(item.result, 'pt'), pick(item.result, 'en'), ...(isNamed(item) ? [] : [item.id])])
     ].join(' '))
   }));
 }

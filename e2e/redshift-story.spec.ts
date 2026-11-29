@@ -13,8 +13,8 @@ for (const locale of ['pt', 'en']) {
     await expect(page).toHaveURL('/' + locale + record);
     await expect(page.locator('#result')).toContainText(pt ? '94,2%' : '94.2%');
     await expect(page.locator('#result')).toContainText(pt ? '54,0%' : '54.0%');
-    await expect(page.locator('#limits')).toContainText(pt ? 'significância estatística' : 'statistical significance');
-    await expect(page.locator('article')).toContainText(pt ? 'Análise ainda sem validação independente confirmada.' : 'Analysis without confirmed independent validation.');
+    await expect(page.locator('#limits')).toContainText(pt ? 'fração de Δχ²' : 'fraction of Δχ²');
+    await expect(page.locator('article')).toContainText(pt ? 'Registro de análise com seus dados e condições de teste.' : 'Analysis record with its data and test conditions.');
     const method = page.locator('.nx-jumps a[href="#method"]');
     await method.focus();
     await page.keyboard.press('Enter');
@@ -59,7 +59,7 @@ test.describe('without scripts', () => {
     const figure = page.getByRole('figure', {name: 'Fit improvement by cut'});
     await figure.locator('summary').press('Enter');
     await expect(figure.getByRole('row').nth(2).getByRole('cell')).toHaveText(['0.39', '3.62']);
-    await expect(page.locator('#limits')).toContainText('statistical significance');
+    await expect(page.locator('#limits')).toContainText('fraction of Δχ²');
     await expect(page.locator('main video, main canvas')).toHaveCount(0);
   });
 });

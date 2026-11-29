@@ -154,7 +154,7 @@ test('institute, projects, data and updates carry the institutional content', as
   await expect(page.locator('.inst-projects > li').filter({hasText: 'Grupo Local'})).toContainText('Em andamento');
   await page.goto('/en/data');
   await expect(page.locator('#cite')).toContainText('NEXO Research Institute (2026). Public catalogue of cosmological tests');
-  await expect(page.getByRole('link', {name: 'Download Tower snapshot (JSON)'})).toHaveAttribute('href', '/atlas-public.json');
+  await expect(page.getByRole('link', {name: 'Download public catalogue (JSON)'})).toHaveAttribute('href', '/atlas-public.json');
   await expect(page.getByRole('link', {name: 'Download additional summaries (JSON)'})).toHaveAttribute('href', '/public-test-summaries.json');
   await page.goto('/pt/updates');
   await expect(page.locator('.inst-log > li')).toHaveCount(getUpdates().length);
@@ -249,7 +249,7 @@ test('public update dates are consistent across the site and independent of the 
 test('the DES-SN5YR interval result is clearly presented as exploratory', async ({page}) => {
   await page.goto('/pt');
   await expect(page.locator('.nx-primary')).toHaveAttribute('href', '/pt/results/t-05ae703af393');
-  await expect(page.locator('#em-foco .nx-status')).toContainText('Validação independente pendente');
+  await expect(page.locator('#em-foco .nx-status')).toContainText('2,7–3,3σ · 3 compilações');
   await page.goto('/pt/results/t-05ae703af393');
   await expect(page.getByRole('main')).toContainText('94,2%');
   await expect(page.getByText(/Data do registro público/).first()).toBeVisible();
@@ -345,13 +345,13 @@ test('public editorial summaries remain distinct from the Tower snapshot', async
   expect(supplements).toHaveLength(catalogue.supplements);
   await page.goto('/pt/data');
   await expect(page.locator('#snap').locator('..')).toContainText(`${catalogue.tests} registros públicos`);
-  await expect(page.locator('#snap').locator('..')).toContainText(`${catalogue.tests - catalogue.supplements} no snapshot da Tower`);
+  await expect(page.locator('#snap').locator('..')).toContainText(`${catalogue.tests - catalogue.supplements} no catálogo de testes`);
   await page.goto('/pt/results/t-f468ceab845d');
   const source = page.getByRole('complementary', {name: 'Dados e proveniência'});
-  await expect(source).toContainText('Resumo editorial de uma fonte pública');
+  await expect(source).toContainText('Resumo editorial baseado em fonte pública');
   await expect(source.getByRole('link', {name: /Zenodo/}).first()).toHaveAttribute('href', 'https://doi.org/10.5281/zenodo.24455170');
   await expect(source).not.toContainText('atlas-public.json');
-  await expect(page.locator('.evidence-explained')).toContainText('Análise ainda sem validação independente confirmada.');
+  await expect(page.locator('.evidence-explained')).toContainText('Registro de análise com seus dados e condições de teste.');
   await expect(page.locator('.status-badge, .outcome-tag')).toHaveCount(0);
 });
 
@@ -361,6 +361,6 @@ test('public pages use prose instead of decorative scientific status tags', asyn
       await page.goto('/' + lang + route);
       await expect(page.locator('.status-badge, .outcome-tag, .family-tag')).toHaveCount(0);
     }
-    await expect(page.locator('.nx-status')).toContainText(lang === 'pt' ? 'validação independente' : 'independent validation');
+    await expect(page.locator('.nx-status')).toContainText(lang === 'pt' ? 'Registro de análise com seus dados e condições de teste.' : 'Analysis record with its data and test conditions.');
   }
 });

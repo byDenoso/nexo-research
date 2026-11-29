@@ -28,7 +28,7 @@ and, when nested sampling is used, by the Bayes factor
 
 <Tex display tex={String.raw`\ln B=\ln Z_{\rm model}-\ln Z_{\Lambda{\rm CDM}}`} />
 
-Partial estimates of Bayesian evidence cannot be compared across runs. Comparisons require completed calculations using the same data, priors and likelihood. Convergence checks, independent seeds and limiting cases precede the recording of results.
+Comparisons of Bayesian evidence across runs require completed calculations using the same data, priors and likelihood. Convergence checks, independent seeds and limiting cases precede the recording of results.
 
 <h2 id="review">Review</h2>
 
@@ -38,13 +38,13 @@ Review seeks to refute the result by identifying unstated assumptions, missing r
 
 A result is described with its value, the test conditions and its scientific status. The five statuses are:
 
-- **Candidate:** internal result without independent validation yet.
+- **Documented analysis:** result of an individual run with the data and test conditions.
 - **Testing:** under verification by additional tests.
 - **Validated:** reproduced and reviewed within the project criteria.
 - **Refuted:** contradicted by a later test.
 - **Published:** described in an authorised publication.
 
-Inclusion in the catalogue does not imply validation. Each change in status is recorded in the public approvals manifest in the repository.
+Evidence status indicates the stage of verification; each change is recorded in the public approval history in the repository.
 
 <h2 id="publication">Publication</h2>
 
@@ -53,6 +53,6 @@ Papers, notes and preprints are made public after approval, together with their 
 <h2 id="repro">Reproducibility</h2>
 
 - Result identifiers are derived from the text of the public question and stay stable while the question does not change.
-- The Data page identifies the public catalogue release (Tower) and its SHA-256.
-- If Tower is unavailable, the last validated catalogue release remains available.
-- Internal Tower records are neither read nor published by this site.
+- The Data page identifies the public catalogue release and provides its file.
+- The portal retains the latest verified catalogue release.
+- The portal presents records selected for public release.

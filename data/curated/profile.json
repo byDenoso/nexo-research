@@ -17,16 +17,16 @@
       "label": "nexo-analyses",
       "url": "https://github.com/byDenoso/nexo-analyses",
       "description": {
-        "pt-BR": "Código das análises por trás dos registros do catálogo, uma pasta por registro, com entradas fixadas por hash e a saída esperada. Um registro só entra depois de reexecutado.",
-        "en": "Analysis code behind catalogue records, one directory per record, with inputs pinned by hash and the expected output. A record enters only after it has been run again."
+        "pt-BR": "Código das análises do catálogo, uma pasta por registro, com versões exatas das entradas e a saída esperada. Cada registro publicado no repositório foi reexecutado.",
+        "en": "Catalogue analysis code, one directory per record, with exact input versions and the expected output. Each record published in the repository was rerun."
       }
     },
     {
       "label": "nexo-research",
       "url": "https://github.com/byDenoso/nexo-research",
       "description": {
-        "pt-BR": "Código deste site, o snapshot público do catálogo e o histórico das decisões editoriais.",
-        "en": "Source of this site, the public catalogue snapshot and the history of editorial decisions."
+        "pt-BR": "Código deste site, edição pública do catálogo e histórico das decisões editoriais.",
+        "en": "Source of this site, the public catalogue edition and the history of editorial decisions."
       }
     }
   ]

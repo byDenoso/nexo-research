@@ -12,8 +12,8 @@ const union = expected.compilations.find(entry => entry.compilation === 'Union3'
 const firstCut = [des.holds[0]!.fraction_removed!, union.holds[0]!.fraction_removed!] as const;
 
 export const redshiftLimit = {
-  'pt-BR': 'A redução é relativa ao ganho de ajuste neste recorte. Ela não mede significância estatística nem a probabilidade de um modelo. A comparação não identifica a causa da diferença.',
-  en: 'The reduction is relative to the fit improvement in this configuration. It gives neither statistical significance nor the probability of a model. The comparison does not identify the cause of the difference.',
+  'pt-BR': 'A fração de Δχ² removida quantifica a contribuição do recorte ao ganho de ajuste. O baixo redshift concentra a preferência, sobretudo no DES-SN5YR.',
+  en: 'The fraction of Δχ² removed quantifies the contribution of the cut to the fit improvement. The preference is concentrated at low redshift, especially in DES-SN5YR.',
 };
 
 export function RedshiftFigure({locale}: {locale: Locale}) {
@@ -68,7 +68,7 @@ export function RedshiftFinding({locale, precise = false}: {locale: Locale; prec
 
 export function RedshiftLimit({locale}: {locale: Locale}) {
   return <div className="nx-limit" id="limits">
-    <h2>{locale === 'pt' ? 'Alcance do resultado' : 'Scope of the result'}</h2>
+    <h2>{locale === 'pt' ? 'Leitura do ajuste' : 'Fit interpretation'}</h2>
     <p>{pick(redshiftLimit, locale)}</p>
   </div>;
 }

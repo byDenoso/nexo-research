@@ -3,24 +3,24 @@
     "date": "2026-11-27",
     "kind": "catalogue",
     "title": {
-      "pt-BR": "Três resultados preliminares de 27/11/2026",
-      "en": "Three preliminary results from 27 November 2026"
+      "pt-BR": "Três análises de 27/11/2026: CMB e galáxias",
+      "en": "Three analyses from 27 November 2026: CMB and galaxies"
     },
     "body": {
-      "pt-BR": "Dois registros testam a preferência por w0–wa com BAO do DESI DR2 e CMB, um deles também com supernovas. A parte do Planck acima de ℓ = 800 carrega 37% do ganho do CMB, e trocar o Planck por ACT ou SPT deixa o Δχ² entre 12,33 e 12,81. O terceiro mede He II/Hβ = 0,0089 no empilhamento de 69 galáxias pobres em metais do DESI DR1. Os três vêm de uma execução, sem reexecução independente. Valor corrigido em 27/11: a primeira versão usava comprimentos de onda no ar.",
-      "en": "Two records test the w0–wa preference with DESI DR2 BAO and the CMB, one of them also with supernovae. The Planck data above ℓ = 800 carry 37% of the CMB improvement, and swapping Planck for ACT or SPT keeps Δχ² between 12.33 and 12.81. The third measures He II/Hβ = 0.0089 in the stack of 69 metal-poor DESI DR1 galaxies. All three come from one run, not independently rerun. Value corrected on 27 November: the first version used air wavelengths."
+      "pt-BR": "Dois registros testam a preferência por w0–wa com BAO do DESI DR2 e CMB, um deles também com supernovas. A parte do Planck acima de ℓ = 800 carrega 37% do ganho do CMB, e trocar o Planck por ACT ou SPT deixa o Δχ² entre 12,33 e 12,81. O terceiro mede He II/Hβ = 0,0089 no empilhamento de 69 galáxias pobres em metais do DESI DR1. Cada análise registra uma execução. Valor corrigido em 27/11: a primeira versão usava comprimentos de onda no ar.",
+      "en": "Two records test the w0–wa preference with DESI DR2 BAO and the CMB, one of them also with supernovae. The Planck data above ℓ = 800 carry 37% of the CMB improvement, and swapping Planck for ACT or SPT keeps Δχ² between 12.33 and 12.81. The third measures He II/Hβ = 0.0089 in the stack of 69 metal-poor DESI DR1 galaxies. Each analysis records one run. Value corrected on 27 November: the first version used air wavelengths."
     }
   },
   {
     "date": "2026-11-12",
     "kind": "catalogue",
     "title": {
-      "pt-BR": "Correção no registro T-05ae703af393",
-      "en": "Correction to record T-05ae703af393"
+      "pt-BR": "Correção na análise de exclusão por redshift",
+      "en": "Correction to the redshift-exclusion analysis"
     },
     "body": {
-      "pt-BR": "O método do registro dizia que as restrições da radiação cósmica de fundo eram mantidas fixas. O código não usa likelihood de CMB, e o texto foi corrigido. A página passou a trazer os valores de todas as exclusões obtidos na reexecução. O estado do registro não mudou.",
-      "en": "The record method said that cosmic microwave background constraints were held fixed. The code uses no CMB likelihood, and the text was corrected. The page now gives the values of every exclusion from the rerun. The record status did not change."
+      "pt-BR": "O texto corrigido especifica o prior em Ωm usado no lugar da likelihood de CMB. A página reúne os valores de todas as exclusões obtidos na reexecução. O estado científico do registro permanece o mesmo.",
+      "en": "The corrected text specifies the Ωm prior used in place of the CMB likelihood. The page gives all exclusion values from the rerun. The record's scientific status is unchanged."
     },
     "url": "https://nexoresearch.org/pt/results/t-05ae703af393"
   },
@@ -28,12 +28,12 @@
     "date": "2026-11-12",
     "kind": "software",
     "title": {
-      "pt-BR": "Código do registro T-05ae703af393 publicado",
-      "en": "Code for record T-05ae703af393 published"
+      "pt-BR": "Código da análise de exclusão por redshift publicado",
+      "en": "Code for the redshift-exclusion analysis published"
     },
     "body": {
-      "pt-BR": "O script do teste de exclusão de faixas de redshift foi reexecutado e publicado com as entradas fixadas por hash. No DES-SN5YR, retirar z = 0,01–0,15 remove 94,2% da melhora do ajuste. O dossiê do registro passou a nomear os releases usados e a informar que nenhuma likelihood de CMB entra no ajuste.",
-      "en": "The script of the redshift-range exclusion test was run again and published with inputs pinned by hash. In DES-SN5YR, removing z = 0.01–0.15 takes away 94.2% of the fit improvement. The record dossier now names the releases used and states that no CMB likelihood enters the fit."
+      "pt-BR": "O script do teste de exclusão de faixas de redshift foi reexecutado e publicado com as versões exatas das entradas. No DES-SN5YR, retirar z = 0,01–0,15 remove 94,2% da melhora do ajuste. Os dados e métodos do registro especificam os releases usados e o prior em Ωm adotado no lugar da likelihood de CMB.",
+      "en": "The redshift-range exclusion script was rerun and published with exact input versions. In DES-SN5YR, removing z = 0.01–0.15 takes away 94.2% of the fit improvement. The record's data and methods specify the releases used and the Ωm prior adopted in place of the CMB likelihood."
     },
     "url": "https://github.com/byDenoso/nexo-analyses/tree/main/T-05ae703af393"
   },
@@ -58,8 +58,8 @@
       "en": "Institute page, projects and how to cite"
     },
     "body": {
-      "pt-BR": "A página do instituto passou a trazer missão, conduta, integridade e direção. Cada projeto mostra os registros que já tem no catálogo. A página de dados traz o arquivo do snapshot e a referência para citação. Nenhum estado científico mudou.",
-      "en": "The institute page now states mission, conduct, integrity and direction. Each project shows the records it already has in the catalogue. The data page carries the snapshot file and a reference for citation. No scientific status changed."
+      "pt-BR": "A página do instituto passou a trazer missão, conduta, integridade e direção. Cada projeto apresenta seus registros no catálogo. A página de dados reúne o arquivo público do catálogo e a referência para citação. Os estados científicos permanecem os mesmos.",
+      "en": "The institute page now states mission, conduct, integrity and direction. Each project presents its catalogue records. The data page provides the public catalogue file and a reference for citation. Scientific statuses are unchanged."
     }
   },
   {

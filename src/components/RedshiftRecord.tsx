@@ -5,6 +5,7 @@ import {getManifest, lastDossierCorrection} from '@/lib/data';
 import {D, tr} from '@/lib/dict';
 import {fmtDate, pick, type Locale} from '@/lib/i18n';
 import {href} from '@/lib/seo';
+import {releaseLabel} from '@/lib/format';
 import type {Dossier, Result} from '@/lib/schemas';
 import {NonPhantomProfile} from './DossierFitComparisons';
 import {RedshiftFigure, RedshiftFinding, RedshiftLimit} from './RedshiftFigure';
@@ -43,7 +44,7 @@ export function RedshiftRecord({item, dossier, locale}: {item: Result; dossier: 
           <section className="nx-method" id="method">
             <h2>{pt ? 'Condições e método' : 'Conditions and method'}</h2>
             <p>{pick(dossier.method ?? item.method, locale)}</p>
-            <p>{pt ? 'A fração removida é 1 − Δχ² após o corte / Δχ² da amostra completa, em cada compilação. Repetições com diferentes recortes e priors não são medições independentes.' : 'The fraction removed is 1 − Δχ² after the cut / full-sample Δχ², for each compilation. Repeating the analysis with different cuts and priors does not yield independent measurements.'}</p>
+            <p>{pt ? 'A fração removida é 1 − Δχ² após o corte / Δχ² da amostra completa, em cada compilação. Repetições com diferentes recortes e priors compartilham dados.' : 'The fraction removed is 1 − Δχ² after the cut / full-sample Δχ², for each compilation. Repeated analyses with different cuts and priors share data.'}</p>
             {dossier.corrections?.map(entry => (
               <div key={entry.date} className="record-correction nx-correction">
                 <h3>{pt ? 'Correção sobre o CMB' : 'CMB correction'} · <time dateTime={entry.date}>{fmtDate(entry.date, locale)}</time></h3>
@@ -64,7 +65,7 @@ export function RedshiftRecord({item, dossier, locale}: {item: Result; dossier: 
               </details>
             )}
             <details className="nx-archive">
-              <summary>{pt ? 'Ler a pergunta e os limites do registro original' : 'Read the original question and limitations'}</summary>
+              <summary>{pt ? 'Ler a pergunta e as condições do registro original' : 'Read the original question and conditions'}</summary>
               <p>{pick(item.question, locale)}</p>
               <p>{pick(item.result, locale)}</p>
               {item.figure && <ul>{item.figure.limitations.map(entry => <li key={entry.en}>{pick(entry, locale)}</li>)}</ul>}
@@ -80,7 +81,7 @@ export function RedshiftRecord({item, dossier, locale}: {item: Result; dossier: 
                 <div key={entry.name}>
                   <dt>{entry.name}</dt>
                   <dd>{pick(entry.role, locale)}</dd>
-                  {entry.release && <dd className="nx-source-technical">{entry.release}</dd>}
+                  {entry.release && <dd className="nx-source-technical">{releaseLabel(entry.release)}</dd>}
                   {entry.table && <dd className="nx-source-technical">{entry.table}</dd>}
                   {entry.reference && <dd>{entry.reference.url ? <a className="text-link" href={entry.reference.url}>{entry.reference.label}</a> : entry.reference.label}</dd>}
                 </div>
@@ -90,11 +91,11 @@ export function RedshiftRecord({item, dossier, locale}: {item: Result; dossier: 
             <ul role="list">
               {dossier.code?.map(entry => <li key={entry.url}><a className="text-link" href={entry.url}>{pt ? 'Código da análise' : 'Analysis code'}</a></li>)}
               {dossier.artefacts?.map(entry => <li key={entry.url}><a className="text-link" href={entry.url}>{entry.label}</a></li>)}
-              <li><a className="text-link" href="/atlas-public.json">{pt ? 'Catálogo público (JSON)' : 'Public catalogue (JSON)'} · atlas-public.json</a></li>
+              <li><a className="text-link" href="/atlas-public.json">{pt ? 'Catálogo público (JSON)' : 'Public catalogue (JSON)'}</a></li>
             </ul>
-            <p className="nx-source-technical">{pt ? 'Versão do catálogo' : 'Catalogue version'} · <time dateTime={snapshot.latestUpdate}>{fmtDate(snapshot.latestUpdate, locale)}</time><br />{item.id} · {snapshot.contract} · SHA-256 {snapshot.snapshotSha256.slice(0, 12)}…</p>
+            <p className="nx-source-technical">{pt ? 'Versão do catálogo' : 'Catalogue version'} · <time dateTime={snapshot.latestUpdate}>{fmtDate(snapshot.latestUpdate, locale)}</time></p>
             {correction && <p className="nx-source-technical">{pt ? 'Última correção editorial' : 'Last editorial correction'} · <time dateTime={correction}>{fmtDate(correction, locale)}</time></p>}
-            <p className="nx-source-technical">{pt ? 'Data da análise' : 'Analysis date'} · {dossier.analysisDate ? <time dateTime={dossier.analysisDate}>{fmtDate(dossier.analysisDate, locale)}</time> : (pt ? 'Não consta no resumo público.' : 'Not stated in the public summary.')}</p>
+            <p className="nx-source-technical">{pt ? 'Data da análise' : 'Analysis date'} · {dossier.analysisDate ? <time dateTime={dossier.analysisDate}>{fmtDate(dossier.analysisDate, locale)}</time> : '—'}</p>
             {item.publishedAt && <p className="nx-source-technical">{tr(D.results.publicRecordDate, locale)} · <time dateTime={item.publishedAt}>{fmtDate(item.publishedAt, locale)}</time></p>}
             <p className="nx-source-technical">{tr(D.results.updated, locale)} · <time dateTime={item.updatedAt}>{fmtDate(item.updatedAt, locale)}</time></p>
             <Link className="text-link arrow-link" href={href(locale, '/data')}>{tr(D.data.title, locale)}</Link>

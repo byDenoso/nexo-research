@@ -22,8 +22,8 @@ const words = {
     export: 'Exportar PNG', exportFailed: 'Não foi possível exportar o PNG.',
     details: 'Seleção, fontes e créditos',
     method: 'Posições observadas em distâncias comóveis. Redshift entre 0,1 e 0,4, declinação entre −10° e +10°. Modelo ΛCDM plano, H₀ = 70 km/s/Mpc e Ωₘ = 0,3.',
-    limits: 'Os catálogos têm seleções e coberturas distintas. A sobreposição mostra posição, sem estabelecer associação física. A contagem considera os centros dentro do enquadramento.',
-    provenance: 'Proveniência e SHA-256', credits: 'Créditos completos',
+    limits: 'Posições de galáxias do DESI e de aglomerados do eROSITA no mesmo volume, entre z = 0,1 e 0,4. Cada catálogo tem seleção e cobertura próprias; a contagem considera os centros dentro do enquadramento.',
+    provenance: 'Dados e fontes', credits: 'Créditos completos',
   },
   en: {
     title: 'Cosmic structure observatory',
@@ -38,8 +38,8 @@ const words = {
     export: 'Export PNG', exportFailed: 'PNG export failed.',
     details: 'Selection, sources and credits',
     method: 'Observed positions in comoving distances. Redshift between 0.1 and 0.4, declination between −10° and +10°. Flat ΛCDM model, H₀ = 70 km/s/Mpc and Ωₘ = 0.3.',
-    limits: 'The catalogues have different selections and coverage. The overlay shows position without establishing a physical association. Counts include centres in the camera frame.',
-    provenance: 'Provenance and SHA-256', credits: 'Full acknowledgments',
+    limits: 'Positions of DESI galaxies and eROSITA clusters in the same volume, between z = 0.1 and 0.4. Each catalogue has its own selection and coverage; counts include centres in the camera frame.',
+    provenance: 'Data and sources', credits: 'Full acknowledgments',
   },
 } as const;
 

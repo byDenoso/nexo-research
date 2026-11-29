@@ -109,6 +109,7 @@ describe('public reading layer', () => {
     const negative = manifest.results.filter(r => isNegative(r.id));
     expect(negative).toHaveLength(1);
     expect(negative[0]!.status).toBe('CANDIDATE');
-    expect(readResult(negative[0]!, 'pt').limit).toContain('comparação de resumos');
+    expect(readResult(negative[0]!, 'pt').limit).toContain('resumos comparados');
+    expect(readResult(negative[0]!, 'pt').limit).toContain('calibrações');
   });
 });

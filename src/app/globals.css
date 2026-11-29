@@ -708,7 +708,7 @@ details > summary::-webkit-details-marker { display: none; }
 .source-panel-date { font: 500 clamp(1.5rem, 3vw, 2.5rem)/1.2 var(--font-mono); }
 .source-panel-meta code { overflow-wrap: anywhere; }
 .source-panel > a { margin-block-start: auto; align-self: flex-start; min-block-size: var(--control-size); }
-.snapshot-disclosure, .line-overlap-note {
+.catalogue-note, .line-overlap-note {
   margin-block-end: var(--space-4);
   padding: var(--space-3) var(--space-4);
   border-inline-start: 2px solid var(--accent);

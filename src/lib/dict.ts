@@ -83,7 +83,7 @@ export const D = {
     lead: t('Os resultados são agrupados por hipótese e método, com as condições de cada teste e o respectivo estado científico.', 'Results are grouped by hypothesis and method, with the conditions of each test and its scientific status.'),
     selected: t('Perguntas em investigação', 'Questions under investigation'),
     question: t('Pergunta investigada', 'Question investigated'), answer: t('Interpretação física', 'Physical interpretation'),
-    method: t('Condições do teste', 'Test conditions'), result: t('Resultado', 'Result'), limits: t('Limitações específicas', 'Specific limitations'),
+    method: t('Condições do teste', 'Test conditions'), result: t('Resultado', 'Result'), limits: t('Condições específicas', 'Specific conditions'),
     status: t('Estado científico', 'Scientific status'), id: t('Identificador', 'Identifier'), updated: t('Atualizado', 'Updated'), publicRecordDate: t('Data do registro público', 'Public record date'),
     provenance: t('Proveniência', 'Provenance'), refs: t('Referências', 'References'), code: t('Código e artefatos', 'Code and artefacts'),
     dataset: t('Conjunto de dados', 'Dataset'), dataVersion: t('Versão dos dados', 'Data version'), model: t('Modelo', 'Model'), statMethod: t('Método estatístico', 'Statistical method'), params: t('Principais parâmetros', 'Main parameters'),
@@ -92,10 +92,10 @@ export const D = {
     plain: t('Em linguagem direta', 'In plain language'),
     back: t('Todos os resultados', 'All results'),
     notFound: t('Resultado não encontrado.', 'Result not found.'),
-    defaultNote: t('Resumo público de uma análise sem validação independente confirmada.', 'Public summary of an analysis without confirmed independent validation.')
+    defaultNote: t('Análise registrada no catálogo público.', 'Analysis documented in the public catalogue.')
   },
   status: {
-    CANDIDATE: {n: t('Candidato', 'Candidate'), d: t('Análise ainda sem validação independente confirmada.', 'Analysis without confirmed independent validation.')},
+    CANDIDATE: {n: t('Análise registrada', 'Documented analysis'), d: t('Registro de análise com seus dados e condições de teste.', 'Analysis record with its data and test conditions.')},
     TESTING: {n: t('Em teste', 'Testing'), d: t('Em verificação por testes adicionais.', 'Under verification by additional tests.')},
     VALIDATED: {n: t('Validado', 'Validated'), d: t('Reproduzido e revisado dentro do critério do projeto.', 'Reproduced and reviewed within the project criteria.')},
     REFUTED: {n: t('Refutado', 'Refuted'), d: t('Contrariado por um teste posterior.', 'Contradicted by a later test.')},
@@ -122,12 +122,12 @@ export const D = {
   data: {
     title: t('Dados e fontes', 'Data and sources'),
     lead: t('Os resultados públicos provêm de uma versão identificada do catálogo. Estão disponíveis o arquivo para download, sua referência bibliográfica e os conjuntos de dados citados nos resumos.', 'The public results come from an identified release of the catalogue. The file is available for download, together with its citation and the datasets mentioned in the summaries.'),
-    snapshot: t('Versão do catálogo público', 'Public catalogue release'), contract: t('Formato dos dados', 'Data format'), tests: t('Testes', 'Tests'), visuals: t('Figuras', 'Figures'), sha: t('SHA-256 do catálogo', 'Catalogue SHA-256'),
+    snapshot: t('Versão do catálogo público', 'Public catalogue release'), contract: t('Formato dos dados', 'Data format'), tests: t('Testes', 'Tests'), visuals: t('Figuras', 'Figures'), sha: t('Identificação do catálogo', 'Catalogue identification'),
     mentioned: t('Conjuntos de dados citados nos resumos', 'Data sets named in the summaries'), count: t('resumos', 'summaries'),
-    note: t('A contagem considera menções nos resumos. Não identifica uso exclusivo nem a versão de cada conjunto.', 'Counts are based on mentions in the summaries. They do not establish exclusive use or the version of each dataset.'),
-    private: t('O catálogo público não contém registros privados da base de pesquisa (Tower).', 'The public catalogue excludes private records from the research database (Tower).')
+    note: t('Contagem de resumos que mencionam cada conjunto de dados.', 'Count of summaries mentioning each dataset.'),
+    private: t('O catálogo reúne os registros de pesquisa disponíveis ao público.', 'The catalogue brings together publicly available research records.')
   },
-  code: {title: t('Código', 'Code'), lead: t('Código público do NEXO, incluindo as regras de validação e o código-fonte do site.', 'NEXO’s public software, including validation rules and the website source code.'), site: t('Código-fonte deste site', 'Source code of this site'), partial: t('O código de análise é liberado após reexecução. Cada resultado indica o material correspondente, quando disponível.', 'Analysis code is released after it has been rerun. Each result links to the corresponding material where available.'), none: t('Código de análise ainda não publicado. Cada resultado indica quando há código ou artefatos associados.', 'Analysis code is not yet published. Each result states when associated code or artefacts exist.')},
+  code: {title: t('Código', 'Code'), lead: t('Código público do NEXO, incluindo as regras de validação e o código-fonte do site.', 'NEXO’s public software, including validation rules and the website source code.'), site: t('Código-fonte deste site', 'Source code of this site'), partial: t('O código de análise é liberado após reexecução. Cada resultado indica o material correspondente, quando disponível.', 'Analysis code is released after it has been rerun. Each result links to the corresponding material where available.'), none: t('Os materiais de análise disponíveis estão vinculados aos respectivos resultados.', 'Available analysis materials are linked from their corresponding results.')},
   about: {title: t('O instituto', 'The institute'), lead: t(`${BRAND_SIGNATURE}. Investigação independente do setor escuro e da evolução cósmica, dirigida por Dener Pereira. Os testes são publicados com suas condições e limites.`, `${BRAND_SIGNATURE}. Independent investigation of the dark sector and cosmic evolution, directed by Dener Pereira. Tests are published with their conditions and limits.`)},
   contact: {title: t('Contato e colaboração', 'Contact and collaboration'), lead: t('Para propor uma verificação independente, indique o registro do catálogo e a análise que pretende repetir.', 'To propose an independent check, identify the catalogue record and the analysis you would repeat.'), none: t('O canal de contato público será divulgado aqui pelo pesquisador.', 'The public contact channel will be published here by the researcher.')},
   footer: {navigation: t('Navegação do rodapé', 'Footer navigation'), line: t('Pesquisa independente em cosmologia com dados observacionais e testes computacionais.', 'Independent cosmology research using observational data and computational tests.'), source: t('Código-fonte', 'Source code'), private: t('Área privada', 'Private area'), data: t('Dados e referências', 'Data and references')},

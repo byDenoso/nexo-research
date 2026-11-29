@@ -55,8 +55,8 @@ export function getUpdates(): Update[] {
   const {generatedFrom: source, catalogue} = getManifest();
   const snapshot: Update = {
     date: source.latestUpdate.slice(0, 10), kind: 'catalogue',
-    title: {'pt-BR': 'Snapshot público da Tower', en: 'Public Tower snapshot'},
-    body: {'pt-BR': `O snapshot em uso reúne ${source.tests} registros de testes. Esta é a data do registro mais recente.`, en: `The snapshot in use holds ${source.tests} test records. This is the date of the most recent record.`}
+    title: {'pt-BR': 'Versão do catálogo público', en: 'Public catalogue release'},
+    body: {'pt-BR': `O catálogo reúne ${source.tests} registros de testes. A data corresponde ao registro mais recente.`, en: `The catalogue holds ${source.tests} test records. The date corresponds to the most recent record.`}
   };
   // One derived entry per date on which summaries were added, unless a written entry already
   // describes that date.
@@ -66,7 +66,7 @@ export function getUpdates(): Update[] {
   const supplements: Update[] = catalogue.supplements ? [...added].filter(([date]) => !written.has(date)).map(([date, count]) => ({
     date, kind: 'catalogue',
     title: {'pt-BR': 'Resumos de fontes públicas adicionados', en: 'Public-source summaries added'},
-    body: {'pt-BR': `${count} resumos editoriais foram acrescentados ao catálogo sem atualizar o snapshot da Tower nem promover o estado científico.`, en: `${count} editorial summaries were added to the catalogue without updating the Tower snapshot or promoting scientific status.`}
+    body: {'pt-BR': `${count} resumos de fontes públicas foram acrescentados ao catálogo, com o estado científico de cada registro.`, en: `${count} summaries from public sources were added to the catalogue, with each record’s scientific status.`}
   })) : [];
   return [...curated, snapshot, ...supplements].sort((a, b) => b.date.localeCompare(a.date));
 }

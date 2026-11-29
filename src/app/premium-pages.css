@@ -100,7 +100,7 @@ main:not(:has(> .nx-home)) :is(.section-intro,.record-head) .page-lead {
 .nx-catalogue .nx-question-index h3 {font: 400 clamp(1.4rem,2.7vw,2.2rem)/1.16 var(--page-serif); letter-spacing: -.022em;}
 .nx-catalogue .nx-question-index h3 + p {font-size: 1rem; line-height: 1.6;}
 .nx-catalogue .nx-question-run {align-self: start;}
-.nx-catalogue .snapshot-disclosure {padding: 1rem 1.25rem; background: var(--page-panel); border-inline-start: 2px solid var(--page-accent);}
+.nx-catalogue .catalogue-note {padding: 1rem 1.25rem; background: var(--page-panel); border-inline-start: 2px solid var(--page-accent);}
 
 /* Reading hierarchy and controlled width. Data, math and chart labels keep their native fonts. */
 main:not(:has(> .nx-home)) :is(.research-question,.methods-article,.inst-prose,.family-entry,.brief-reading,.inst-projects,.inst-log,.bibliography,.external-references,.source-access-section,.atlas-intro,.living-panel) h2,

@@ -45,9 +45,9 @@ export default async function FamilyPage({params}: {params: Promise<{locale: str
       </header>
       <div className="wrap page-body family-layout">
         <p className="card family-method-note">{locale === 'pt' ?
-          'Os testes respondem à mesma pergunta, mas podem adotar dados, priors ou métodos distintos. Cada registro conserva o identificador, os priors, o método, o resultado e o estado originais. Os valores não foram combinados. Um sinal em uma execução não prova significância global.' :
-          'Tests address the same question but may use different data, priors or methods. Each record preserves its original identifier, priors, method, result and status. Values have not been combined. A signal in a single run does not establish global significance.'}</p>
-        <section className="family-entry"><div><p className="kicker">{pt ? 'Resultado selecionado' : 'Selected result'}</p><h2>{reading.finding}</h2><p>{reading.why}</p><Link className="journal-button" href={href(locale, '/results/'+pathSlug(entry, locale))}>{pt ? 'Consultar análise' : 'Read the analysis'} →</Link></div><div className="visible-limit"><strong>{pt ? 'Limite desta execução' : 'Limit of this run'}</strong><p>{reading.limit}</p><p className="evidence-explained">{tr(D.status[entry.status].d, locale)}</p></div></section>
+          'Os testes respondem à mesma pergunta e são apresentados individualmente, com seus dados, priors, métodos e estado científico. As medidas e a significância correspondem à configuração de cada execução.' :
+          'Tests address the same question and are presented individually with their data, priors, methods and scientific status. Measurements and significance correspond to the configuration of each run.'}</p>
+        <section className="family-entry"><div><p className="kicker">{pt ? 'Resultado selecionado' : 'Selected result'}</p><h2>{reading.finding}</h2><p>{reading.why}</p><Link className="journal-button" href={href(locale, '/results/'+pathSlug(entry, locale))}>{pt ? 'Consultar análise' : 'Read the analysis'} →</Link></div><div className="visible-limit"><strong>{pt ? 'Leitura desta execução' : 'Interpretation of this run'}</strong><p>{reading.limit}</p><p className="evidence-explained">{tr(D.status[entry.status].d, locale)}</p></div></section>
         <nav className="reading-jumps" aria-label={pt ? 'Nesta família' : 'In this family'}><a href="#family-figure">{pt ? 'Compare os valores' : 'Compare the values'} ↓</a><a href="#variants-heading">{pt ? 'Todas as execuções' : 'All runs'} ↓</a></nav>
         {family.slug === 'bao-tracer-exclusion' && (
           <p><Link className="text-link arrow-link" href={href(locale, '/results/' + desiTracerId.toLowerCase()) + '#' + desiTracerAnchor}>{pt ? 'Comparar o Δχ² após retirar cada traçador do DESI DR2' : 'Compare Δχ² after removing each DESI DR2 tracer'}</Link></p>
@@ -58,12 +58,12 @@ export default async function FamilyPage({params}: {params: Promise<{locale: str
           <ol className="family-records">
             {family.records.map(item => (
               <li className="card family-record" key={isNamed(item) ? item.slug : item.id}>
-                {!isNamed(item) && <div className="family-record-meta"><span className="font-mono">{item.id}</span></div>}
+                {!isNamed(item) && <div className="family-record-meta"><span>{locale === 'pt' ? 'Execução individual' : 'Individual run'}</span></div>}
                 <h3>{pick(item.question, locale)}</h3>
                 <p className="family-record-result">{pick(item.result, locale)}</p>
                 <div className="family-record-foot">
                   <time dateTime={item.updatedAt}>{fmtDate(item.updatedAt, locale)}</time>
-                  <Link prefetch={false} className="text-link" href={href(locale, '/results/' + pathSlug(item, locale))}>{locale === 'pt' ? 'Detalhes da análise' : 'Analysis details'}{!isNamed(item) && <span className="sr-only"> · {item.id}</span>}</Link>
+                  <Link prefetch={false} className="text-link" href={href(locale, '/results/' + pathSlug(item, locale))}>{locale === 'pt' ? 'Detalhes da análise' : 'Analysis details'}</Link>
                 </div>
               </li>
             ))}

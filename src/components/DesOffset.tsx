@@ -63,19 +63,19 @@ export function DesOffsetLead({locale}: {locale: Locale}) {
   return <>
     <p className="nx-eyebrow">{pt ? '01 · Expansão / supernovas Ia' : '01 · Expansion / Type Ia supernovae'}</p>
     <h2 id="cover-title">{pt ? 'As supernovas do DES estão 0,035 mag mais brilhantes que as demais' : 'The DES supernovae are 0.035 mag brighter than the rest'}</h2>
-    <p className="nx-status">{pt ? 'Validação independente pendente' : 'Independent validation pending'}</p>
+    <p className="nx-status">{pt ? '2,7–3,3σ · 3 compilações' : '2.7–3.3σ · 3 compilations'}</p>
     <p className="star-value">{pt ? '−0,035 ± 0,012' : '−0.035 ± 0.012'} <small>mag · Pantheon+</small></p>
     <p className="nx-deck">{pt
-      ? 'O deslocamento aparece igual em Pantheon+, DES-SN5YR e DES-Dovekie. Ele não muda com massa da galáxia hospedeira, cor, forma da curva de luz, poeira, época, campo ou redshift, e uma constante descreve os dados melhor que um gradiente. Esse é o comportamento esperado de um ponto zero fotométrico da amostra inteira.'
-      : 'The shift is the same in Pantheon+, DES-SN5YR and DES-Dovekie. It does not change with host mass, colour, light-curve shape, dust, epoch, field or redshift, and a constant describes the data better than a gradient. That is how a photometric zero point of the whole sample behaves.'}</p>
+      ? 'O deslocamento é compatível entre Pantheon+, DES-SN5YR e DES-Dovekie. Dentro da sensibilidade do teste, permanece constante com massa da galáxia hospedeira, cor, forma da curva de luz, poeira, época, campo e redshift; a constante ajusta os dados melhor que um gradiente. O perfil favorece a leitura de um ponto zero fotométrico comum à amostra.'
+      : 'The shift is consistent across Pantheon+, DES-SN5YR and DES-Dovekie. Within the sensitivity of the test, it remains constant with host mass, colour, light-curve shape, dust, epoch, field and redshift; a constant fits the data better than a gradient. This profile favours the interpretation of a photometric zero point shared by the sample.'}</p>
     <p>{pt
-      ? 'A leitura mais simples também explica um resultado antigo deste catálogo: retirar as supernovas de z < 0,15 apagava quase todo o ganho do modelo com energia escura variável. Sem a amostra de baixo z, o ponto zero do DES deixa de ter âncora, e o deslocamento passa a ser absorvido pela cosmologia.'
-      : 'The simplest reading also accounts for an older result in this catalogue: removing the supernovae at z < 0.15 erased most of the gain of the evolving dark-energy model. Without the low-redshift sample, the DES zero point loses its anchor and the shift is absorbed by the cosmology.'}</p>
+      ? 'Ao retirar as supernovas com z abaixo de 0,15, o ganho de ajuste do modelo com energia escura variável cai 94% no DES-SN5YR e 54% no Union3: o baixo z concentra a preferência, sobretudo no DES-SN5YR. A leitura em termos de ponto zero fotométrico é compatível com a absorção desse deslocamento pelo ajuste cosmológico quando se retira a âncora de baixo z.'
+      : 'Removing the supernovae below z = 0.15 reduces the fit improvement of the evolving dark-energy model by 94% in DES-SN5YR and 54% in Union3: the preference is concentrated at low redshift, especially in DES-SN5YR. The photometric zero-point interpretation is consistent with the cosmological fit absorbing the shift when the low-redshift anchor is removed.'}</p>
     <div className="nx-limit" id="scope">
-      <h2>{pt ? 'Alcance' : 'Scope'}</h2>
+      <h2>{pt ? 'Sensibilidade do teste' : 'Test sensitivity'}</h2>
       <p>{pt
-        ? `Significância de 2,7 a 3,3σ conforme a compilação; o teste de dependência enxerga diferenças a partir de cerca de 0,02 mag. O tamanho concorda com ${data.independent.map(i => i.label).join(', ')}, que leem o mesmo efeito como erro do baixo z.`
-        : `Significance of 2.7 to 3.3σ depending on the compilation; the dependence test sees differences from about 0.02 mag. The size agrees with ${data.independent.map(i => i.label).join(', ')}, who read the same effect as a low-redshift error.`}</p>
+        ? `O teste de dependência detecta diferenças a partir de cerca de 0,02 mag. A amplitude do deslocamento é compatível com ${data.independent.map(i => i.label).join(', ')}, que leem o mesmo efeito como erro do baixo z.`
+        : `The dependence test detects differences from about 0.02 mag. The shift amplitude is consistent with ${data.independent.map(i => i.label).join(', ')}, who read the same effect as a low-redshift error.`}</p>
     </div>
   </>;
 }

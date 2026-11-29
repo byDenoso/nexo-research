@@ -64,9 +64,9 @@ export function MethodsSequence({locale}: {locale: Locale}) {
 export function DataSequence({locale}: {locale: Locale}) {
   const pt = locale === 'pt';
   const stages = [
-    {label: pt ? 'Manifesto público da Tower' : 'Tower public manifest', detail: 'ATLAS_PUBLIC_V1'},
-    {label: pt ? 'Snapshot validado' : 'Validated snapshot', detail: 'atlas-public.json'},
-    {label: pt ? 'Manifesto do portal' : 'Portal manifest', detail: 'NEXO_RESEARCH_MANIFEST_V1'},
+    {label: pt ? 'Registros de pesquisa' : 'Research records', detail: pt ? 'Seleção pública' : 'Public selection'},
+    {label: pt ? 'Catálogo público' : 'Public catalogue', detail: pt ? 'Dados em JSON' : 'JSON data'},
+    {label: pt ? 'Organização do catálogo' : 'Catalogue organisation', detail: pt ? 'Perguntas e resultados' : 'Questions and results'},
     {label: pt ? 'Páginas estáticas' : 'Static pages', detail: pt ? 'Catálogo e proveniência' : 'Catalogue and provenance'}
   ];
   return <SequenceFigure id="data-sequence-title" title={pt ? 'Como o arquivo público chega ao portal' : 'How the public archive reaches the portal'} stages={stages} source="https://github.com/byDenoso/nexo-research#data-flow" sourceLabel={pt ? 'Fluxo de dados documentado' : 'Documented data flow'} locale={locale} />;

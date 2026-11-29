@@ -55,7 +55,7 @@ export function ResultCard({item, locale}: {item: ResultCardData; locale: Locale
   return (
     <article className="card result-card">
       {item.id && <div className="result-card-meta">
-        <span>{item.id}</span>
+        <span>{locale === 'pt' ? 'Registro científico' : 'Research record'}</span>
       </div>}
       <h3>
         <Link href={href(locale, `/results/${item.slug}`)} prefetch={false}>{item.title}</Link>

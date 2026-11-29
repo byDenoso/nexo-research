@@ -57,7 +57,7 @@ export function PantheonPlate({locale}: {locale: Locale}) {
       <details><summary>{pt ? 'Como interpretar e fonte' : 'Interpretation and source'}</summary>
         <p>{distribution
           ? (pt ? 'Cada objeto entra uma vez, pelo CID. As faixas têm largura de 0,25 em redshift no referencial do CMB e incluem o limite inferior.' : 'Each CID is counted once. CMB-frame redshift bins have width 0.25 and include their lower edge.')
-          : (pt ? 'As cascas marcam z = 0,1, 0,5, 1 e 2. As distâncias comóveis usam ΛCDM plano, Ωₘ = 0,3 e H₀ = 70 km/s/Mpc. Cor e brilho são ilustrativos, sem codificar medições. A renderização mostra a geometria do catálogo, não um resultado do NEXO.' : 'Shells mark z = 0.1, 0.5, 1 and 2. Comoving distances assume flat ΛCDM, Ωₘ = 0.3 and H₀ = 70 km/s/Mpc. Colour and brightness are illustrative and encode no measurements. The rendering shows the sample geometry rather than a NEXO result.')}
+          : (pt ? 'As cascas marcam z = 0,1, 0,5, 1 e 2. As distâncias comóveis usam ΛCDM plano, Ωₘ = 0,3 e H₀ = 70 km/s/Mpc. Cor e brilho ilustrativos destacam a geometria espacial do catálogo Pantheon+.' : 'Shells mark z = 0.1, 0.5, 1 and 2. Comoving distances assume flat ΛCDM, Ωₘ = 0.3 and H₀ = 70 km/s/Mpc. Illustrative colour and brightness highlight the spatial geometry of the Pantheon+ catalogue.')}
           {' '}<a href={sample.source}>{pt ? 'Dados Pantheon+' : 'Pantheon+ data'}</a> · <a href="https://arxiv.org/abs/2112.03863">Scolnic et al. (2022)</a>.
         </p>
         {distribution && <table><caption>{pt ? 'Supernovas por faixa de redshift' : 'Supernovae per redshift bin'}</caption>

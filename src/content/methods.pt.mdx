@@ -28,7 +28,7 @@ e, quando há amostragem aninhada, pelo fator de Bayes
 
 <Tex display tex={String.raw`\ln B=\ln Z_{\rm modelo}-\ln Z_{\Lambda{\rm CDM}}`} />
 
-Estimativas parciais da evidência bayesiana não são comparáveis entre execuções. A comparação exige cálculos concluídos com os mesmos dados, distribuições a priori e verossimilhança. Verificações de convergência, sementes independentes e casos-limite antecedem o registro dos resultados.
+A comparação da evidência bayesiana entre execuções exige cálculos concluídos com os mesmos dados, distribuições a priori e verossimilhança. Verificações de convergência, sementes independentes e casos-limite antecedem o registro dos resultados.
 
 <h2 id="review">Revisão</h2>
 
@@ -38,13 +38,13 @@ A revisão procura refutar o resultado, identificando pressupostos não declarad
 
 O resultado é descrito com o valor, a condição do teste e o estado científico. Os cinco estados são:
 
-- **Candidato:** resultado interno ainda sem validação independente.
+- **Análise registrada:** resultado de execução individual, apresentado com os dados e as condições do teste.
 - **Em teste:** em verificação por testes adicionais.
 - **Validado:** reproduzido e revisado dentro do critério do projeto.
 - **Refutado:** contrariado por um teste posterior.
 - **Publicado:** descrito em publicação autorizada.
 
-A presença no catálogo não equivale à validação. Toda mudança de estado é registrada no manifesto público de aprovações do repositório.
+O estado de evidência indica a etapa de verificação; cada mudança fica registrada no histórico público de aprovações do repositório.
 
 <h2 id="publication">Publicação</h2>
 
@@ -53,6 +53,6 @@ Artigos, notas e preprints são divulgados após autorização, com seu estado e
 <h2 id="repro">Reprodutibilidade</h2>
 
 - Identificadores de resultado são derivados do texto da pergunta pública e permanecem estáveis enquanto a pergunta não muda.
-- A página de Dados contém a versão do catálogo público (Tower) e seu SHA-256.
-- Em caso de indisponibilidade da Tower, mantém-se a última versão validada do catálogo.
-- Registros internos da Tower não são lidos nem publicados por este site.
+- A página de Dados contém a versão e o arquivo do catálogo público.
+- O portal conserva a última versão verificada do catálogo.
+- O portal apresenta registros selecionados para divulgação.

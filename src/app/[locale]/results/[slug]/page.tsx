@@ -9,7 +9,7 @@ import {redshiftId} from '@/components/RedshiftFigure';
 import {RedshiftRecord} from '@/components/RedshiftRecord';
 import {DATASETS, getDossier, getManifest, getResult, getResults, lastDossierCorrection} from '@/lib/data';
 import {familyFor, isNamed, pathSlug} from '@/lib/families';
-import {scientificText, sameText} from '@/lib/format';
+import {scientificText, sameText, releaseLabel} from '@/lib/format';
 import {D, tr} from '@/lib/dict';
 import {href, pageMeta} from '@/lib/seo';
 import {compilations, sensitivityPoints, sensitivityRows} from '@/lib/sensitivity';
@@ -86,8 +86,12 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
   const snapshot = getManifest().generatedFrom;
   const correction = lastDossierCorrection(dossier);
   const mentioned = DATASETS.filter(([, pattern]) => pattern.test(`${item.question.en} ${item.method.en} ${item.result.en}`)).map(([name]) => name);
-  const missing = pt ? 'Não consta no resumo público.' : 'Not stated in the public summary.';
-  const limitCount = item.figure?.limitations.length ?? 0;
+  const missing = '—';
+  const conditions = (item.figure?.limitations ?? []).map(entry => scientificText(pick(entry, locale), locale))
+    .filter((entry, index, entries) => !sameText(entry, scientificText(reading.limit, locale)) &&
+      !entries.slice(0, index).some(previous => sameText(entry, previous)));
+  const limitCount = conditions.length;
+  const hasConditions = Boolean(item.figure?.limitations.length);
   const rows: Array<[string, React.ReactNode]> = [
     ...(approval?.dataset ? [[tr(R.dataset, locale), approval.dataset] as [string, React.ReactNode]] : []),
     ...(approval?.dataVersion ? [[tr(R.dataVersion, locale), approval.dataVersion] as [string, React.ReactNode]] : []),
@@ -101,18 +105,18 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
       <header className="record-head dark-chapter">
         <div className="wrap record-head-inner">
           <Link href={href(locale, family ? '/results/families/' + pathSlug(family, locale) : '/results')} prefetch={false} className="text-link record-back">← {locale === 'pt' ? 'Voltar à pergunta científica' : 'Back to research question'}</Link>
-          {named ? <div className="record-meta"><span>{pt ? 'Resultado preliminar' : 'Preliminary result'} · <time dateTime={item.updatedAt}>{fmtDate(item.updatedAt, locale)}</time></span></div> : <div className="record-meta">
-            <span>{item.id}</span>
+          {named ? <div className="record-meta"><span>{pt ? 'Resultado da análise' : 'Analysis result'} · <time dateTime={item.updatedAt}>{fmtDate(item.updatedAt, locale)}</time></span></div> : <div className="record-meta">
+            <span>{pt ? 'Registro de análise' : 'Analysis record'}</span>
           </div>}
           <h1>{reading.question}</h1>
           <p className="record-deck">{reading.finding}</p>
-          {family && family.records.length > 1 && <p className="family-subhead">{locale === 'pt' ? 'Execução individual' : 'Individual run'}{named ? '' : ` · ${item.id}`}</p>}
+          {family && family.records.length > 1 && <p className="family-subhead">{locale === 'pt' ? 'Execução individual' : 'Individual run'}</p>}
           {item.statusSource !== 'default' && <p className="record-status-note">{approval?.statusNote ? pick(approval.statusNote, locale) : tr(D.status[item.status].d, locale)}</p>}
         </div>
       </header>
       <section className="wrap brief-reading" aria-label={pt ? 'Contexto da análise' : 'Analysis context'}>
         <div><h2>{pt ? 'Contexto científico' : 'Scientific context'}</h2><p>{reading.why}</p></div>
-        <div className="visible-limit"><strong>{pt ? 'O limite da conclusão' : 'Scope of the conclusion'}</strong><p>{reading.limit}</p><p className="evidence-explained">{tr(D.status[item.status].d, locale)}</p></div>
+        <div className="visible-limit" id={hasConditions && !limitCount ? "limits" : undefined}><strong>{pt ? 'Leitura do resultado' : 'Result interpretation'}</strong><p>{reading.limit}</p><p className="evidence-explained">{tr(D.status[item.status].d, locale)}</p></div>
         <nav className="reading-jumps" aria-label={pt ? 'Aprofundar este resultado' : 'Explore this result'}><a href="#result">{pt ? 'O resultado' : 'The result'} ↓</a><a href="#method">{pt ? 'Como foi testado' : 'How it was tested'} ↓</a><a href="#record-provenance-title">{pt ? 'Dados, código e fontes' : 'Data, code and sources'} ↓</a></nav>
       </section>
       <div className="wrap page-body record-layout">
@@ -121,8 +125,8 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
           <div className="card record-evidence">
             <Block id="result" title={tr(R.result, locale)}><p>{scientificText(pick(item.result, locale), locale)}</p></Block>
             <Figure item={item} locale={locale} />
-            {item.figure && item.figure.limitations.length > 0 && (
-              <Block id="limits" className="record-limits" title={tr(R.limits, locale)}>{dossier?.corrections?.length ? <p className="record-correction">{pt ? 'Limites do resumo de origem. Há correções documentadas nas condições do teste e valores adicionais na reexecução abaixo.' : 'Limits from the source summary. Corrections are documented in the test conditions and additional values in the rerun below.'}</p> : null}<ul>{item.figure.limitations.map((entry, index) => <li key={index}>{scientificText(pick(entry, locale), locale)}</li>)}</ul></Block>
+            {limitCount > 0 && (
+              <Block id="limits" className="record-limits" title={tr(R.limits, locale)}>{dossier?.corrections?.length ? <p className="record-correction">{pt ? 'O resumo de origem apresenta as condições do teste; as correções e os valores adicionais constam na reexecução abaixo.' : 'The source summary specifies the test conditions; corrections and additional values appear in the rerun below.'}</p> : null}<ul>{conditions.map((entry, index) => <li key={index}>{entry}</li>)}</ul></Block>
             )}
           </div>
           <Block id="method" title={tr(R.method, locale)}>
@@ -162,7 +166,7 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
             <a href="#result">{tr(R.result, locale)}</a>
             {item.id === desiTracerId && <a href={'#' + desiTracerAnchor}>{pt ? 'Retirada por traçador' : 'Tracer exclusions'}</a>}
             {dossier?.nonPhantomProfile && <a href="#non-phantom-profile">{pt ? 'Restrição w ≥ −1' : 'Constraint w ≥ −1'}</a>}
-            {limitCount > 0 && <a href="#limits">{tr(R.limits, locale)} ({limitCount})</a>}
+            {hasConditions && <a href="#limits">{tr(R.limits, locale)}{limitCount > 0 ? ` (${limitCount})` : ""}</a>}
           </nav>
           <dl>
             <div>
@@ -174,7 +178,7 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
                       <li key={entry.name}>
                         <strong>{entry.name}</strong>
                         <span>{pick(entry.role, locale)}</span>
-                        <span>Release: {entry.release ?? missing}</span>
+                        <span>Release: {entry.release ? releaseLabel(entry.release) : missing}</span>
                         {entry.table && <span>{pt ? 'Tabela' : 'Table'}: {entry.table}</span>}
                         {entry.reference && (entry.reference.url
                           ? <a className="text-link" href={entry.reference.url} target="_blank" rel="noopener noreferrer">{entry.reference.label} ↗</a>
@@ -183,7 +187,7 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
                     ))}
                   </ul>
                 ) : mentioned.length > 0 ? (
-                  <>{mentioned.join(', ')}<span className="dossier-note">{pt ? 'Identificados por menção no resumo; release e tabela não constam.' : 'Identified by mention in the summary; release and table are not stated.'}</span></>
+                  <>{mentioned.join(', ')}<span className="dossier-note">{pt ? 'Conjuntos citados no resumo.' : 'Datasets cited in the summary.'}</span></>
                 ) : missing}
               </dd>
             </div>
@@ -193,12 +197,12 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
                 {pt ? 'Análise do NEXO sobre dados públicos, de' : 'NEXO analysis of public data, run on'} <time dateTime={item.publicSource.sourceDate}>{fmtDate(item.publicSource.sourceDate, locale)}</time>.
                 <span className="dossier-note">{pick(item.publicSource.review, locale)}</span>
               </> : item.publicSource ? <>
-                {pt ? 'Resumo editorial de uma fonte pública, independente do snapshot da Tower.' : 'Editorial summary of a public source, separate from the Tower snapshot.'}
+                {pt ? 'Resumo editorial baseado em fonte pública.' : 'Editorial summary based on a public source.'}
                 <span className="dossier-note"><a className="text-link" href={item.publicSource.source.url} target="_blank" rel="noopener noreferrer">{pick(item.publicSource.source.label, locale)} ↗</a> · <time dateTime={item.publicSource.sourceDate}>{fmtDate(item.publicSource.sourceDate, locale)}</time></span>
                 <span className="dossier-note">{pick(item.publicSource.review, locale)}</span>
               </> : <>
-                <time dateTime={snapshot.latestUpdate}>{fmtDate(snapshot.latestUpdate, locale)}</time> · {snapshot.contract}
-                <span className="dossier-note">SHA-256 {snapshot.snapshotSha256.slice(0, 12)}… · <a className="text-link" href="/atlas-public.json">atlas-public.json</a></span>
+                <time dateTime={snapshot.latestUpdate}>{fmtDate(snapshot.latestUpdate, locale)}</time>
+                <span className="dossier-note"><a className="text-link" href="/atlas-public.json">{pt ? 'Catálogo público (JSON)' : 'Public catalogue (JSON)'}</a></span>
               </>}</dd>
             </div>
             <div>
@@ -208,7 +212,7 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
                   <ul role="list" className="dossier-data">
                     {[...(dossier.code ?? []), ...(dossier.artefacts ?? [])].map(entry => <li key={entry.url}><a className="text-link" href={entry.url} target="_blank" rel="noopener noreferrer">{entry.label} ↗</a></li>)}
                   </ul>
-                ) : (pt ? 'Ainda não publicados para este registro.' : 'Not yet published for this record.')}
+                ) : '—'}
               </dd>
             </div>
             <div>
@@ -225,8 +229,8 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
             </>
           )}
           <p className="record-provenance-note">{pt
-            ? 'O catálogo não infere campos ausentes: eles aparecem como não declarados.'
-            : 'The catalogue does not infer missing fields; they are shown as not stated.'}</p>
+            ? 'A proveniência reúne as informações declaradas na fonte de cada registro.'
+            : 'Provenance brings together the information stated in the source of each record.'}</p>
           <Link href={href(locale, '/data')} prefetch={false} className="text-link arrow-link">{tr(D.data.title, locale)}</Link>
         </aside>
       </div>

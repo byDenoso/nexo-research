@@ -38,8 +38,8 @@ export default async function ResultsPage({params}: {params: Promise<{locale: st
       </header>
       <div className="wrap nx-catalogue-content">
         <ResultsBrowser rows={rows} locale={locale} />
-        <p className="snapshot-disclosure">
-          {pt ? 'O estado Candidato indica uma análise sem validação independente confirmada. Consulte os ' : 'Candidate marks an analysis without confirmed independent validation. See the '}
+        <p className="catalogue-note">
+          {pt ? 'Cada registro conserva as condições da análise e sua etapa de verificação. Consulte os ' : 'Each record states the analysis conditions and its verification stage. See the '}
           <Link prefetch={false} className="text-link" href={href(locale, '/methods') + '#result'}>{pt ? 'estados de evidência' : 'evidence statuses'}</Link>.
         </p>
       </div>

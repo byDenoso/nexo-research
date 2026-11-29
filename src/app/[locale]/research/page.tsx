@@ -53,7 +53,7 @@ export default async function ResearchPage({params}: {params: Promise<{locale: s
                       {pt ? 'Consultar os resultados' : 'Browse the results'}
                       <span className="sr-only"> · {tr(D.lines.items[line].n, locale)}</span>
                     </Link>
-                  ) : <p className="research-empty">{pt ? 'Ainda sem registros no catálogo público.' : 'No records in the public catalogue yet.'}</p>}
+                  ) : <p className="research-empty">{pt ? 'Sem registros públicos.' : 'No public records.'}</p>}
                 </div>
                 {areaProjects.length > 0 && (
                   <details className="research-projects">

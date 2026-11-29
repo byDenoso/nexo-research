@@ -66,7 +66,7 @@ export function DesiTracerComparison({locale}: {locale: Locale}) {
                 ))}
               </tbody>
             </table>
-            <p className="nx-fit-sources">{pt ? 'Fonte' : 'Source'} · <a className="text-link" href="/desi-dr2-tracer-diagnostic.json">{pt ? 'Resultados e hashes (JSON)' : 'Results and hashes (JSON)'}</a> · <a className="text-link" href={diagnostic.recipe}>{pt ? 'Receita de ajuste' : 'Fitting recipe'}</a> · <time dateTime={diagnostic.run_date}>{fmtDate(diagnostic.run_date, locale)}</time></p>
+            <p className="nx-fit-sources">{pt ? 'Fonte' : 'Source'} · <a className="text-link" href="/desi-dr2-tracer-diagnostic.json">{pt ? 'Resultados (JSON)' : 'Results (JSON)'}</a> · <a className="text-link" href={diagnostic.recipe}>{pt ? 'Receita de ajuste' : 'Fitting recipe'}</a> · <time dateTime={diagnostic.run_date}>{fmtDate(diagnostic.run_date, locale)}</time></p>
           </div>
         </div>
       </figure>

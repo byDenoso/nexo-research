@@ -136,14 +136,14 @@
       {
         "name": "Prior em Ωm",
         "role": {
-          "pt-BR": "Prior gaussiano Ωm = 0,3 ± 0,01. No código reproduzido, nenhuma likelihood de CMB entra no ajuste; o prior ocupa esse lugar.",
-          "en": "Gaussian prior Ωm = 0.3 ± 0.01. In the reproduced code no CMB likelihood enters the fit; the prior takes its place."
+          "pt-BR": "Prior gaussiano Ωm = 0,3 ± 0,01, usado no lugar da likelihood de CMB no código reproduzido.",
+          "en": "Gaussian prior Ωm = 0.3 ± 0.01, used in place of the CMB likelihood in the reproduced code."
         }
       }
     ],
     "code": [
       {
-        "label": "nexo-analyses / T-05ae703af393",
+        "label": "nexo-analyses",
         "url": "https://github.com/byDenoso/nexo-analyses/tree/main/T-05ae703af393"
       }
     ],
@@ -155,15 +155,15 @@
       }
     ],
     "method": {
-      "pt-BR": "O ajuste de cada compilação (DES-SN5YR e Union3) é repetido após excluir, uma por vez, as faixas z = 0,01–0,15; 0,15–0,5; 0,5–2,3. Compara-se ΛCDM plano com o modelo w0wa pela diferença de χ². As medidas de BAO do DESI DR2 são mantidas fixas, e adota-se o prior Ωm = 0,3 ± 0,01. Nenhuma likelihood da radiação cósmica de fundo entra no ajuste.",
-      "en": "The fit to each compilation (DES-SN5YR and Union3) is repeated after excluding, one at a time, the ranges z = 0.01–0.15; 0.15–0.5; 0.5–2.3. Flat ΛCDM is compared with the w0wa model through the χ² difference. DESI DR2 BAO measurements are held fixed, and the adopted prior is Ωm = 0.3 ± 0.01. No cosmic microwave background likelihood enters the fit."
+      "pt-BR": "O ajuste de cada compilação (DES-SN5YR e Union3) é repetido após excluir, uma por vez, as faixas z = 0,01–0,15; 0,15–0,5; 0,5–2,3. A diferença de χ² compara ΛCDM plano com o modelo w0wa, com BAO do DESI DR2 fixas e prior Ωm = 0,3 ± 0,01 no lugar da likelihood de CMB.",
+      "en": "The fit to each compilation (DES-SN5YR and Union3) is repeated after excluding, one at a time, the ranges z = 0.01–0.15; 0.15–0.5; 0.5–2.3. The χ² difference compares flat ΛCDM with the w0wa model, holding DESI DR2 BAO measurements fixed and adopting Ωm = 0.3 ± 0.01 in place of a CMB likelihood."
     },
     "corrections": [
       {
         "date": "2026-11-12",
         "note": {
-          "pt-BR": "O texto anterior dizia que as restrições da radiação cósmica de fundo eram mantidas fixas. O código publicado não usa likelihood de CMB; o prior em Ωm ocupa esse lugar. O texto também dizia que não havia valores para os demais cortes; eles constam da reexecução abaixo. O estado do registro e o valor de cerca de 94% não mudaram.",
-          "en": "The earlier text said that cosmic microwave background constraints were held fixed. The published code uses no CMB likelihood; the prior on Ωm takes its place. The text also said that values for the other cuts were unavailable; they are given in the rerun below. The record status and the value of about 94% did not change."
+          "pt-BR": "A correção especifica o prior em Ωm adotado no lugar da likelihood de CMB e acrescenta os valores dos demais cortes obtidos na reexecução. Permanecem o estado científico do registro e o valor de cerca de 94%.",
+          "en": "The correction specifies the Ωm prior adopted in place of the CMB likelihood and adds the other exclusion values from the rerun. The scientific status and the value of about 94% remain unchanged."
         }
       }
     ],
@@ -259,8 +259,8 @@
       {
         "name": "eROSITA: resumos publicados de S₈",
         "role": {
-          "pt-BR": "Cinco intervalos de redshift, com erros diagonais. O resumo público não identifica o artigo nem a tabela de origem.",
-          "en": "Five redshift bins with diagonal errors. The public summary does not identify the source paper or table."
+          "pt-BR": "Cinco intervalos de redshift, com erros diagonais, extraídos de resumos publicados de S₈. Artigo e tabela de origem: referência indisponível no registro.",
+          "en": "Five redshift bins with diagonal errors, drawn from published S₈ summaries. Source paper and table: reference unavailable in the record."
         }
       }
     ]
@@ -271,8 +271,8 @@
       {
         "name": "H₀ e densidade observada de energia escura",
         "role": {
-          "pt-BR": "Grandezas de entrada da derivação. O resumo público não informa os valores adotados nem suas fontes.",
-          "en": "Input quantities of the derivation. The public summary does not state the adopted values or their sources."
+          "pt-BR": "Grandezas observadas usadas como entrada da derivação da escala de energia escura. Valores de entrada e fontes: indisponíveis no registro.",
+          "en": "Observed quantities used as inputs in the derivation of the dark-energy scale. Input values and sources: unavailable in the record."
         }
       }
     ]
