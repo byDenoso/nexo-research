@@ -115,12 +115,15 @@ test('a highlighted record carries its dossier and its own figure', async ({page
   await page.goto('/pt/results/t-05ae703af393');
   const dossier = page.getByRole('complementary', {name: 'Fontes e código'});
   await expect(dossier).toContainText('DES-SN5YR');
-  await expect(page.locator('#method')).toContainText('Nenhuma likelihood da radiação cósmica de fundo entra no ajuste.');
+  await expect(page.locator('#method')).toContainText('BAO do DESI DR2 fixas e prior Ωm = 0,3 ± 0,01 no lugar da likelihood de CMB.');
   await expect(page.locator('#method')).not.toContainText('radiação cósmica de fundo são mantidas fixas');
   await expect(page.locator('#method .record-correction')).toContainText('Correção sobre o CMB');
+  await expect(page.locator('#method .record-correction')).toContainText('prior em Ωm adotado no lugar da likelihood de CMB');
   await expect(page.locator('#rerun tbody tr')).toHaveCount(8);
   await expect(dossier.getByRole('link', {name: /arXiv:2401\.02929/})).toHaveAttribute('href', 'https://arxiv.org/abs/2401.02929');
-  await expect(dossier).toContainText('Não consta no resumo público.');
+  const analysisDate = dossier.getByText('Data da análise · —', {exact: true});
+  await expect(analysisDate).toBeVisible();
+  await expect(analysisDate.locator('time')).toHaveCount(0);
   await expect(page.locator('.nx-plot-emphasis')).toHaveCount(1);
   await page.getByRole('link', {name: 'Condições e método'}).click();
   await expect(page).toHaveURL(/#method$/);

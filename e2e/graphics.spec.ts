@@ -98,7 +98,8 @@ test('the DESI dossier exposes all seven omissions and signed changes with their
   await expect(table.getByRole('row', {name: /LRG2/})).toContainText('−1,67');
   await expect(table.getByRole('row', {name: /LRG2/})).toContainText('−2,23');
   await expect(table.getByRole('row', {name: /Lyα/})).toContainText('+2,13');
-  const source = section.getByRole('link', {name: 'Resultados e hashes (JSON)'});
+  const source = section.getByRole('link', {name: 'Resultados (JSON)', exact: true});
+  await expect(source).toHaveAttribute('href', '/desi-dr2-tracer-diagnostic.json');
   await source.focus();
   await expect(source).toBeFocused();
   const response = await page.request.get('/desi-dr2-tracer-diagnostic.json');

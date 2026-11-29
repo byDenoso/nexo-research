@@ -86,3 +86,32 @@ for (const locale of ['pt', 'en']) {
     }
   });
 }
+
+test('narrow header keeps its controls accessible with wider font metrics', async ({page}) => {
+  await page.emulateMedia({reducedMotion: 'reduce'});
+  await page.setViewportSize({width: 295, height: 900});
+  for (const locale of ['pt', 'en']) {
+    await page.goto(`/${locale}`);
+    await page.evaluate(() => document.fonts.ready);
+    // Browser/OS fallback font metrics vary. Stress the real lockup without
+    // replacing links, controls or their actual minimum target dimensions.
+    await page.addStyleTag({content: '.site-header .brand-lockup, .site-header .brand-signature, .site-header .brand-descriptor { font-family: Verdana, sans-serif !important; letter-spacing: .035em; }'});
+    const bounds = await page.locator('.site-header').evaluate(header => {
+      const frame = header.getBoundingClientRect();
+      const logo = header.querySelector('.wordmark')!.getBoundingClientRect();
+      const buttons = Array.from(header.querySelectorAll<HTMLElement>('.header-controls .header-control')).map(control => control.getBoundingClientRect());
+      return {
+        overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        overlap: logo.right - Math.min(...buttons.map(button => button.left)),
+        right: Math.max(...buttons.map(button => button.right)) - frame.right,
+        minWidth: Math.min(...buttons.map(button => button.width)),
+        minHeight: Math.min(...buttons.map(button => button.height)),
+      };
+    });
+    expect(bounds.overflow).toBeLessThanOrEqual(1);
+    expect(bounds.overlap).toBeLessThanOrEqual(1);
+    expect(bounds.right).toBeLessThanOrEqual(1);
+    expect(bounds.minWidth).toBeGreaterThanOrEqual(34);
+    expect(bounds.minHeight).toBeGreaterThanOrEqual(44);
+  }
+});

@@ -25,7 +25,13 @@ test('methods and data diagrams expose their ordered steps and sources', async (
   await page.goto('/en/data');
   const data = page.getByRole('figure', {name: 'How the public archive reaches the portal'});
   await expect(data.getByRole('listitem')).toHaveCount(4);
-  await expect(data.getByRole('listitem').first()).toContainText('ATLAS_PUBLIC_V1');
+  await expect(data.getByRole('listitem').nth(0)).toContainText('Research records');
+  await expect(data.getByRole('listitem').nth(0)).toContainText('Public selection');
+  await expect(data.getByRole('listitem').nth(1)).toContainText('Public catalogue');
+  await expect(data.getByRole('listitem').nth(1)).toContainText('JSON data');
+  await expect(data.getByRole('listitem').nth(2)).toContainText('Catalogue organisation');
+  await expect(data.getByRole('listitem').nth(2)).toContainText('Questions and results');
   await expect(data.getByRole('listitem').last()).toContainText('Static pages');
+  await expect(data.getByRole('listitem').last()).toContainText('Catalogue and provenance');
   await expect(data.getByRole('link', {name: 'Documented data flow'})).toHaveAttribute('href', /github\.com\/byDenoso\/nexo-research#data-flow$/);
 });

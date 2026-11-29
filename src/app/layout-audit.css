@@ -14,3 +14,11 @@
   }
   .catalogue-note .inst-facts > div:nth-child(n+3) dd { text-align: start; }
 }
+
+/* At the smallest widths, reserve the three navigation controls and let the
+   institutional signature wrap if the platform's font metrics are wider. */
+@media (max-width: 340px) {
+  .site-header .institutional-wordmark { flex: 0 1 auto; min-inline-size: 0; }
+  .site-header .institutional-wordmark .brand-signature { white-space: normal; overflow-wrap: anywhere; }
+  .site-header .header-controls { flex: 0 0 auto; }
+}
