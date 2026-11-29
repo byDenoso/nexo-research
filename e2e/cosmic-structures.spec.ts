@@ -1,6 +1,7 @@
 import {readFile} from 'node:fs/promises';
 import {expect, test} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import {forceMainRenderer} from './desi-test-support';
 
 test.use({launchOptions: {args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']}});
 
@@ -9,6 +10,7 @@ type InstrumentedWindow = Window & {observatorySample?: Sample};
 
 test('real WebGL2 draw, filtered viewport counts, gestures, export and both localized covers', async ({page, context, isMobile}, info) => {
   test.setTimeout(90_000);
+  await forceMainRenderer(page);
   await page.emulateMedia({reducedMotion: 'reduce'});
   await page.addInitScript(() => {
     const draw = WebGL2RenderingContext.prototype.drawArrays;
@@ -46,6 +48,7 @@ test('real WebGL2 draw, filtered viewport counts, gestures, export and both loca
   expect(dataRequests).toHaveLength(0);
   await page.getByRole('button', {name: 'Ativar 3D'}).click();
   await expect(stage).toHaveAttribute('data-backend', 'webgl2', {timeout: 30_000});
+  await expect(stage).toHaveAttribute('data-renderer', 'main');
   await expect.poll(() => countValues()).toEqual([143633, 941]);
   const initialSample = await page.evaluate(() => (window as InstrumentedWindow).observatorySample!);
   expect(initialSample.renderer).toMatch(/ANGLE|GL|SwiftShader|GPU|Mesa/i);
@@ -148,6 +151,7 @@ test('automatic 3D starts after paint, rotates only while visible and preserves 
   await page.goto('/pt');
   const stage = page.locator('.desi-stage');
   await expect(stage).toHaveAttribute('data-backend', 'webgl2', {timeout: 30_000});
+  await expect(stage).toHaveAttribute('data-renderer', 'worker');
   expect(requests).toHaveLength(5);
   await stage.scrollIntoViewIfNeeded();
   await expect(stage).toHaveAttribute('data-running', 'true');
@@ -169,6 +173,7 @@ test('automatic 3D starts after paint, rotates only while visible and preserves 
 });
 
 test('WebGL unavailable retains the true poster and catalogue counts without fetching binaries', async ({page}) => {
+  await forceMainRenderer(page);
   await page.addInitScript(() => {
     const getContext = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function(this: HTMLCanvasElement, type: string, ...args: unknown[]) {
@@ -200,6 +205,7 @@ test('offscreen observatory avoids downloading the catalogue until it approaches
   expect(requests).toHaveLength(0);
   await stage.scrollIntoViewIfNeeded();
   await expect(stage).toHaveAttribute('data-backend', 'webgl2', {timeout: 30_000});
+  await expect(stage).toHaveAttribute('data-renderer', 'worker');
   expect(requests).toHaveLength(5);
   expect(requests.every(url => url.includes('/packed-v1/'))).toBe(true);
 });
@@ -212,6 +218,7 @@ test('packed catalogue failure falls back to the exact canonical coordinates', a
   await page.goto('/pt');
   await page.getByRole('button', {name: 'Ativar 3D'}).click();
   await expect(page.locator('.desi-stage')).toHaveAttribute('data-backend', 'webgl2', {timeout: 30_000});
+  await expect(page.locator('.desi-stage')).toHaveAttribute('data-renderer', 'worker');
   await expect(page.locator('.desi-layers output')).toHaveText(['143.633', '941']);
   expect(raw).toHaveLength(5);
 });

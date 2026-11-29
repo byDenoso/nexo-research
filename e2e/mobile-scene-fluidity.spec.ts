@@ -1,4 +1,5 @@
 import {expect, test, type Page} from '@playwright/test';
+import {forceMainRenderer} from './desi-test-support';
 
 test.use({launchOptions:{args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}});
 
@@ -78,6 +79,7 @@ test('expansion clock continues without painting an offscreen 3D canvas, then re
 test('DESI adaptive motion restores full static resolution when paused',async({page,isMobile})=>{
   test.skip(!isMobile,'mobile backing store regression');
   test.setTimeout(60_000);
+  await forceMainRenderer(page);
   await page.setViewportSize({width:390,height:844});
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.addInitScript(()=>{
@@ -96,6 +98,7 @@ test('DESI adaptive motion restores full static resolution when paused',async({p
   await page.getByRole('button',{name:'Ativar 3D'}).click();
   const stage=page.locator('.desi-stage'), canvas=stage.locator('canvas');
   await expect(stage).toHaveAttribute('data-backend','webgl2',{timeout:30_000});
+  await expect(stage).toHaveAttribute('data-renderer','main');
   await canvas.scrollIntoViewIfNeeded();
   const full=await canvas.evaluate(n=>(n as HTMLCanvasElement).width);
   await page.evaluate(()=>{(window as SceneWindow).slowScene=true;});

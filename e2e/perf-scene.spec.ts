@@ -1,5 +1,6 @@
 import {readFile} from 'node:fs/promises';
 import {expect, test} from '@playwright/test';
+import {forceMainRenderer} from './desi-test-support';
 
 test.use({launchOptions: {args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']}});
 
@@ -8,6 +9,7 @@ type SceneWindow = Window & {sceneDraws?: Draw[]; cmbPixel?: number[]};
 
 test('narrow redshift submits only the exact canonical subset to WebGL, full range remains intact', async ({page}) => {
   test.setTimeout(90_000);
+  await forceMainRenderer(page);
   const manifest = JSON.parse(await readFile(new URL('../public/observatory/provenance.json', import.meta.url), 'utf8')) as {
     parts: string[][]; counts: {DESI: number; eROSITA: number};
   };
@@ -46,6 +48,7 @@ test('narrow redshift submits only the exact canonical subset to WebGL, full ran
   await page.goto('/pt');
   await page.getByRole('button', {name: 'Ativar 3D'}).click();
   await expect(page.locator('.desi-stage')).toHaveAttribute('data-backend', 'webgl2', {timeout: 30_000});
+  await expect(page.locator('.desi-stage')).toHaveAttribute('data-renderer', 'main');
   const submitted = () => page.evaluate(() => (window as SceneWindow).sceneDraws?.slice(-2) ?? []);
   const full = [{indexed: false, count: manifest.counts.DESI}, {indexed: false, count: manifest.counts.eROSITA}];
   await expect.poll(submitted).toEqual(full);
@@ -82,6 +85,7 @@ test('CMB sphere still renders with analytical edge antialiasing and no redundan
   await expect(page.getByRole('button', {name: 'Retomar rotação', exact: true})).toBeEnabled({timeout: 15000});
   const attrs = await canvas.evaluate(node => (node as HTMLCanvasElement).getContext('webgl2')?.getContextAttributes());
   expect(attrs).toMatchObject({alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false});
+  await expect.poll(() => page.evaluate(() => (window as SceneWindow).cmbPixel?.length ?? 0)).toBe(4);
   const center = await page.evaluate(() => (window as SceneWindow).cmbPixel);
   expect(center?.[3]).toBe(255);
   expect(center?.slice(0, 3).some(value => value > 0)).toBe(true);
