@@ -6,6 +6,7 @@ import {D, tr} from '@/lib/dict';
 import {fmtDate, pick, type Locale} from '@/lib/i18n';
 import {href} from '@/lib/seo';
 import {releaseLabel} from '@/lib/format';
+import {visualText} from '@/lib/visual-language';
 import type {Dossier, Result} from '@/lib/schemas';
 import {NonPhantomProfile} from './DossierFitComparisons';
 import {RedshiftFigure, RedshiftFinding, RedshiftLimit} from './RedshiftFigure';
@@ -48,7 +49,7 @@ export function RedshiftRecord({item, dossier, locale}: {item: Result; dossier: 
             {dossier.corrections?.map(entry => (
               <div key={entry.date} className="record-correction nx-correction">
                 <h3>{pt ? 'Correção sobre o CMB' : 'CMB correction'} · <time dateTime={entry.date}>{fmtDate(entry.date, locale)}</time></h3>
-                <p>{pick(entry.note, locale)}</p>
+                <p>{visualText(pick(entry.note, locale),locale)}</p><details className="nx-archive"><summary>{pt?'Nota técnica original':'Original technical note'}</summary><p>{pick(entry.note, locale)}</p></details>
               </div>
             ))}
             {dossier.rerun && (
@@ -79,8 +80,8 @@ export function RedshiftRecord({item, dossier, locale}: {item: Result; dossier: 
             <dl>
               {dossier.datasets.map(entry => (
                 <div key={entry.name}>
-                  <dt>{entry.name}</dt>
-                  <dd>{pick(entry.role, locale)}</dd>
+                  <dt title={entry.name}>{entry.name==='Prior em Ωm'?(pt?'Distribuição prévia da fração de matéria':'Matter fraction prior'):entry.name}</dt>
+                  <dd title={pick(entry.role,locale)}>{entry.name==='Prior em Ωm'?(pt?'Distribuição gaussiana da fração de matéria centrada em 0,3, com desvio-padrão de 0,01, usada no lugar do ajuste aos dados do CMB no código reproduzido.':'Gaussian distribution for the matter fraction centred on 0.3, with a standard deviation of 0.01, used in place of the CMB likelihood in the reproduced code.'):visualText(pick(entry.role,locale),locale)}</dd>
                   {entry.release && <dd className="nx-source-technical">{releaseLabel(entry.release)}</dd>}
                   {entry.table && <dd className="nx-source-technical">{entry.table}</dd>}
                   {entry.reference && <dd>{entry.reference.url ? <a className="text-link" href={entry.reference.url}>{entry.reference.label}</a> : entry.reference.label}</dd>}

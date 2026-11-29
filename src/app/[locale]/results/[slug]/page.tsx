@@ -180,7 +180,7 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
                   <ul role="list" className="dossier-data">
                     {dossier.datasets.map(entry => (
                       <li key={entry.name}>
-                        <strong>{entry.name}</strong>
+                        <strong title={entry.name}>{entry.name==='eROSITA: resumos publicados de S₈'?(pt?'eROSITA: resumos publicados da amplitude das estruturas':'eROSITA: published structure amplitude summaries'):entry.name==='H₀ e densidade observada de energia escura'?(pt?'Ritmo da expansão atual e densidade observada de energia escura':'Expansion rate today and observed dark energy density'):entry.name}</strong>
                         <span>{visualText(pick(entry.role,locale),locale)}</span>
                         <span>Release: {entry.release ? releaseLabel(entry.release) : missing}</span>
                         {entry.table && <span>{pt ? 'Tabela' : 'Table'}: {entry.table}</span>}
