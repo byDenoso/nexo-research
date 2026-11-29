@@ -66,16 +66,27 @@
     from { translate: 0 14px; opacity: .84; }
     to { translate: none; opacity: 1; }
   }
+  @keyframes nx-secondary-arrive {
+    from { opacity: .83; }
+    to { opacity: 1; }
+  }
+  @keyframes nx-readout-arrive {
+    from { opacity: .65; }
+    to { opacity: 1; }
+  }
   @keyframes nx-menu-arrive {
     from { translate: 0 -5px; opacity: .78; }
     to { translate: none; opacity: 1; }
   }
-  html[data-lab-motion] main [data-scroll-enter] {
+  html[data-lab-motion] :is(main, .site-footer) [data-scroll-enter] {
     animation: nx-section-entry var(--nx-cinematic) var(--nx-cinematic-ease) backwards !important;
     animation-delay: var(--section-delay, 0ms) !important;
   }
-  html[data-lab-motion] main [data-scroll-enter="1"] { --section-delay: 55ms; }
-  html[data-lab-motion] main [data-scroll-enter="2"] { --section-delay: 110ms; }
+  html[data-lab-motion] :is(main, .site-footer) [data-motion-arrive] {
+    animation: nx-secondary-arrive 320ms ease-out both !important;
+  }
+  html[data-lab-motion] :is(main, .site-footer) [data-scroll-enter="1"] { --section-delay: 55ms; }
+  html[data-lab-motion] :is(main, .site-footer) [data-scroll-enter="2"] { --section-delay: 110ms; }
   html[data-lab-motion] main [data-route-enter] {
     animation: nx-title-arrive 700ms var(--nx-cinematic-ease) backwards !important;
   }
@@ -90,23 +101,67 @@
   html[data-lab-motion] details:not(.site-menu)[open] > :is(.activity-table, .pipeline-copy, table, .disclosure-body) {
     animation: nx-section-entry 300ms var(--nx-cinematic-ease) backwards !important;
   }
+  /* Secondary data/table controls, catalogue status readout and native
+     disclosure content animate as complete groups, not individual digits. */
+  html[data-lab-motion] .results-count > span,
+  html[data-lab-motion] .filter-precision-note:focus-within {
+    animation: nx-readout-arrive 230ms ease-out both !important;
+  }
+  html[data-lab-motion] details:not(.site-menu)[open] > :is(.viz-table-scroll, .record-rerun, .nx-fit-table, .bao-residuals, ul, ol) {
+    animation: nx-secondary-arrive 240ms ease-out both !important;
+  }
+  html[data-lab-motion] .site-menu[open] .menu-groups > div {
+    animation: nx-secondary-arrive 280ms ease-out both !important;
+  }
+  html[data-lab-motion] .site-menu[open] .menu-groups > div + div {
+    animation-delay: 45ms !important;
+  }
+  html[data-lab-motion] .living-sections[data-enhanced] .living-panel:not([hidden]) :is(.lab-select, .story-steps > article:first-child) {
+    animation: nx-readout-arrive 250ms ease-out both !important;
+  }
+  /* Preserve input geometry. Motion conveys feedback on controls, not a shift
+     in the position of the selected physical quantity. */
+  :is(.results-filters, .area-filters, .menu-search, .experiment-sliders, .lab-time, .atlas-intro) :is(input, select) {
+    transition: border-color var(--nx-interaction) ease, background-color var(--nx-interaction) ease,
+      outline-color var(--nx-interaction) ease;
+  }
+  :is(.nx-question-index article, .inst-repos > li, .resource-routes a, .bibliography > li,
+      .external-references a, .family-entry, .pipeline-step summary, .story-steps article) {
+    transition: border-color var(--nx-interaction) ease, color var(--nx-interaction) ease,
+      background-color var(--nx-interaction) ease, translate var(--nx-interaction) var(--nx-cinematic-ease);
+  }
+  :is(.resource-routes a, .living-tabs a, .footer-links a, .menu-groups a, .nx-question-index article a, .atlas-intro a):active {
+    translate: 0 1px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :is(.resource-routes a, .inst-repos > li, .nx-question-index article, .family-entry):hover { translate: 2px 0; }
+  }
   /* Native details closes immediately so Escape and Ctrl+K always transfer
      focus synchronously. The menu icon still transitions between its states. */
   @supports selector(:active-view-transition-type(nx-catalogue-title)) {
     :root:active-view-transition-type(nx-catalogue-title) main [data-route-enter] { animation: none !important; }
   }
   @media (max-width: 40rem), (pointer: coarse) {
-    :root { --nx-cinematic: 390ms; }
+    :root { --nx-cinematic: 300ms; --nx-interaction: 150ms; }
     @keyframes nx-section-entry { from { translate: 0 6px; } to { translate: none; } }
     html[data-lab-motion] main [data-route-enter] { animation-duration: 420ms !important; }
     html[data-lab-motion] .cover-copy > :is(.cover-label, p:not(.cover-label), .cover-actions) {
       animation-duration: 380ms !important; animation-delay: 0ms !important;
     }
-    html[data-lab-motion] main [data-scroll-enter] { animation-delay: 0ms !important; }
+    html[data-lab-motion] :is(main, .site-footer) [data-scroll-enter] { animation-delay: 0ms !important; }
+    html[data-lab-motion] :is(main, .site-footer) [data-motion-arrive] { animation-duration: 220ms !important; }
+    html[data-lab-motion] .site-menu[open] .menu-groups > div + div { animation-delay: 0ms !important; }
   }
 }
 
-/* Only continuous effects pause: one-shot entrances can complete off-screen. */
+/* Finite effects also stop consuming work while the page is hidden. */
+html[data-motion-hidden] :is(main, .site-footer) :is([data-scroll-enter], [data-motion-arrive], [data-route-enter]),
+html[data-motion-hidden] :is(main, .site-footer) :is([data-scroll-enter], [data-motion-arrive]) *,
+html[data-motion-hidden] .results-count > span,
+html[data-motion-hidden] .site-menu-panel,
+html[data-motion-hidden] .site-menu-panel .menu-groups > div {
+  animation-play-state: paused !important;
+}
 html[data-motion-hidden] body::before,
 html[data-motion-hidden] body::after,
 html[data-motion-hidden] .cosmic-field canvas,
@@ -120,7 +175,8 @@ html[data-theme-changing] *, html[data-theme-changing] *::before, html[data-them
 
 @media (prefers-reduced-motion: reduce) {
   html[data-lab-motion] main [data-route-enter],
-  html[data-lab-motion] main [data-scroll-enter],
+  html[data-lab-motion] :is(main, .site-footer) [data-scroll-enter],
+  html[data-lab-motion] :is(main, .site-footer) [data-motion-arrive],
   html[data-lab-motion] .cover-copy > *,
   html[data-lab-motion] .site-menu[open] > .site-menu-panel,
   html:root[data-theme="dark"] body::before,

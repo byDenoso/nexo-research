@@ -1,5 +1,5 @@
 'use client';
-import {useMemo, useState} from 'react';
+import {useCallback, useMemo, useState} from 'react';
 import {line} from 'd3-shape';
 import {BAO_LEVEL, baoDelta, evaluateProfile, makeBaoFootprint} from '@/lib/live-result-bao';
 import {baoGrid, baoMarginal} from '@/lib/bao-grid';
@@ -15,29 +15,36 @@ export default function BaoSurface({locale,cut}: {locale:Locale;cut:boolean}) {
   const [showPosterior,setPosterior]=useState(false),[densityIndex,setDensityIndex]=useState(60);
   const posterior=useMemo(()=>showPosterior?baoMarginal(cut):[],[showPosterior,cut]);
   const {omegaM,h0}=selection??best;
-  const delta=baoDelta(evaluateProfile(omegaM,147.5,cut),h0,best.chiSquared);
-  const setPoint=(m:number,h:number)=>select({omegaM:m,h0:h});
+  const profile=useMemo(()=>evaluateProfile(omegaM,147.5,cut),[omegaM,cut]);
+  const delta=baoDelta(profile,h0,best.chiSquared);
+  const setPoint=useCallback((m:number,h:number)=>select({omegaM:m,h0:h}),[]);
   const contours=useMemo(()=>[68,95].map(level=>{
     const delta=BAO_LEVEL[level as 68|95];
     return makeBaoFootprint(147.5,cut,delta).map(p=>({...p,delta}));
   }),[cut]);
   const label=pt?'Superfície BAO, altura em Δχ²':'BAO surface, height in Δχ²';
-  const project=(p:{omegaM:number;h0:number;delta:number}):[number,number]=>{
-    const u=(p.omegaM-.302)/.036, v=(p.h0-68.75)/3.75;
-    return [240+111*u-92*v,155+40*u+39*v-11*p.delta];
-  };
-  const meshLine=line<typeof rows[number][number]>().defined(p=>p.delta<=10).x(p=>project(p)[0]).y(p=>project(p)[1]);
-  const curves=[...rows.filter((_,i)=>i%2===0),...rows[0]!.map((_,i)=>rows.map(r=>r[i]!)).filter((_,i)=>i%2===0)];
+  // The static fallback is invariant under point selection. Reuse its actual
+  // SVG tree and immutable contour paths instead of recomputing them for every
+  // slider tick while the Three.js scene is visible.
+  const fallback=useMemo(()=>{
+    const project=(p:{omegaM:number;h0:number;delta:number}):[number,number]=>{
+      const u=(p.omegaM-.302)/.036, v=(p.h0-68.75)/3.75;
+      return [240+111*u-92*v,155+40*u+39*v-11*p.delta];
+    };
+    const meshLine=line<typeof rows[number][number]>().defined(p=>p.delta<=10).x(p=>project(p)[0]).y(p=>project(p)[1]);
+    const curves=[...rows.filter((_,i)=>i%2===0),...rows[0]!.map((_,i)=>rows.map(r=>r[i]!)).filter((_,i)=>i%2===0)];
+    return <svg viewBox="0 0 480 260" role="img" aria-label={label}>
+      {curves.map((r,i)=><path key={i} d={meshLine(r)??''} fill="none" stroke="var(--accent)" strokeWidth=".9"/>)}
+      {contours.map((r,i)=><path key={i} d={(meshLine(r)??'')+'Z'} fill="none" stroke="currentColor" strokeWidth="1.8" strokeDasharray={i?'5 3':undefined}/>)}
+      <g fill="currentColor" fontSize="13"><text x="22" y="210">H₀</text><text x="420" y="220">Ωₘ</text><text x="26" y="35">Δχ²</text></g>
+    </svg>;
+  },[rows,contours,label]);
   const maxDensity=Math.max(1,...posterior.map(p=>p.density));
   return <div className="bao-lab">
     <p className="experiment-note">{pt?'DESI DR2 · ΛCDM plano · régua fixa':'DESI DR2 · flat ΛCDM · fixed ruler'} r<sub>d</sub> = {f(147.5,1)} Mpc · {cut?(pt?'sem LRG2':'without LRG2'):(pt?'todos os traçadores':'all tracers')}</p>
     <ExperimentFrame active label={label} locale={locale} name="desi-bao" scene={{kind:'bao',rows,selected:{omegaM,h0,delta},onSelect:setPoint}} onExport={()=>
       csvDownload(cut?'desi-bao-without-lrg2':'desi-bao-all',[['Omega_m','H0_km_s_Mpc','delta_chi2','r_d_Mpc','omit_LRG2'],...rows.flat().map(p=>[p.omegaM,p.h0,p.delta,147.5,Number(cut)])])}>
-      <svg viewBox="0 0 480 260" role="img" aria-label={label}>
-        {curves.map((r,i)=><path key={i} d={meshLine(r)??''} fill="none" stroke="var(--accent)" strokeWidth=".9"/>)}
-        {contours.map((r,i)=><path key={i} d={(meshLine(r)??'')+'Z'} fill="none" stroke="currentColor" strokeWidth="1.8" strokeDasharray={i?'5 3':undefined}/>)}
-        <g fill="currentColor" fontSize="13"><text x="22" y="210">H₀</text><text x="420" y="220">Ωₘ</text><text x="26" y="35">Δχ²</text></g>
-      </svg>
+      {fallback}
     </ExperimentFrame>
     <p className="experiment-note">{pt?'Altura em Δχ² de 0 a 10. As linhas claras marcam os contornos conjuntos de 68% e 95%. Selecione um ponto na malha ou ajuste os parâmetros.':'Height in Δχ² from 0 to 10. Light lines trace the joint 68% and 95% contours. Pick a mesh point or adjust the parameters.'}</p>
     <div className="lab-columns"><div className="experiment-sliders">

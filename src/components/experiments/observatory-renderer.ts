@@ -263,6 +263,9 @@ export async function mountObservatory(host: HTMLElement, callbacks: Callbacks, 
         pendingDraw = requestAnimationFrame(paintDemand); return;
       }
       moveCamera(lastDemandTime ? time - lastDemandTime : 16);
+      // Adaptive resolution is for motion, not for the settled scientific
+      // image. Restore the full normal backing store before its final draw.
+      if (!target) restoreFullQuality();
       draw(time);
       if (target) { lastDemandTime = time; pendingDraw = requestAnimationFrame(paintDemand); }
       else lastDemandTime = 0;
@@ -327,7 +330,7 @@ export async function mountObservatory(host: HTMLElement, callbacks: Callbacks, 
       frame = requestAnimationFrame(animate);
     }
 
-    function resize() {
+    function configureBuffer() {
       const width = Math.max(1, host.clientWidth), height = Math.max(1, host.clientHeight);
       dpr = Math.min(window.devicePixelRatio || 1, width < 500 ? 1.25 : 1.65, Math.sqrt(900_000 / (width * height))) * quality;
       const w = Math.max(1, Math.round(width * dpr)), h = Math.max(1, Math.round(height * dpr));
@@ -336,6 +339,16 @@ export async function mountObservatory(host: HTMLElement, callbacks: Callbacks, 
         canvas.height = h;
       }
       gl!.viewport(0, 0, w, h);
+    }
+
+    function restoreFullQuality() {
+      if (quality === 1 && frameInterval === 33) return;
+      quality = 1; frameInterval = 33; slowFrames = 0; fastFrames = 0;
+      configureBuffer();
+    }
+
+    function resize() {
+      configureBuffer();
       if (visible && !document.hidden) requestDraw(true);
     }
 
@@ -420,6 +433,7 @@ export async function mountObservatory(host: HTMLElement, callbacks: Callbacks, 
         reconcile();
       },
       exportPNG(onBlob: (blob: Blob | null) => void) {
+        restoreFullQuality();
         redraw();
         canvas.toBlob(onBlob, 'image/png');
       },

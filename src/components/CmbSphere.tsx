@@ -52,7 +52,7 @@ export function CmbSphere({locale}: {locale: Locale}) {
   const [state, setState] = useState<'idle' | 'loading' | 'live' | 'failed'>('idle');
   const [spinning, setSpinning] = useState(false);
   const invalidate = useRef<() => void>(() => {});
-  const view = useRef({yaw: 2.6, pitch: 0.35, zoom: 0.92, drag: null as null | {id: number; x: number; y: number; yaw: number; pitch: number}, spin: false});
+  const view = useRef({yaw: 2.6, pitch: 0.35, zoom: 0.92, drag: null as null | {id: number; x: number; y: number; yaw: number; pitch: number; active: boolean}, spin: false});
   // The canvas exists only in the browser: the served HTML carries the caption and the scale, no empty canvas.
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
@@ -67,7 +67,7 @@ export function CmbSphere({locale}: {locale: Locale}) {
     let sizeDirty = true;
     let dispose: (() => void) | undefined;
     const canDraw = () => !stop && visible && !document.hidden && !!draw;
-    const canSpin = () => canDraw() && view.current.spin && !view.current.drag;
+    const canSpin = () => canDraw() && view.current.spin && !view.current.drag?.active;
     const running = () => { el.dataset.running = String(canSpin()); };
     function frame(now: number) {
       raf = 0;
@@ -180,9 +180,30 @@ export function CmbSphere({locale}: {locale: Locale}) {
   }, [mounted]);
 
   const spin = (value: boolean) => { view.current.spin = value; setSpinning(value); invalidate.current(); };
-  const down = (e: React.PointerEvent<HTMLCanvasElement>) => { const v = view.current; if (e.button !== 0 || v.drag) return; v.drag = {id: e.pointerId, x: e.clientX, y: e.clientY, yaw: v.yaw, pitch: v.pitch}; spin(false); e.currentTarget.setPointerCapture(e.pointerId); };
-  const move = (e: React.PointerEvent) => { const v = view.current; if (v.drag?.id !== e.pointerId) return; const k = 3.2 / (canvas.current?.clientHeight || 400); v.yaw = v.drag.yaw - (e.clientX - v.drag.x) * k; v.pitch = Math.max(-1.45, Math.min(1.45, v.drag.pitch + (e.clientY - v.drag.y) * k)); invalidate.current(); };
-  const up = (e: React.PointerEvent) => { if (view.current.drag?.id === e.pointerId) { view.current.drag = null; invalidate.current(); } };
+  const down = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    const v = view.current;
+    if (e.button !== 0 || v.drag) return;
+    v.drag = {id: e.pointerId, x: e.clientX, y: e.clientY, yaw: v.yaw, pitch: v.pitch, active: e.pointerType !== 'touch'};
+    if (v.drag.active) spin(false);
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+  const move = (e: React.PointerEvent) => {
+    const v = view.current, drag = v.drag;
+    if (drag?.id !== e.pointerId) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.active) {
+      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return;
+      drag.active = true; drag.yaw = v.yaw; drag.pitch = v.pitch; spin(false);
+    }
+    const k = 3.2 / (canvas.current?.clientHeight || 400);
+    v.yaw = drag.yaw - dx * k;
+    v.pitch = Math.max(-1.45, Math.min(1.45, drag.pitch + dy * k));
+    invalidate.current();
+  };
+  const up = (e: React.PointerEvent) => {
+    const drag = view.current.drag;
+    if (drag?.id === e.pointerId) { view.current.drag = null; if (drag.active) invalidate.current(); }
+  };
   const key = (e: React.KeyboardEvent) => { const v = view.current; const s = 0.12;
     if (e.key === 'ArrowLeft') v.yaw += s; else if (e.key === 'ArrowRight') v.yaw -= s; else if (e.key === 'ArrowUp') v.pitch = Math.min(1.45, v.pitch + s); else if (e.key === 'ArrowDown') v.pitch = Math.max(-1.45, v.pitch - s); else if (e.key === '+' || e.key === '=') v.zoom = Math.min(1.6, v.zoom * 1.1); else if (e.key === '-') v.zoom = Math.max(0.6, v.zoom / 1.1); else return; spin(false); e.preventDefault(); };
   const lim = info.limit_uK;

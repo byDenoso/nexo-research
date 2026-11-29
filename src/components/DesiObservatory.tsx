@@ -212,8 +212,11 @@ export function DesiObservatory({locale}: {locale: Locale}) {
   function onPointerDown(event: PointerEvent<HTMLDivElement>) {
     if (!observer.current || event.button !== 0) return;
     event.currentTarget.setPointerCapture(event.pointerId);
-    event.currentTarget.focus({preventScroll: true});
     pointers.current.set(event.pointerId, {x: event.clientX, y: event.clientY});
+    // A single inline touch may be a page scroll. Do not move or pause the
+    // camera before a gesture has acquired horizontal intent.
+    if (event.pointerType === 'touch' && !expanded && !localFull && pointers.current.size === 1) return;
+    event.currentTarget.focus({preventScroll: true});
     interacting.current = true;
     observer.current.play(false);
     observer.current.interruptCamera();
@@ -222,6 +225,7 @@ export function DesiObservatory({locale}: {locale: Locale}) {
   function pointerUp(event: PointerEvent<HTMLDivElement>) {
     pointers.current.delete(event.pointerId);
     if (pointers.current.size) return;
+    if (!interacting.current) return;
     interacting.current = false;
     observer.current?.play(playing);
   }
@@ -230,6 +234,14 @@ export function DesiObservatory({locale}: {locale: Locale}) {
     const old = pointers.current.get(event.pointerId);
     if (!old || !observer.current) return;
     const next = {x: event.clientX, y: event.clientY};
+    if (!interacting.current) {
+      const dx = next.x - old.x, dy = next.y - old.y;
+      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return;
+      event.currentTarget.focus({preventScroll: true});
+      interacting.current = true;
+      observer.current.play(false);
+      observer.current.interruptCamera();
+    }
     pointers.current.set(event.pointerId, next);
     const pair = [...pointers.current.entries()].find(([id]) => id !== event.pointerId)?.[1];
     if (pair) observer.current.zoomBy(Math.hypot(next.x - pair.x, next.y - pair.y) / Math.max(1, Math.hypot(old.x - pair.x, old.y - pair.y)), false);

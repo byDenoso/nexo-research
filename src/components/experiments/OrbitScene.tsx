@@ -102,7 +102,7 @@ function Points({data}:{data:Extract<SceneData,{kind:'sky'|'flow'}>}) {
 }
 
 function Scene({data,view,onView,onReady,onFail,onCapture}:SceneProps) {
-  const {gl,camera,invalidate,scene} = useThree();
+  const {gl,camera,invalidate,scene,setFrameloop} = useThree();
   const orbit = useRef<OrbitControls|null>(null);
   const target = useRef<Spherical|null>(null);
   const lastGesture = useRef<CameraView|null>(null);
@@ -115,12 +115,26 @@ function Scene({data,view,onView,onReady,onFail,onCapture}:SceneProps) {
     const motion=matchMedia('(prefers-reduced-motion: reduce)');
     const update=()=>{reduced.current=motion.matches;invalidate();};
     update();motion.addEventListener('change',update);
-    const io=new IntersectionObserver(([entry])=>{visible.current=Boolean(entry?.isIntersecting);invalidate();});
+    const reconcile=()=>{
+      // A demand canvas can still be invalidated by React state from an
+      // animation whose controls remain on screen. Never paint it offscreen.
+      const active=visible.current && !document.hidden;
+      setFrameloop(active?'demand':'never');
+      if(active)invalidate();
+    };
+    const io=new IntersectionObserver(([entry])=>{visible.current=Boolean(entry?.isIntersecting);reconcile();});
     io.observe(gl.domElement);
-    return ()=>{motion.removeEventListener('change',update);io.disconnect();};
-  },[gl,invalidate]);
+    document.addEventListener('visibilitychange',reconcile);
+    reconcile();
+    return ()=>{motion.removeEventListener('change',update);io.disconnect();document.removeEventListener('visibilitychange',reconcile);};
+  },[gl,invalidate,setFrameloop]);
   useEffect(()=>{
     const controls = new OrbitControls(camera,gl.domElement);
+    // OrbitControls sets touch-action:none itself. Keep vertical page scroll
+    // available on touch devices; the camera sliders still provide full tilt.
+    const coarse=matchMedia('(pointer: coarse)');
+    const touchAction=()=>{gl.domElement.style.touchAction=coarse.matches?'pan-y':'none';};
+    touchAction();coarse.addEventListener('change',touchAction);
     controls.enablePan=false;controls.enableDamping=false;
     controls.minDistance=base/3.5;controls.maxDistance=base/.65;
     controls.minPolarAngle=15*rad;controls.maxPolarAngle=165*rad;
@@ -132,7 +146,7 @@ function Scene({data,view,onView,onReady,onFail,onCapture}:SceneProps) {
     };
     const redraw=()=>invalidate();
     controls.addEventListener('start',start);controls.addEventListener('change',redraw);controls.addEventListener('end',end);orbit.current=controls;
-    return ()=>{controls.removeEventListener('start',start);controls.removeEventListener('change',redraw);controls.removeEventListener('end',end);controls.dispose();orbit.current=null;target.current=null;};
+    return ()=>{coarse.removeEventListener('change',touchAction);controls.removeEventListener('start',start);controls.removeEventListener('change',redraw);controls.removeEventListener('end',end);controls.dispose();orbit.current=null;target.current=null;};
   },[camera,gl,base,invalidate,onView]);
   useEffect(()=>{
     if(lastGesture.current===view){lastGesture.current=null;return;}

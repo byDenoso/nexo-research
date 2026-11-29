@@ -31,6 +31,9 @@
   .chart-inspector .chart-row-highlight, .plate-bin rect { transition: fill .16s ease; }
   html[data-lab-motion] .chart-frame { animation: chart-frame-entry .28s ease-out both !important; }
   @keyframes chart-frame-entry { from { opacity: .62; } to { opacity: 1; } }
+  html[data-lab-motion] :is([data-scroll-enter], [data-motion-arrive]) :is(.pair-plot,.sens-plot,.home-card-fig,.nx-fit-layout,.activity-track) {
+    animation: chart-frame-entry 300ms ease-out both !important;
+  }
   html[data-lab-motion] :is(.pair,.sens)[data-scroll-enter] :is(.pair-dot,.pair-link,.sens-dot,.sens-extent-line) {
     animation: chart-frame-entry .42s ease-out both !important;
   }
@@ -43,16 +46,21 @@
   /* Reveal an already computed bar without changing its actual width, datum or axis. */
   @keyframes nx-bar-reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
   @keyframes nx-bar-reveal-negative { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
-  html[data-lab-motion] [data-scroll-enter] :is(.nx-plot-track > .nx-solid, .nx-plot-track > .nx-hatched, .family-chart-track > span) {
+  html[data-lab-motion] [data-scroll-enter] :is(.nx-plot-track > .nx-solid, .nx-plot-track > .nx-hatched, .family-chart-track > span, .nx-fit-bar) {
     animation: nx-bar-reveal 480ms var(--nx-cinematic-ease) both !important;
   }
   html[data-lab-motion] [data-scroll-enter] .family-chart-track > span[data-negative] {
     animation-name: nx-bar-reveal-negative !important;
   }
   @media (pointer: coarse) {
-    html[data-lab-motion] [data-scroll-enter] :is(.nx-plot-track > span, .family-chart-track > span) {
-      animation-duration: 300ms !important;
+    /* Mobile uses a lightweight opacity reveal rather than a per-frame clip
+       of every bar. All data marks remain at their computed coordinates. */
+    html[data-lab-motion] [data-scroll-enter] :is(.nx-plot-track > .nx-solid, .nx-plot-track > .nx-hatched, .family-chart-track > span, .nx-fit-bar) {
+      animation: chart-frame-entry 250ms ease-out both !important;
     }
+    html[data-lab-motion] [data-scroll-enter] .family-chart-track > span[data-negative] { animation-name: chart-frame-entry !important; }
+    html[data-lab-motion] :is(.pair,.sens)[data-scroll-enter] :is(.pair-dot,.pair-link,.sens-dot,.sens-extent-line) { animation: none !important; }
+    html[data-lab-motion] :is([data-scroll-enter], [data-motion-arrive]) :is(.pair-plot,.sens-plot,.home-card-fig,.nx-fit-layout,.activity-track) { animation-duration: 250ms !important; }
   }
 }
 @media (prefers-reduced-motion: reduce) {

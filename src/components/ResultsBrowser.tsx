@@ -99,9 +99,14 @@ export function ResultsBrowser({rows, locale}: {rows: FamilyRow[]; locale: Local
   // Capture before React commits the new order; use layout coordinates independent of page scroll.
   const remember = () => {
     before.current.clear();
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    indexRef.current?.querySelectorAll<HTMLElement>('[data-family]').forEach(el =>
-      before.current.set(el.dataset.family!, el.getBoundingClientRect()));
+    // Touch keyboards and rapid search do not need a layout measurement for
+    // every catalogue row. Newly inserted rows have a one-shot observer fade;
+    // FLIP is reserved for desktop select/sort changes, on screen only.
+    if (document.hidden || matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)').matches) return;
+    indexRef.current?.querySelectorAll<HTMLElement>('[data-family]').forEach(el => {
+      const box = el.getBoundingClientRect();
+      if (box.top < innerHeight && box.bottom > 0) before.current.set(el.dataset.family!, box);
+    });
   };
   useLayoutEffect(() => {
     const list = indexRef.current;
@@ -121,7 +126,7 @@ export function ResultsBrowser({rows, locale}: {rows: FamilyRow[]; locale: Local
 
   return (
     <div>
-      <form onChangeCapture={remember} onClickCapture={remember} role="search" onSubmit={event => event.preventDefault()} className="results-filters nx-filters">
+      <form onChangeCapture={event => {if (event.target instanceof HTMLSelectElement) remember();}} role="search" onSubmit={event => event.preventDefault()} className="results-filters nx-filters">
         <label className="wide-filter">{tr(f.search, locale)}
           <input placeholder={locale === 'pt' ? 'Pergunta, levantamento ou identificador…' : 'Question, survey or identifier…'} type="search" value={query} onChange={event => change(setQuery)(event.target.value)} autoComplete="off" />
         </label>
@@ -168,7 +173,7 @@ export function ResultsBrowser({rows, locale}: {rows: FamilyRow[]; locale: Local
         : 'Surveys are identified from mentions in the summaries.'}</p>
       <h2 className="nx-index-title">{locale === 'pt' ? 'Perguntas científicas' : 'Research questions'}</h2>
       <p className="results-count" role="status" aria-live="polite" aria-atomic="true">
-        {shown.length} {tr(f.of, locale)} {filtered.length} {locale === 'pt' ? 'questões exibidas' : 'questions shown'} · {executionCount} {locale === 'pt' ? 'registros de testes' : 'test records'}
+        <span key={`${shown.length}:${filtered.length}:${executionCount}`}>{shown.length} {tr(f.of, locale)} {filtered.length} {locale === 'pt' ? 'questões exibidas' : 'questions shown'} · {executionCount} {locale === 'pt' ? 'registros de testes' : 'test records'}</span>
       </p>
       {filtered.length === 0 ? (
         <EmptyState message={tr(f.none, locale)} action={<button type="button" onClick={reset} className="btn">{tr(f.reset, locale)}</button>} />
