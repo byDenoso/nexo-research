@@ -32,7 +32,7 @@ export function DesOffsetFigure({locale}: {locale: Locale}) {
         </g>)}
         {data.offsets.map((row, i) => {
           const y = TOP + i * ROW + ROW / 2;
-          return <g key={row.compilation} data-chart-detail={`${row.compilation} · ${n.format(row.value)} ± ${row.error.toFixed(3).replace('.', pt ? ',' : '.')} mag (1σ) · Δχ² = ${row.dchi2.toLocaleString(pt ? 'pt-BR' : 'en-GB')}`}>
+          return <g key={row.compilation} data-chart-detail={`${row.compilation} · ${signed(row.value)} ± ${uncertainty.format(row.error)} mag (1σ) · Δχ² = ${row.dchi2.toLocaleString(pt ? 'pt-BR' : 'en-GB')}`}>
             <rect x="0" y={y - 28} width={W} height="56" rx="4" className="chart-hit chart-row-highlight" />
             <text x={0} y={y - 4} fontSize="13" fill="var(--ink)" fontFamily="var(--nx-display)">{row.compilation}</text>
             <text x={0} y={y + 13} className="small" fill="var(--muted)" fontFamily="var(--nx-data)">{row.note[pt ? 'pt-BR' : 'en']}</text>
