@@ -10,6 +10,8 @@ const MIN = -0.08, MAX = 0.02;
 export function DesOffsetFigure({locale}: {locale: Locale}) {
   const pt = locale === 'pt';
   const n = new Intl.NumberFormat(pt ? 'pt-BR' : 'en-GB', {minimumFractionDigits: 3, maximumFractionDigits: 3, signDisplay: 'exceptZero'});
+  const uncertainty = new Intl.NumberFormat(pt ? 'pt-BR' : 'en-GB', {minimumFractionDigits: 3, maximumFractionDigits: 3});
+  const signed = (value: number) => n.format(value).replace('-', '−');
   const x = (v: number) => LEFT + ((v - MIN) / (MAX - MIN)) * (W - LEFT - RIGHT);
   const H = TOP + data.offsets.length * ROW + 30;
   const ticks = [-0.08, -0.06, -0.04, -0.02, 0, 0.02];
@@ -38,7 +40,7 @@ export function DesOffsetFigure({locale}: {locale: Locale}) {
             <line x1={x(row.value - row.error)} x2={x(row.value - row.error)} y1={y - 5} y2={y + 5} stroke="var(--nx-star)" strokeWidth="1.5" />
             <line x1={x(row.value + row.error)} x2={x(row.value + row.error)} y1={y - 5} y2={y + 5} stroke="var(--nx-star)" strokeWidth="1.5" />
             <circle cx={x(row.value)} cy={y} r="4.5" fill="var(--nx-star)" />
-            <text x={x(row.value)} y={y - 12} textAnchor="middle" className="small" fill="var(--muted)" fontFamily="var(--nx-data)">{n.format(row.value)} ± {row.error.toFixed(3).replace('.', pt ? ',' : '.')}</text>
+            <text x={x(row.value)} y={y - 12} textAnchor="middle" className="small" fill="var(--muted)" fontFamily="var(--nx-data)">{signed(row.value)} ± {uncertainty.format(row.error)}</text>
           </g>;
         })}
       </svg>
@@ -49,7 +51,7 @@ export function DesOffsetFigure({locale}: {locale: Locale}) {
         <table>
           <caption>{pt ? 'Deslocamento do DES e melhora do ajuste' : 'DES offset and fit improvement'}</caption>
           <thead><tr><th scope="col">{pt ? 'Compilação' : 'Compilation'}</th><th scope="col">{pt ? 'Deslocamento (mag)' : 'Offset (mag)'}</th><th scope="col">Δχ²</th></tr></thead>
-          <tbody>{data.offsets.map(row => <tr key={row.compilation}><th scope="row">{row.compilation}</th><td>{n.format(row.value)} ± {row.error.toFixed(3)}</td><td>{row.dchi2.toLocaleString(pt ? 'pt-BR' : 'en-GB')}</td></tr>)}</tbody>
+          <tbody>{data.offsets.map(row => <tr key={row.compilation}><th scope="row">{row.compilation}</th><td>{signed(row.value)} ± {uncertainty.format(row.error)}</td><td>{row.dchi2.toLocaleString(pt ? 'pt-BR' : 'en-GB')}</td></tr>)}</tbody>
         </table>
       </details>
     </figure>
@@ -62,7 +64,7 @@ export function DesOffsetLead({locale}: {locale: Locale}) {
     <p className="nx-eyebrow">{pt ? '01 · Expansão / supernovas Ia' : '01 · Expansion / Type Ia supernovae'}</p>
     <h2 id="cover-title">{pt ? 'As supernovas do DES estão 0,035 mag mais brilhantes que as demais' : 'The DES supernovae are 0.035 mag brighter than the rest'}</h2>
     <p className="nx-status">{pt ? 'Validação independente pendente' : 'Independent validation pending'}</p>
-    <p className="star-value">−0,035 ± 0,012 <small>mag · Pantheon+</small></p>
+    <p className="star-value">{pt ? '−0,035 ± 0,012' : '−0.035 ± 0.012'} <small>mag · Pantheon+</small></p>
     <p className="nx-deck">{pt
       ? 'O deslocamento aparece igual em Pantheon+, DES-SN5YR e DES-Dovekie. Ele não muda com massa da galáxia hospedeira, cor, forma da curva de luz, poeira, época, campo ou redshift, e uma constante descreve os dados melhor que um gradiente. Esse é o comportamento esperado de um ponto zero fotométrico da amostra inteira.'
       : 'The shift is the same in Pantheon+, DES-SN5YR and DES-Dovekie. It does not change with host mass, colour, light-curve shape, dust, epoch, field or redshift, and a constant describes the data better than a gradient. That is how a photometric zero point of the whole sample behaves.'}</p>
