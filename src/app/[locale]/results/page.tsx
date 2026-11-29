@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {ResultsBrowser} from '@/components/ResultsBrowser';
-import {getResults, getManifest, getPageDates} from '@/lib/data';
+import {getResults, getBuildDate} from '@/lib/data';
 import {byLatest, getFamilies} from '@/lib/families';
 import {D, tr} from '@/lib/dict';
 import {fmtDate, isLocale} from '@/lib/i18n';
@@ -20,8 +20,7 @@ export default async function ResultsPage({params}: {params: Promise<{locale: st
   const pt = locale === 'pt';
   const results = getResults();
   const rows = toFamilyRows(byLatest(getFamilies(results)), locale);
-  const snapshot = getManifest().catalogue;
-  const editorialDate = getPageDates()['/results']!;
+  const buildDate = getBuildDate();
 
   return (
     <div className="nexo-editorial nx-catalogue">
@@ -34,8 +33,7 @@ export default async function ResultsPage({params}: {params: Promise<{locale: st
         <dl>
           <div><dt>{pt ? 'Perguntas científicas' : 'Research questions'}</dt><dd>{rows.length}</dd></div>
           <div><dt>{pt ? 'Registros públicos' : 'Public records'}</dt><dd>{results.length}</dd></div>
-          <div><dt>{pt ? 'Última entrada no catálogo' : 'Latest catalogue entry'}</dt><dd><Link prefetch={false} className="text-link" href={href(locale, '/data') + '#snap'}><time dateTime={snapshot.latestUpdate}>{fmtDate(snapshot.latestUpdate, locale)}</time></Link></dd></div>
-          <div><dt>{pt ? 'Última revisão editorial' : 'Last editorial revision'}</dt><dd><time dateTime={editorialDate}>{fmtDate(editorialDate, locale)}</time></dd></div>
+          <div><dt>{pt ? 'Atualizado em:' : 'Updated:'}</dt><dd><time dateTime={buildDate}>{fmtDate(buildDate, locale)}</time></dd></div>
         </dl>
       </header>
       <div className="wrap nx-catalogue-content">

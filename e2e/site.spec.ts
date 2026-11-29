@@ -1,5 +1,5 @@
 import {expect, test} from '@playwright/test';
-import {getManifest, getResults, getUpdates} from '../src/lib/data';
+import {getBuildDate, getManifest, getResults, getUpdates} from '../src/lib/data';
 import {getFamilies} from '../src/lib/families';
 import {PAGE_SIZE} from '../src/lib/search';
 
@@ -32,7 +32,7 @@ test('institutional home links to results in the cover and menus and to publicat
     const scope = page.locator('.catalogue-note');
     await expect(scope).toBeVisible();
     await expect(page.locator('.nx-observation img')).toHaveCount(1);
-    await expect(scope.locator('.inst-facts dd')).toHaveCount(4);
+    await expect(scope.locator('.inst-facts dd')).toHaveCount(3);
     expect((await request.get(`/${locale}/publications`)).ok()).toBe(true);
   }
 });
@@ -225,15 +225,25 @@ test('the methods index opens the existing test section by keyboard', async ({pa
   await expect(page.getByRole('heading', {name: 'Tests', exact: true})).toBeInViewport({timeout: 20000});
 });
 
-test('home separates catalogue and editorial dates without implying current research activity', async ({page}) => {
-  await page.goto('/pt');
-  const facts = page.locator('.inst-facts > div');
-  const version = facts.filter({hasText: 'Última entrada no catálogo'});
-  const revision = facts.filter({hasText: 'Revisão desta página'});
-  await expect(version.locator('a')).toHaveAttribute('href', '/pt/data#snap');
-  await expect(version.locator('time')).toHaveAttribute('datetime', catalogue.latestUpdate);
-  await expect(revision.locator('time')).toHaveAttribute('datetime', /^\d{4}-\d{2}-\d{2}$/);
-  await expect(page.getByRole('main')).not.toContainText(/em andamento|pesquisa ativa/i);
+test('public update dates are consistent across the site and independent of the scientific snapshot', async ({page}) => {
+  const date = getBuildDate();
+  for (const locale of ['pt', 'en']) {
+    const label = locale === 'pt' ? 'Atualizado em:' : 'Updated:';
+    await page.goto('/'+locale);
+    await expect(page.locator('.telemetry')).toContainText(label);
+    await expect(page.locator('.telemetry time')).toHaveAttribute('datetime', date);
+    const facts = page.locator('.inst-facts');
+    await expect(facts.getByText(label, {exact:true})).toBeVisible();
+    await expect(facts.locator('time')).toHaveCount(1);
+    await expect(facts.locator('time')).toHaveAttribute('datetime', date);
+    await expect(page.getByRole('main')).not.toContainText(/em andamento|pesquisa ativa/i);
+    await page.goto('/'+locale+'/data');
+    const sources = page.locator('#snap').locator('..');
+    await expect(sources).toContainText(label);
+    await expect(sources.locator('time')).toHaveCount(1);
+    await expect(sources.locator('time')).toHaveAttribute('datetime', date);
+    await expect(sources).not.toContainText(/Última entrada editorial|Latest catalogue entry|Data do último registro|Latest record date|Revisão desta página|Page revision/i);
+  }
 });
 
 test('the DES-SN5YR interval result is clearly presented as exploratory', async ({page}) => {

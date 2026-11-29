@@ -9,6 +9,16 @@ type Supplement = z.infer<typeof publicTestSummary>;
 type Approval = z.infer<typeof approvalSchema>;
 
 export const idOf = (question: {en: string}): string => `T-${createHash('sha256').update(question.en).digest('hex').slice(0, 12)}`;
+
+// Freeze the publication day once per build in NEXO's local calendar.
+// Its lifecycle is separate from the scientific manifest and provenance.
+export function siteBuildDay(now = new Date()): string {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit'
+  }).formatToParts(now);
+  const value = (type: string) => parts.find(part => part.type === type)!.value;
+  return `${value('year')}-${value('month')}-${value('day')}`;
+}
 const shorten = (text: string): string => (text.length > 130 ? `${text.slice(0, text.lastIndexOf(' ', 127))}…` : text);
 
 /**

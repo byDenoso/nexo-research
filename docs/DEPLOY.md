@@ -10,6 +10,9 @@
    CLI or API, target `production`, Git source `byDenoso/nexo-research` at `main`). Reconnect the Git
    integration in the project settings to get automatic production and preview deployments back.
 
+The public “Updated:” date is generated during each build in the America/Sao_Paulo calendar.
+It needs no manual editing and does not change the scientific record or provenance dates.
+
 ## Domain migration (nexoresearch.org)
 
 The domain currently serves the existing Atlas site. Do not move it until the preview has been reviewed and approved.

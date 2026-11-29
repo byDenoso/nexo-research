@@ -1,7 +1,7 @@
 // Builds the public manifest from the last validated Tower snapshot plus editorial approvals.
 import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {z} from 'zod';
-import {buildManifest} from '../src/lib/build.ts';
+import {buildManifest, siteBuildDay} from '../src/lib/build.ts';
 import {approvals as approvalsSchema, dossiers as dossiersSchema, publications as publicationsSchema, projects as projectsSchema, towerPublic, publicTestSummaries} from '../src/lib/schemas.ts';
 
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url));
@@ -20,5 +20,6 @@ for (const entry of dossiers) if (!known.has(entry.id)) throw new Error(`dossier
 if (new Set(dossiers.map(entry => entry.id)).size !== dossiers.length) throw new Error('duplicate dossier id');
 mkdirSync(new URL('../data/generated/', import.meta.url), {recursive: true});
 writeFileSync(new URL('../data/generated/manifest.json', import.meta.url), JSON.stringify(manifest));
+writeFileSync(new URL('../data/generated/site-build.json', import.meta.url), JSON.stringify({date: siteBuildDay()}));
 writeFileSync(new URL('../public/public-test-summaries.json', import.meta.url), JSON.stringify(supplements, null, 2) + '\n');
 console.log(`manifest: ${manifest.results.length} results, ${manifest.results.filter(item => item.figure).length} with figure, ${approvals.length} approvals, ${dossiers.length} dossiers`);

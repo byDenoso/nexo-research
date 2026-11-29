@@ -1,5 +1,5 @@
 import {expect, test} from '@playwright/test';
-import {getManifest, getPageDates, getResults} from '../src/lib/data';
+import {getBuildDate, getResults} from '../src/lib/data';
 import {getFamilies} from '../src/lib/families';
 
 const familyCount = String(getFamilies(getResults()).length);
@@ -109,15 +109,16 @@ test('the DESI dossier exposes all seven omissions and signed changes with their
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
 
-test('catalogue version and editorial dates come from their own records', async ({page}) => {
+test('the site update day does not replace scientific provenance dates', async ({page}) => {
   await page.goto('/pt/results');
   const catalogue = page.locator('.nx-catalogue-head');
-  await expect(catalogue.getByText('Última entrada no catálogo', {exact: true})).toBeVisible();
-  await expect(catalogue.getByText('Última revisão editorial', {exact: true})).toBeVisible();
+  await expect(catalogue.getByText('Atualizado em:', {exact: true})).toBeVisible();
+  await expect(catalogue.getByText('Última entrada no catálogo', {exact: true})).toHaveCount(0);
+  await expect(catalogue.getByText('Última revisão editorial', {exact: true})).toHaveCount(0);
   const dates = await catalogue.locator('time').evaluateAll(nodes => nodes.map(node => node.getAttribute('datetime')));
   const snapshot = await (await page.request.get('/atlas-public.json')).json() as {tests: Array<{updated_at: string}>};
   expect(snapshot.tests.map(row => row.updated_at).sort().at(-1)).toBe('2026-10-09T12:37:10.351Z');
-  expect(dates).toEqual([getManifest().catalogue.latestUpdate, getPageDates()['/results']]);
+  expect(dates).toEqual([getBuildDate()]);
   await page.goto('/pt/results/t-05ae703af393');
   const sources = page.getByRole('complementary', {name: 'Fontes e código'});
   await expect(sources.getByText(/Última correção editorial/).locator('time')).toHaveAttribute('datetime', '2026-11-12');

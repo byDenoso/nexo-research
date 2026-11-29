@@ -5,7 +5,7 @@ import {PantheonPlate} from '@/components/PantheonPlate';
 import {ScienceAtlas} from '@/components/ScienceAtlas';
 import {DataSequence} from '@/components/EditorialFigures';
 import {PageHead} from '@/components/ui';
-import {datasetMentions, getManifest, getPageDates, getResults} from '@/lib/data';
+import {datasetMentions, getBuildDate, getManifest, getResults} from '@/lib/data';
 import {D, tr} from '@/lib/dict';
 import {fmtDate, isLocale} from '@/lib/i18n';
 import {SITE_URL, datasetMentionId, href, pageMeta} from '@/lib/seo';
@@ -23,7 +23,7 @@ export default async function DataPage({params}: {params: Promise<{locale: strin
   const mentions = datasetMentions(getResults());
   const d = D.data;
   const pt = locale === 'pt';
-  const editorialDate = getPageDates()['/data']!;
+  const buildDate = getBuildDate();
   const day = source.latestUpdate.slice(0, 10), year = day.slice(0, 4);
   const file = `${SITE_URL}/atlas-public.json`;
   const citation = pt
@@ -61,14 +61,13 @@ export default async function DataPage({params}: {params: Promise<{locale: strin
         </section>
         <section aria-labelledby="snap" className="card motion-reveal p-6">
           <h2 id="snap" className="text-xl font-semibold">{pt ? 'Catálogo público e suas fontes' : 'Public catalogue and its sources'}</h2>
-          <p className="mt-3">{pt ? `${catalogue.tests} registros públicos: ${source.tests} no snapshot da Tower e ${catalogue.supplements} resumos editoriais de fontes públicas. Última entrada editorial: ${fmtDate(catalogue.latestUpdate, locale)}.` : `${catalogue.tests} public records: ${source.tests} in the Tower snapshot and ${catalogue.supplements} editorial summaries of public sources. Latest catalogue entry: ${fmtDate(catalogue.latestUpdate, locale)}.`}</p>
+          <p className="mt-3">{pt ? `${catalogue.tests} registros públicos: ${source.tests} no snapshot da Tower e ${catalogue.supplements} resumos editoriais de fontes públicas.` : `${catalogue.tests} public records: ${source.tests} in the Tower snapshot and ${catalogue.supplements} editorial summaries of public sources.`}</p>
+          <p className="mt-2 text-sm text-muted">{pt ? 'Atualizado em:' : 'Updated:'} <time dateTime={buildDate}>{fmtDate(buildDate, locale)}</time></p>
           <h3 className="mt-4 font-semibold">{pt ? 'Snapshot público da Tower' : 'Public Tower snapshot'}</h3>
           <dl className="mt-4 grid grid-cols-1 gap-x-8 gap-y-1 text-sm sm:grid-cols-[max-content_minmax(0,1fr)] sm:gap-y-2 [&_dd]:mb-3 sm:[&_dd]:mb-0">
             <dt className="text-muted">{tr(d.contract, locale)}</dt><dd className="font-mono">{source.contract}</dd>
             <dt className="text-muted">{tr(d.tests, locale)}</dt><dd className="font-mono">{source.tests}</dd>
             <dt className="text-muted">{tr(d.visuals, locale)}</dt><dd className="font-mono">{source.visuals}</dd>
-            <dt className="text-muted">{pt ? 'Data do último registro no snapshot' : 'Latest record date in snapshot'}</dt><dd className="font-mono"><time dateTime={source.latestUpdate}>{fmtDate(source.latestUpdate, locale)}</time></dd>
-            <dt className="text-muted">{pt ? 'Revisão desta página' : 'Page revision'}</dt><dd className="font-mono"><time dateTime={editorialDate}>{fmtDate(editorialDate, locale)}</time></dd>
             <dt className="text-muted">{tr(d.sha, locale)}</dt><dd className="break-all font-mono text-xs">{source.snapshotSha256}</dd>
           </dl>
           <p className="mt-4"><a className="text-link" href="/atlas-public.json" download>{pt ? 'Baixar snapshot da Tower (JSON)' : 'Download Tower snapshot (JSON)'}</a></p>

@@ -7,7 +7,7 @@ import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {ErositaFigure, erositaId} from '@/components/ErositaFigure';
 import {RedshiftFigure, RedshiftFinding, RedshiftLimit, redshiftSlug} from '@/components/RedshiftFigure';
-import {getManifest, getPageDates, getResults, getPublications} from '@/lib/data';
+import {getBuildDate, getResults, getPublications} from '@/lib/data';
 import {getFamilies} from '@/lib/families';
 import {readResult, selectedIds} from '@/lib/editorial';
 import {fmtDate, isLocale} from '@/lib/i18n';
@@ -20,8 +20,7 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
   const pt = locale === 'pt';
   const results = getResults();
   const publications = getPublications();
-  const snapshot = getManifest().catalogue;
-  const editorialDate = getPageDates()['']!;
+  const buildDate = getBuildDate();
   const stories = selectedIds.slice(1).flatMap(id => {
     const item = results.find(result => result.id === id);
     return item ? [item] : [];
@@ -43,10 +42,10 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
           <DesiObservatory locale={locale} />
         </div>
         <div className="wrap">
-          <p className="telemetry" aria-label={pt ? 'Estado do catálogo' : 'Catalogue state'}>
+          <p className="telemetry" aria-label={pt ? 'Visão geral do NEXO' : 'NEXO overview'}>
             <span><b>{results.length}</b> {pt ? 'registros' : 'records'}</span>
             <span><b>{getFamilies(results).length}</b> {pt ? 'perguntas' : 'questions'}</span>
-            <span>{pt ? 'atualizado em' : 'updated'} <b><time dateTime={snapshot.latestUpdate}>{fmtDate(snapshot.latestUpdate, locale)}</time></b></span>
+            <span>{pt ? 'Atualizado em:' : 'Updated:'} <b><time dateTime={buildDate}>{fmtDate(buildDate, locale)}</time></b></span>
             <span>DESI DR2 · DES-SN5YR · Pantheon+ · Euclid · JWST</span>
           </p>
         </div>
@@ -133,8 +132,7 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
           <dl className="inst-facts">
             <div><dt>{pt ? 'Perguntas científicas' : 'Research questions'}</dt><dd>{getFamilies(results).length}</dd></div>
             <div><dt>{pt ? 'Registros públicos' : 'Public records'}</dt><dd>{results.length}</dd></div>
-            <div><dt>{pt ? 'Última entrada no catálogo' : 'Latest catalogue entry'}</dt><dd><Link prefetch={false} className="text-link" href={href(locale, '/data') + '#snap'}><time dateTime={snapshot.latestUpdate}>{fmtDate(snapshot.latestUpdate, locale)}</time></Link></dd></div>
-            <div><dt>{pt ? 'Revisão desta página' : 'Page revision'}</dt><dd><time dateTime={editorialDate}>{fmtDate(editorialDate, locale)}</time></dd></div>
+            <div><dt>{pt ? 'Atualizado em:' : 'Updated:'}</dt><dd><time dateTime={buildDate}>{fmtDate(buildDate, locale)}</time></dd></div>
           </dl>
         </div>
       </section>

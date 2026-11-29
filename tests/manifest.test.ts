@@ -1,12 +1,17 @@
 import {readFileSync} from 'node:fs';
 import {describe, expect, it} from 'vitest';
-import {buildManifest, idOf} from '../src/lib/build.ts';
+import {buildManifest, idOf, siteBuildDay} from '../src/lib/build.ts';
 import {classify} from '../src/lib/classify.ts';
 import {getFamilies} from '../src/lib/families.ts';
 import {approval, approvals, manifest as manifestSchema, publication, towerPublic, publicTestSummaries, publicTestSummary} from '../src/lib/schemas.ts';
 
 const bytes = readFileSync('data/source/atlas-public.json');
 const tower = towerPublic.parse(JSON.parse(bytes.toString('utf8')));
+
+it('uses the publication day in São Paulo, not the UTC day or scientific record date', () => {
+  expect(siteBuildDay(new Date('2026-11-30T01:59:59Z'))).toBe('2026-11-29');
+  expect(siteBuildDay(new Date('2026-11-30T03:00:00Z'))).toBe('2026-11-30');
+});
 
 describe('manifest from the public Tower snapshot', () => {
   const manifest = buildManifest(tower, [], bytes);
