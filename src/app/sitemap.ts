@@ -2,6 +2,7 @@ import type {MetadataRoute} from 'next';
 import {getManifest, getPageDates, getResults} from '@/lib/data';
 import {getFamilies, pathSlug} from '@/lib/families';
 import {LOCALES, ROUTES, type Locale} from '@/lib/i18n';
+import {LINES} from '@/lib/schemas';
 import {SITE_URL} from '@/lib/seo';
 
 // Routes whose content also changes when the scientific snapshot changes.
@@ -13,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const editorial = getPageDates();
   // Editorial pages carry the date of their last revision; family pages the date of their
   // latest record. The snapshot date only raises pages that actually render snapshot data.
-  const pages = ['', ...ROUTES.map(route => `/${route}`), '/resultado-vivo'].map(path => {
+  const pages = ['', ...ROUTES.map(route => `/${route}`), '/resultado-vivo', '/autor', '/resultados-abertos', ...LINES.map(line => '/research/' + line)].map(path => {
     const revised = `${editorial[path]}T00:00:00.000Z`;
     return {path, lastModified: DATA_DRIVEN.has(path) ? later(revised, snapshot) : revised};
   });

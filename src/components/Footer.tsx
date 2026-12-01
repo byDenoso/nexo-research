@@ -28,7 +28,8 @@ export function Footer({locale}: {locale: Locale}) {
             {(['about', 'data', 'code', 'updates', 'contact'] as const).map(route => (
               <li key={route}><Link href={href(locale, '/' + route)} prefetch={false}>{tr(D.nav[route], locale)}</Link></li>
             ))}
-            <li><a href="https://cosmos-do-zero.vercel.app/">Cosmos do Zero <span aria-hidden="true">→</span></a></li>
+            <li><Link href={href(locale, '/autor')}>Dener Pereira</Link></li>
+            <li><a href="https://cosmos.denerpereira.com.br/">Cosmos do Zero <span aria-hidden="true">→</span></a></li>
           </ul>
         </nav>
       </div>

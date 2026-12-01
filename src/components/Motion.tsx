@@ -17,12 +17,14 @@ export function MotionObserver() {
       else if (pathname.startsWith(url.pathname + '/')) link.setAttribute('aria-current', 'location');
     }
 
-    const toc = Array.from(main?.querySelectorAll<HTMLAnchorElement>('.methods-index a[href^="#"], .research-index a[href^="#"], .about-layout nav a[href^="#"]') ?? [])
+    const toc = Array.from(main?.querySelectorAll<HTMLAnchorElement>('.methods-index a[href^="#"], .research-index a[href^="#"], .research-story-index a[href^="#"], .about-layout nav a[href^="#"]') ?? [])
       .flatMap(link => {
         const target = document.getElementById(link.hash.slice(1));
         return target ? [{link, target}] : [];
       });
     let frame = 0;
+    let currentLink: HTMLAnchorElement | undefined;
+    let storyObserver: IntersectionObserver | undefined;
     function markSection() {
       frame = 0;
       const top = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
@@ -32,13 +34,30 @@ export function MotionObserver() {
         const margin = parseFloat(getComputedStyle(item.target).scrollMarginTop) || 0;
         if (item.target.getBoundingClientRect().top <= top + margin + 8) current = item;
       }
-      for (const item of toc) {
-        if (item === current) item.link.setAttribute('aria-current', 'location');
-        else item.link.removeAttribute('aria-current');
+      if (current?.link !== currentLink) {
+        currentLink?.removeAttribute('aria-current');
+        currentLink = current?.link;
+        currentLink?.setAttribute('aria-current', 'location');
       }
     }
     function onScroll() {if (!frame) frame = requestAnimationFrame(markSection);}
-    if (toc.length) {
+    function observeStory() {
+      storyObserver?.disconnect();
+      const section = toc[0]?.target;
+      if (!section) return;
+      const top = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+      const margin = parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
+      const line = Math.min(innerHeight-2, Math.round(top+margin+8));
+      storyObserver = new IntersectionObserver(markSection, {
+        rootMargin: '-' + line + 'px 0px -' + Math.max(0, innerHeight-line-2) + 'px 0px'
+      });
+      toc.forEach(item => storyObserver!.observe(item.target));
+      markSection();
+    }
+    if (toc.length && main?.querySelector('.research-story-index') && 'IntersectionObserver' in window) {
+      observeStory();
+      window.addEventListener('resize', observeStory);
+    } else if (toc.length) {
       markSection();
       window.addEventListener('scroll', onScroll, {passive: true});
       window.addEventListener('resize', onScroll);
@@ -166,6 +185,8 @@ export function MotionObserver() {
       }
       if (routeTitle) delete routeTitle.dataset.routeEnter;
       cancelAnimationFrame(frame);
+      storyObserver?.disconnect();
+      window.removeEventListener('resize', observeStory);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
       window.removeEventListener('hashchange', onScroll);

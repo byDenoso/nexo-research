@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-01",
+  "description": "Fixed relative supernova calibration offset (delta_z minus delta_DES, millimagnitudes). Each gain is chi2_min(LambdaCDM) minus chi2_min(extension), using the same offset. Lines between points are guides.",
+  "observations": ["DES-Dovekie (1820 supernovae)", "DESI DR2 BAO", "Planck PR3", "ACT DR6", "SPT-3G D1"],
+  "excluded": ["SH0ES", "reconstructed CMB lensing"],
+  "points": [
+    {"mmag": 0, "cpl": 13.90023, "ede": 5.99578},
+    {"mmag": 10, "cpl": 10.28108, "ede": 6.17230},
+    {"mmag": 20, "cpl": 7.43252, "ede": 6.32040},
+    {"mmag": 30, "cpl": 5.74984, "ede": 6.50931},
+    {"mmag": 40, "cpl": 4.87032, "ede": 6.66349},
+    {"mmag": 50, "cpl": 4.93983, "ede": 6.84144},
+    {"mmag": 60, "cpl": 6.19715, "ede": 7.01813}
+  ]
+}

@@ -96,7 +96,7 @@ export function toBibtex(pub: Publication): string {
   const key = `${pub.authors[0]?.split(' ').at(-1)?.toLowerCase().replace(/[^a-z]/g, '') ?? 'nexo'}${pub.date.slice(0, 4)}${pub.id.replace(/[^a-z0-9]/g, '').slice(0, 8)}`;
   const fields: Array<[string, string | undefined]> = [
     ['title', `{${bibEscape(pub.title)}}`], ['author', bibEscape(pub.authors.join(' and '))], ['year', pub.date.slice(0, 4)],
-    ['journal', pub.venue ? bibEscape(pub.venue) : undefined], ['doi', pub.doi], ['eprint', pub.arxiv], ['archivePrefix', pub.arxiv ? 'arXiv' : undefined]
+    [pub.state === 'UNDER_REVIEW' ? 'note' : 'journal', pub.venue ? bibEscape(pub.state === 'UNDER_REVIEW' ? 'Under editorial review at ' + pub.venue : pub.venue) : undefined], ['doi', pub.doi], ['eprint', pub.arxiv], ['archivePrefix', pub.arxiv ? 'arXiv' : undefined]
   ];
   const body = fields.filter((entry): entry is [string, string] => Boolean(entry[1])).map(([name, value]) => `  ${name} = ${name === 'title' ? value : `{${value}}`}`).join(',\n');
   return `@${pub.state === 'PUBLISHED' || pub.state === 'ACCEPTED' ? 'article' : 'unpublished'}{${key},\n${body}\n}`;

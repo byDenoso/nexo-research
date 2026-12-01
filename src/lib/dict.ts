@@ -67,7 +67,7 @@ export const D = {
     title: t('Linhas de pesquisa', 'Research lines'),
     lead: t('Áreas em investigação e respectivos resultados públicos.', 'Active research areas and associated public results.'),
     items: {
-      expansion: {n: t('Expansão e energia escura', 'Expansion and dark energy'), d: t('Energia escura, história da expansão e tensão de H₀.', 'Dark energy, the expansion history and the H₀ tension.')},
+      expansion: {n: t('Energia escura e H₀', 'Dark energy and H₀'), d: t('Energia escura, história da expansão e tensão de H₀.', 'Dark energy, the expansion history and the H₀ tension.')},
       models: {n: t('Modelos e perturbações', 'Models and perturbations'), d: t('Modelos cosmológicos alternativos e a evolução de suas perturbações.', 'Alternative cosmological models and the evolution of their perturbations.')},
       probes: {n: t('CMB, BAO e crescimento', 'CMB, BAO and growth'), d: t('CMB, BAO, supernovas, crescimento de estruturas e ondas gravitacionais.', 'The CMB, BAO, supernovae, structure growth and gravitational waves.')},
       galaxies: {n: t('Galáxias e objetos exóticos', 'Galaxies and exotic objects'), d: t('JWST, LRDs e objetos compactos de alto redshift.', 'JWST, LRDs and compact high-redshift sources.')},
@@ -101,11 +101,11 @@ export const D = {
     REFUTED: {n: t('Refutado', 'Refuted'), d: t('Contrariado por um teste posterior.', 'Contradicted by a later test.')},
     PUBLISHED: {n: t('Publicado', 'Published'), d: t('Descrito em publicação autorizada.', 'Described in an authorised publication.')}
   } satisfies Record<Status, {n: Pair; d: Pair}>,
-  pubState: {INTERNAL: t('Interno', 'Internal'), PREPRINT: t('Preprint', 'Preprint'), SUBMITTED: t('Submetido', 'Submitted'), ACCEPTED: t('Aceito', 'Accepted'), PUBLISHED: t('Publicado', 'Published')},
+  pubState: {INTERNAL: t('Interno', 'Internal'), PREPRINT: t('Preprint', 'Preprint'), SUBMITTED: t('Submetido', 'Submitted'), UNDER_REVIEW: t('Em avaliação editorial', 'Under editorial review'), ACCEPTED: t('Aceito', 'Accepted'), PUBLISHED: t('Publicado', 'Published')},
   pubs: {
     title: t('Publicações', 'Publications'),
-    lead: t('Artigos, notas e preprints autorizados para divulgação, com estado editorial e DOI quando disponível.', 'Papers, notes and preprints cleared for public release, with editorial status and DOI where available.'),
-    empty: t('Nenhuma publicação foi autorizada para exibição pública até agora. Manuscritos em preparação ou em avaliação permanecem privados.', 'No publication has been cleared for public display so far. Manuscripts in preparation or under review remain private.'),
+    lead: t('Trabalhos com DOI e manuscritos em avaliação editorial. Cada registro indica a situação do artigo.', 'Papers with a DOI and manuscripts under editorial review. Each entry identifies the article’s status.'),
+    empty: t('Nenhum artigo catalogado.', 'No articles are currently indexed.'),
     bibtex: t('Copiar BibTeX', 'Copy BibTeX'), copied: t('BibTeX copiado', 'BibTeX copied'), pdf: t('PDF', 'PDF'), related: t('Resultados relacionados', 'Related results'),
     authors: t('Autores', 'Authors'), topic: t('Tema', 'Topic'), year: t('Ano', 'Year'), type: t('Estado', 'State')
   },

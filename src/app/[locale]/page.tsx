@@ -13,6 +13,7 @@ import {getFamilies} from '@/lib/families';
 import {readResult, selectedIds} from '@/lib/editorial';
 import {fmtDate, isLocale} from '@/lib/i18n';
 import {goodsSouth} from '@/lib/observations';
+import {D, tr} from '@/lib/dict';
 import {href} from '@/lib/seo';
 
 export default async function Home({params}: {params: Promise<{locale: string}>}) {
@@ -33,9 +34,10 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
         <div className="wrap cover-grid">
           <div className="cover-copy">
             <p className="cover-label">{pt ? 'Cosmologia observacional' : 'Observational cosmology'}</p>
-            <h1 id="institute-title">{pt ? 'Expansão cósmica e formação de estruturas' : 'Cosmic expansion and structure formation'}</h1>
-            <p>{pt ? 'A pesquisa compara modelos de energia escura com medidas da expansão cósmica e estuda a formação de estruturas e as primeiras galáxias.' : 'Our research compares dark energy models with measurements of cosmic expansion and investigates the growth of structure and the earliest galaxies.'}</p>
+            <h1 id="institute-title">{pt ? 'Energia escura e a expansão do Universo' : 'Dark energy and the expansion of the Universe'}</h1>
+            <p>{pt ? 'Ao combinar supernovas, a distribuição de galáxias e a luz mais antiga do Universo, investigamos o que determina a taxa de expansão de hoje, H₀.' : 'We combine supernovae, galaxy clustering and the oldest light in the Universe to investigate what determines today’s expansion rate, H₀.'}</p>
             <div className="cover-actions">
+              <Link prefetch={false} href={href(locale, '/resultados-abertos')}>{pt ? 'Resultados abertos' : 'Open results'}</Link>
               <Link prefetch={false} href={href(locale, '/results')}>{pt ? 'Explorar resultados' : 'Explore results'} <span aria-hidden="true">→</span></Link>
               <Link prefetch={false} href={href(locale, '/research')}>{pt ? 'Linhas de pesquisa' : 'Research areas'} <span aria-hidden="true">→</span></Link>
             </div>
@@ -51,6 +53,11 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
           </p>
         </div>
       </section>
+      <nav aria-label={pt ? 'Investigar no NEXO' : 'Research at NEXO'} className="wrap institute-sections">
+        <Link href={href(locale, '/research/expansion')}><strong>{pt ? 'Energia escura e H₀' : 'Dark energy and H₀'}</strong><span>{pt ? 'A linha de pesquisa' : 'The research programme'}</span></Link>
+        <Link href={href(locale, '/publications')}><strong>{pt ? 'Publicações' : 'Publications'}</strong><span>{pt ? 'Artigos e manuscritos em avaliação' : 'Articles and manuscripts under review'}</span></Link>
+        <Link href={href(locale, '/autor')}><strong>Dener Pereira</strong><span>{pt ? 'Perfil do pesquisador' : 'Researcher profile'}</span></Link>
+      </nav>
       <HomeFigures locale={locale} />
       <section className="wrap observatory-call" aria-labelledby="obs-call-title">
         <div>
@@ -116,7 +123,7 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
         </div>
       </section>
 
-      {publications.length > 0 && <section className="wrap publication-strip"><h2>{pt ? 'Publicações recentes' : 'Recent publications'}</h2><ul>{publications.slice(0, 3).map(pub => <li key={pub.id}><time dateTime={pub.date}>{pub.date}</time><Link prefetch={false} href={href(locale, '/publications') + '#' + pub.id}>{pub.title}</Link></li>)}</ul></section>}
+      {publications.length > 0 && <section className="wrap publication-strip"><h2>{pt ? 'Artigos e manuscritos' : 'Papers and manuscripts'}</h2><ul>{publications.slice(0, 3).map(pub => <li key={pub.id}><time dateTime={pub.date}>{pub.date} · {tr(D.pubState[pub.state], locale)}</time><Link prefetch={false} href={href(locale, '/publications') + '#' + pub.id}>{pub.title}</Link></li>)}</ul></section>}
       <section id="fontes" className="catalogue-chapter" aria-labelledby="access-title">
         <div className="wrap catalogue-note">
           <div>

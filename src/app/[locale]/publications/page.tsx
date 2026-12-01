@@ -27,7 +27,7 @@ export default async function PublicationsPage({params}: {params: Promise<{local
   }
   const jsonLd = publications.map(pub => ({
     '@context': 'https://schema.org', '@type': 'ScholarlyArticle', headline: pub.title, author: pub.authors.map(name => ({'@type': 'Person', name})),
-    datePublished: pub.date, abstract: pick(pub.abstract, locale), url: `${SITE_URL}/${locale}/publications#${pub.id}`,
+    ...(['PUBLISHED','PREPRINT'].includes(pub.state) ? {datePublished: pub.date} : {}), abstract: pick(pub.abstract, locale), url: `${SITE_URL}/${locale}/publications#${pub.id}`,
     ...(pub.doi ? {sameAs: [`https://doi.org/${pub.doi}`]} : {})
   }));
   return (
@@ -41,10 +41,10 @@ export default async function PublicationsPage({params}: {params: Promise<{local
           <ul className="bibliography">
             {publications.map(pub => (
               <li key={pub.id} id={pub.id} className="scroll-mt-24" data-explore-item data-explore-category={pub.state}>
-                <p className="font-mono text-xs text-muted">{tr(D.pubState[pub.state], locale)} · {pub.date}{pub.venue ? ` · ${pub.venue}` : ''}</p>
+                <p className="font-mono text-xs text-muted">{pub.editorialStage ? pick(pub.editorialStage, locale) : tr(D.pubState[pub.state], locale)} · {pub.date}{pub.venue ? ` · ${pub.venue}` : ''}</p>
                 <h2 className="mt-2 text-xl font-semibold">{pub.title}</h2>
                 <p className="mt-1 text-sm text-muted">{pub.authors.join(', ')}</p>
-                <details className="mt-3"><summary>{pt?'Ler resumo científico':'Read scientific abstract'}</summary><p className="mt-3">{pick(pub.abstract, locale)}</p></details>
+                <details className="mt-3"><summary>{pt?'Sobre o estudo':'About the study'}</summary><p className="mt-3">{pick(pub.abstract, locale)}</p></details>
                 <div className="mt-4 flex flex-wrap items-center gap-3 text-sm">
                   {pub.doi && <a className="text-accent underline underline-offset-4" href={`https://doi.org/${pub.doi}`} rel="noopener noreferrer">DOI</a>}
                   {pub.arxiv && <a className="text-accent underline underline-offset-4" href={`https://arxiv.org/abs/${pub.arxiv}`} rel="noopener noreferrer">arXiv</a>}

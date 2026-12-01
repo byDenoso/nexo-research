@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-01",
+  "model": "Flat LambdaCDM. Supernovae with zHD > 0.0233. Full covariance. The fitted magnitude step applies at zHD < 0.1. Union3.1 uses effective bins. Supernova compilations overlap.",
+  "references": {"bao": 0.29746, "cmb": 0.30746},
+  "compilations": [
+    {"name": "Pantheon+ (Hoyt)", "baseline": 0.33606, "step": 0.32908},
+    {"name": "DES-SN5YR", "baseline": 0.35195, "step": 0.31409},
+    {"name": "DES-Dovekie", "baseline": 0.33032, "step": 0.30130},
+    {"name": "Union3.1", "baseline": 0.34238, "step": 0.34089}
+  ]
+}

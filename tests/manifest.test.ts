@@ -3,7 +3,7 @@ import {describe, expect, it} from 'vitest';
 import {buildManifest, idOf, siteBuildDay} from '../src/lib/build.ts';
 import {classify} from '../src/lib/classify.ts';
 import {getFamilies} from '../src/lib/families.ts';
-import {approval, approvals, manifest as manifestSchema, publication, towerPublic, publicTestSummaries, publicTestSummary} from '../src/lib/schemas.ts';
+import {approval, approvals, manifest as manifestSchema, publication, publications, towerPublic, publicTestSummaries, publicTestSummary} from '../src/lib/schemas.ts';
 
 const bytes = readFileSync('data/source/atlas-public.json');
 const tower = towerPublic.parse(JSON.parse(bytes.toString('utf8')));
@@ -68,6 +68,14 @@ describe('editorial approvals', () => {
 
 describe('publications', () => {
   const base = {id: 'example', title: 'T', authors: ['A'], abstract: {'pt-BR': 'a', en: 'a'}, topic: 'expansion', state: 'PREPRINT', date: '2026-01'};
+  it('limits public listings to papers with an article DOI or verified editorial review', () => {
+    const paper = {...base, publicAuthorized: true};
+    expect(publications.safeParse([paper]).success).toBe(false);
+    expect(publications.safeParse([{...paper, state: 'SUBMITTED'}]).success).toBe(false);
+    expect(publications.safeParse([{...paper, state: 'UNDER_REVIEW'}]).success).toBe(true);
+    expect(publications.safeParse([{...paper, doi: '10.1000/example'}]).success).toBe(true);
+    expect(publications.safeParse([{...paper, state: 'INTERNAL', doi: '10.1000/example'}]).success).toBe(false);
+  });
   it('require explicit authorisation for public display', () => {
     expect(publication.safeParse(base).success).toBe(false);
     expect(publication.safeParse({...base, publicAuthorized: true}).success).toBe(true);

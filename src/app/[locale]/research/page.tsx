@@ -47,8 +47,9 @@ export default async function ResearchPage({params}: {params: Promise<{locale: s
               <section key={line} id={line} className="research-question" aria-labelledby={line + '-title'}>
                 <div>
                   <p className="kicker">{tr(D.lines.items[line].n, locale)}</p>
-                  <h2 id={line + '-title'}>{questions[line][pt ? 0 : 1]}</h2>
+                  <h2 id={line + '-title'}><Link href={href(locale, '/research/' + line)}>{questions[line][pt ? 0 : 1]}</Link></h2>
                   <p>{visualText(tr(D.lines.items[line].d, locale),locale)}</p>
+                  <Link className="institute-area-link" href={href(locale, '/research/' + line)}>{pt ? 'Conhecer a linha' : 'About this research area'}</Link>
                   {count > 0 ? (
                     <Link prefetch={false} className="text-link arrow-link" href={href(locale, '/results') + '?line=' + line}>
                       {pt ? 'Consultar os resultados' : 'Browse the results'}
