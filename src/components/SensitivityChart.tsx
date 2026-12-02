@@ -51,7 +51,7 @@ export function SensitivityChart({rows, series, locale, highlight, title, lead}:
   const removed = (row: SensitivityRow) => (pt ? `sem ${range(row)}` : `without ${range(row)}`);
   const runs = (count: number) => (pt ? (count === 1 ? '1 execução' : `${count} execuções`) : (count === 1 ? '1 run' : `${count} runs`));
   const describe = (point: (typeof all)[number]) =>
-    `${point.id}: ${point.row.compilation}, ${removed(point.row)}, ${pt ? 'redução de' : 'reduction of'} ${number.format(point.value)}%`;
+    `${point.row.compilation}, ${removed(point.row)}, ${pt ? 'redução de' : 'reduction of'} ${number.format(point.value)}%`;
 
   return (
     <figure className="viz sens motion-reveal" data-story={featured ? '' : undefined} style={{'--sens-last-dot': lastDot} as React.CSSProperties}>
@@ -120,7 +120,7 @@ export function SensitivityChart({rows, series, locale, highlight, title, lead}:
         <strong key={selected.id}>{number.format(selected.value)}%</strong>
         <span>{selected.row.compilation} · {removed(selected.row)}</span>
         <Link className="text-link" href={href(locale, '/results/' + selected.slug)} prefetch={false}>
-          {pt ? 'Abrir o registro' : 'Open the record'} {selected.id}
+          {pt ? 'Abrir o registro' : 'Open the record'}
         </Link>
       </p>
       <details className="viz-table">
@@ -140,7 +140,7 @@ export function SensitivityChart({rows, series, locale, highlight, title, lead}:
                   <td>{point.row.compilation}</td>
                   <td>{range(point.row)}</td>
                   <td>{number.format(point.value)}</td>
-                  <td><Link className="text-link" href={href(locale, '/results/' + point.slug)} prefetch={false}>{point.id}</Link></td>
+                  <td><Link className="text-link" href={href(locale, '/results/' + point.slug)} prefetch={false}>{pt ? 'Abrir análise' : 'Read analysis'}</Link></td>
                 </tr>
               ))}
             </tbody>

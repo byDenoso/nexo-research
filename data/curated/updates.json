@@ -22,7 +22,7 @@
       "pt-BR": "O texto corrigido especifica o prior em Ωm usado no lugar da likelihood de CMB. A página reúne os valores de todas as exclusões obtidos na reexecução. O estado científico do registro permanece o mesmo.",
       "en": "The corrected text specifies the Ωm prior used in place of the CMB likelihood. The page gives all exclusion values from the rerun. The record's scientific status is unchanged."
     },
-    "url": "https://nexoresearch.org/pt/results/t-05ae703af393"
+    "url": "https://nexoresearch.org/en/results/redshift-sensitivity-des-sn5yr-and-union3"
   },
   {
     "date": "2026-11-12",
@@ -34,8 +34,7 @@
     "body": {
       "pt-BR": "O script do teste de exclusão de faixas de redshift foi reexecutado e publicado com as versões exatas das entradas. No DES-SN5YR, retirar z = 0,01–0,15 remove 94,2% da melhora do ajuste. Os dados e métodos do registro especificam os releases usados e o prior em Ωm adotado no lugar da likelihood de CMB.",
       "en": "The redshift-range exclusion script was rerun and published with exact input versions. In DES-SN5YR, removing z = 0.01–0.15 takes away 94.2% of the fit improvement. The record's data and methods specify the releases used and the Ωm prior adopted in place of the CMB likelihood."
-    },
-    "url": "https://github.com/byDenoso/nexo-analyses/tree/main/T-05ae703af393"
+    }
   },
   {
     "date": "2026-11-11",

@@ -1,3 +1,4 @@
+import {familyFor, pathSlug} from '@/lib/families';
 import {ModelCurves} from '@/components/experiments/ModelCurves';
 import Link from 'next/link';
 import {redshiftQuestion} from '@/lib/editorial';
@@ -13,7 +14,8 @@ import {RedshiftFigure, RedshiftFinding, RedshiftLimit} from './RedshiftFigure';
 
 export function RedshiftRecord({item, dossier, locale}: {item: Result; dossier: Dossier; locale: Locale}) {
   const pt = locale === 'pt';
-  const familyUrl = href(locale, '/results/families/redshift-exclusion');
+  const family = familyFor(getManifest().results, item)!;
+  const familyUrl = href(locale, '/results/families/' + pathSlug(family, locale));
   const snapshot = getManifest().generatedFrom;
   const correction = lastDossierCorrection(dossier);
 

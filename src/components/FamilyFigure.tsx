@@ -3,7 +3,7 @@ import Link from 'next/link';
 import type {ReactNode} from 'react';
 import {PairChart, pairOf} from '@/components/PairChart';
 import {SensitivityChart} from '@/components/SensitivityChart';
-import type {Family} from '@/lib/families';
+import {pathSlug, type Family} from '@/lib/families';
 import {scientificText, sameText} from '@/lib/format';
 import {readResult} from '@/lib/editorial';
 import {pick, type Locale} from '@/lib/i18n';
@@ -13,7 +13,7 @@ import {compilations, sensitivityPoints, sensitivityRows} from '@/lib/sensitivit
 export function FamilyFigure({family, locale}: {family: Family; locale: Locale}) {
   const pt = locale === 'pt';
   if (family.slug === 'redshift-exclusion' || family.slug === 'redshift-concentration') {
-    const points = sensitivityPoints(family.records);
+    const points = sensitivityPoints(family.records, locale);
     if (points.length < 2) return null;
     return (
       <div className="card family-figure">
@@ -35,7 +35,7 @@ export function FamilyFigure({family, locale}: {family: Family; locale: Locale})
       <div className="card family-figure">
         <PairChart item={item} locale={locale}>
           {item.figure.limitations.map(limit => pick(limit, locale)).filter((limit, index, entries) => !sameText(limit, readResult(item, locale).limit) && !entries.slice(0, index).some(previous => sameText(previous, limit))).map((limit, index) => <p className="viz-source" key={index}>{visualText(limit,locale)}</p>)}
-          <Link href={href(locale, '/results/' + item.slug)} className="text-link" prefetch={false}>
+          <Link href={href(locale, '/results/' + pathSlug(item, locale))} className="text-link" prefetch={false}>
             {pt ? 'Método, condições e fontes' : 'Method, conditions and sources'}
           </Link>
         </PairChart>
@@ -87,9 +87,9 @@ function ChiSquareFigure({family, locale}: {family: Family; locale: Locale}): Re
         {points.map(({item, value, context, model}) => {
           const end = position(value);
           return (
-            <li key={item.id}>
+            <li key={item.slug}>
               <div>
-                <Link href={href(locale, '/results/' + item.slug)} className="family-chart-label" prefetch={false}>{context}<span className="sr-only"> · {model}</span></Link>
+                <Link href={href(locale, '/results/' + pathSlug(item, locale))} className="family-chart-label" prefetch={false}>{context}<span className="sr-only"> · {model}</span></Link>
                 <details className="family-chart-model"><summary>{pt?'Configuração física':'Physical configuration'}</summary><p>{model}</p></details>
               </div>
               <div className="family-chart-track" aria-hidden="true">

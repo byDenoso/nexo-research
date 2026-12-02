@@ -1,8 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
 
+import {href} from '../src/lib/seo';
+
 const routeTypes = [
   '', '/about', '/code', '/conhecimento', '/contact', '/data', '/methods', '/observatorio',
-  '/projects', '/research', '/resultado-vivo', '/results', '/updates',
+  '/projects', '/publications', '/research', '/resultado-vivo', '/results', '/updates',
   '/results/families/bao-tracer-exclusion', '/results/t-05ae703af393',
   '/results/t-0e94e9e2951b', '/results/page/2',
 ];
@@ -19,39 +21,12 @@ async function resizeSettled(page: Page, width: number) {
   });
 }
 
-for (const locale of ['pt', 'en']) {
-  test(`${locale}: data and methods panel retains its own gutter in both themes`, async ({page}, info) => {
-    await page.emulateMedia({reducedMotion: 'reduce'});
-    await page.goto(`/${locale}`);
-    for (const width of widths(info.project.name)) {
-      await resizeSettled(page, width);
-      await page.locator('.catalogue-note').scrollIntoViewIfNeeded();
-      for (const theme of ['light', 'dark']) {
-        const actual = await page.locator('.catalogue-note').evaluate(async (panel, selectedTheme) => {
-          document.documentElement.dataset.theme = selectedTheme;
-          await document.fonts.ready;
-          const frame = panel.getBoundingClientRect();
-          const children = Array.from(panel.children).map(child => child.getBoundingClientRect());
-          return {
-            left: Math.min(...children.map(child => child.left - frame.left)),
-            right: Math.min(...children.map(child => frame.right - child.right)),
-            inlineOverflow: panel.scrollWidth - panel.clientWidth,
-            factsOverflow: Math.max(...Array.from(panel.querySelectorAll<HTMLElement>('.inst-facts > div')).map(row => row.scrollWidth - row.clientWidth)),
-          };
-        }, theme);
-        expect(actual.left, `${locale}/${theme}/${width}: left inset`).toBeGreaterThanOrEqual(15);
-        expect(actual.right, `${locale}/${theme}/${width}: right inset`).toBeGreaterThanOrEqual(15);
-        expect(actual.inlineOverflow, `${locale}/${theme}/${width}: panel overflow`).toBeLessThanOrEqual(1);
-        expect(actual.factsOverflow, `${locale}/${theme}/${width}: fact row overflow`).toBeLessThanOrEqual(1);
-      }
-    }
-  });
-
+for (const locale of ['pt', 'en'] as const) {
   test(`${locale}: public route layouts stay within the viewport`, async ({page}, info) => {
     test.setTimeout(120000);
     await page.emulateMedia({reducedMotion: 'reduce'});
     for (const route of routeTypes) {
-      expect((await page.goto(`/${locale}${route}`, {waitUntil: 'domcontentloaded'}))?.status()).toBe(200);
+      expect((await page.goto(href(locale, route), {waitUntil: 'domcontentloaded'}))?.status()).toBe(200);
       await page.locator('main').evaluate(async main => {
         await document.fonts.ready;
         for (const child of main.querySelectorAll<HTMLElement>('*')) {

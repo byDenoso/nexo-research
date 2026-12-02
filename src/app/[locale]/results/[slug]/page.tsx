@@ -4,13 +4,13 @@ import {ModelCurves} from '@/components/experiments/ModelCurves';
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {LOCALES, fmtDate, isLocale, pick, type Locale} from '@/lib/i18n';
-import {DesiTracerComparison, NonPhantomProfile, desiTracerAnchor, desiTracerId} from '@/components/DossierFitComparisons';
+import {DesiTracerComparison, NonPhantomProfile, desiTracerAnchor, desiTracerSlug} from '@/components/DossierFitComparisons';
 import {PairChart, pairOf} from '@/components/PairChart';
 import {SensitivityChart} from '@/components/SensitivityChart';
 import {redshiftId} from '@/components/RedshiftFigure';
 import {RedshiftRecord} from '@/components/RedshiftRecord';
 import {DATASETS, getDossier, getManifest, getResult, getResults, lastDossierCorrection} from '@/lib/data';
-import {familyFor, isNamed, pathSlug} from '@/lib/families';
+import {familyFor, pathSlug} from '@/lib/families';
 import {scientificText, sameText, releaseLabel} from '@/lib/format';
 import {D, tr} from '@/lib/dict';
 import {href, pageMeta} from '@/lib/seo';
@@ -73,7 +73,6 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
   const {locale, slug} = await params;
   const item = getResult(slug);
   if (!isLocale(locale) || !item) notFound();
-  const named = isNamed(item);
   const dossier = getDossier(item.id);
   if (item.id === redshiftId && dossier) return <RedshiftRecord item={item} dossier={dossier} locale={locale} />;
   const reading = readResult(item, locale);
@@ -84,8 +83,8 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
   const duplicated = sameText(interpretation, pick(item.result, locale)) ||
     (item.figure?.limitations ?? []).some(limit => sameText(interpretation, pick(limit, locale)));
   const pt = locale === 'pt';
-  const strip = sensitivityPoints(getResults());
-  const inStrip = strip.some(point => point.id === item.id);
+  const strip = sensitivityPoints(getResults(), locale);
+  const inStrip = strip.some(point => point.id === item.slug);
   const snapshot = getManifest().generatedFrom;
   const correction = lastDossierCorrection(dossier);
   const mentioned = DATASETS.filter(([, pattern]) => pattern.test(`${item.question.en} ${item.method.en} ${item.result.en}`)).map(([name]) => name);
@@ -108,9 +107,7 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
       <header className="record-head dark-chapter">
         <div className="wrap record-head-inner">
           <Link href={href(locale, family ? '/results/families/' + pathSlug(family, locale) : '/results')} prefetch={false} className="text-link record-back">← {locale === 'pt' ? 'Voltar à pergunta científica' : 'Back to research question'}</Link>
-          {named ? <div className="record-meta"><span>{pt ? 'Resultado da análise' : 'Analysis result'} · <time dateTime={item.updatedAt}>{fmtDate(item.updatedAt, locale)}</time></span></div> : <div className="record-meta">
-            <span>{pt ? 'Registro de análise' : 'Analysis record'}</span>
-          </div>}
+          <div className="record-meta"><span>{pt ? 'Resultado da análise' : 'Analysis result'} · <time dateTime={item.updatedAt}>{fmtDate(item.updatedAt, locale)}</time></span></div>
           <h1>{visualText(reading.question,locale)}</h1>
           <p className="record-deck">{visualText(reading.finding,locale)}</p>
           {family && family.records.length > 1 && <p className="family-subhead">{locale === 'pt' ? 'Execução individual' : 'Individual run'}</p>}
@@ -150,7 +147,7 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
           )}
           {inStrip && (
             <SensitivityChart
-              rows={sensitivityRows(strip)} series={compilations(strip)} locale={locale} highlight={item.id}
+              rows={sensitivityRows(strip)} series={compilations(strip)} locale={locale} highlight={item.slug}
               title={pt ? 'Comparação com outras análises' : 'Comparison with other analyses'}
               lead={pt ? 'O ponto destacado corresponde a este registro. As demais análises usam diferentes combinações de dados e priors.' : 'The highlighted point is this record; other analyses use different combinations of data and priors.'}
             />
@@ -168,7 +165,7 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
             <a href="#question">{tr(R.question, locale)}</a>
             <a href="#method">{tr(R.method, locale)}</a>
             <a href="#result">{tr(R.result, locale)}</a>
-            {item.id === desiTracerId && <a href={'#' + desiTracerAnchor}>{pt ? 'Retirada por traçador' : 'Tracer exclusions'}</a>}
+            {item.slug === desiTracerSlug && <a href={'#' + desiTracerAnchor}>{pt ? 'Retirada por traçador' : 'Tracer exclusions'}</a>}
             {dossier?.nonPhantomProfile && <a href="#non-phantom-profile">{pt ? 'Exclusão da energia escura fantasma' : 'Excluding phantom dark energy'}</a>}
             {hasConditions && <a href="#limits">{tr(R.limits, locale)}{limitCount > 0 ? ` (${limitCount})` : ""}</a>}
           </nav>
@@ -197,12 +194,8 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
             </div>
             <div>
               <dt>{pt ? 'Origem do registro' : 'Record origin'}</dt>
-              <dd>{item.publicSource && named ? <>
+              <dd>{item.publicSource ? <>
                 {pt ? 'Análise do NEXO sobre dados públicos, de' : 'NEXO analysis of public data, run on'} <time dateTime={item.publicSource.sourceDate}>{fmtDate(item.publicSource.sourceDate, locale)}</time>.
-                <span className="dossier-note">{pick(item.publicSource.review, locale)}</span>
-              </> : item.publicSource ? <>
-                {pt ? 'Resumo editorial baseado em fonte pública.' : 'Editorial summary based on a public source.'}
-                <span className="dossier-note"><a className="text-link" href={item.publicSource.source.url} target="_blank" rel="noopener noreferrer">{pick(item.publicSource.source.label, locale)} ↗</a> · <time dateTime={item.publicSource.sourceDate}>{fmtDate(item.publicSource.sourceDate, locale)}</time></span>
                 <span className="dossier-note">{pick(item.publicSource.review, locale)}</span>
               </> : <>
                 <time dateTime={snapshot.latestUpdate}>{fmtDate(snapshot.latestUpdate, locale)}</time>
@@ -212,7 +205,7 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
             <div>
               <dt>{tr(R.code, locale)}</dt>
               <dd>
-                {item.publicSource && !named ? <a className="text-link" href={item.publicSource.source.url} target="_blank" rel="noopener noreferrer">{pick(item.publicSource.source.label, locale)} ↗</a> : dossier?.code?.length || dossier?.artefacts?.length ? (
+                {item.publicSource && !dossier?.code?.length && !dossier?.artefacts?.length ? <a className="text-link" href={item.publicSource.source.url} target="_blank" rel="noopener noreferrer">{pick(item.publicSource.source.label, locale)} ↗</a> : dossier?.code?.length || dossier?.artefacts?.length ? (
                   <ul role="list" className="dossier-data">
                     {[...(dossier.code ?? []), ...(dossier.artefacts ?? [])].map(entry => <li key={entry.url}><a className="text-link" href={entry.url} target="_blank" rel="noopener noreferrer">{entry.label} ↗</a></li>)}
                   </ul>
@@ -238,9 +231,9 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
           <Link href={href(locale, '/data')} prefetch={false} className="text-link arrow-link">{tr(D.data.title, locale)}</Link>
         </aside>
       </div>
-      {(item.id === desiTracerId || dossier?.nonPhantomProfile) && (
+      {(item.slug === desiTracerSlug || dossier?.nonPhantomProfile) && (
         <div className="wrap pb-12">
-          {item.id === desiTracerId && <><DesiTracerComparison locale={locale} /><ModelCurves locale={locale} desi /></>}
+          {item.slug === desiTracerSlug && <><DesiTracerComparison locale={locale} /><ModelCurves locale={locale} desi /></>}
           {dossier?.nonPhantomProfile && <NonPhantomProfile profile={dossier.nonPhantomProfile} locale={locale} />}
         </div>
       )}

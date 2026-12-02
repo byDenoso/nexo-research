@@ -1,4 +1,5 @@
 import {getUpdates} from '@/lib/data';
+import {updateLink} from '@/lib/update-links';
 import {SITE_URL} from '@/lib/seo';
 import {BRAND_FULL_NAME} from '@/lib/brand';
 
@@ -11,7 +12,7 @@ export function GET() {
   const updates = getUpdates();
   const entries = updates.map(entry => {
     const stamp = `${entry.date}T12:00:00Z`;
-    const link = entry.url ?? `${SITE_URL}/en/updates`;
+    const link = updateLink(entry.url, 'en') ?? `${SITE_URL}/en/updates`;
     return `  <entry>
     <id>tag:nexoresearch.org,${entry.date}:${escape(entry.kind + '-' + entry.title.en.toLowerCase().replace(/[^a-z0-9]+/g, '-'))}</id>
     <title>${escape(entry.title.en)}</title>

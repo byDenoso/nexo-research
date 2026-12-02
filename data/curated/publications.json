@@ -1,1 +1,101 @@
-[]
+[
+  {
+    "id": "pantheon-redshift-step",
+    "title": "How Large a Redshift Step Can Hide in Pantheon+? Limits from a Covariance-matched Search, and Why Such Searches Miss Survey Zero Points",
+    "authors": [
+      "Dener Pereira"
+    ],
+    "abstract": {
+      "pt-BR": "Uma busca que considera a covariância das distâncias mede quais degraus em redshift o Pantheon+ poderia detectar e por que o teste perde sensibilidade a diferenças de calibração entre levantamentos.",
+      "en": "A covariance-matched search measures which redshift steps Pantheon+ could detect and why the test loses sensitivity to calibration differences between surveys."
+    },
+    "topic": "expansion",
+    "state": "UNDER_REVIEW",
+    "date": "2026-11-30",
+    "venue": "The Astrophysical Journal",
+    "data": "https://doi.org/10.5281/zenodo.23934478",
+    "publicAuthorized": true,
+    "editorialStage": {
+      "pt-BR": "Segunda versão revisada enviada",
+      "en": "Second revision submitted"
+    }
+  },
+  {
+    "id": "jwst-helium-census",
+    "title": "A JWST He II census limits young, top-heavy Population III bursts in bright galaxies at z = 3.5–7 to less than half a percent of their stellar mass",
+    "date": "2026-11-28",
+    "venue": "New Astronomy",
+    "topic": "galaxies",
+    "authors": [
+      "Dener Pereira"
+    ],
+    "abstract": {
+      "pt-BR": "O estudo usa a emissão do hélio ionizado para limitar a fração de massa em estrelas jovens de população III nas galáxias brilhantes da amostra.",
+      "en": "This study uses ionized helium emission to constrain the mass fraction of young Population III stars in the bright galaxies of the sample."
+    },
+    "state": "UNDER_REVIEW",
+    "publicAuthorized": true,
+    "editorialStage": {
+      "pt-BR": "Editor designado",
+      "en": "Handling editor assigned"
+    }
+  },
+  {
+    "id": "andromeda-proper-motion",
+    "title": "Andromeda’s proper motion sets the gap between Milky Way–Andromeda encounter forecasts when Gaia systematics are small",
+    "authors": [
+      "Dener Pereira"
+    ],
+    "abstract": {
+      "pt-BR": "Órbitas simuladas separam o efeito da velocidade transversal de Andrômeda e o de seus satélites nas previsões de encontro com a Via Láctea.",
+      "en": "Simulated orbits separate the effects of Andromeda’s transverse velocity and of its satellites on forecasts of an encounter with the Milky Way."
+    },
+    "topic": "local-group",
+    "state": "UNDER_REVIEW",
+    "date": "2026-11-23",
+    "venue": "New Astronomy",
+    "data": "https://doi.org/10.5281/zenodo.24455170",
+    "publicAuthorized": true,
+    "editorialStage": {
+      "pt-BR": "Editor designado",
+      "en": "Handling editor assigned"
+    }
+  },
+  {
+    "id": "camb-next",
+    "title": "CAMB Next: Reproducible Model Extensions for Cosmological Inference",
+    "date": "2026-11-22",
+    "venue": "Astronomy and Computing",
+    "topic": "reproducibility",
+    "authors": [
+      "Dener Pereira"
+    ],
+    "abstract": {
+      "pt-BR": "O trabalho apresenta extensões de modelos cosmológicos para o código de Boltzmann CAMB e um procedimento para reproduzir as previsões numéricas.",
+      "en": "The study presents cosmological model extensions for the CAMB Boltzmann code and a procedure for reproducing numerical predictions."
+    },
+    "state": "UNDER_REVIEW",
+    "publicAuthorized": true,
+    "code": "https://doi.org/10.5281/zenodo.24432366",
+    "editorialStage": {
+      "pt-BR": "Editor designado",
+      "en": "Handling editor assigned"
+    }
+  },
+  {
+    "id": "pantheon-transition",
+    "title": "The Pantheon+ z ∼ 0.4 Transition Signal is a Structured Inference Artefact",
+    "authors": [
+      "Dener Pereira"
+    ],
+    "abstract": {
+      "pt-BR": "O estudo testa como a escolha da divisão em redshift afeta a interpretação dos resíduos de distância de 1.303 supernovas do Pantheon+.",
+      "en": "This study tests how the choice of a redshift division affects the interpretation of distance residuals for 1,303 Pantheon+ supernovae."
+    },
+    "topic": "expansion",
+    "state": "PREPRINT",
+    "date": "2026-04-06",
+    "doi": "10.5281/zenodo.19433374",
+    "publicAuthorized": true
+  }
+]

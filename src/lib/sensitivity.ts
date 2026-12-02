@@ -1,4 +1,6 @@
 import type {Result} from './schemas.ts';
+import type {Locale} from './i18n.ts';
+import {pathSlug} from './families.ts';
 
 // Public runs whose key figure is "reduction in fit improvement" after removing one redshift
 // range from one supernova compilation. Read from the manifest figures only; nothing is fitted,
@@ -14,7 +16,7 @@ export type SensitivityPoint = {
 
 const LABEL = /^(.+?): remove z = (\d+(?:\.\d+)?)[–-](\d+(?:\.\d+)?)$/;
 
-export function sensitivityPoints(results: Result[]): SensitivityPoint[] {
+export function sensitivityPoints(results: Result[], locale: Locale = 'en'): SensitivityPoint[] {
   return results.flatMap(item => {
     const figure = item.figure;
     if (!figure || figure.y.unit !== '%' || figure.y.label.en !== 'Reduction in fit improvement') return [];
@@ -22,7 +24,7 @@ export function sensitivityPoints(results: Result[]): SensitivityPoint[] {
     const match = LABEL.exec(figure.series[0]!.label.en);
     const value = figure.series[0]!.points[0]!.y;
     if (!match || !Number.isFinite(value)) return [];
-    return [{id: item.id, slug: item.slug, compilation: match[1]!, zLow: Number(match[2]), zHigh: Number(match[3]), value}];
+    return [{id: item.slug, slug: pathSlug(item, locale), compilation: match[1]!, zLow: Number(match[2]), zHigh: Number(match[3]), value}];
   });
 }
 

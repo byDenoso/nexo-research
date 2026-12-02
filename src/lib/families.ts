@@ -1,61 +1,61 @@
 import type {Line, Result, Status} from './schemas.ts';
 import type {Localized} from './i18n.ts';
 
-type Rule = {slug: string; title: Localized; description: Localized; pattern: RegExp};
+type Rule = {slug: string; ptSlug: string; title: Localized; description: Localized; pattern: RegExp};
 
 // Editorial families based on the question being tested, not on fitted values or
 // scientific status. Unknown questions stay individual until reviewed.
 const rules: Rule[] = [
   {
-    slug: 'redshift-exclusion',
+    slug: 'redshift-exclusion', ptSlug: 'exclusao-de-faixas-de-redshift',
     title: {'pt-BR': 'Energia escura: exclusão de faixas de redshift', en: 'Dark energy: redshift-bin exclusion'},
     description: {'pt-BR': 'Sensibilidade da preferência por energia escura evolutiva à retirada de intervalos de redshift.', en: 'Sensitivity of evolving-dark-energy preferences to the exclusion of redshift intervals.'},
     pattern: /^(?:How sensitive is the preference for evolving dark energy|Does the preference for evolving dark energy in .* persist when the ranges z = )/i
   },
   {
-    slug: 'bao-tracer-exclusion',
+    slug: 'bao-tracer-exclusion', ptSlug: 'exclusao-de-tracadores-bao',
     title: {'pt-BR': 'Dependência dos traçadores e grupos BAO', en: 'Dependence on BAO tracer families'},
     description: {'pt-BR': 'Persistência da preferência cosmológica ao retirar famílias de traçadores ou blocos BAO.', en: 'Persistence of cosmological preferences when BAO tracer families or blocks are excluded.'},
     pattern: /^Does the preference for evolving dark energy in .* persist when .*BAO.*excluded/i
   },
   {
-    slug: 'redshift-concentration',
+    slug: 'redshift-concentration', ptSlug: 'concentracao-do-sinal-por-redshift',
     title: {'pt-BR': 'Concentração do sinal por redshift', en: 'Redshift localisation of the signal'},
     description: {'pt-BR': 'Busca de intervalos dominantes nas comparações entre compilações de supernovas.', en: 'Tests of whether particular redshift intervals dominate supernova comparisons.'},
     pattern: /^(?:Repeat analysis: )?is the preference for evolving dark energy in .*concentrated in/i
   },
   {
-    slug: 'bao-prior',
+    slug: 'bao-prior', ptSlug: 'robustez-da-escala-bao',
     title: {'pt-BR': 'Priors BAO e robustez da energia escura', en: 'BAO priors and dark-energy robustness'},
     description: {'pt-BR': 'Variações da escala BAO, de Ωm e das condições de exclusão.', en: 'Variations in the BAO scale, Ωm prior and exclusion conditions.'},
     pattern: /^With a BAO scale-parameter prior of/i
   },
   {
-    slug: 'bao-dr1-dr2',
+    slug: 'bao-dr1-dr2', ptSlug: 'comparacao-entre-desi-dr1-e-dr2',
     title: {'pt-BR': 'DESI DR1 e DR2: dependência do release BAO', en: 'DESI DR1 versus DR2: BAO release dependence'},
     description: {'pt-BR': 'Comparação da preferência cosmológica ao substituir o release BAO.', en: 'Comparison of cosmological preferences when switching BAO releases.'},
     pattern: /^Does replacing DESI DR2 BAO with DR1/i
   },
   {
-    slug: 'foreground-directions',
+    slug: 'foreground-directions', ptSlug: 'direcao-do-ajuste-e-componentes-bao',
     title: {'pt-BR': 'Direção do ajuste e componentes BAO', en: 'Fit direction and BAO components'},
     description: {'pt-BR': 'Impacto de subconjuntos de galáxias e floresta Lyα sobre o ajuste.', en: 'Impact of galaxy and Lyα forest subsets on the fit.'},
     pattern: /^Does the direction of the preference for evolving dark energy/i
   },
   {
-    slug: 'supernova-holdout',
+    slug: 'supernova-holdout', ptSlug: 'exclusoes-individuais-e-fracao-de-materia',
     title: {'pt-BR': 'Exclusões individuais e prior de matéria', en: 'Individual exclusions and matter priors'},
     description: {'pt-BR': 'Persistência da preferência por energia escura dinâmica ao excluir regiões separadamente.', en: 'Persistence of dynamical-dark-energy preferences when regions are removed separately.'},
     pattern: /^In .+does the preference for dynamical dark energy persist after the separate exclusion/i
   },
   {
-    slug: 'desi-dr1-tracers',
+    slug: 'desi-dr1-tracers', ptSlug: 'tracadores-do-desi-dr1',
     title: {'pt-BR': 'Traçadores do DESI DR1 e parâmetros CPL', en: 'DESI DR1 tracers and CPL parameters'},
     description: {'pt-BR': 'Comparações de pontos CPL fixados em diferentes traçadores e redshifts.', en: 'Fixed-CPL point comparisons across tracers and redshifts.'},
     pattern: /^In DESI DR1, do /i
   },
   {
-    slug: 'fixed-expansion-growth',
+    slug: 'fixed-expansion-growth', ptSlug: 'crescimento-com-expansao-fixa',
     title: {'pt-BR': 'Crescimento sob expansão CPL fixa', en: 'Growth under fixed CPL expansion'},
     description: {'pt-BR': 'Testes de observáveis de crescimento sob valores fixos de expansão.', en: 'Growth-observable tests under fixed expansion parameters.'},
     pattern: /^With expansion fixed at /i
@@ -94,8 +94,7 @@ const shortTitles: Record<string, Localized> = {
 
 export type Family = {
   slug: string;
-  // Hand-written URL per language, inherited by a record that stands alone.
-  slugs?: {pt: string; en: string};
+  slugs: {pt: string; en: string};
   title: Localized;
   description: Localized;
   records: Result[];
@@ -113,7 +112,7 @@ export function getFamilies(results: Result[]): Family[] {
     if (!family) {
       family = {
         slug,
-        ...(!rule && item.slugs ? {slugs: item.slugs} : {}),
+        slugs: rule ? {pt: rule.ptSlug, en: rule.slug} : item.slugs,
         title: rule?.title ?? shortTitles[item.id] ?? item.question,
         // A question that stands alone is described by its own result.
         description: rule?.description ?? item.result,
@@ -140,11 +139,7 @@ export function getFamily(results: Result[], slug: string): Family | undefined {
 // order of getFamilies (stable sort).
 export const byLatest = (families: Family[]): Family[] => [...families].sort((a, b) => b.updatedAt.slice(0, 10).localeCompare(a.updatedAt.slice(0, 10)));
 
-// URL segment of a record or a family in one language. Records without a hand-written slug keep
-// the same segment in both languages.
-export const pathSlug = (entry: {slug: string; slugs?: {pt: string; en: string}}, locale: 'pt' | 'en'): string => entry.slugs?.[locale] ?? entry.slug;
-// A record with a hand-written slug never shows its internal identifier.
-export const isNamed = (entry: {slugs?: unknown}): boolean => Boolean(entry.slugs);
+export const pathSlug = (entry: {slugs: {pt: string; en: string}}, locale: 'pt' | 'en'): string => entry.slugs[locale];
 
 export function familyFor(results: Result[], item: Result): Family | undefined {
   return getFamilies(results).find(family => family.records.some(record => record.id === item.id));

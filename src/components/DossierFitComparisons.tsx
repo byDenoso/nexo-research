@@ -3,7 +3,7 @@ import type {Dossier} from '@/lib/schemas';
 import {TracerSelector} from './experiments/TracerSelector';
 import diagnostic from '../../public/desi-dr2-tracer-diagnostic.json';
 
-export const desiTracerId = diagnostic.record;
+export const desiTracerSlug = diagnostic.record;
 export const desiTracerAnchor = 'desi-tracer-exclusion';
 
 export function DesiTracerComparison({locale}: {locale: Locale}) {

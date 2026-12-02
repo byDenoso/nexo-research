@@ -1,7 +1,7 @@
 {
-  "record": "T-28160180cded",
+  "record": "desi-dr2-bao-bins-des-sn5yr-and-union3",
   "run_date": "2026-11-19",
-  "recipe": "https://github.com/byDenoso/nexo-analyses/blob/95bd99da855f/T-05ae703af393/w0wa_bao_sn_multi.py",
+  "recipe": "https://api.github.com/repos/byDenoso/nexo-analyses/git/blobs/8657f88f5d19634b83edb0fd4bd52f3d78463b15",
   "runtime": {
     "python": "3.12.14",
     "numpy": "2.3.5",

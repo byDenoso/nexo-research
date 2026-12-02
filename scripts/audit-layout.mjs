@@ -10,7 +10,12 @@ const sitemap = await (await fetch(`${base}/sitemap.xml`)).text();
 const paths = [...new Set(Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>/g), match => new URL(match[1]).pathname))];
 if (!paths.length) throw new Error('No canonical URLs in sitemap');
 // Deliberately non-indexed public surfaces and representative direct-record pages.
-const supplemental = ['pt', 'en'].flatMap(locale => ['/observatorio', '/conhecimento', '/results/page/2', '/results/t-05ae703af393', '/results/t-0e94e9e2951b'].map(path => `/${locale}${path}`));
+const supplemental = ['pt', 'en'].flatMap(locale => {
+  const paths = locale === 'pt'
+    ? ['/observatorio', '/conhecimento', '/results/page/2']
+    : ['/observatorio', '/knowledge', '/results/page/2'];
+  return paths.map(path => '/' + locale + path);
+});
 const allPaths = [...new Set([...paths, ...supplemental])];
 const selected = process.env.LAYOUT_PATHS ? allPaths.filter(path => new RegExp(process.env.LAYOUT_PATHS).test(path)) : allPaths;
 const browser = await chromium.launch({ channel: process.env.PW_CHANNEL || 'chrome', headless: true });

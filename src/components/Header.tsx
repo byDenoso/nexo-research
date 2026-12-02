@@ -7,7 +7,7 @@ import {BrandWordmark} from './BrandWordmark';
 import {ThemeToggle} from './ThemeToggle';
 import {LanguageSwitch} from './LanguageSwitch';
 
-const primary = ['research', 'results', 'about'] as const;
+const primary = ['research', 'publications', 'about'] as const;
 function label(route: typeof NAV_ROUTES[number], locale: Locale) {
   if (route === 'data') return locale === 'pt' ? 'Dados e métodos' : 'Data & Methods';
   if (route === 'results') return locale === 'pt' ? 'Explorar resultados' : 'Explore results';
@@ -22,7 +22,6 @@ export function Header({locale}: {locale: Locale}) {
     {href: href(locale), label: pt ? 'Início' : 'Home'},
     {href: href(locale, '/resultado-vivo'), label: living},
     {href: href(locale, '/autor'), label: 'Dener Pereira'},
-    {href: href(locale, '/resultados-abertos'), label: pt ? 'Resultados abertos' : 'Open results'},
     ...NAV_ROUTES.map(route => ({href: href(locale, '/' + route), label: label(route, locale)})),
   ];
   const shortcuts = [
@@ -42,7 +41,7 @@ export function Header({locale}: {locale: Locale}) {
           </ul>
         </nav>
         <div className="header-controls">
-          <Link className="header-living" href={href(locale, '/resultados-abertos')} prefetch={false}>{pt ? 'Resultados abertos' : 'Open results'}</Link>
+          <Link className="header-living" href={href(locale, '/results')} prefetch={false}>{label('results', locale)}</Link>
           <LanguageSwitch locale={locale} />
           <ThemeToggle label={tr(D.theme, locale)} />
           <SiteMenu locale={locale} sections={sections} tools={shortcuts} />

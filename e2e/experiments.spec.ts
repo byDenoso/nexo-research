@@ -2,7 +2,7 @@ import {forceMainRenderer} from './desi-test-support';
 import AxeBuilder from '@axe-core/playwright';
 import {expect,test, type Page} from '@playwright/test';
 
-const storyId='#expansao-em-etapas', desi='/pt/results/t-28160180cded';
+const storyId='#expansao-em-etapas', desi='/pt/results/intervalos-bao-desi-dr2-des-sn5yr-e-union3';
 async function disableGpu(page:Page){
   await forceMainRenderer(page);
   await page.addInitScript(()=>{

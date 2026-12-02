@@ -41,6 +41,6 @@ export default async function AreaPage(props: Props) {
     </nav>}
     {projects.length > 0 && <section id="questions"><h2>{pt ? 'Perguntas em estudo' : 'Questions under study'}</h2>
       {projects.map(project => <div className="institute-entry" key={project.id}><h3>{pick(project.title, locale)}</h3><p>{pick(project.summary, locale)}</p></div>)}</section>}
-    {records.length > 0 && <section id="analyses"><h2>{pt ? 'Análises recentes' : 'Recent analyses'}</h2><ul>{records.map(r => <li key={r.id}><Link href={href(locale, '/results/' + pathSlug(r, locale))}>{pick(r.question, locale)}</Link></li>)}</ul></section>}
+    {records.length > 0 && <section id="analyses"><h2>{pt ? 'Análises recentes' : 'Recent analyses'}</h2><ul>{records.map(r => <li key={r.slug}><Link href={href(locale, '/results/' + pathSlug(r, locale))}>{pick(r.question, locale)}</Link></li>)}</ul></section>}
   </article>;
 }

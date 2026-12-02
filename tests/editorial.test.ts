@@ -17,17 +17,17 @@ describe('catalogue search', () => {
   it('ignores accents and case', () => {
     expect(fold('Expansão  e ENERGIA')).toBe('expansao e energia');
     expect(find('tracadores')).toEqual(find('traçadores'));
-    expect(find('tracadores')).toContain('bao-tracer-exclusion');
+    expect(find('tracadores')).toContain('exclusao-de-tracadores-bao');
   });
 
   it('indexes the editorial family title and description, in both languages', () => {
-    expect(find('Concentração do sinal por redshift')).toContain('redshift-concentration');
-    expect(find('redshift localisation')).toContain('redshift-concentration');
-    expect(find('floresta lyα')).toContain('foreground-directions');
+    expect(find('Concentração do sinal por redshift')).toContain('concentracao-do-sinal-por-redshift');
+    expect(find('redshift localisation')).toContain('concentracao-do-sinal-por-redshift');
+    expect(find('floresta lyα')).toContain('direcao-do-ajuste-e-componentes-bao');
   });
 
-  it('still finds records by identifier and returns nothing for nonsense', () => {
-    expect(find('T-05ae703af393')).toEqual(['redshift-exclusion']);
+  it('keeps internal identifiers out of public search', () => {
+    expect(find('T-05ae703af393')).toEqual([]);
     expect(find('zzzz-no-match')).toEqual([]);
   });
 });
@@ -38,12 +38,12 @@ describe('redshift-sensitivity figure', () => {
   it('uses only values present in manifest figures', () => {
     expect(points.length).toBeGreaterThan(40);
     for (const point of points) {
-      const figure = manifest.results.find(item => item.id === point.id)!.figure!;
+      const figure = manifest.results.find(item => item.slug === point.id)!.figure!;
       expect(figure.series[0]!.points[0]!.y).toBe(point.value);
       expect(figure.y.unit).toBe('%');
       expect(point.zLow).toBeLessThan(point.zHigh);
     }
-    expect(points.find(point => point.id === 'T-05ae703af393')).toMatchObject({compilation: 'DES-SN5YR', zLow: 0.01, zHigh: 0.15, value: 94});
+    expect(points.find(point => point.id === manifest.results.find(item => item.id === 'T-05ae703af393')!.slug)).toMatchObject({compilation: 'DES-SN5YR', zLow: 0.01, zHigh: 0.15, value: 94});
   });
 
   it('keeps every run once and a stable series order', () => {
@@ -101,9 +101,9 @@ describe('public reading layer', () => {
     }
   });
   it('indexes plain-language questions without losing source terminology', () => {
-    expect(find('retirar supernovas proximas')).toContain('redshift-exclusion');
-    expect(find('fitting assumptions')).toContain('bao-prior');
-    expect(find('T-05ae703af393')).toEqual(['redshift-exclusion']);
+    expect(find('retirar supernovas proximas')).toContain('exclusao-de-faixas-de-redshift');
+    expect(find('fitting assumptions')).toContain('robustez-da-escala-bao');
+    expect(find('T-05ae703af393')).toEqual([]);
   });
   it('keeps a negative outcome distinct from the evidence state', () => {
     const negative = manifest.results.filter(r => isNegative(r.id));

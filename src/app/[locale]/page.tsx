@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import {ExpansionBookmark} from '@/components/ExpansionBookmark';
 import {notFound} from 'next/navigation';
 import {isLocale, type Locale} from '@/lib/i18n';
 import {href, pageMeta} from '@/lib/seo';
@@ -75,9 +76,13 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
 
   return (
     <div className={styles.home}>
+      <ExpansionBookmark locale={locale}/>
       <div className="wrap">
         <h1>{t.title}</h1>
         <p className={styles.introduction}>{t.introduction}</p>
+        <Link data-results-cta className={styles.explore} href={href(locale, '/results')} prefetch={false}>
+          {locale === 'pt' ? 'Explorar resultados' : 'Explore results'} <span aria-hidden="true">→</span>
+        </Link>
         <section className={styles.feature} aria-labelledby="featured-result">
           <div>
             <p className={styles.kicker}>{t.featured}</p>

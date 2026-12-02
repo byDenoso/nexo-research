@@ -2,22 +2,14 @@ import AxeBuilder from '@axe-core/playwright';
 import {expect, test} from '@playwright/test';
 import sample from '../data/source/pantheon-sky-summary.json' with {type: 'json'};
 
-test('the old expansion bookmark goes to the bilingual lab and keeps the comparison scenario', async ({page}) => {
+test('the old expansion bookmark goes to the English experiment and preserves the address parameters', async ({page}) => {
   await page.emulateMedia({reducedMotion: 'reduce'});
   await page.goto('/en?scenario=shortRuler#expansao-em-etapas');
-  await expect(page).toHaveURL(/\/en\/resultado-vivo\?scenario=shortRuler#expansao-em-etapas$/);
-  const experiment = page.getByRole('tab', {name: 'Expansion experiment'});
-  await expect(experiment).toHaveAttribute('aria-selected', 'true');
-  await expect(page.getByRole('tabpanel', {name: 'Expansion experiment'})).toContainText('What happens to light');
+  await expect(page).toHaveURL(/\/en\/live-result\?scenario=shortRuler#expansao-em-etapas$/);
+  const experiment = page.getByRole('region', {name: 'What happens to light along the way?'});
+  await expect(experiment).toBeVisible();
   await page.getByRole('button', {name:'Observation', exact:true}).click();
-  await experiment.focus();
-  await page.keyboard.press('Home');
-  await expect(page.getByRole('tab', {name: 'Compare probes'})).toBeFocused();
-  await expect(page.getByRole('combobox', {name: 'Scenario', exact: true})).toHaveValue('shortRuler');
-  await page.goBack();
-  await expect(experiment).toHaveAttribute('aria-selected', 'true');
-  await expect(page.locator('.expansion-story')).toBeVisible();
-  await expect(page.locator('.expansion-story tbody')).toContainText('1,500 nm');
+  await expect(experiment.locator('tbody')).toContainText('1,500 nm');
 });
 
 test('the page menu finds accented destinations, handles touch, Escape and direct navigation', async ({page,isMobile}) => {
@@ -48,7 +40,7 @@ test('the page menu finds accented destinations, handles touch, Escape and direc
     page.waitForURL('**/pt/resultado-vivo#expansao-em-etapas', {waitUntil:'load'}),
     page.keyboard.press('Enter'),
   ]);
-  await expect(page.getByRole('tab', {name:'Experimento de expansão'})).toHaveAttribute('aria-selected', 'true', {timeout:10000});
+  await expect(page.getByRole('region', {name:'O que acontece com a luz no caminho?'})).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
 });
 
@@ -93,13 +85,11 @@ test('route navigation, document outline and the reading indicator follow user n
 
 test.describe('the server document without scripts', () => {
   test.use({javaScriptEnabled:false});
-  test('both living result sections and the primary home action remain available', async ({page}) => {
+  test('the expansion experiment and the primary home action remain available', async ({page}) => {
     await page.goto('/pt');
-    await expect(page.locator('.cover-actions a').first()).toHaveAccessibleName('Explorar resultados');
+    await expect(page.locator('[data-results-cta]')).toHaveAccessibleName('Explorar resultados');
     await expect(page.locator('.expansion-story')).toHaveCount(0);
-    await page.locator('.chapter-experiment').click();
-    await expect(page.locator('.living-tabs a')).toHaveCount(2);
-    await expect(page.locator('#comparar-sondas h2').first()).toBeVisible();
+    await page.goto('/pt/resultado-vivo');
     await expect(page.locator('#expansao-em-etapas table')).toBeVisible();
   });
 });

@@ -55,7 +55,7 @@ export function ExpansionStory({locale}:{locale:Locale}) {
   useEffect(()=>{if(age>=end)play(false);},[age]);
   function seek(next:number){setFollow(false);play(false);setAge(next);}
   const svgWave=Array.from({length:240},(_,i)=>[42+i*1.65,167+8*Math.sin(i*1.65/(12*a))].join(',')).join(' ');
-  return <section className="expansion-story wrap" ref={section} aria-labelledby="expansion-story-title">
+  return <section id="expansao-em-etapas" className="expansion-story wrap" ref={section} aria-labelledby="expansion-story-title">
     <header><p className="nx-eyebrow">{pt?'Experimento de expansão':'Expansion experiment'}</p>
       <h2 id="expansion-story-title">{pt?'O que acontece com a luz no caminho?':'What happens to light along the way?'}</h2>
       <p>{pt?'Acompanhe uma linha espectral enquanto o Universo se expande: o espaço entre galáxias aumenta e a onda de luz se alonga.':'Follow a spectral line as the Universe expands: space between galaxies grows and the light wave stretches.'}</p></header>

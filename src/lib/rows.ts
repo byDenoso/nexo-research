@@ -1,7 +1,7 @@
 import {fmtDate, pick, type Locale} from './i18n.ts';
 import type {Result} from './schemas.ts';
 import type {FamilyRow} from '../components/ResultsBrowser.tsx';
-import {isNamed, pathSlug, type Family} from './families.ts';
+import {pathSlug, type Family} from './families.ts';
 import {DATASETS} from './data.ts';
 import type {ResultCardData} from '../components/ui.tsx';
 import {familyQuestion, familyEntry, readResult, isNegative} from './editorial.ts';
@@ -10,7 +10,7 @@ import {visualText} from './visual-language.ts';
 
 export function toResultCard(item: Result, locale: Locale): ResultCardData {
   return {
-    slug: pathSlug(item, locale), id: isNamed(item) ? '' : item.id, title: pick(item.title, locale),
+    slug: pathSlug(item, locale), title: pick(item.title, locale),
     excerpt: pick(item.result, locale), status: item.status, updated: fmtDate(item.updatedAt, locale)
   };
 }
@@ -37,7 +37,7 @@ export function toFamilyRows(families: Family[], locale: Locale): FamilyRow[] {
       familyQuestion(family, 'pt'), familyQuestion(family, 'en'),
       readResult(familyEntry(family), 'pt').finding, readResult(familyEntry(family), 'en').finding,
       pick(family.title, 'pt'), pick(family.title, 'en'), pick(family.description, 'pt'), pick(family.description, 'en'), family.slug,
-      ...family.records.flatMap(item => [pick(item.question, 'pt'), pick(item.question, 'en'), pick(item.result, 'pt'), pick(item.result, 'en'), ...(isNamed(item) ? [] : [item.id])])
+      ...family.records.flatMap(item => [pick(item.question, 'pt'), pick(item.question, 'en'), pick(item.result, 'pt'), pick(item.result, 'en')])
     ].join(' '))
   }));
 }

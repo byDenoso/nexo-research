@@ -1,4 +1,4 @@
-import copyRows from '../../data/curated/record-copy.json';
+import copyRows from '../../data/curated/record-copy.json' with {type: 'json'};
 
 // Editorial presentation only. The original records remain intact for source identity,
 // catalogue classification and reproducibility. Exact matches prevent scope drift.

@@ -3,10 +3,11 @@ import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {PageHead} from '@/components/ui';
 import {ExploreCollection} from '@/components/ExploreCollection';
-import {getProfile, getProjects, getResults} from '@/lib/data';
+import {getProfile, getProjects, getPublications, getResults} from '@/lib/data';
 import {D, tr} from '@/lib/dict';
 import {fmtDate, isLocale, pick} from '@/lib/i18n';
 import {href, pageMeta} from '@/lib/seo';
+import {pathSlug} from '@/lib/families';
 
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}) {
   const {locale} = await params;
@@ -19,39 +20,49 @@ export default async function ProjectsPage({params}: {params: Promise<{locale: s
   if (!isLocale(locale)) notFound();
   const pt = locale === 'pt';
   const results = getResults();
+  const publications = getPublications();
   const lead = getProfile().name;
-  // A project is shown as active only when the catalogue holds records for it.
   const projects = getProjects().map(project => {
     const pattern = project.pattern ? new RegExp(project.pattern, 'i') : null;
     const records = results.filter(item => item.lines.includes(project.line) && (!pattern || pattern.test(item.question.en)));
     const updated = records.reduce((max, item) => (item.updatedAt > max ? item.updatedAt : max), '');
-    return {project, count: records.length, updated, state: records.length > 0 ? project.state : 'planned' as const};
-  }).sort((a, b) => b.count - a.count);
+    const papers = publications.filter(paper => project.publicationIds?.includes(paper.id));
+    const state = records.length || papers.length ? project.state : 'planned';
+    return {project, records, papers, updated, state} as const;
+  }).sort((a, b) => b.records.length - a.records.length);
   return (
     <>
       <PageHead kicker={tr(D.nav.projects, locale)} title={tr(D.projects.title, locale)} lead={tr(D.projects.lead, locale)} />
       <div className="wrap page-body inst-page">
         <ExploreCollection locale={locale} label={pt?'Explorar projetos':'Explore projects'} categories={[...new Set(projects.map(({project})=>project.line))].map(id=>({id,label:tr(D.lines.items[id].n,locale)}))}>
         <ul className="inst-projects" role="list">
-          {projects.map(({project, count, updated, state}) => (
-            <li key={project.id} data-explore-item data-explore-category={project.line}>
+          {projects.map(({project, records, papers, updated, state}) => (
+            <li key={project.id} id={project.id} data-explore-item data-explore-category={project.line}>
               <p className="inst-label">{tr(D.lines.items[project.line].n, locale)} · {tr(D.projects.state[state], locale)}</p>
               <h2>{visualText(pick(project.title, locale),locale)}</h2>
               <p>{visualText(pick(project.summary,locale),locale)}</p>{(pick(project.title,locale)!==visualText(pick(project.title,locale),locale)||pick(project.summary,locale)!==visualText(pick(project.summary,locale),locale))&&<details><summary>{pt?'Descrição técnica original':'Original technical description'}</summary><p>{pick(project.title,locale)}</p><p>{pick(project.summary,locale)}</p></details>}
               <dl>
                 <div><dt>{pt ? 'Responsável' : 'Lead'}</dt><dd>{lead}</dd></div>
-                <div><dt>{pt ? 'Registros no catálogo' : 'Records in the catalogue'}</dt><dd>{count > 0
-                  ? <Link prefetch={false} className="text-link" href={href(locale, '/results') + '?line=' + project.line}>{count}</Link>
-                  : (pt ? 'Sem registro público' : 'No public record')}</dd></div>
                 {updated && <div><dt>{pt ? 'Último registro' : 'Latest record'}</dt><dd><time dateTime={updated}>{fmtDate(updated, locale)}</time></dd></div>}
               </dl>
+              {records.length > 0 && <details className="mt-4" data-project-results>
+                <summary>{pt ? 'Resultados relacionados' : 'Related results'} ({records.length})</summary>
+                <div className="mt-3 grid justify-items-start gap-2">
+                  {records.map(record => <Link key={record.id} prefetch={false} className="text-link"
+                    href={href(locale, '/results/' + pathSlug(record, locale))}>{pick(record.question, locale)}</Link>)}
+                </div>
+              </details>}
+              {papers.length > 0 && <details className="mt-3" data-project-publications>
+                <summary>{pt ? 'Publicações relacionadas' : 'Related publications'} ({papers.length})</summary>
+                <div className="mt-3 grid justify-items-start gap-2">
+                  {papers.map(paper => <Link key={paper.id} prefetch={false} className="text-link"
+                    href={href(locale, '/publications') + '#' + paper.id}>{paper.title}</Link>)}
+                </div>
+              </details>}
             </li>
           ))}
         </ul>
         </ExploreCollection>
-        <p className="inst-note">{pt
-          ? 'A contagem representa os registros públicos da linha de pesquisa relacionados ao tema do projeto.'
-          : 'Counts represent public records from the research area that relate to the project topic.'}</p>
       </div>
     </>
   );

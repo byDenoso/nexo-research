@@ -2,6 +2,7 @@
 
 import {useEffect, useState} from 'react';
 import type {Locale} from '@/lib/i18n';
+import {href} from '@/lib/seo';
 
 const entries = [
   ['galaxias', 'Galáxias', 'Galaxies'],
@@ -10,7 +11,7 @@ const entries = [
 
 export function ChapterNav({locale}: {locale: Locale}) {
   const [active, setActive] = useState<string>('galaxias');
-  const livingPath = '/' + locale + '/resultado-vivo';
+  const livingPath = href(locale, '/resultado-vivo');
   useEffect(() => {
     function forwardOldBookmark() {
       if (location.hash === '#expansao-em-etapas') location.replace(livingPath + location.search + location.hash);

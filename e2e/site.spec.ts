@@ -1,13 +1,14 @@
 import {expect, test} from '@playwright/test';
 import {getBuildDate, getManifest, getResults, getUpdates} from '../src/lib/data';
 import {getFamilies} from '../src/lib/families';
+import {href} from '../src/lib/seo';
 import {PAGE_SIZE} from '../src/lib/search';
 
 const families = getFamilies(getResults()).length;
 const catalogue = getManifest().catalogue;
 const allFamilies = `${families} de ${families}`;
 
-const ROUTES = ['', '/autor', '/resultados-abertos', '/research/expansion', '/research', '/results', '/projects', '/methods', '/data', '/code', '/updates', '/about', '/contact'];
+const ROUTES = ['', '/autor', '/research/expansion', '/research', '/results', '/publications', '/projects', '/methods', '/data', '/code', '/updates', '/about', '/contact', '/conhecimento', '/observatorio', '/resultado-vivo'];
 
 test('root redirects to the visitor language', async ({request}) => {
   const pt = await request.get('/', {maxRedirects: 0, headers: {'accept-language': 'pt-BR,pt;q=0.9'}});
@@ -17,34 +18,28 @@ test('root redirects to the visitor language', async ({request}) => {
   expect(en.headers().location).toMatch(/\/en$/);
 });
 
-test('institutional home links to results in the cover and menus and keeps the bibliography offline', async ({page, request}) => {
+test('the home and menu expose the catalogue and bibliography in each language', async ({page, request}) => {
   for (const locale of ['pt', 'en']) {
     await page.goto(`/${locale}`);
-    const resultsLabel = locale === 'pt' ? 'Explorar resultados' : 'Explore results';
-    for (const selector of ['.primary-nav', '.site-menu-panel', '.cover-actions']) {
-      const link = page.locator(`${selector} a[href="/${locale}/results"]`);
-      await expect(link).toHaveCount(1);
-      await expect(link).toContainText(resultsLabel);
-    }
-    await expect(page.locator(`.primary-nav a[href="/${locale}/publications"]`)).toHaveCount(0);
-    await expect(page.locator(`.site-menu-panel a[href="/${locale}/publications"]`)).toHaveCount(0);
-    await expect(page.locator(`footer a[href="/${locale}/publications"]`)).toHaveCount(0);
-    const scope = page.locator('.catalogue-note');
-    await expect(scope).toBeVisible();
-    await expect(page.locator('.nx-observation img')).toHaveCount(1);
-    await expect(scope.locator('.inst-facts dd')).toHaveCount(3);
-    expect((await request.get(`/${locale}/publications`)).status()).toBe(404);
+    const catalogue = page.locator('main [data-results-cta]');
+    await expect(catalogue).toHaveAccessibleName(locale === 'pt' ? 'Explorar resultados' : 'Explore results');
+    await expect(catalogue).toHaveAttribute('href', `/${locale}/results`);
+    await expect(page.locator(`header a[href="/${locale}/publications"]`)).toHaveCount(2);
+    await expect(page.locator(`footer a[href="/${locale}/publications"]`)).toHaveCount(1);
+    await expect(page.locator('a[href*="/resultados-abertos"]')).toHaveCount(0);
+    expect((await request.get(`/${locale}/publications`)).status()).toBe(200);
   }
 });
 
-for (const locale of ['pt', 'en']) {
+for (const locale of ['pt', 'en'] as const) {
   for (const route of ROUTES) {
     test(`${locale}${route || '/'} renders with one h1, canonical and alternates`, async ({page}) => {
-      const response = await page.goto(`/${locale}${route}`);
+      const path = href(locale, route);
+      const response = await page.goto(path);
       expect(response?.status()).toBe(200);
       await expect(page.locator('h1')).toHaveCount(1);
       await expect(page.locator('html')).toHaveAttribute('lang', locale === 'pt' ? 'pt-BR' : 'en');
-      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new RegExp(`/${locale}${route}$`));
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new RegExp(`${path}$`));
       await expect(page.locator('link[rel="alternate"][hreflang]').first()).toBeAttached();
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       expect(overflow).toBeLessThanOrEqual(0);
@@ -97,9 +92,9 @@ test('search ignores accents and reads the editorial family titles', async ({pag
   const shown = page.getByRole('status').filter({hasText: 'exibidas'});
   await page.getByLabel('Buscar').fill('tracadores');
   await expect(shown).not.toContainText(allFamilies);
-  await expect(page.locator('h3 a[href="/pt/results/families/bao-tracer-exclusion"]')).toHaveText('Diferentes mapas de galáxias contam a mesma história?');
+  await expect(page.locator('h3 a[href="/pt/results/families/exclusao-de-tracadores-bao"]')).toHaveText('Diferentes mapas de galáxias contam a mesma história?');
   await page.getByLabel('Buscar').fill('CONCENTRACAO do sinal');
-  await expect(page.locator('h3 a[href="/pt/results/families/redshift-concentration"]')).toHaveText('Em que parte da amostra aparece o sinal?');
+  await expect(page.locator('h3 a[href="/pt/results/families/concentracao-do-sinal-por-redshift"]')).toHaveText('Em que parte da amostra aparece o sinal?');
 });
 
 test('home links name the analysis they open', async ({page}) => {
@@ -134,7 +129,7 @@ test('a highlighted record carries its dossier and its own figure', async ({page
 test('the catalogue opens a family or the selected run directly', async ({page}) => {
   await page.goto('/en/results');
   const family = page.locator('.nx-question-index article').filter({has: page.getByRole('heading', {name: 'How much does the fit change when nearby supernovae are removed?', exact: true})});
-  await expect(family.getByRole('link', {name: /^Read a run for/})).toHaveAttribute('href', '/en/results/t-05ae703af393');
+  await expect(family.getByRole('link', {name: /^Read a run for/})).toHaveAttribute('href', '/en/results/redshift-sensitivity-des-sn5yr-and-union3');
   await family.getByRole('heading').getByRole('link').click();
   await expect(page).toHaveURL('/en/results/families/redshift-exclusion');
   await expect(page.locator('main .sens-dot')).toHaveCount(34);
@@ -234,10 +229,8 @@ test('public update dates are consistent across the site and independent of the 
   const date = getBuildDate();
   for (const locale of ['pt', 'en']) {
     const label = locale === 'pt' ? 'Atualizado em:' : 'Updated:';
-    await page.goto('/'+locale);
-    await expect(page.locator('.telemetry')).toContainText(label);
-    await expect(page.locator('.telemetry time')).toHaveAttribute('datetime', date);
-    const facts = page.locator('.inst-facts');
+    await page.goto('/'+locale+'/results');
+    const facts = page.locator('.nx-catalogue-head dl');
     await expect(facts.getByText(label, {exact:true})).toBeVisible();
     await expect(facts.locator('time')).toHaveCount(1);
     await expect(facts.locator('time')).toHaveAttribute('datetime', date);
@@ -251,11 +244,8 @@ test('public update dates are consistent across the site and independent of the 
   }
 });
 
-test('the DES-SN5YR interval result is clearly presented as exploratory', async ({page}) => {
-  await page.goto('/pt');
-  await expect(page.locator('.nx-primary')).toHaveAttribute('href', '/pt/results/t-05ae703af393');
-  await expect(page.locator('#em-foco .nx-status')).toContainText('2,7–3,3 desvios-padrão · 3 compilações');
-  await page.goto('/pt/results/t-05ae703af393');
+test('the DES-SN5YR interval record explains its exploratory result', async ({page}) => {
+  await page.goto('/pt/results/sensibilidade-ao-redshift-des-sn5yr-e-union3');
   await expect(page.getByRole('main')).toContainText('94,2%');
   await expect(page.getByText(/Data do registro público/).first()).toBeVisible();
 });
@@ -316,19 +306,17 @@ test('language switch preserves records and URL filters', async ({page}) => {
   await expect(page.getByRole('searchbox', {name: 'Search'})).toHaveValue('DESI');
   await page.goto('/pt/results/t-05ae703af393');
   await page.getByRole('link', {name: 'Idioma: EN'}).click();
-  await expect(page).toHaveURL(/\/en\/results\/t-05ae703af393$/);
+  await expect(page).toHaveURL(/\/en\/results\/redshift-sensitivity-des-sn5yr-and-union3$/);
 });
 
-test('the homepage is responsive and shows the credited cover figure', async ({page}) => {
+test('the homepage is responsive and shows a sourced result without a canvas', async ({page}) => {
   for (const width of [360,390,768,1440]) {
     await page.setViewportSize({width,height:900});
     await page.goto('/pt');
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-    await expect(page.locator('main img')).toHaveCount(2);
-    for (const image of await page.locator('main img').all()) {
-      await image.evaluate(node => node.scrollIntoView({block: 'center', behavior: 'instant'}));
-      await expect.poll(async () => image.evaluate(node => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
-    }
+    await expect(page.locator('main figure')).toBeVisible();
+    await expect(page.locator('main canvas')).toHaveCount(0);
+    await expect(page.getByRole('link', {name: 'Dados e figuras no Zenodo'})).toBeVisible();
     await expect(page.getByRole('heading',{level:1})).toHaveCount(1);
   }
 });

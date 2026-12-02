@@ -12,7 +12,7 @@ test('institutional collections filter actual records and restore deep anchors',
   await expect(first).toBeHidden();
   await projects.getByRole('button',{name:'Limpar filtros'}).click();
   await expect(first).toBeVisible();
-  await page.goto('/en/conhecimento');
+  await page.goto('/en/knowledge');
   const atlas=page.locator('.nx-explore-collection');
   await atlas.getByRole('button',{name:'Local Group',exact:true}).click();
   await expect(page.locator('#grupo-local')).toBeVisible();

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import {useState} from 'react';
 import {SkyVolume} from './experiments/SkyVolume';
 import {type Locale} from '@/lib/i18n';
+import {href} from '@/lib/seo';
 import sample from '../../data/source/pantheon-sky-summary.json';
 
 const views = [
@@ -61,7 +62,7 @@ export function ScienceAtlas({locale}: {locale: Locale}) {
       <select id="atlas-view" value={view} onChange={event => setView(event.target.value as View)}>{views.map(entry => <option value={entry[0]} key={entry[0]}>{entry[pt ? 1 : 2]}</option>)}</select>
       <p>{expansion?(pt?'Compare um Universo com energia escura constante a outro que contém apenas matéria.': 'Compare a Universe with constant dark energy to one containing only matter.'):view==='spectrum'?(pt?'Desloque o controle para ver como a expansão alonga a luz emitida.':'Move the slider to see how expansion stretches emitted light.'):notes[view]}</p>{(expansion||view==='spectrum')&&<details><summary>{pt?'Parâmetros e definições':'Parameters and definitions'}</summary><p>{notes[view]}</p></details>}
       <a className="text-link" href={source}>{sourceName}</a>
-      <Link className="text-link" href={'/'+locale+'/resultado-vivo'}>{pt ? 'Comparar as sondas de expansão e matéria' : 'Compare expansion and matter probes'}</Link>
+      <Link className="text-link" href={href(locale, '/resultado-vivo')}>{pt ? 'Comparar as sondas de expansão e matéria' : 'Compare expansion and matter probes'}</Link>
     </div>
     <figure><figcaption><strong>{title}</strong><span>{sky || dist ? 'Pantheon+ · '+f(sample.uniqueCID)+(pt?' supernovas':' supernovae') : pt ? 'Modelo ilustrativo' : 'Illustrative model'}</span></figcaption>
       <p className="axis-note">{yLabel}</p>

@@ -5,7 +5,7 @@ test.use({colorScheme: 'dark', reducedMotion: 'reduce'});
 for (const locale of ['pt', 'en'] as const) {
   for (const [label, route] of [
     ['home', ''],
-    ['result', '/results/t-05ae703af393'],
+    ['result', '/results/' + (locale === 'pt' ? 'sensibilidade-ao-redshift-des-sn5yr-e-union3' : 'redshift-sensitivity-des-sn5yr-and-union3')],
     ['methods', '/methods'],
     ['about', '/about'],
   ] as const) {

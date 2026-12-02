@@ -2,12 +2,18 @@
 import {useEffect, useRef, type MouseEvent} from 'react';
 import {usePathname} from 'next/navigation';
 import type {Locale} from '@/lib/i18n';
+import catalogue from '../../data/generated/catalogue-translations.json';
+import {translatedPaths} from '@/lib/navigation-redirects';
 import {localeCookie} from '@/lib/locale-preference';
+
+const translations = [...Object.entries(translatedPaths).map(([pt, en]) => ({pt, en})), ...catalogue];
 
 export function LanguageSwitch({locale}: {locale: Locale}) {
   const target = locale === 'pt' ? 'en' : 'pt';
   const language = target === 'pt' ? 'pt-BR' : 'en';
-  const path = usePathname().replace(/^\/(?:pt|en)(?=\/|$)/, '/' + target);
+  const pathname = usePathname().replace(/^\/(?:pt|en)(?=\/|$)/, '');
+  const selection = translations.find(entry => entry[locale] === pathname);
+  const path = '/' + target + (selection?.[target] ?? pathname);
   const link = useRef<HTMLAnchorElement>(null);
   // Search and fragment belong to the current document, including client-only filters and anchors.
   useEffect(() => {

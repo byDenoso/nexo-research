@@ -1,9 +1,15 @@
 import type {Metadata} from 'next';
+import {translatedPaths} from './navigation-redirects.ts';
 import {BRAND_FULL_NAME} from './brand.ts';
 import {HTML_LANG, LOCALES, OG_LOCALE, type Locale} from './i18n.ts';
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://nexoresearch.org';
-export const href = (locale: Locale, path = ''): string => `/${locale}${path}`;
+export function href(locale: Locale, path = ''): string {
+  const end = path.search(/[?#]/);
+  const pathname = end === -1 ? path : path.slice(0, end);
+  const translated = translatedPaths[pathname as keyof typeof translatedPaths];
+  return `/${locale}${locale === 'en' && translated ? translated : pathname}${end === -1 ? '' : path.slice(end)}`;
+}
 export const datasetMentionId = (name: string): string => `dataset-${name.toLowerCase().replaceAll(' ', '-').replaceAll('+', '-plus')}`;
 
 export function pageMeta(locale: Locale, path: string, title: string, description: string, paths?: Record<Locale, string>): Metadata {

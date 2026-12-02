@@ -151,6 +151,7 @@ export const project = z.object({
   line,
   // Optional pattern, tested on the English question, that narrows the records of the line to this project.
   pattern: z.string().optional(),
+  publicationIds: z.array(z.string()).optional(),
   state: z.enum(['active', 'planned', 'paused'])
 });
 export const projects = z.array(project);
@@ -160,7 +161,7 @@ export type Project = z.infer<typeof project>;
 export const result = z.object({
   id: z.string().regex(/^T-[0-9a-f]{12}$/),
   slug: z.string(),
-  slugs: z.object({pt: z.string(), en: z.string()}).optional(),
+  slugs: z.object({pt: z.string(), en: z.string()}),
   title: localized,
   question: localized,
   answer: localized,

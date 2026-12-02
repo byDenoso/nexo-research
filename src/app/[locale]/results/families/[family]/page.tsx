@@ -3,12 +3,12 @@ import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {CatalogueHeading} from '@/components/CatalogueHeading';
 import {CatalogueTitle} from '@/components/CatalogueTitle';
-import {desiTracerAnchor, desiTracerId} from '@/components/DossierFitComparisons';
+import {desiTracerAnchor, desiTracerSlug} from '@/components/DossierFitComparisons';
 import {FamilyFigure} from '@/components/FamilyFigure';
 import {D, tr} from '@/lib/dict';
 import {familyQuestion, familyEntry, readResult} from '@/lib/editorial';
 import {getResults} from '@/lib/data';
-import {getFamilies, getFamily, isNamed, pathSlug} from '@/lib/families';
+import {getFamilies, getFamily, pathSlug} from '@/lib/families';
 import {LOCALES, fmtDate, isLocale, pick} from '@/lib/i18n';
 import {href, pageMeta} from '@/lib/seo';
 
@@ -31,6 +31,7 @@ export default async function FamilyPage({params}: {params: Promise<{locale: str
   const family = getFamily(getResults(), slug);
   if (!family) notFound();
   const entry = familyEntry(family), reading = readResult(entry, locale), pt = locale === 'pt';
+  const tracer = family.slug === 'bao-tracer-exclusion' ? getResults().find(item => item.slug === desiTracerSlug) : undefined;
   return (
     <article>
       <header className="record-head dark-chapter">
@@ -50,16 +51,15 @@ export default async function FamilyPage({params}: {params: Promise<{locale: str
           'Tests address the same question and are presented individually with their data, priors, methods and scientific status. Measurements and significance correspond to the configuration of each run.'}</p>
         <section className="family-entry"><div><p className="kicker">{pt ? 'Resultado selecionado' : 'Selected result'}</p><h2>{visualText(reading.finding,locale)}</h2><p>{visualText(reading.why,locale)}</p>{[reading.finding,reading.why,reading.limit].some(value=>visualText(value,locale)!==value)&&<details><summary>{pt?'Definições e leitura original':'Definitions and original interpretation'}</summary><p>{reading.finding}</p><p>{reading.why}</p><p>{reading.limit}</p></details>}<Link className="journal-button" href={href(locale, '/results/'+pathSlug(entry, locale))}>{pt ? 'Consultar análise' : 'Read the analysis'} →</Link></div><div className="visible-limit"><strong>{pt ? 'Leitura desta execução' : 'Interpretation of this run'}</strong><p>{visualText(reading.limit,locale)}</p><p className="evidence-explained">{tr(D.status[entry.status].d, locale)}</p></div></section>
         <nav className="reading-jumps" aria-label={pt ? 'Nesta família' : 'In this family'}><a href="#family-figure">{pt ? 'Compare os valores' : 'Compare the values'} ↓</a><a href="#variants-heading">{pt ? 'Todas as execuções' : 'All runs'} ↓</a></nav>
-        {family.slug === 'bao-tracer-exclusion' && (
-          <p><Link className="text-link arrow-link" href={href(locale, '/results/' + desiTracerId.toLowerCase()) + '#' + desiTracerAnchor}>{pt ? 'Comparar os ajustes após retirar cada traçador do DESI DR2' : 'Compare fits after removing each DESI DR2 tracer'}</Link></p>
+        {tracer && (
+          <p><Link className="text-link arrow-link" href={href(locale, '/results/' + pathSlug(tracer, locale)) + '#' + desiTracerAnchor}>{pt ? 'Comparar os ajustes após retirar cada traçador do DESI DR2' : 'Compare fits after removing each DESI DR2 tracer'}</Link></p>
         )}
         <div id="family-figure"><FamilyFigure family={family} locale={locale} /></div>
         <section aria-labelledby="variants-heading">
           <h2 id="variants-heading" className="family-section-title">{locale === 'pt' ? 'Execuções e variações' : 'Runs and variants'}</h2>
           <ol className="family-records">
             {family.records.map(item => (
-              <li className="card family-record" key={isNamed(item) ? item.slug : item.id}>
-                {!isNamed(item) && <div className="family-record-meta"><span>{locale === 'pt' ? 'Execução individual' : 'Individual run'}</span></div>}
+              <li className="card family-record" key={item.slug}>
                 <h3>{visualText(pick(item.question, locale),locale)}</h3>
                 <p className="family-record-result">{visualText(pick(item.result, locale),locale)}</p>{(visualText(pick(item.question,locale),locale)!==pick(item.question,locale)||visualText(pick(item.result,locale),locale)!==pick(item.result,locale))&&<details><summary>{pt?'Texto da medida original':'Original measurement wording'}</summary><p>{pick(item.question,locale)}</p><p>{pick(item.result,locale)}</p></details>}
                 <div className="family-record-foot">

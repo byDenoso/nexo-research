@@ -14,7 +14,7 @@ const words = {
   pt: {
     title: 'Observatório de estruturas cósmicas',
     preview: 'Primeiro quadro do mapa observado. Galáxias DESI em azul e aglomerados eROSITA em laranja.',
-    radial: 'Distância comóvel a partir de nós', retry: 'Tentar 3D novamente', scale: 'Distância comóvel projetada', coverage: 'A camada pública eROSITA-DE/eRASS1 cobre o hemisfério galáctico oeste. Por isso os aglomerados laranja aparecem só nessa parte do mapa.',
+    radial: 'Distância comóvel a partir de nós', retry: 'Tentar 3D novamente', scale: 'Distância comóvel projetada', coverage: 'O eRASS1 da colaboração alemã cobre apenas o hemisfério galáctico oeste. Por isso os aglomerados laranja aparecem só nessa parte do mapa.',
     ruler: 'A régua mede distâncias comóveis no plano da imagem. O zoom muda a escala. O intervalo de redshift seleciona quais objetos aparecem.',
     viewport: 'Mapa tridimensional DESI e eROSITA', activate: 'Ativar 3D',
     loading: 'Carregando catálogos…', fallback: 'Prévia estática. A visualização 3D está indisponível neste dispositivo.',
@@ -358,7 +358,7 @@ export function DesiObservatory({locale}: {locale: Locale}) {
       <div className={styles.poster} role="img" aria-label={t.preview} aria-hidden={live || undefined} />
       {ruler && <div className={styles.scale} data-mpc={ruler.mpc} title={t.scale}>
         <span aria-hidden="true" style={{width: ruler.width}} />
-        <small><span className="sr-only">{t.scale} </span>{number.format(ruler.mpc)} Mpc</small>
+        <small><span className="sr-only">{t.scale} </span>{ruler.mpc >= 1000 ? `${number.format(ruler.mpc / 1000)} Gpc` : `${number.format(ruler.mpc)} Mpc`}</small>
       </div>}
       {!live && <div className="desi-stage-status" role="status">
         {mode === 'preview' && <button type="button" className="desi-activate" onClick={() => start.current()}><span aria-hidden="true">◇</span> {t.activate}</button>}

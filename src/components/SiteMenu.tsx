@@ -3,6 +3,7 @@
 import {usePathname} from 'next/navigation';
 import {useEffect, useRef, useState} from 'react';
 import type {Locale} from '@/lib/i18n';
+import {href} from '@/lib/seo';
 import {fold, matches} from '@/lib/search';
 
 type Destination = {href: string; label: string};
@@ -13,7 +14,7 @@ export function SiteMenu({locale, sections, tools}: {locale: Locale; sections: D
   const details = useRef<HTMLDetailsElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState('');
-  const knowledge = {href: `/${locale}/conhecimento`, label: pt ? 'Atlas de conhecimento' : 'Knowledge atlas'};
+  const knowledge = {href: href(locale, '/conhecimento'), label: pt ? 'Atlas de conhecimento' : 'Knowledge atlas'};
   const groups = [
     {title: pt ? 'Acessos diretos' : 'Shortcuts', links: tools},
     {title: pt ? 'Páginas' : 'Pages', links: [...sections, knowledge]},

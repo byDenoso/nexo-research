@@ -144,14 +144,14 @@
     "code": [
       {
         "label": "nexo-analyses",
-        "url": "https://github.com/byDenoso/nexo-analyses/tree/main/T-05ae703af393"
+        "url": "https://api.github.com/repos/byDenoso/nexo-analyses/git/trees/ff41e3edd90898e1982ff961909f7f7c2973711c"
       }
     ],
     "artefacts": [
       {
         "label": "expected.json",
-        "url": "https://github.com/byDenoso/nexo-analyses/blob/main/T-05ae703af393/expected.json",
-        "sha256": "389bc45302b94d1a0a7d0db6364cf7eb784944cf7dd6944985d1200daf0be2ec"
+        "url": "https://raw.githubusercontent.com/byDenoso/nexo-research/main/data/source/redshift-exclusion-expected.json",
+        "sha256": "46ea38366b91f2e5ab277a6ec8e7335ce4ff000378c6a848f325e7b9e7aefaa0"
       }
     ],
     "method": {

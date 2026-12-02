@@ -19,7 +19,7 @@ describe('manifest from the public Tower snapshot', () => {
   it('keeps one result per public test with stable, unique identifiers', () => {
     expect(manifest.results).toHaveLength(tower.tests.length);
     expect(new Set(manifest.results.map(item => item.id)).size).toBe(tower.tests.length);
-    expect(manifest.results.every(item => item.slug === item.id.toLowerCase())).toBe(true);
+    expect(manifest.results.every(item => item.slug === item.slugs.en && !/^t-[a-f0-9]{12}$/.test(item.slug))).toBe(true);
     expect(idOf(tower.tests[0]!.question)).toBe(manifest.results.find(item => item.question.en === tower.tests[0]!.question.en)?.id);
   });
 
@@ -108,7 +108,7 @@ describe('explicitly public editorial summaries', () => {
     const item = named.results.find(result => result.id === id)!;
     expect(item.slug).toBe('readable-name');
     expect(item.slugs).toEqual({pt: 'nome-legivel', en: 'readable-name'});
-    expect(named.results.filter(result => result.id !== id).every(result => result.slug === result.id.toLowerCase() && !result.slugs)).toBe(true);
+    expect(named.results.filter(result => result.id !== id).every(result => result.slug === result.slugs.en && result.slugs.pt.length > 0)).toBe(true);
     expect(() => buildManifest(tower, [], bytes, entries, {'T-000000000000': {pt: 'a', en: 'b'}})).toThrow(/matches no record/);
     expect(() => buildManifest(tower, [], bytes, entries, {[id]: {pt: 'registro-05ae703af393', en: 'ok'}})).toThrow(/not a readable slug/);
   });

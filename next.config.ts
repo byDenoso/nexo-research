@@ -1,3 +1,5 @@
+import {navigationRedirects} from './src/lib/navigation-redirects.ts';
+import catalogueRedirects from './data/generated/catalogue-redirects.json';
 import createMDX from '@next/mdx';
 import type {NextConfig} from 'next';
 import observatory from './public/observatory/provenance.json';
@@ -24,6 +26,8 @@ const config: NextConfig = {
   async redirects() {
     const cockpit = 'https://nexo-one-two.vercel.app/cockpit';
     return [
+      ...navigationRedirects,
+      ...catalogueRedirects,
       {source: '/privado', destination: cockpit, permanent: false},
       {source: '/:locale(pt|en)/privado', destination: cockpit, permanent: false}
     ];

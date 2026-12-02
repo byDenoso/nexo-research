@@ -86,11 +86,11 @@ test('the eROSITA plot switches with the keyboard and keeps the values and sourc
 });
 
 test('the DESI dossier exposes all seven omissions and signed changes with their source', async ({page}) => {
-  await page.goto('/pt/results/families/bao-tracer-exclusion');
+  await page.goto('/pt/results/families/exclusao-de-tracadores-bao');
   const comparisonLink = page.getByRole('link', {name: 'Comparar os ajustes após retirar cada traçador do DESI DR2'});
   await comparisonLink.focus();
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/t-28160180cded#desi-tracer-exclusion$/);
+  await expect(page).toHaveURL(/intervalos-bao-desi-dr2-des-sn5yr-e-union3#desi-tracer-exclusion$/);
   const section = page.locator('#desi-tracer-exclusion');
   const table = section.getByRole('table');
   await expect(table.locator('tbody tr')).toHaveCount(8);
@@ -105,7 +105,7 @@ test('the DESI dossier exposes all seven omissions and signed changes with their
   const response = await page.request.get('/desi-dr2-tracer-diagnostic.json');
   expect(response.ok()).toBeTruthy();
   const json = await response.json();
-  expect(json.record).toBe('T-28160180cded');
+  expect(json.record).toBe('desi-dr2-bao-bins-des-sn5yr-and-union3');
   expect(json.data_sources).toHaveLength(5);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
@@ -120,7 +120,7 @@ test('the site update day does not replace scientific provenance dates', async (
   const snapshot = await (await page.request.get('/atlas-public.json')).json() as {tests: Array<{updated_at: string}>};
   expect(snapshot.tests.map(row => row.updated_at).sort().at(-1)).toBe('2026-10-09T12:37:10.351Z');
   expect(dates).toEqual([getBuildDate()]);
-  await page.goto('/pt/results/t-05ae703af393');
+  await page.goto('/pt/results/sensibilidade-ao-redshift-des-sn5yr-e-union3');
   const sources = page.getByRole('complementary', {name: 'Fontes e código'});
   await expect(sources.getByText(/Última correção editorial/).locator('time')).toHaveAttribute('datetime', '2026-11-12');
   await expect(page.locator('#non-phantom-profile')).toHaveCount(0);

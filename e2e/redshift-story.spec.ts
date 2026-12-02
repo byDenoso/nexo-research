@@ -1,16 +1,12 @@
 import {expect, test} from '@playwright/test';
 
-const record = '/results/t-05ae703af393';
+const records = {pt: '/results/sensibilidade-ao-redshift-des-sn5yr-e-union3', en: '/results/redshift-sensitivity-des-sn5yr-and-union3'};
 
-for (const locale of ['pt', 'en']) {
+for (const locale of ['pt', 'en'] as const) {
   test(`${locale}: the question leads to the result, limits, method and public sources`, async ({page}) => {
     const pt = locale === 'pt';
-    await page.goto('/' + locale);
-    const compare = page.getByRole('link', {name: pt ? 'Ver o efeito das supernovas próximas' : 'See the effect of nearby supernovae'});
-    await expect(compare).toBeVisible();
-    await compare.focus();
-    await page.keyboard.press('Enter');
-    await expect(page).toHaveURL('/' + locale + record);
+    await page.goto('/' + locale + '/results/t-05ae703af393');
+    await expect(page).toHaveURL('/' + locale + records[locale]);
     await expect(page.locator('#result')).toContainText(pt ? '94,2%' : '94.2%');
     await expect(page.locator('#result')).toContainText(pt ? '54,0%' : '54.0%');
     await expect(page.locator('#limits')).toContainText(pt ? 'fração de Δχ²' : 'fraction of Δχ²');
@@ -25,12 +21,12 @@ for (const locale of ['pt', 'en']) {
     await expect(page).toHaveURL(/#record-provenance-title$/);
     await expect(page.locator('.nx-sources a[href="/atlas-public.json"]')).toBeVisible();
     await page.getByRole('link', {name: pt ? 'Idioma: EN' : 'Language: PT'}).click();
-    await expect(page).toHaveURL(new RegExp('/' + (pt ? 'en' : 'pt') + record));
+    await expect(page).toHaveURL(new RegExp('/' + (pt ? 'en' : 'pt') + records[pt ? 'en' : 'pt']));
   });
 }
 
 test('the chart table is keyboard accessible and compares the public values', async ({page}) => {
-  await page.goto('/pt');
+  await page.goto('/pt' + records.pt);
   const figure = page.getByRole('figure', {name: 'Ganho de ajuste por corte'});
   await expect(page.locator('#result, #em-foco').first()).toContainText('94%');
   await expect(figure.locator('.nx-plot .nx-solid')).toHaveCount(5);
