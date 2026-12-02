@@ -7,7 +7,8 @@ import {BrandWordmark} from './BrandWordmark';
 import {ThemeToggle} from './ThemeToggle';
 import {LanguageSwitch} from './LanguageSwitch';
 
-const primary = ['research', 'publications', 'about'] as const;
+const primary = ['research', 'about'] as const;
+const menuRoutes = NAV_ROUTES.filter(route => route !== 'publications');
 function label(route: typeof NAV_ROUTES[number], locale: Locale) {
   if (route === 'data') return locale === 'pt' ? 'Dados e métodos' : 'Data & Methods';
   if (route === 'results') return locale === 'pt' ? 'Explorar resultados' : 'Explore results';
@@ -22,7 +23,7 @@ export function Header({locale}: {locale: Locale}) {
     {href: href(locale), label: pt ? 'Início' : 'Home'},
     {href: href(locale, '/resultado-vivo'), label: living},
     {href: href(locale, '/autor'), label: 'Dener Pereira'},
-    ...NAV_ROUTES.map(route => ({href: href(locale, '/' + route), label: label(route, locale)})),
+    ...menuRoutes.map(route => ({href: href(locale, '/' + route), label: label(route, locale)})),
   ];
   const shortcuts = [
     {href: href(locale, '/observatorio'), label: pt ? 'Observatórios' : 'Observatories'},

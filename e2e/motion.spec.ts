@@ -28,21 +28,16 @@ test('cinematic title, section and menu entrances are bounded and accessible', a
   await expect(page.getByRole('heading', {level: 1})).toHaveCSS('animation-name', 'none');
 });
 
-test('hover responds to a fine pointer without changing document geometry', async ({page, isMobile}) => {
-  test.skip(isMobile, 'Touch uses press and focus feedback, not hover.');
-  await page.emulateMedia({reducedMotion: 'no-preference'});
+test('hover gives the results link feedback without moving it', async ({page, isMobile}) => {
+  test.skip(isMobile, 'Touch uses press and focus feedback.');
   await page.goto('/en');
-  const card = page.locator('.home-card').first();
-  await card.scrollIntoViewIfNeeded();
-  const initial = await card.evaluate(el => ({w: el.clientWidth, h: el.clientHeight}));
-  await card.hover();
-  await expect(card).toHaveCSS('translate', '0px -3px');
-  expect(await card.evaluate(el => ({w: el.clientWidth, h: el.clientHeight}))).toEqual(initial);
+  const link = page.locator('[data-results-cta]');
+  const bounds = await link.boundingBox();
+  await link.hover();
+  await expect(link).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  expect(await link.boundingBox()).toEqual(bounds);
   await page.mouse.move(0, 0);
-  await expect(card).toHaveCSS('translate', 'none');
-  await page.emulateMedia({reducedMotion: 'reduce'});
-  await card.hover();
-  await expect(card).toHaveCSS('translate', 'none');
+  await expect(link).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
 });
 
 test('navigation preserves route, controls and readable data with either theme', async ({page}) => {
@@ -81,11 +76,11 @@ test('CMB rotation stops offscreen, on pause, and for reduced motion', async ({p
 
 test.describe('no JavaScript', () => {
   test.use({javaScriptEnabled: false});
-  test('titles, cards, graphs and links are present without waiting for motion', async ({page}) => {
+  test('the cover title, evidence and links are present before hydration', async ({page}) => {
     await page.goto('/pt');
     await expect(page.getByRole('heading', {level: 1})).toBeVisible();
-    await expect(page.locator('.home-card').first()).toBeVisible();
-    await expect(page.locator('.nx-plot-track').first()).toHaveCSS('opacity', '1');
+    await expect(page.locator('[data-simulation-plate]')).toBeVisible();
+    await expect(page.locator('[data-results-cta]')).toHaveAttribute('href', '/pt/results');
     await expect(page.locator('html')).not.toHaveAttribute('data-lab-motion', '');
   });
 });

@@ -18,14 +18,14 @@ test('root redirects to the visitor language', async ({request}) => {
   expect(en.headers().location).toMatch(/\/en$/);
 });
 
-test('the home and menu expose the catalogue and bibliography in each language', async ({page, request}) => {
+test('the catalogue stays in navigation and the bibliography stays directly addressable', async ({page, request}) => {
   for (const locale of ['pt', 'en']) {
     await page.goto(`/${locale}`);
     const catalogue = page.locator('main [data-results-cta]');
     await expect(catalogue).toHaveAccessibleName(locale === 'pt' ? 'Explorar resultados' : 'Explore results');
     await expect(catalogue).toHaveAttribute('href', `/${locale}/results`);
-    await expect(page.locator(`header a[href="/${locale}/publications"]`)).toHaveCount(2);
-    await expect(page.locator(`footer a[href="/${locale}/publications"]`)).toHaveCount(1);
+    await expect(page.locator(`header a[href="/${locale}/publications"]`)).toHaveCount(0);
+    await expect(page.locator(`footer a[href="/${locale}/publications"]`)).toHaveCount(0);
     await expect(page.locator('a[href*="/resultados-abertos"]')).toHaveCount(0);
     expect((await request.get(`/${locale}/publications`)).status()).toBe(200);
   }
@@ -314,7 +314,11 @@ test('the homepage is responsive and shows a sourced result without a canvas', a
     await page.setViewportSize({width,height:900});
     await page.goto('/pt');
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-    await expect(page.locator('main figure')).toBeVisible();
+    const horizon = page.getByRole('img', {name: /Via Láctea.+La Silla/});
+    await expect(horizon).toBeVisible();
+    await expect.poll(() => horizon.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(width <= 768 ? 760 : 1600);
+    await expect(page.getByRole('link', {name: 'ESO/P. Horálek', exact: true})).toHaveAttribute('href', 'https://www.eso.org/public/images/potw2217a/');
+    await expect(page.locator('figure[data-simulation-plate]')).toBeVisible();
     await expect(page.locator('main canvas')).toHaveCount(0);
     await expect(page.getByRole('link', {name: 'Dados e figuras no Zenodo'})).toBeVisible();
     await expect(page.getByRole('heading',{level:1})).toHaveCount(1);

@@ -1,0 +1,373 @@
+/* Shared reading surfaces. Scientific plots keep their own series colours. */
+:root {
+  --atlas-navy: #091b3b;
+  --atlas-ink: #f4f7ff;
+  --atlas-muted: #d1def3;
+  --atlas-accent: #b8d9ff;
+  --atlas-panel: #172e54;
+  --atlas-rule: #567097;
+  --atlas-control: #7896bf;
+  --folio-serif: var(--font-nexo-serif, Georgia), serif;
+  --folio-paper: #111b2c;
+  --folio-panel: #1d2a40;
+  --folio-ink: #edf4ff;
+  --folio-muted: #b8c8dd;
+  --folio-rule: #586c87;
+  --folio-accent: #a1c8ff;
+  --folio-control: #8a9db9;
+}
+
+:root[data-theme="light"] {
+  --folio-paper: #f3f5f8;
+  --folio-panel: #e7edf4;
+  --folio-ink: #172740;
+  --folio-muted: #455775;
+  --folio-rule: #afbacb;
+  --folio-accent: #164b87;
+  --folio-control: #647894;
+}
+
+/* Opaque paper replaces the inherited full-screen sky and glass chrome. */
+html:root[data-theme] body {
+  background: var(--folio-paper) !important;
+}
+
+html:root[data-theme] body::before,
+html:root[data-theme] body::after {
+  display: none !important;
+  content: none;
+  animation: none !important;
+}
+
+html:root[data-theme] body :is(.site-header, .site-footer) {
+  --folio-paper: var(--atlas-navy);
+  --folio-ink: var(--atlas-ink);
+  --folio-muted: var(--atlas-muted);
+  --folio-accent: var(--atlas-accent);
+  --folio-panel: var(--atlas-panel);
+  --folio-rule: var(--atlas-rule);
+  --folio-control: var(--atlas-control);
+}
+
+html:root[data-theme] body .site-header {
+  --premium-brand: var(--folio-accent);
+  --premium-ink: var(--folio-ink);
+  --premium-muted: var(--folio-muted);
+  --premium-panel: var(--folio-panel);
+  --premium-line: var(--folio-rule);
+  inset-block-start: 0 !important;
+  inline-size: 100%;
+  margin: 0;
+  border: 0 !important;
+  border-block-end: 1px solid var(--folio-rule) !important;
+  border-radius: 0 !important;
+  background: var(--folio-paper) !important;
+}
+
+html:root[data-theme] body .site-header::before {
+  content: none;
+}
+
+html:root[data-theme] body .site-header::after {
+  inset: auto 0 -1px !important;
+  block-size: 2px !important;
+  border-radius: 0;
+  background: var(--folio-accent) !important;
+}
+
+.site-header .header-inner.wrap {
+  inline-size: min(var(--frame), 100% - 2 * var(--gutter));
+  padding-inline: 0;
+}
+
+html:root[data-theme] .site-header .institutional-wordmark .brand-nexo,
+html:root[data-theme] .site-header .institutional-wordmark .brand-descriptor {
+  color: var(--folio-ink);
+}
+
+html:root[data-theme] .site-header .institutional-wordmark .brand-signature {
+  color: var(--folio-muted);
+}
+
+html:root[data-theme] .site-header .institutional-wordmark .brand-signature strong {
+  color: var(--folio-accent);
+}
+
+html:root[data-theme] body .site-header .primary-nav a,
+html:root[data-theme] body .site-header .primary-nav a[aria-current] {
+  padding-inline: .15rem;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none;
+  color: var(--folio-ink) !important;
+  opacity: 1;
+}
+
+html:root[data-theme] body .site-header .primary-nav a::after,
+html:root[data-theme] body .site-header .primary-nav a[aria-current]::after {
+  display: block;
+  background: var(--folio-accent);
+}
+
+.site-header .primary-nav a:is([aria-current], :hover, :focus-visible)::after {
+  transform: scaleX(1);
+}
+
+html:root[data-theme] body .site-header .header-living {
+  border: 1px solid var(--folio-control) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--folio-ink) !important;
+}
+
+html:root[data-theme] body .site-header .header-living:is(:hover, :focus-visible, [aria-current]),
+.site-header .header-control:is(:hover, :focus-visible),
+.site-header .site-menu[open] > summary {
+  background: var(--folio-panel) !important;
+}
+
+.site-header .header-controls .header-control {
+  border-radius: 0;
+}
+
+html:root[data-theme] body .site-header .site-menu-panel {
+  border: 1px solid var(--folio-rule) !important;
+  border-radius: 0 !important;
+  background: var(--folio-paper) !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 0 .75rem 1.5rem #0002 !important;
+}
+
+.site-menu-panel::after {
+  content: none;
+}
+
+html[data-js] .site-header .menu-search {
+  border-color: var(--folio-control);
+  border-radius: 0;
+}
+
+html:root[data-theme] body .site-footer {
+  --premium-brand: var(--folio-accent);
+  --premium-ink: var(--folio-ink);
+  --premium-muted: var(--folio-muted);
+  --premium-line: var(--folio-rule);
+  background: var(--folio-paper) !important;
+  border-block-start: 1px solid var(--folio-rule);
+  color: var(--folio-ink);
+}
+
+.site-footer .footer-meta {
+  border-block-start-color: var(--folio-rule);
+}
+
+.site-footer .footer-inner nav h2,
+.site-footer .footer-meta .text-link {
+  color: var(--folio-accent);
+}
+
+/* Night mastheads carry the atlas identity into the reports, with theme-aware reading below. */
+main {
+  --page-serif: var(--folio-serif);
+}
+
+html:root[data-theme] main :is(header:has(h1), .not-found-copy) {
+  --ink: var(--atlas-ink);
+  --muted: var(--atlas-muted);
+  --accent: var(--atlas-accent);
+  --accent-hover: #e7f2ff;
+  --accent-ink: var(--atlas-navy);
+  --line: var(--atlas-rule);
+  --control-line: var(--atlas-control);
+  --surface: var(--atlas-navy);
+  --raised: var(--atlas-panel);
+  --page-ink: var(--atlas-ink);
+  --page-muted: var(--atlas-muted);
+  --page-accent: var(--atlas-accent);
+  --page-rule: var(--atlas-rule);
+  --folio-ink: var(--atlas-ink);
+  --folio-muted: var(--atlas-muted);
+  position: relative;
+  isolation: isolate;
+  color: var(--atlas-ink);
+  border-block-end: 1px solid var(--atlas-rule);
+}
+
+/* Extend narrow, wrapped mastheads to the window edge without changing their text measure. */
+main :is(header:has(h1), .not-found-copy)::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+  background: var(--atlas-navy);
+  box-shadow: 0 0 0 100vmax var(--atlas-navy);
+  clip-path: inset(0 -100vmax);
+}
+
+html:root[data-theme] main :is(header:has(h1), .not-found-copy) h1 {
+  color: var(--atlas-ink);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -.051em;
+  overflow-wrap: anywhere;
+}
+
+html:root[data-theme] main :is(header:has(h1), .not-found-copy) :is(.kicker, .institute-kicker) {
+  color: var(--atlas-accent);
+  font: 500 .75rem/1.4 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: .065em;
+}
+
+html:root[data-theme] main :is(header:has(h1), .not-found-copy) :is(.text-link, .record-back) {
+  color: var(--atlas-accent);
+}
+
+html:root[data-theme] main :is(header:has(h1), .not-found-copy) :focus-visible {
+  outline-color: var(--atlas-accent);
+}
+
+main > :is(.institute-page, [data-atlas-index]) {
+  padding-block-start: 0;
+}
+
+main > :is(.institute-page, [data-atlas-index]) > header {
+  padding-block-start: clamp(2.75rem, 6vw, 6rem);
+}
+
+main :is(.nx-catalogue-head, .nx-record-header) {
+  margin-block-end: clamp(1.15rem, 2vw, 1.8rem);
+}
+
+@media (forced-colors: active) {
+  main :is(header:has(h1), .not-found-copy)::before {
+    background: Canvas;
+    box-shadow: none;
+  }
+}
+
+html:root[data-theme] main :is(.nx-catalogue-content, .nx-catalogue) :is(.nx-index-title, .nx-question-index h3) {
+  font-family: var(--folio-serif);
+  color: var(--folio-ink);
+}
+
+html:root[data-theme] main :is(.nx-catalogue-content .nx-filters, .nx-explore-tools) {
+  border: 0;
+  border-block: 1px solid var(--folio-rule);
+  border-radius: 0;
+  background: transparent;
+  padding-inline: 0;
+}
+
+html:root[data-theme] main :is(.nx-catalogue-content .nx-filters, .nx-explore-tools) :is(input, select, button) {
+  border-radius: 0;
+}
+
+html:root[data-theme] main .nx-catalogue-content .nx-filters :is(input, select),
+html:root[data-theme] main .nx-explore-tools input {
+  border-color: var(--folio-control);
+  background: var(--folio-paper);
+  color: var(--folio-ink);
+}
+
+html:root[data-theme] main .nx-catalogue .nx-question-index article:is(:hover, :focus-within) {
+  background: var(--folio-panel);
+  border-inline-start-color: var(--folio-accent);
+}
+
+html:root[data-theme] main .nx-explore-categories button {
+  border-color: var(--folio-control);
+  border-radius: 0;
+  background: transparent;
+  color: var(--folio-ink);
+}
+
+html:root[data-theme] main .nx-explore-categories button[aria-pressed="true"] {
+  border-color: var(--folio-accent);
+  background: var(--folio-accent);
+  color: var(--folio-paper);
+}
+
+html:root[data-theme] main .nx-explore-categories button[aria-pressed="false"]:is(:hover, :focus-visible) {
+  background: var(--folio-panel);
+}
+
+html:root[data-theme] main :is(.methods-index, .research-index, .about-layout nav) {
+  border: 0;
+  border-block-start: 1px solid var(--folio-rule);
+  border-radius: 0;
+  background: transparent;
+}
+
+html:root[data-theme] main .area-filters select {
+  border-color: var(--folio-control);
+  background: var(--folio-panel);
+  color: var(--folio-ink);
+}
+
+.nx-catalogue p.catalogue-note {
+  display: block;
+}
+
+html:root[data-theme] main .nx-catalogue .empty-state {
+  border-radius: 0;
+  border-color: var(--folio-rule);
+  border-inline-start-color: var(--folio-accent);
+  background: var(--folio-panel);
+  color: var(--folio-muted);
+}
+
+/* The sensitivity table scrolls independently over the light reading surface. */
+:root[data-theme="light"] .sens .viz-table .text-link {
+  color: var(--folio-accent);
+}
+
+/* Matte boundaries group instruments and links without translucent card effects. */
+html:root[data-theme] main :is(.nx-paper-figure, .catalogue-note, .nx-observation > figure, .publication-strip, .chapter-nav, .desi-observatory, .cmb-section, .hl-section, .observatory-call) {
+  background: transparent !important;
+  border-radius: 0 !important;
+  border-block-start: 1px solid var(--folio-rule) !important;
+  box-shadow: none !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html:root[data-theme] main :is(.nx-paper-figure, .catalogue-note, .nx-observation > figure, .publication-strip, .chapter-nav, .desi-observatory, .cmb-section, .hl-section, .observatory-call)::after {
+  content: none;
+}
+
+html:root[data-theme] main :is(.desi-tool, .desi-layer, .desi-activate) {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+@media (max-width: 30rem) {
+  html:root[data-theme] main .nx-catalogue-content .nx-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nx-catalogue-content .nx-filters select {
+    font-size: .9375rem;
+  }
+}
+
+@media (max-width: 26rem) {
+  .site-header .header-inner.wrap {
+    inline-size: calc(100% - 1rem);
+  }
+}
+
+@media print {
+  html:root[data-theme] body {
+    background: white !important;
+  }
+
+  .site-header, .site-footer {
+    display: none;
+  }
+}

@@ -1,4 +1,5 @@
 import type {Metadata, Viewport} from 'next';
+import localFont from 'next/font/local';
 import {notFound} from 'next/navigation';
 import type {ReactNode} from 'react';
 import '../site.css';
@@ -13,9 +14,16 @@ import {BRAND_NAME, BRAND_SIGNATURE, BRAND_FULL_NAME} from '@/lib/brand';
 import {getProfile} from '@/lib/data';
 
 
+const editorialSerif = localFont({
+  src: '../../../node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2',
+  variable: '--font-nexo-serif',
+  weight: '200 900',
+  display: 'swap',
+});
+
 export const dynamicParams = false;
 export const generateStaticParams = () => LOCALES.map(locale => ({locale}));
-export const viewport: Viewport = {themeColor: [{media: '(prefers-color-scheme: dark)', color: '#05070d'}, {media: '(prefers-color-scheme: light)', color: '#eef2fa'}]};
+export const viewport: Viewport = {themeColor: [{media: '(prefers-color-scheme: dark)', color: '#111b2c'}, {media: '(prefers-color-scheme: light)', color: '#f3f5f8'}]};
 
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}): Promise<Metadata> {
   const {locale} = await params;
@@ -37,7 +45,7 @@ export default async function LocaleLayout({children, params}: {children: ReactN
     ]
   };
   return (
-    <html lang={HTML_LANG[locale]} suppressHydrationWarning data-theme="light">
+    <html lang={HTML_LANG[locale]} className={editorialSerif.variable} suppressHydrationWarning data-theme="light">
       <head>
         <script dangerouslySetInnerHTML={{__html: themeScript}} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(jsonLd)}} />

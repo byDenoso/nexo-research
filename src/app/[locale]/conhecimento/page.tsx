@@ -73,7 +73,7 @@ export default async function KnowledgePage({params}: Props) {
   if (!isLocale(locale)) notFound();
   const content = texts[locale];
   return (
-    <div className={`wrap ${styles.atlas}`}>
+    <div className={`wrap ${styles.atlas}`} data-atlas-index>
       <header className={styles.head}>
         <div>
           <h1>{content.title}</h1>

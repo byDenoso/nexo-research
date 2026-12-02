@@ -2,26 +2,18 @@ import {expect, test} from '@playwright/test';
 
 const reveal = '[data-scroll-enter], [data-motion-arrive]';
 
-test('editorial motion covers cards, visualisations and footer, then settles', async ({page}) => {
+test('the cover figure stays still while its data selection changes', async ({page}) => {
   await page.emulateMedia({reducedMotion: 'no-preference'});
   await page.goto('/pt');
-  await expect(page.locator('html')).toHaveAttribute('data-lab-motion', '');
-  const telemetry = page.locator('.telemetry');
-  await telemetry.scrollIntoViewIfNeeded();
-  await expect(page.locator('.telemetry:is([data-scroll-enter], [data-motion-arrive])')).toHaveCount(1);
-  const card = page.locator('.home-card').first();
-  await card.scrollIntoViewIfNeeded();
-  await expect(page.locator('.home-card:is([data-scroll-enter],[data-motion-arrive])').first()).toBeVisible();
-  const graph = card.locator('.home-card-fig');
-  await expect(graph).toHaveCSS('animation-name', 'chart-frame-entry');
-  const footer = page.locator('.site-footer .footer-links').first();
-  await footer.scrollIntoViewIfNeeded();
-  await expect(page.locator('.site-footer .footer-links:is([data-scroll-enter],[data-motion-arrive])').first()).toBeVisible();
-  await page.waitForTimeout(900);
-  expect(await graph.evaluate(el => el.getAnimations().every(animation => animation.playState === 'finished'))).toBe(true);
-  await page.emulateMedia({reducedMotion:'reduce'});
-  await expect(page.locator(reveal)).toHaveCount(0);
-  await expect(graph).toHaveCSS('animation-name', 'none');
+  const plate = page.locator('[data-simulation-plate]');
+  const figure = plate.locator('svg');
+  const size = () => figure.evaluate(el => ({width: el.clientWidth, height: el.clientHeight}));
+  const before = await size();
+  await plate.getByRole('radio', {name: /Sinal menor/}).check();
+  await expect(plate.locator('[data-sector="comparable"]')).toHaveCSS('opacity', '0.28');
+  expect(await size()).toEqual(before);
+  expect(await figure.evaluate(el => el.getAnimations({subtree: true}).length)).toBe(0);
+  expect(await page.locator('body').evaluate(el => getComputedStyle(el, '::before').animationName)).toBe('none');
 });
 
 test('catalogue search updates real counts and reveals newly inserted rows without a mobile FLIP pass', async ({page, isMobile}) => {

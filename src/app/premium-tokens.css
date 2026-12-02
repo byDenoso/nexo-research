@@ -1,13 +1,6 @@
 /* NEXO premium editorial system: local variable font; scientific series keep their own palette. */
-@font-face {
-  font-family: 'Source Serif 4';
-  font-weight: 200 900;
-  font-style: normal;
-  font-display: swap;
-  src: url('@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2') format('woff2');
-}
 :root {
-  --editorial-serif: 'Source Serif 4', Georgia, serif;
+  --editorial-serif: var(--font-nexo-serif, Georgia), serif;
   --brand: #003087;
   --brand-hover: #0041ad;
   --on-brand: #fff;
