@@ -1,7 +1,6 @@
 import {notFound} from 'next/navigation';
 import {CmbSphere} from '@/components/CmbSphere';
 import {DesiObservatory} from '@/components/DesiObservatory';
-import {PageHead} from '@/components/ui';
 import {isLocale} from '@/lib/i18n';
 import {pageMeta} from '@/lib/seo';
 import styles from './observatory-page.module.css';
@@ -24,9 +23,12 @@ export default async function ObservatoryPage({params}: {params: Promise<{locale
   if (!isLocale(locale)) notFound();
   const pt = locale === 'pt';
   return <>
-    <div className={styles.intro}>
-      <PageHead title={head.title[locale]} lead={head.lead[locale]} />
-    </div>
+    <header className={styles.intro}>
+      <div className="wrap">
+        <h1>{head.title[locale]}</h1>
+        <p>{head.lead[locale]}</p>
+      </div>
+    </header>
     <div className="nexo-editorial nx-home observatory-room">
       <section id="estruturas" className={`wrap ${styles.structures}`} data-observatory aria-label={pt ? 'Mapa de galáxias e aglomerados' : 'Galaxy and cluster map'}>
         <DesiObservatory locale={locale} />

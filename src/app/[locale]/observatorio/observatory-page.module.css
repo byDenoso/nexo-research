@@ -1,15 +1,22 @@
 .intro {
   background: var(--bg);
   color: var(--ink);
+  padding-block: clamp(1.9rem, 4vw, 3.75rem);
 }
 
-.intro :global(.page-head) {
-  background: transparent;
-  color: inherit;
+.intro h1 {
+  font-size: clamp(2rem, 4vw, 3.6rem);
+  font-weight: 600;
+  letter-spacing: -.035em;
+  line-height: 1.1;
+  margin: 0 0 .65rem;
 }
 
-.intro :global(.page-lead) {
+.intro p {
+  max-width: 58ch;
   color: var(--muted);
+  margin: 0;
+  line-height: 1.55;
 }
 
 .structures {
