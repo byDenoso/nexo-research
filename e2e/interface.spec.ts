@@ -31,9 +31,9 @@ test('the page menu finds accented destinations, handles touch, Escape and direc
   if (!isMobile) await expect(search).toBeFocused();
   await search.fill('xyzzy');
   await expect(menu.getByRole('status')).toContainText('Nenhuma página encontrada.');
-  await search.fill('publicacoes');
+  await search.fill('observatorios');
   await expect(menu.getByRole('link')).toHaveCount(1);
-  await expect(menu.getByRole('link')).toHaveAccessibleName('Publicações');
+  await expect(menu.getByRole('link')).toHaveAccessibleName('Observatórios');
   await search.press('Escape');
   await expect(menu.locator('summary')).toBeFocused();
   if (isMobile) await menu.locator('summary').press('Enter');

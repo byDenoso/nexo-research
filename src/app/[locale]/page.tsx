@@ -1,19 +1,15 @@
 import {DesiObservatory} from '@/components/DesiObservatory';
-import {DesOffsetFigure, DesOffsetLead} from '@/components/DesOffset';
-import {HomeFigures} from '@/components/HomeFigures';
 import {ChapterNav} from '@/components/ChapterNav';
 import Image from 'next/image';
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {ErositaFigure, erositaId} from '@/components/ErositaFigure';
 import {visualText} from '@/lib/visual-language';
-import {RedshiftFigure, RedshiftFinding, RedshiftLimit, redshiftSlug} from '@/components/RedshiftFigure';
-import {getBuildDate, getResults, getPublications} from '@/lib/data';
+import {getBuildDate, getResults} from '@/lib/data';
 import {getFamilies} from '@/lib/families';
 import {readResult, selectedIds} from '@/lib/editorial';
 import {fmtDate, isLocale} from '@/lib/i18n';
 import {goodsSouth} from '@/lib/observations';
-import {D, tr} from '@/lib/dict';
 import {href} from '@/lib/seo';
 
 export default async function Home({params}: {params: Promise<{locale: string}>}) {
@@ -21,7 +17,6 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
   if (!isLocale(locale)) notFound();
   const pt = locale === 'pt';
   const results = getResults();
-  const publications = getPublications();
   const buildDate = getBuildDate();
   const stories = selectedIds.slice(1).flatMap(id => {
     const item = results.find(result => result.id === id);
@@ -55,40 +50,18 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
       </section>
       <nav aria-label={pt ? 'Investigar no NEXO' : 'Research at NEXO'} className="wrap institute-sections">
         <Link href={href(locale, '/research/expansion')}><strong>{pt ? 'Energia escura e H₀' : 'Dark energy and H₀'}</strong><span>{pt ? 'A linha de pesquisa' : 'The research programme'}</span></Link>
-        <Link href={href(locale, '/publications')}><strong>{pt ? 'Publicações' : 'Publications'}</strong><span>{pt ? 'Artigos e manuscritos em avaliação' : 'Articles and manuscripts under review'}</span></Link>
         <Link href={href(locale, '/autor')}><strong>Dener Pereira</strong><span>{pt ? 'Perfil do pesquisador' : 'Researcher profile'}</span></Link>
       </nav>
-      <HomeFigures locale={locale} />
       <section className="wrap observatory-call" aria-labelledby="obs-call-title">
         <div>
           <p className="nx-eyebrow">{pt ? 'Observatórios' : 'Observatories'}</p>
-          <h2 id="obs-call-title">{pt ? 'Gire o céu do Planck e mova o ponto zero do DES' : 'Rotate the Planck sky and move the DES zero point'}</h2>
+          <h2 id="obs-call-title">{pt ? 'Gire o céu observado pelo Planck' : 'Rotate the sky observed by Planck'}</h2>
         </div>
         <ul role="list">
           <li><Link prefetch={false} href={href(locale, '/observatorio') + '#cmb'}><strong>{pt ? 'Céu de micro-ondas' : 'Microwave sky'}</strong><span>{pt ? 'O mapa SMICA do Planck numa esfera, em coordenadas galácticas.' : 'The Planck SMICA map on a sphere, in galactic coordinates.'}</span></Link></li>
-          <li><Link prefetch={false} href={href(locale, '/observatorio') + '#hubble'}><strong>{pt ? 'Diagrama de Hubble' : 'Hubble diagram'}</strong><span>{pt ? 'Compare duas histórias da expansão ao modificar a correção das supernovas do DES.' : 'Compare two expansion histories while changing the DES supernova correction.'}</span></Link></li>
         </ul>
       </section>
       <ChapterNav locale={locale}/>
-      <section id="em-foco" className="wrap nx-lead" aria-labelledby="cover-title">
-        <div className="nx-lead-copy">
-          <DesOffsetLead locale={locale} />
-          <div className="nx-actions">
-            <Link prefetch={false} className="nx-primary" href={href(locale, '/results/' + redshiftSlug)}>{pt ? 'Ver o efeito das supernovas próximas' : 'See the effect of nearby supernovae'} <span aria-hidden="true">→</span></Link>
-            <Link prefetch={false} className="text-link arrow-link" href={href(locale, '/results')}>{pt ? 'Consultar o catálogo' : 'Browse the catalogue'}</Link>
-          </div>
-        </div>
-        <DesOffsetFigure locale={locale} />
-        <div className="nx-lead-followup">
-          <div className="nx-lead-copy">
-            <p className="nx-eyebrow">{pt ? 'O papel das supernovas próximas' : 'The role of nearby supernovae'}</p>
-            <p className="nx-deck"><RedshiftFinding locale={locale} /></p>
-            <RedshiftLimit locale={locale} />
-          </div>
-          <RedshiftFigure locale={locale} />
-        </div>
-      </section>
-
       <section id="galaxias" className="wrap nx-observation" aria-labelledby="galaxies-title">
         <figure>
           <Image src={goodsSouth.image} fetchPriority="low" width={1400} height={1750} sizes="(min-width: 56rem) 48vw, 92vw" alt={pt ? 'Galáxias de cores e formas diversas no campo GOODS-Sul observado pelo Webb' : 'Galaxies of different colours and shapes in the GOODS-South field observed by Webb'} />
@@ -123,7 +96,6 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
         </div>
       </section>
 
-      {publications.length > 0 && <section className="wrap publication-strip"><h2>{pt ? 'Artigos e manuscritos' : 'Papers and manuscripts'}</h2><ul>{publications.slice(0, 3).map(pub => <li key={pub.id}><time dateTime={pub.date}>{pub.date} · {tr(D.pubState[pub.state], locale)}</time><Link prefetch={false} href={href(locale, '/publications') + '#' + pub.id}>{pub.title}</Link></li>)}</ul></section>}
       <section id="fontes" className="catalogue-chapter" aria-labelledby="access-title">
         <div className="wrap catalogue-note">
           <div>

@@ -6,10 +6,10 @@ export type PlanePoint = Readonly<{omegaM: number; h0: number}>;
 export type ProbeAnchor = Readonly<{omegaM?: number; h0?: number; sigmaOmegaM?: number; sigmaH0?: number}>;
 
 export const LIVE_RESULT_PROBE_IDS = ['cmb', 'bao', 'des', 'pantheon', 'ladder'] as const;
-export const LIVE_RESULT_SCENARIO_IDS = ['baseline', 'desOffset', 'withoutLrg2', 'shortRuler', 'masslessNeutrinos'] as const;
+export const LIVE_RESULT_SCENARIO_IDS = ['baseline', 'withoutLrg2', 'shortRuler', 'masslessNeutrinos'] as const;
 export type ProbeId = (typeof LIVE_RESULT_PROBE_IDS)[number];
 export type ScenarioId = (typeof LIVE_RESULT_SCENARIO_IDS)[number];
-export type LiveResultStatus = 'published' | 'submitted' | 'provisional';
+export type LiveResultStatus = 'published' | 'provisional';
 
 type Source = {label: Text; href?: string};
 export const LIVE_RESULT_SOURCE_LINKS = {
@@ -47,18 +47,11 @@ export const LIVE_RESULT_SOURCE_LINKS = {
       en: 'NEXO Research · (Ωₘ, h) plane and sensitivity checks, provisional results',
     },
   },
-  offset: {
-    label: {
-      pt: 'Dener Pereira · Análise de calibração do DES submetida à Physical Review D',
-      en: 'Dener Pereira · DES calibration analysis submitted to Physical Review D',
-    },
-  },
 } satisfies Record<string, Source>;
 export type LiveResultSourceId = keyof typeof LIVE_RESULT_SOURCE_LINKS;
 
 export const LIVE_RESULT_STATUS: Record<LiveResultStatus, Text> = {
   published: {pt: 'Referência publicada', en: 'Published reference'},
-  submitted: {pt: 'Submetido à Physical Review D', en: 'Submitted to Physical Review D'},
   provisional: {pt: 'Provisório · não publicado', en: 'Provisional · unpublished'},
 };
 
@@ -140,7 +133,6 @@ export const LIVE_RESULT_PROBES: Record<ProbeId, LiveResultProbe> = {
   },
 };
 
-export const LIVE_RESULT_DES_OFFSET = {magnitude: 0.03, before: 7.16, after: 0.52} as const;
 export const LIVE_RESULT_LRG2 = {before: 4.65, after: 1.86} as const;
 export const LIVE_RESULT_SHORT_RULER = {
   soundHorizon: 143.6,
@@ -183,24 +175,6 @@ export const LIVE_RESULT_SCENARIOS: Record<ScenarioId, LiveResultScenario> = {
     sourceIds: ['synthesis'],
     status: 'provisional',
     metrics: [],
-  },
-  desOffset: {
-    label: {pt: 'Offset do DES', en: 'DES offset'},
-    description: {
-      pt: 'A análise aplicou à amostra DES-Dovekie um deslocamento de magnitude estimado em Pantheon+. O valor abaixo compara os ajustes de DES-Dovekie com BAO do DESI DR2. A faixa DES-SN5YR mostra a referência publicada daquela amostra.',
-      en: 'The analysis applied to DES-Dovekie a magnitude offset estimated in Pantheon+. The result below compares DES-Dovekie fits with DESI DR2 BAO. The DES-SN5YR band shows the published reference for that sample.',
-    },
-    consequence: {
-      pt: 'Ao aplicar o offset, o ganho de ajuste com energia escura variável cai fortemente.',
-      en: 'Applying the offset sharply reduces the fit improvement from evolving dark energy.',
-    },
-    sourceIds: ['offset', 'desi'],
-    status: 'submitted',
-    metrics: [
-      {label: {pt: 'Deslocamento de magnitude', en: 'Magnitude offset'}, value: LIVE_RESULT_DES_OFFSET.magnitude, decimals: 2, unit: 'mag'},
-      {label: {pt: 'Δχ² · calibração original', en: 'Δχ² · original calibration'}, value: LIVE_RESULT_DES_OFFSET.before, decimals: 2},
-      {label: {pt: 'Δχ² · calibração deslocada', en: 'Δχ² · shifted calibration'}, value: LIVE_RESULT_DES_OFFSET.after, decimals: 2},
-    ],
   },
   withoutLrg2: {
     label: {pt: 'Sem o bin LRG2', en: 'Without the LRG2 bin'},

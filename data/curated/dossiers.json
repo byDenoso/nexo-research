@@ -34,7 +34,7 @@
       },
       {
         "name": "Pantheon+",
-        "role": {"pt-BR": "Supernovas Ia; numa das variações, o ponto zero das supernovas do DES fica livre.", "en": "Type Ia supernovae; in one variation the zero point of the DES supernovae is left free."},
+        "role": {"pt-BR": "Supernovas Ia.", "en": "Type Ia supernovae."},
         "release": "Pantheon+ (2022)",
         "reference": {"label": "Brout et al. (2022), ApJ 938, 110 · doi:10.3847/1538-4357/ac8e04", "url": "https://doi.org/10.3847/1538-4357/ac8e04", "doi": "10.3847/1538-4357/ac8e04"}
       },

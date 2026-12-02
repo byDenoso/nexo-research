@@ -4,12 +4,12 @@ import {useEffect, useState} from 'react';
 import type {Locale} from '@/lib/i18n';
 
 const entries = [
-  ['em-foco', 'Expansão', 'Expansion'], ['galaxias', 'Galáxias', 'Galaxies'],
+  ['galaxias', 'Galáxias', 'Galaxies'],
   ['perguntas', 'Perguntas', 'Questions'], ['fontes', 'Fontes', 'Sources'],
 ] as const;
 
 export function ChapterNav({locale}: {locale: Locale}) {
-  const [active, setActive] = useState<string>('em-foco');
+  const [active, setActive] = useState<string>('galaxias');
   const livingPath = '/' + locale + '/resultado-vivo';
   useEffect(() => {
     function forwardOldBookmark() {

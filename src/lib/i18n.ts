@@ -10,7 +10,7 @@ export const OG_LOCALE: Record<Locale, string> = {pt: 'pt_BR', en: 'en_US'};
 export type Localized = {'pt-BR': string; en: string};
 export const pick = (text: Localized, locale: Locale): string => recordCopy((locale === 'pt' ? text['pt-BR'] : text.en) || text.en || text['pt-BR']);
 
-export const ROUTES = ['research', 'results', 'publications', 'projects', 'methods', 'data', 'code', 'updates', 'about', 'contact'] as const;
+export const ROUTES = ['research', 'results', 'projects', 'methods', 'data', 'code', 'updates', 'about', 'contact'] as const;
 export type Route = (typeof ROUTES)[number];
 export const NAV_ROUTES = ROUTES;
 

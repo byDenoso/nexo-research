@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 const routeTypes = [
   '', '/about', '/code', '/conhecimento', '/contact', '/data', '/methods', '/observatorio',
-  '/projects', '/publications', '/research', '/resultado-vivo', '/results', '/updates',
+  '/projects', '/research', '/resultado-vivo', '/results', '/updates',
   '/results/families/bao-tracer-exclusion', '/results/t-05ae703af393',
   '/results/t-0e94e9e2951b', '/results/page/2',
 ];

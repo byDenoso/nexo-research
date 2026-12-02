@@ -43,16 +43,16 @@
       "en": "Does the w0–wa preference change when Planck CMB is replaced by ground-based CMB?"
     },
     "answer": {
-      "pt-BR": "Os três experimentos de CMB levam à mesma preferência. O ganho se move com a calibração das supernovas e com a âncora de H0.",
-      "en": "The three CMB experiments lead to the same preference. The improvement moves with the supernova calibration and with the H0 anchor."
+      "pt-BR": "Os três experimentos de CMB levam à mesma preferência.",
+      "en": "The three CMB experiments lead to the same preference."
     },
     "method": {
-      "pt-BR": "Ajuste de ΛCDM plano e de w0–wa às BAO do DESI DR2 e às supernovas, com quatro versões do CMB: Planck PR4, Planck combinado com ACT (P-ACT), SPT-3G D1, e ACT DR6 com SPT-3G sem o Planck primário. Duas variações testam a calibração: o ponto zero das supernovas do DES fica livre, ou, com o Planck PR4, H0 é ancorado pelo SH0ES ou pela TRGB de Freedman et al. (2025).",
-      "en": "Flat ΛCDM and w0–wa fits to DESI DR2 BAO and supernovae, with four versions of the CMB: Planck PR4, Planck combined with ACT (P-ACT), SPT-3G D1, and ACT DR6 with SPT-3G without primary Planck. Two variations test the calibration: the zero point of the DES supernovae is left free, or, with Planck PR4, H0 is anchored by SH0ES or by the Freedman et al. (2025) TRGB."
+      "pt-BR": "Ajuste de ΛCDM plano e de w0–wa às BAO do DESI DR2 e às supernovas, com quatro versões do CMB: Planck PR4, Planck combinado com ACT (P-ACT), SPT-3G D1, e ACT DR6 com SPT-3G sem o Planck primário.",
+      "en": "Flat ΛCDM and w0–wa fits to DESI DR2 BAO and supernovae, with four versions of the CMB: Planck PR4, Planck combined with ACT (P-ACT), SPT-3G D1, and ACT DR6 with SPT-3G without primary Planck."
     },
     "result": {
-      "pt-BR": "Δχ² = 12,81 (3,15σ) com Planck PR4, 12,43 (3,09σ) com P-ACT, 12,33 (3,08σ) com SPT-3G e 12,70 (3,13σ) com ACT+SPT sem o Planck primário. Com o ponto zero das supernovas do DES livre, o ganho cai para 8,29 com ACT+SPT: o deslocamento de calibração explica a fração 0,35 do ganho, a mesma do Planck (0,34). Com o Planck PR4, ancorar H0 leva o ganho de 12,81 para 10,93 com o SH0ES e para 11,77 com a TRGB de Freedman et al. (2025).",
-      "en": "Δχ² = 12.81 (3.15σ) with Planck PR4, 12.43 (3.09σ) with P-ACT, 12.33 (3.08σ) with SPT-3G and 12.70 (3.13σ) with ACT+SPT without primary Planck. With the DES supernova zero point free, the improvement drops to 8.29 with ACT+SPT: the calibration shift accounts for a fraction 0.35 of the improvement, the same as with Planck (0.34). With Planck PR4, anchoring H0 takes the improvement from 12.81 to 10.93 with SH0ES and to 11.77 with the Freedman et al. (2025) TRGB."
+      "pt-BR": "Δχ² = 12,81 (3,15σ) com Planck PR4, 12,43 (3,09σ) com P-ACT, 12,33 (3,08σ) com SPT-3G e 12,70 (3,13σ) com ACT+SPT sem o Planck primário.",
+      "en": "Δχ² = 12.81 (3.15σ) with Planck PR4, 12.43 (3.09σ) with P-ACT, 12.33 (3.08σ) with SPT-3G and 12.70 (3.13σ) with ACT+SPT without primary Planck."
     },
     "lines": [
       "expansion",

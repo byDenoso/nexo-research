@@ -4,7 +4,7 @@ import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {ResearchObservation} from '@/components/EditorialFigures';
 import {PageHead} from '@/components/ui';
-import {getProjects, getResults, getPublications} from '@/lib/data';
+import {getProjects, getResults} from '@/lib/data';
 import {D, tr} from '@/lib/dict';
 import {isLocale, pick} from '@/lib/i18n';
 import {LINES} from '@/lib/schemas';
@@ -31,7 +31,6 @@ export default async function ResearchPage({params}: {params: Promise<{locale: s
   const pt = locale === 'pt';
   const results = getResults();
   const projects = getProjects();
-  const publications = getPublications();
 
   return (
     <>
@@ -69,14 +68,7 @@ export default async function ResearchPage({params}: {params: Promise<{locale: s
                 )}
               </section>
             )};
-          })} output={
-          <section id="scientific-output" className="research-question">
-            <h2>{pt ? 'Publicações' : 'Publications'}</h2>
-            {publications.length > 0 ? (
-              <ul>{publications.map(pub => <li key={pub.id}><Link prefetch={false} className="text-link" href={href(locale, '/publications') + '#' + pub.id}>{pub.title}</Link></li>)}</ul>
-            ) : <p>{pt ? 'Os testes e as fontes estão disponíveis no catálogo. Os manuscritos autorizados para divulgação são listados em Publicações.' : 'Tests and sources are available in the catalogue. Manuscripts authorised for public release are listed under Publications.'}</p>}
-            <Link className="text-link arrow-link" href={href(locale, '/methods')}>{pt ? 'Como avaliamos a evidência' : 'How we assess evidence'}</Link>
-          </section>}/>
+          })}/>
     </>
   );
 }

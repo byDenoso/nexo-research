@@ -10,7 +10,6 @@ Next.js (App Router, React Server Components), TypeScript strict, Tailwind CSS 4
 |---|---|
 | `/research` | Research lines with their projects and public results |
 | `/results`, `/results/[slug]` | Public test summaries with status, provenance and key figures |
-| `/publications` | Authorised papers, notes and preprints, BibTeX export |
 | `/projects` | Research programmes |
 | `/methods` | Methodology and reproducibility (MDX, equations in KaTeX) |
 | `/data` | The Tower snapshot in use (SHA-256) and the data sets named in the summaries |

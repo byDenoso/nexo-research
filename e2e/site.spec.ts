@@ -7,7 +7,7 @@ const families = getFamilies(getResults()).length;
 const catalogue = getManifest().catalogue;
 const allFamilies = `${families} de ${families}`;
 
-const ROUTES = ['', '/autor', '/resultados-abertos', '/research/expansion', '/research', '/results', '/publications', '/projects', '/methods', '/data', '/code', '/updates', '/about', '/contact'];
+const ROUTES = ['', '/autor', '/resultados-abertos', '/research/expansion', '/research', '/results', '/projects', '/methods', '/data', '/code', '/updates', '/about', '/contact'];
 
 test('root redirects to the visitor language', async ({request}) => {
   const pt = await request.get('/', {maxRedirects: 0, headers: {'accept-language': 'pt-BR,pt;q=0.9'}});
@@ -17,7 +17,7 @@ test('root redirects to the visitor language', async ({request}) => {
   expect(en.headers().location).toMatch(/\/en$/);
 });
 
-test('institutional home links to results in the cover and menus and to publications in navigation and footer', async ({page, request}) => {
+test('institutional home links to results in the cover and menus and keeps the bibliography offline', async ({page, request}) => {
   for (const locale of ['pt', 'en']) {
     await page.goto(`/${locale}`);
     const resultsLabel = locale === 'pt' ? 'Explorar resultados' : 'Explore results';
@@ -26,14 +26,14 @@ test('institutional home links to results in the cover and menus and to publicat
       await expect(link).toHaveCount(1);
       await expect(link).toContainText(resultsLabel);
     }
-    await expect(page.locator(`.primary-nav a[href="/${locale}/publications"]`)).toHaveCount(1);
-    await expect(page.locator(`.site-menu-panel a[href="/${locale}/publications"]`)).toHaveCount(1);
-    await expect(page.locator(`footer a[href="/${locale}/publications"]`)).toBeAttached();
+    await expect(page.locator(`.primary-nav a[href="/${locale}/publications"]`)).toHaveCount(0);
+    await expect(page.locator(`.site-menu-panel a[href="/${locale}/publications"]`)).toHaveCount(0);
+    await expect(page.locator(`footer a[href="/${locale}/publications"]`)).toHaveCount(0);
     const scope = page.locator('.catalogue-note');
     await expect(scope).toBeVisible();
     await expect(page.locator('.nx-observation img')).toHaveCount(1);
     await expect(scope.locator('.inst-facts dd')).toHaveCount(3);
-    expect((await request.get(`/${locale}/publications`)).ok()).toBe(true);
+    expect((await request.get(`/${locale}/publications`)).status()).toBe(404);
   }
 });
 

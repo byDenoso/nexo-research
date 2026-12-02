@@ -21,13 +21,7 @@ describe('live result reference data', () => {
   });
 
   it('keeps the tested conditions and evidentiary status attached to each result', () => {
-    const {desOffset, withoutLrg2, shortRuler, masslessNeutrinos} = LIVE_RESULT_SCENARIOS;
-    expect(desOffset).toMatchObject({status: 'submitted', sourceIds: ['offset', 'desi']});
-    expect(LIVE_RESULT_STATUS[desOffset.status].pt).toBe('Submetido à Physical Review D');
-    expect(desOffset.metrics.map(row => [row.previous, row.value])).toEqual([[undefined, 0.03], [undefined, 7.16], [undefined, 0.52]]);
-    expect(desOffset.description.pt).toContain('DES-Dovekie');
-    expect(desOffset.bao).toBeUndefined();
-    expect(desOffset.joint).toBeUndefined();
+    const {withoutLrg2, shortRuler, masslessNeutrinos} = LIVE_RESULT_SCENARIOS;
     expect(withoutLrg2.bao).toEqual({omegaM: 0.2993, h0: 68.4});
     expect(withoutLrg2.metrics[0]).toMatchObject({value: 1.86});
     expect(withoutLrg2.metrics[0]?.previous).toBeUndefined();
@@ -48,7 +42,6 @@ describe('live result reference data', () => {
     expect(LIVE_RESULT_SOURCE_LINKS.baoMean.href).toContain('/v2.6/');
     expect(LIVE_RESULT_SOURCE_LINKS.baoCovariance.href).toContain('/v2.6/');
     expect(LIVE_RESULT_SOURCE_LINKS.synthesis).not.toHaveProperty('href');
-    expect(LIVE_RESULT_SOURCE_LINKS.offset).not.toHaveProperty('href');
   });
 });
 
@@ -73,7 +66,6 @@ describe('BAO likelihood footprint', () => {
     expect(d.sigmaOmegaM).toBeCloseTo(.00248424,6);expect(d.sigmaH0).toBeCloseTo(.20798979,5);
   });
   it('preserves BAO-only contours for other tests and omits an unverified short-ruler contour', () => {
-    expect(baoFootprint('desOffset')).toBe(baoFootprint('baseline'));
     expect(baoFootprint('masslessNeutrinos')).toBe(baoFootprint('baseline'));
     expect(baoFootprint('shortRuler')).toBeUndefined();
   });

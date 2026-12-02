@@ -46,7 +46,7 @@ test('measure the cover and its results navigation in Chromium', async ({page}, 
   if (await menu.isVisible()) await menu.click();
   const menuPanel = header.locator('.site-menu-panel');
   await expect(menuPanel.getByRole('link', {name: 'Explorar resultados', exact: true})).toHaveAttribute('href', '/pt/results');
-  await expect(menuPanel.getByRole('link', {name: 'Publicações', exact: true})).toHaveAttribute('href', '/pt/publications');
+  await expect(menuPanel.getByRole('link', {name: 'Publicações', exact: true})).toHaveCount(0);
 });
 
 test('atlas chapters, research selection and persistent catalogue sort',async({page})=>{
@@ -58,9 +58,6 @@ test('atlas chapters, research selection and persistent catalogue sort',async({p
   await expect(page.locator('.research-question[id="expansion"]')).toBeVisible();
   await expect(page.locator('.research-question[id="galaxies"]')).toHaveCount(0);
   await page.getByLabel('Evidência no catálogo').selectOption({index:1});
-  await page.locator('#scenario-comparison > summary').click();
-  await page.getByRole('combobox',{name:'Cenário',exact:true}).selectOption('shortRuler');
-  await expect(page.locator('[data-scenario]')).toContainText('3,94');
   await page.goto('/pt/results');await page.getByLabel('Ordenar por').selectOption('title');
   await expect(page).toHaveURL(/sort=title/);await page.reload();await expect(page.getByLabel('Ordenar por')).toHaveValue('title');
 });

@@ -1,23 +1,14 @@
 import {notFound} from 'next/navigation';
 import {CmbSphere} from '@/components/CmbSphere';
-import {HubbleLive, type Frame} from '@/components/HubbleLive';
 import {PageHead} from '@/components/ui';
 import {isLocale} from '@/lib/i18n';
 import {pageMeta} from '@/lib/seo';
-import hubble from '../../../../data/curated/hubble-live.json';
-
-// Only the published and the measured fits travel with the page; the rest loads on first use.
-const hubbleDeltas = hubble.frames.map(frame => frame.delta);
-const hubbleMeasured = hubbleDeltas.reduce((best, d, k) => Math.abs(d - hubble.measured.delta) < Math.abs(hubbleDeltas[best]! - hubble.measured.delta) ? k : best, 0);
-const hubbleZero = hubbleDeltas.findIndex(d => Math.abs(d) < 1e-9);
-const hubbleMeta = {n_sn: hubble.n_sn, n_des: hubble.n_des, zcurve: hubble.zcurve, measured: hubble.measured, deltas: hubbleDeltas};
-const hubbleSeed: Record<number, Frame> = {[hubbleZero]: hubble.frames[hubbleZero] as Frame, [hubbleMeasured]: hubble.frames[hubbleMeasured] as Frame};
 
 const head = {
   title: {pt: 'Observatórios', en: 'Observatories'},
   lead: {
-    pt: 'Dados públicos que você pode girar e ajustar: o céu de micro-ondas do Planck e o diagrama de Hubble com o ponto zero das supernovas do DES sob seu controle.',
-    en: 'Public data you can rotate and adjust: the Planck microwave sky and the Hubble diagram with the zero point of the DES supernovae under your control.',
+    pt: 'Explore o céu de micro-ondas observado pelo satélite Planck.',
+    en: 'Explore the microwave sky observed by the Planck satellite.',
   },
 };
 
@@ -45,17 +36,6 @@ export default async function ObservatoryPage({params}: {params: Promise<{locale
         <CmbSphere locale={locale} />
       </section>
 
-      <section id="hubble" className="wrap hl-section" aria-labelledby="hl-title">
-        <div className="hl-head">
-          <p className="nx-eyebrow">{pt ? 'Diagrama de Hubble' : 'Hubble diagram'}</p>
-          <h2 id="hl-title">{pt ? 'Mova o ponto zero do DES e veja a energia escura responder' : 'Move the DES zero point and watch dark energy respond'}</h2>
-          <p>{pt
-            ? 'Imagine que o brilho registrado de parte das supernovas esteja ligeiramente deslocado. Mova o controle e compare como muda a preferência entre uma energia escura constante e uma que evolui com o tempo. As curvas usam ajustes completos às observações combinadas.'
-            : 'Imagine that the recorded brightness of part of the supernova sample is slightly shifted. Move the control to compare how the preference changes between constant and evolving dark energy. The curves use full fits to the combined observations.'}</p>
-          <details className="nx-catalogue-detail"><summary>{pt?'Abrir método e dados':'View method and data'}</summary><p>{pt?'Cada posição do controle é um ajuste completo de ΛCDM e de w0wa às supernovas do Pantheon+, ao BAO do DESI e à radiação cósmica de fundo, com as supernovas do DES deslocadas pelo valor escolhido. Os pontos são médias por faixa de redshift, em relação ao ΛCDM do mesmo ajuste.':'Every position of the control is a full fit of ΛCDM and w0wa to the Pantheon+ supernovae, DESI BAO and the cosmic microwave background, with the DES supernovae shifted by the chosen value. Points are averages per redshift range, relative to the ΛCDM of the same fit.'}</p></details>
-        </div>
-        <HubbleLive locale={locale} meta={hubbleMeta} seed={hubbleSeed} />
-      </section>
     </div>
   </>;
 }
