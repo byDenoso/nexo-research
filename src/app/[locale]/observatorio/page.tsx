@@ -1,14 +1,16 @@
 import {notFound} from 'next/navigation';
 import {CmbSphere} from '@/components/CmbSphere';
+import {DesiObservatory} from '@/components/DesiObservatory';
 import {PageHead} from '@/components/ui';
 import {isLocale} from '@/lib/i18n';
 import {pageMeta} from '@/lib/seo';
+import styles from './observatory-page.module.css';
 
 const head = {
   title: {pt: 'Observatórios', en: 'Observatories'},
   lead: {
-    pt: 'Explore o céu de micro-ondas observado pelo satélite Planck.',
-    en: 'Explore the microwave sky observed by the Planck satellite.',
+    pt: 'Explore a distribuição de galáxias e aglomerados e o céu de micro-ondas observado pelo Planck.',
+    en: 'Explore the distribution of galaxies and clusters and the microwave sky observed by Planck.',
   },
 };
 
@@ -22,8 +24,13 @@ export default async function ObservatoryPage({params}: {params: Promise<{locale
   if (!isLocale(locale)) notFound();
   const pt = locale === 'pt';
   return <>
-    <PageHead kicker={pt ? 'Instituto' : 'Institute'} title={head.title[locale]} lead={head.lead[locale]} />
+    <div className={styles.intro}>
+      <PageHead title={head.title[locale]} lead={head.lead[locale]} />
+    </div>
     <div className="nexo-editorial nx-home observatory-room">
+      <section id="estruturas" className={`wrap ${styles.structures}`} data-observatory aria-label={pt ? 'Mapa de galáxias e aglomerados' : 'Galaxy and cluster map'}>
+        <DesiObservatory locale={locale} />
+      </section>
       <section id="cmb" className="wrap cmb-section" aria-labelledby="cmb-title">
         <div className="cmb-copy">
           <p className="nx-eyebrow">{pt ? 'Radiação cósmica de fundo' : 'Cosmic microwave background'}</p>

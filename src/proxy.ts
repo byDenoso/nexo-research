@@ -1,18 +1,17 @@
 import {NextResponse, type NextRequest} from 'next/server';
+import {localeCookie, negotiateLocale} from './lib/locale-preference';
 
-const LOCALES = ['pt', 'en'];
-
-// Unprefixed URLs go to the visitor's language; every canonical URL keeps its /pt or /en prefix.
 export function proxy(request: NextRequest) {
-  const {pathname, search} = request.nextUrl;
-  if (pathname === '/opengraph-image') return NextResponse.next();
-  if (LOCALES.some(code => pathname === `/${code}` || pathname.startsWith(`/${code}/`))) return NextResponse.next();
-  const preferred = (request.headers.get('accept-language') ?? '').toLowerCase();
-  const locale = /^(en|[a-z-]*,\s*en)/.test(preferred) && !preferred.startsWith('pt') ? 'en' : 'pt';
+  const {pathname} = request.nextUrl;
+  if (pathname === '/opengraph-image' || /^\/(pt|en)(?:\/|$)/.test(pathname)) return NextResponse.next();
+  const saved = request.cookies.get(localeCookie)?.value;
+  const locale = saved === 'en' || saved === 'pt' ? saved : negotiateLocale(request.headers.get('accept-language'));
   const url = request.nextUrl.clone();
   url.pathname = `/${locale}${pathname === '/' ? '' : pathname}`;
-  url.search = search;
-  return NextResponse.redirect(url, 307);
+  const response = NextResponse.redirect(url, 307);
+  response.headers.set('Cache-Control', 'private, no-store');
+  response.headers.set('Vary', 'Accept-Language, Cookie');
+  return response;
 }
 
 export const config = {matcher: ['/((?!_next|api|.*\\..*).*)']};

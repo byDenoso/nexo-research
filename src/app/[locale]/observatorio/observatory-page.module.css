@@ -1,0 +1,17 @@
+.intro {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.intro :global(.page-head) {
+  background: transparent;
+  color: inherit;
+}
+
+.intro :global(.page-lead) {
+  color: var(--muted);
+}
+
+.structures {
+  scroll-margin-block-start: calc(var(--header-size) + 1rem);
+}

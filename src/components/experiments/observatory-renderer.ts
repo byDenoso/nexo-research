@@ -17,7 +17,7 @@ function mountWorker(canvas: HTMLCanvasElement, environment: Environment, callba
     let offscreen: OffscreenCanvas;
     try {
       signal.throwIfAborted();
-      worker = new Worker(new URL('./observatory-worker.ts', import.meta.url), {type: 'module'});
+      worker = new Worker(new URL('./observatory-worker.ts', import.meta.url), {type: 'module', name: 'desi-observatory'});
       try { offscreen = canvas.transferControlToOffscreen(); }
       catch (error) { worker.terminate(); throw error; }
     } catch (error) { reject(error); return; }
@@ -83,6 +83,7 @@ function mountWorker(canvas: HTMLCanvasElement, environment: Environment, callba
           ready = true;
           resolve(engine);
           break;
+        case 'scale': callbacks.scale(message.value); break;
         case 'counts': callbacks.counts(message.value); break;
         case 'running': callbacks.running(message.value); break;
         case 'size': callbacks.size(message.width, message.height); break;

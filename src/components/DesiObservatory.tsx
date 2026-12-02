@@ -1,8 +1,10 @@
 'use client';
 
-import {useEffect, useRef, useState} from 'react';
-import type {KeyboardEvent, PointerEvent} from 'react';
+import {useEffect, useMemo, useRef, useState} from 'react';
+import type {CSSProperties, KeyboardEvent, PointerEvent} from 'react';
 import type {Locale} from '@/lib/i18n';
+import styles from './DesiObservatory.module.css';
+import {pixelsPerMpc, radialMpc, scaleBar} from './experiments/observatory-scale';
 import {downloadBlob} from './experiments/download';
 import type {Observatory, Selection} from './experiments/observatory-renderer';
 
@@ -11,7 +13,9 @@ const layerNames = ['DESI DR1', 'eROSITA eRASS1'] as const;
 const words = {
   pt: {
     title: 'Observatório de estruturas cósmicas',
-    preview: 'Projeção inicial em ciano e âmbar das galáxias e aglomerados observados',
+    preview: 'Primeiro quadro do mapa observado. Galáxias DESI em azul e aglomerados eROSITA em laranja.',
+    radial: 'Distância comóvel a partir de nós', retry: 'Tentar 3D novamente', scale: 'Distância comóvel projetada', coverage: 'A camada pública eROSITA-DE/eRASS1 cobre o hemisfério galáctico oeste. Por isso os aglomerados laranja aparecem só nessa parte do mapa.',
+    ruler: 'A régua mede distâncias comóveis no plano da imagem. O zoom muda a escala. O intervalo de redshift seleciona quais objetos aparecem.',
     viewport: 'Mapa tridimensional DESI e eROSITA', activate: 'Ativar 3D',
     loading: 'Carregando catálogos…', fallback: 'Prévia estática. A visualização 3D está indisponível neste dispositivo.',
     instructions: 'Arraste ou use as setas para girar. Use a pinça, a roda com o mapa em foco ou os botões para ampliar.',
@@ -22,12 +26,14 @@ const words = {
     export: 'Exportar PNG', exportFailed: 'Não foi possível exportar o PNG.',
     details: 'Seleção, fontes e créditos',
     method: 'Posições observadas em distâncias comóveis. Redshift entre 0,1 e 0,4, declinação entre −10° e +10°. Modelo ΛCDM plano, H₀ = 70 km/s/Mpc e Ωₘ = 0,3.',
-    limits: 'Posições de galáxias do DESI e de aglomerados do eROSITA no mesmo volume, entre z = 0,1 e 0,4. Cada catálogo tem seleção e cobertura próprias; a contagem considera os centros dentro do enquadramento.',
+    limits: 'Posições de galáxias do DESI e de aglomerados do eROSITA no mesmo volume, entre z = 0,1 e 0,4. Cada catálogo tem seleção e cobertura próprias. A contagem considera os centros dentro do enquadramento.',
     provenance: 'Dados e fontes', credits: 'Créditos completos',
   },
   en: {
     title: 'Cosmic structure observatory',
-    preview: 'Initial cyan and amber projection of observed galaxies and clusters',
+    preview: 'First frame of the observed map. DESI galaxies in blue and eROSITA clusters in orange.',
+    radial: 'Comoving distance from us', retry: 'Try 3D again', scale: 'Projected comoving distance', coverage: 'The public eROSITA-DE/eRASS1 data cover the western Galactic hemisphere. That is why orange cluster markers appear only in that part of the map.',
+    ruler: 'The ruler measures comoving distances in the image plane. Zoom changes the scale. The redshift interval selects which objects appear.',
     viewport: 'Three-dimensional DESI and eROSITA map', activate: 'Enable 3D',
     loading: 'Loading catalogues…', fallback: 'Static preview. The 3D view is unavailable on this device.',
     instructions: 'Drag or use the arrow keys to rotate. Zoom with a pinch, with the wheel while the map is focused, or with the buttons.',
@@ -38,7 +44,7 @@ const words = {
     export: 'Export PNG', exportFailed: 'PNG export failed.',
     details: 'Selection, sources and credits',
     method: 'Observed positions in comoving distances. Redshift between 0.1 and 0.4, declination between −10° and +10°. Flat ΛCDM model, H₀ = 70 km/s/Mpc and Ωₘ = 0.3.',
-    limits: 'Positions of DESI galaxies and eROSITA clusters in the same volume, between z = 0.1 and 0.4. Each catalogue has its own selection and coverage; counts include centres in the camera frame.',
+    limits: 'Positions of DESI galaxies and eROSITA clusters in the same volume, between z = 0.1 and 0.4. Each catalogue has its own selection and coverage. Counts include centres in the camera frame.',
     provenance: 'Data and sources', credits: 'Full acknowledgments',
   },
 } as const;
@@ -62,6 +68,47 @@ function Tool({icon, label, onClick, disabled, pressed}: {
   </button>;
 }
 
+type Edge = 'min' | 'max';
+
+function RedshiftRange({value, disabled, labels, format, change}: {
+  value: Selection; disabled: boolean; labels: readonly [string, string]; format: Intl.NumberFormat;
+  change: (edge: Edge, value: number) => void;
+}) {
+  const drag = useRef<{id: number; edge?: Edge} | null>(null);
+  const read = (event: PointerEvent<HTMLDivElement>) => {
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const fraction = Math.max(0, Math.min(1, (event.clientX - bounds.left - 12) / (bounds.width - 24)));
+    return (10 + Math.round(fraction * 30)) / 100;
+  };
+  function move(event: PointerEvent<HTMLDivElement>) {
+    if (!drag.current || drag.current.id !== event.pointerId) return;
+    const next = read(event);
+    if (!drag.current.edge) {
+      if (next === value.min) return;
+      drag.current.edge = next < value.min ? 'min' : 'max';
+      event.currentTarget.querySelector<HTMLInputElement>(`[data-edge="${drag.current.edge}"]`)?.focus({preventScroll: true});
+    }
+    change(drag.current.edge, next);
+  }
+  return <div className={styles.range} style={{'--lower': `${(value.min - .1) / .3 * 100}%`, '--upper': `${(value.max - .1) / .3 * 100}%`} as CSSProperties}
+    onPointerDown={event => {
+      if (disabled || event.button !== 0 || drag.current) return;
+      const next = read(event);
+      const edge = value.min === value.max && next === value.min ? undefined :
+        Math.abs(next - value.min) < Math.abs(next - value.max) || (value.min === value.max && next < value.min) ? 'min' : 'max';
+      drag.current = {id: event.pointerId, edge};
+      event.currentTarget.setPointerCapture(event.pointerId);
+      if (edge) event.currentTarget.querySelector<HTMLInputElement>(`[data-edge="${edge}"]`)?.focus({preventScroll: true});
+      move(event);
+    }} onPointerMove={move} onPointerUp={() => { drag.current = null; }} onLostPointerCapture={() => { drag.current = null; }}>
+    <i aria-hidden="true" />
+    {(['min','max'] as const).map((edge, i) => <input key={edge} data-edge={edge}
+      aria-label={labels[i]} aria-valuetext={format.format(value[edge])} aria-valuemin={edge === 'min' ? .1 : value.min}
+      aria-valuemax={edge === 'min' ? value.max : .4} type="range" min=".1" max=".4" step=".01" disabled={disabled}
+      value={value[edge]} onChange={event => change(edge, event.currentTarget.valueAsNumber)}/>)}
+  </div>;
+}
+
 export function DesiObservatory({locale}: {locale: Locale}) {
   const t = words[locale];
   const pt = locale === 'pt';
@@ -74,13 +121,16 @@ export function DesiObservatory({locale}: {locale: Locale}) {
   const pointers = useRef(new Map<number, {x: number; y: number}>());
   const interacting = useRef(false);
   const [mode, setMode] = useState<'preview' | 'loading' | 'live' | 'fallback'>('preview');
+  const [scale, setScale] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [selection, setSelection] = useState(defaultSelection);
   const [counts, setCounts] = useState<[number, number]>([143633, 941]);
   const [expanded, setExpanded] = useState(false);
   const [localFull, setLocalFull] = useState(false);
   const [exportFailed, setExportFailed] = useState(false);
+  const radial = useMemo(() => [Math.round(radialMpc(selection.min)), Math.round(radialMpc(selection.max))], [selection.min, selection.max]);
   const live = mode === 'live';
+  const ruler = scale > 0 ? scaleBar(scale) : null;
 
   useEffect(() => {
     const host = stage.current!;
@@ -88,13 +138,25 @@ export function DesiObservatory({locale}: {locale: Locale}) {
     const abort = new AbortController();
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let started = false;
+    let autoFailed = false;
+    const connection = (navigator as Navigator & {connection?: {effectiveType?: string; saveData?: boolean}}).connection;
+    const constrained = () => connection?.saveData || ['slow-2g', '2g', '3g'].includes(connection?.effectiveType ?? '');
+    const posterScale = () => {
+      if (!observer.current && host.clientWidth && host.clientHeight) setScale(pixelsPerMpc(host.clientWidth, host.clientHeight));
+    };
+    const posterSize = new ResizeObserver(posterScale);
+    posterSize.observe(host);
+    posterScale();
     let paintFrame = 0;
     let loadFrame = 0;
     let idleTimer = 0;
     let nearViewport = false;
 
     const fail = () => {
+      started = false;
+      autoFailed = true;
       observer.current = null;
+      posterScale();
       setCounts([143633, 941]);
       setSelection(defaultSelection);
       setMode('fallback');
@@ -109,6 +171,7 @@ export function DesiObservatory({locale}: {locale: Locale}) {
         const {mountObservatory} = await import('./experiments/observatory-renderer');
         const engine = await mountObservatory(host, {
           counts: setCounts,
+          scale: setScale,
           running: running => { host.dataset.running = String(running); },
           failed: fail,
         }, abort.signal);
@@ -126,7 +189,7 @@ export function DesiObservatory({locale}: {locale: Locale}) {
 
     start.current = begin;
     const schedule = () => {
-      if (!nearViewport || motion.matches || started || document.hidden || paintFrame || loadFrame || idleTimer || document.readyState !== 'complete') return;
+      if (!nearViewport || autoFailed || constrained() || motion.matches || started || document.hidden || paintFrame || loadFrame || idleTimer || document.readyState !== 'complete') return;
       paintFrame = requestAnimationFrame(() => {
         paintFrame = 0;
         loadFrame = requestAnimationFrame(() => {
@@ -134,7 +197,7 @@ export function DesiObservatory({locale}: {locale: Locale}) {
           // Keep initial content responsive while the browser finishes its startup work.
           idleTimer = window.setTimeout(() => {
             idleTimer = 0;
-            if (nearViewport && !motion.matches && !document.hidden) void begin();
+            if (nearViewport && !autoFailed && !constrained() && !motion.matches && !document.hidden) void begin();
           }, 350);
         });
       });
@@ -163,6 +226,7 @@ export function DesiObservatory({locale}: {locale: Locale}) {
     return () => {
       abort.abort();
       visibility.disconnect();
+      posterSize.disconnect();
       cancelAnimationFrame(paintFrame);
       cancelAnimationFrame(loadFrame);
       clearTimeout(idleTimer);
@@ -287,23 +351,20 @@ export function DesiObservatory({locale}: {locale: Locale}) {
       <h2 id="desi-title">{t.title}</h2>
       <span translate="no">DESI × eROSITA</span>
     </div>
-    <div className="desi-stage" ref={stage} tabIndex={live ? 0 : undefined} role="group" aria-label={t.viewport}
+    <div className={`desi-stage ${styles.stage}`} ref={stage} tabIndex={live ? 0 : undefined} role="group" aria-label={t.viewport}
       aria-describedby={live ? 'desi-instructions' : undefined} data-backend={live ? 'webgl2' : undefined}
       onKeyDown={onMapKey} onPointerDown={onPointerDown} onPointerMove={onPointerMove}
       onPointerUp={pointerUp} onPointerCancel={pointerUp} onLostPointerCapture={pointerUp}>
-      <picture>
-        <source media="(max-width: 40rem)" srcSet="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/observatory/observatory.webp"
-          srcSet="/observatory/observatory-small.webp 720w, /observatory/observatory.webp 1440w"
-          sizes="(min-width: 78rem) 720px, (min-width: 56rem) 52vw, 92vw" width="1440" height="810"
-          fetchPriority="high" loading="eager" alt={t.preview} aria-hidden={live || undefined} />
-      </picture>
-      <div className="desi-mobile-poster" role="img" aria-label={t.preview} aria-hidden={live || undefined} />
+      <div className={styles.poster} role="img" aria-label={t.preview} aria-hidden={live || undefined} />
+      {ruler && <div className={styles.scale} data-mpc={ruler.mpc} title={t.scale}>
+        <span aria-hidden="true" style={{width: ruler.width}} />
+        <small><span className="sr-only">{t.scale} </span>{number.format(ruler.mpc)} Mpc</small>
+      </div>}
       {!live && <div className="desi-stage-status" role="status">
         {mode === 'preview' && <button type="button" className="desi-activate" onClick={() => start.current()}><span aria-hidden="true">◇</span> {t.activate}</button>}
         {mode === 'loading' && <span className="desi-loading"><span aria-hidden="true" />{t.loading}</span>}
-        {mode === 'fallback' && <p>{t.fallback}</p>}
+        {mode === 'fallback' && <div className={styles.retry}><p>{t.fallback}</p>
+          <button type="button" className="desi-activate" onClick={() => start.current()}>{t.retry}</button></div>}
       </div>}
     </div>
     <span id="desi-instructions" className="sr-only">{t.instructions}</span>
@@ -322,12 +383,8 @@ export function DesiObservatory({locale}: {locale: Locale}) {
       <div className="desi-toolbar">
         <div className="desi-ranges" role="group" aria-label={t.redshift}>
           <span aria-hidden="true">{t.redshift} <b>{zNumber.format(selection.min)}–{zNumber.format(selection.max)}</b></span>
-          <div>
-            <input aria-label={t.min} aria-valuetext={zNumber.format(selection.min)} type="range" min="0.1" max="0.4" step="0.01" disabled={!live} value={selection.min}
-              onChange={event => { const min = event.target.valueAsNumber; setSelection(current => ({...current, min: Math.min(min, current.max)})); }} />
-            <input aria-label={t.max} aria-valuetext={zNumber.format(selection.max)} type="range" min="0.1" max="0.4" step="0.01" disabled={!live} value={selection.max}
-              onChange={event => { const max = event.target.valueAsNumber; setSelection(current => ({...current, max: Math.max(max, current.min)})); }} />
-          </div>
+          <RedshiftRange value={selection} disabled={!live} labels={[t.min, t.max]} format={zNumber}
+            change={(edge, value) => setSelection(current => ({...current, [edge]: edge === 'min' ? Math.min(value, current.max) : Math.max(value, current.min)}))} />
         </div>
         <div className="desi-tools">
           <Tool icon="minus" label={t.zoomOut} disabled={!live} onClick={() => observer.current?.zoomBy(1 / 1.22)} />
@@ -338,10 +395,13 @@ export function DesiObservatory({locale}: {locale: Locale}) {
           <Tool icon="download" label={t.export} disabled={!live} onClick={exportPNG} />
         </div>
       </div>
+      <p className={styles.radial}>{t.radial} <b>{number.format(radial[0]!)}–{number.format(radial[1]!)} Mpc</b></p>
       {exportFailed && <p role="status">{t.exportFailed}</p>}
     </div>
     <figcaption>
       <details><summary>{t.details}</summary>
+        <p>{t.coverage} <a href="https://erosita.mpe.mpg.de/dr1/">eROSITA-DE DR1</a></p>
+        <p>{t.ruler} <a href="https://doi.org/10.48550/arXiv.astro-ph/9905116">Hogg (1999)</a></p>
         <p>{t.method}</p>
         <p>{t.limits}</p>
         <p><a href="https://data.desi.lbl.gov/doc/releases/dr1/">DESI Collaboration · DR1</a> · <a href="https://erosita.mpe.mpg.de/dr1/AllSkySurveyData_dr1/Catalogues_dr1/BulbulE_DR1/erass1cl_primary_v3.2.html">eROSITA-DE · eRASS1</a></p>

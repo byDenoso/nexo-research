@@ -19,9 +19,8 @@
     "DESI": 143633,
     "eROSITA": 941
   },
-  "projection": "orthographic comoving positions; principal horizontal axis, 48 degree elevation; no crossmatching",
-  "pixel_per_Mpc": 0.6104177224968944,
-  "smoothing": "Gaussian pixel display kernels only; fixed eROSITA center symbols",
+  "projection": "Orthographic projection of Cartesian comoving coordinates. Initial camera yaw and pitch are specified below.",
+  "smoothing": "Point sprites with a depth-dependent display size and a smooth radial opacity falloff. Symbol sizes do not represent physical object radii.",
   "source_sha256": {
     "BGS_BRIGHT-21.5_NGC_clustering.dat.fits": "b67e8e3ee579d9673089f2c9c6930b793a2bf1895f85198472fb7fc5aa392825",
     "BGS_BRIGHT-21.5_SGC_clustering.dat.fits": "4daf878cc5bfce71c3ee67f91882bd70179643033741af1f1324bdf655c5d98f",
@@ -64,6 +63,14 @@
   "poster_sha256": {
     "observatory-opening.webp": "d30993bc3382ddc6fddd46f45838fa477993545b3a5fc326fb7d9fa677aaebbd",
     "observatory-small.webp": "638d3ea0a0417afc3f73d2522a5b7d8b864afdab0e60cfb3572f476881971b3a",
-    "observatory.webp": "dffdead02c3aec7b4e0e87a6036b9d36eee2b9d9ca5bd6cdf060100375b98341"
-  }
+    "observatory.webp": "dffdead02c3aec7b4e0e87a6036b9d36eee2b9d9ca5bd6cdf060100375b98341",
+    "frame-dark-1200.webp": "665d554742a69c54b129222e5986b7814234ddbe4a775ca073d906c7aeeee88d",
+    "frame-light-1200.webp": "a343b736b5ea3eed5de9e78e06abeb12bcfabf361780a1a797c91e635d3db64d",
+    "frame-dark-640.webp": "0936f46d029a96cdd54c337793751c760487a3b13c6f53585c4834821c346e8d",
+    "frame-light-640.webp": "83a1e2aa3b7fa110463b16cba660afa510e075a9aff53822bef4686bbb97347c"
+  },
+  "scale_bar": "Projected comoving Mpc in the plane of the camera. CSS pixels/Mpc = (CSS width / backing width) × zoom × min(0.94 × backing width / horizontal half-extent, 0.92 × backing height / vertical half-extent) / 2.",
+  "eRASS1_coverage": "Public eROSITA-DE DR1 covers the western Galactic hemisphere of the all-sky survey. https://erosita.mpe.mpg.de/dr1/",
+  "distance_reference": "D. W. Hogg, Distance measures in cosmology (1999), https://doi.org/10.48550/arXiv.astro-ph/9905116",
+  "poster": "WebGL2 PNG export at zoom 1, initial yaw/pitch, both catalogues, 0.1 ≤ z ≤ 0.4; transparent WebP optimized separately for each width and theme."
 }

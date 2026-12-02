@@ -1,18 +1,33 @@
 'use client';
-import Link from 'next/link';
+import {useEffect, useRef, type MouseEvent} from 'react';
 import {usePathname} from 'next/navigation';
 import type {Locale} from '@/lib/i18n';
+import {localeCookie} from '@/lib/locale-preference';
 
-export function LanguageSwitch({locale}:{locale:Locale}) {
-  const target=locale==='pt'?'en':'pt';
-  const current=usePathname();
-  const path=current.replace(/^\/(?:pt|en)(?=\/|$)/,'/'+target);
-  return <Link prefetch={false} href={path} hrefLang={target==='pt'?'pt-BR':'en'} lang={target==='pt'?'pt-BR':'en'}
-    className="btn header-control language-switch" aria-label={(locale==='pt'?'Idioma':'Language')+': '+target.toUpperCase()}
-    onClick={event=>{
-      if(window.location.search||window.location.hash){
-        event.preventDefault();
-        window.location.assign(path+window.location.search+window.location.hash);
-      }
-    }}>{target.toUpperCase()}</Link>;
+export function LanguageSwitch({locale}: {locale: Locale}) {
+  const target = locale === 'pt' ? 'en' : 'pt';
+  const language = target === 'pt' ? 'pt-BR' : 'en';
+  const path = usePathname().replace(/^\/(?:pt|en)(?=\/|$)/, '/' + target);
+  const link = useRef<HTMLAnchorElement>(null);
+  // Search and fragment belong to the current document, including client-only filters and anchors.
+  useEffect(() => {
+    function sync() {
+      link.current?.setAttribute('href', path + location.search + location.hash);
+    }
+    sync();
+    window.addEventListener('popstate', sync);
+    window.addEventListener('hashchange', sync);
+    return () => {
+      window.removeEventListener('popstate', sync);
+      window.removeEventListener('hashchange', sync);
+    };
+  }, [path]);
+  function choose(event: MouseEvent<HTMLAnchorElement>) {
+    if (event.button > 1) return;
+    event.currentTarget.href = path + location.search + location.hash;
+    document.cookie = `${localeCookie}=${target}; Path=/; Max-Age=31536000; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`;
+  }
+  return <a ref={link} href={path} hrefLang={language} lang={language} className="btn header-control language-switch"
+    aria-label={(locale === 'pt' ? 'Idioma' : 'Language') + ': ' + target.toUpperCase()}
+    onClick={choose} onAuxClick={choose}>{target.toUpperCase()}</a>;
 }

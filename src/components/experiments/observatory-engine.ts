@@ -1,3 +1,4 @@
+import {pixelsPerMpc} from './observatory-scale';
 import manifest from '../../../public/observatory/provenance.json';
 
 import type {Selection, Environment, EngineCallbacks} from './observatory-protocol';
@@ -141,6 +142,7 @@ export async function mountEngine(canvas: HTMLCanvasElement | OffscreenCanvas, i
     };
     applyTheme();
 
+    let lastScale = 0;
     let yaw = yawStart, pitch = pitchStart, zoom = 1;
     let target: {yaw: number; pitch: number; zoom: number} | null = null;
     let lastDemandTime = 0;
@@ -188,8 +190,13 @@ export async function mountEngine(canvas: HTMLCanvasElement | OffscreenCanvas, i
     function draw(time: number) {
       const cyaw = Math.cos(yaw), syaw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
       const width = canvas.width, height = canvas.height;
-      const fit = Math.min(width * 0.94 / manifest.display_half_extents_Mpc[0]!, height * 0.92 / manifest.display_half_extents_Mpc[1]!) * zoom;
+      const fit = 2 * pixelsPerMpc(width, height) * zoom;
       const sx = fit / width, sy = fit / height;
+      const cssPixelsPerMpc = sx * environment.width / 2;
+      if (cssPixelsPerMpc !== lastScale) {
+        lastScale = cssPixelsPerMpc;
+        callbacks.scale(cssPixelsPerMpc);
+      }
       const low = selection.min - tolerance, high = selection.max + tolerance;
       applyTheme();
       gl!.clear(gl!.COLOR_BUFFER_BIT);

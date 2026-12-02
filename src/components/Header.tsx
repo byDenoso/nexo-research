@@ -38,6 +38,7 @@ export function Header({locale}: {locale: Locale}) {
         <nav aria-label={tr(D.navigation, locale)} className="primary-nav">
           <ul role="list">
             {primary.map(route => <li key={route}><Link href={href(locale, '/' + route)} prefetch={false}>{label(route, locale)}</Link></li>)}
+            <li><Link href={href(locale, '/observatorio')} prefetch={false}>{pt ? 'Observatórios' : 'Observatories'}</Link></li>
           </ul>
         </nav>
         <div className="header-controls">

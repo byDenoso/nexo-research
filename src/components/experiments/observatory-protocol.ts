@@ -9,6 +9,7 @@ export type EngineCallbacks = {
   counts: (value: Counts) => void;
   running: (value: boolean) => void;
   size: (width: number, height: number) => void;
+  scale: (cssPixelsPerMpc: number) => void;
   failed: () => void;
 };
 
@@ -27,6 +28,7 @@ export type EngineResponse =
   | {kind: 'booted'}
   | {kind: 'ready'}
   | {kind: 'counts'; value: Counts}
+  | {kind: 'scale'; value: number}
   | {kind: 'running'; value: boolean}
   | {kind: 'size'; width: number; height: number}
   | {kind: 'blob'; id: number; blob: Blob | null}

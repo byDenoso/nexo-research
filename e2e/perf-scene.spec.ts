@@ -45,7 +45,7 @@ test('narrow redshift submits only the exact canonical subset to WebGL, full ran
     };
   });
 
-  await page.goto('/pt');
+  await page.goto('/pt/observatorio#estruturas');
   await page.getByRole('button', {name: 'Ativar 3D'}).click();
   await expect(page.locator('.desi-stage')).toHaveAttribute('data-backend', 'webgl2', {timeout: 30_000});
   await expect(page.locator('.desi-stage')).toHaveAttribute('data-renderer', 'main');
@@ -83,7 +83,7 @@ test('CMB sphere still renders with analytical edge antialiasing and no redundan
   await page.goto('/pt/observatorio');
   const canvas = page.locator('.cmb-stage canvas');
   await canvas.scrollIntoViewIfNeeded();
-  await expect(page.getByRole('button', {name: 'Retomar rotação', exact: true})).toBeEnabled({timeout: 15000});
+  await expect(page.locator('#cmb').getByRole('button', {name: 'Retomar rotação', exact: true})).toBeEnabled({timeout: 15000});
   const attrs = await canvas.evaluate(node => (node as HTMLCanvasElement).getContext('webgl2')?.getContextAttributes());
   expect(attrs).toMatchObject({alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false});
   await expect.poll(() => page.evaluate(() => (window as SceneWindow).cmbPixel?.length ?? 0)).toBe(4);

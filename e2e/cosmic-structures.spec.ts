@@ -39,14 +39,14 @@ test('real WebGL2 draw, filtered viewport counts, gestures, export and both loca
   await page.setViewportSize({width: isMobile ? 390 : 1440, height: isMobile ? 844 : 1000});
   const dataRequests: string[] = [];
   page.on('request', request => { if (/\/observatory\/.*\.bin$/.test(request.url())) dataRequests.push(request.url()); });
-  await page.goto('/pt');
+  await page.goto('/pt/observatorio#estruturas');
   const stage = page.locator('.desi-stage');
   const counts = page.locator('.desi-layers output');
   const countValues = () => counts.evaluateAll(nodes => nodes.map(node => Number((node as HTMLOutputElement).dataset.count)));
   await expect(stage.getByRole('img')).toBeVisible();
   await expect(counts).toHaveText(['143.633', '941']);
   expect(dataRequests).toHaveLength(0);
-  await page.getByRole('button', {name: 'Ativar 3D'}).click();
+  await page.locator('.desi-observatory').getByRole('button', {name: 'Ativar 3D'}).click();
   await expect(stage).toHaveAttribute('data-backend', 'webgl2', {timeout: 30_000});
   await expect(stage).toHaveAttribute('data-renderer', 'main');
   await expect.poll(() => countValues()).toEqual([143633, 941]);
@@ -72,10 +72,23 @@ test('real WebGL2 draw, filtered viewport counts, gestures, export and both loca
   await expect(counts.last()).toHaveText('0');
   await page.getByRole('checkbox', {name: 'DESI DR1'}).check();
   await page.getByRole('checkbox', {name: 'eROSITA eRASS1'}).check();
+  const distances = page.getByText(/Distância comóvel a partir de nós/);
+  await expect(distances).toContainText('418–1.552 Mpc');
+  const ruler = stage.locator('[data-mpc]');
+  const pixelsPerMpc = () => ruler.evaluate(node => node.firstElementChild!.getBoundingClientRect().width / Number(node.getAttribute('data-mpc')));
+  const initialScale = await pixelsPerMpc();
+  const expectedScale = await stage.evaluate(node => Math.min(node.clientWidth * .94 / 1551.6305995686494, node.clientHeight * .92 / 910.2332853602255) / 2);
+  expect(initialScale).toBeCloseTo(expectedScale, 3);
   await page.getByRole('slider', {name: 'Redshift mínimo'}).press('ArrowRight');
   await page.getByRole('slider', {name: 'Redshift máximo'}).press('ArrowLeft');
   await expect.poll(async () => (await countValues())[0]).toBeLessThan(143633);
   await expect.poll(async () => (await countValues())[1]).toBeGreaterThan(0);
+  await expect(distances).toContainText('459–1.517 Mpc');
+  expect(await pixelsPerMpc()).toBe(initialScale);
+  await page.locator('.desi-observatory').getByRole('button', {name: 'Ampliar', exact: true}).click();
+  await expect.poll(pixelsPerMpc).toBeCloseTo(initialScale * 1.22, 3);
+  await page.locator('.desi-observatory').getByRole('button', {name: 'Restaurar câmera'}).click();
+  await expect.poll(pixelsPerMpc).toBeCloseTo(initialScale, 3);
   await page.getByRole('slider', {name: 'Redshift mínimo'}).press('Home');
   await page.getByRole('slider', {name: 'Redshift máximo'}).press('End');
   await expect.poll(countValues).toEqual([143633, 941]);
@@ -94,29 +107,29 @@ test('real WebGL2 draw, filtered viewport counts, gestures, export and both loca
     await page.mouse.down();
     await page.mouse.move(x + 90, y + 38, {steps: 4});
     await page.mouse.up();
-    for (let i = 0; i < 5; i++) await page.getByRole('button', {name: 'Ampliar', exact: true}).click();
+    for (let i = 0; i < 5; i++) await page.locator('.desi-observatory').getByRole('button', {name: 'Ampliar', exact: true}).click();
   }
   await expect.poll(async () => (await countValues())[0]).toBeLessThan(143633);
-  await page.getByRole('button', {name: 'Restaurar câmera'}).click();
+  await page.locator('.desi-observatory').getByRole('button', {name: 'Restaurar câmera'}).click();
   await expect.poll(countValues).toEqual([143633, 941]);
   await stage.press('ArrowLeft');
   await stage.press('+');
-  await page.getByRole('button', {name: 'Restaurar câmera'}).click();
-  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', {name: 'Exportar PNG'}).click()]);
+  await page.locator('.desi-observatory').getByRole('button', {name: 'Restaurar câmera'}).click();
+  const [download] = await Promise.all([page.waitForEvent('download'), page.locator('.desi-observatory').getByRole('button', {name: 'Exportar PNG'}).click()]);
   expect(download.suggestedFilename()).toBe('NEXO-DESI-eROSITA-3D.png');
   const file = await readFile((await download.path())!);
   expect(file.subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a');
   expect(file.byteLength).toBeGreaterThan(3000);
-  await page.getByRole('button', {name: 'Tela cheia', exact: true}).click();
-  await expect(page.getByRole('button', {name: 'Sair da tela cheia'})).toBeVisible();
-  await page.getByRole('button', {name: 'Sair da tela cheia'}).click();
-  await page.getByRole('button', {name: 'Retomar rotação'}).click();
+  await page.locator('.desi-observatory').getByRole('button', {name: 'Tela cheia', exact: true}).click();
+  await expect(page.locator('.desi-observatory').getByRole('button', {name: 'Sair da tela cheia'})).toBeVisible();
+  await page.locator('.desi-observatory').getByRole('button', {name: 'Sair da tela cheia'}).click();
+  await page.locator('.desi-observatory').getByRole('button', {name: 'Retomar rotação'}).click();
   await expect(stage).toHaveAttribute('data-running', 'true');
   await page.locator('footer').scrollIntoViewIfNeeded();
   await expect(stage).toHaveAttribute('data-running', 'false');
-  await page.evaluate(() => scrollTo({top: 0, behavior: 'instant'}));
+  await stage.scrollIntoViewIfNeeded();
   await expect(stage).toHaveAttribute('data-running', 'true');
-  await page.getByRole('button', {name: 'Pausar rotação'}).click();
+  await page.locator('.desi-observatory').getByRole('button', {name: 'Pausar rotação'}).click();
   await expect(stage).toHaveAttribute('data-running', 'false');
   const cdp = await context.newCDPSession(page);
   await cdp.send('Performance.enable');
@@ -128,16 +141,16 @@ test('real WebGL2 draw, filtered viewport counts, gestures, export and both loca
 
   for (const lang of ['pt', 'en']) {
     if (lang === 'en') {
-      await page.goto('/en');
-      await page.getByRole('button', {name: 'Enable 3D'}).click();
+      await page.goto('/en/observatorio#estruturas');
+      await page.locator('.desi-observatory').getByRole('button', {name: 'Enable 3D'}).click();
       await expect(stage).toHaveAttribute('data-backend', 'webgl2', {timeout: 30_000});
-      await expect(page.getByRole('heading', {level: 1, name: 'Cosmic expansion and structure formation'})).toBeVisible();
+      await expect(page.getByRole('heading', {level: 1, name: 'Observatories'})).toBeVisible();
     } else {
-      await page.getByRole('button', {name: 'Restaurar câmera'}).click();
+      await page.locator('.desi-observatory').getByRole('button', {name: 'Restaurar câmera'}).click();
     }
     await page.evaluate(() => document.fonts.ready);
-    await page.evaluate(() => scrollTo({top: 0, behavior: 'instant'}));
-    const name = `home-${lang}-${info.project.name}-webgl2.png`;
+    await stage.scrollIntoViewIfNeeded();
+    const name = `observatory-${lang}-${info.project.name}-webgl2.png`;
     const path = info.outputPath(name);
     await page.screenshot({path, animations: 'disabled', scale: 'css'});
     await info.attach(name, {path, contentType: 'image/png'});
@@ -148,7 +161,7 @@ test('automatic 3D starts after paint, rotates only while visible and preserves 
   await page.emulateMedia({reducedMotion: 'no-preference'});
   const requests: string[] = [];
   page.on('request', request => { if (/\/observatory\/.*\.bin$/.test(request.url())) requests.push(request.url()); });
-  await page.goto('/pt');
+  await page.goto('/pt/observatorio#estruturas');
   const stage = page.locator('.desi-stage');
   await expect(stage).toHaveAttribute('data-backend', 'webgl2', {timeout: 30_000});
   await expect(stage).toHaveAttribute('data-renderer', 'worker');
@@ -159,12 +172,12 @@ test('automatic 3D starts after paint, rotates only while visible and preserves 
   await expect(stage).toHaveAttribute('data-running', 'false');
   await stage.scrollIntoViewIfNeeded();
   await expect(stage).toHaveAttribute('data-running', 'true');
-  await page.getByRole('button', {name: 'Pausar rotação'}).click();
+  await page.locator('.desi-observatory').getByRole('button', {name: 'Pausar rotação'}).click();
   await expect(stage).toHaveAttribute('data-running', 'false');
   await page.locator('footer').scrollIntoViewIfNeeded();
   await stage.scrollIntoViewIfNeeded();
   await expect(stage).toHaveAttribute('data-running', 'false');
-  await page.getByRole('button', {name: 'Retomar rotação'}).click();
+  await page.locator('.desi-observatory').getByRole('button', {name: 'Retomar rotação'}).click();
   // On a short viewport the control can scroll the stage out of view; return to the scene.
   await stage.scrollIntoViewIfNeeded();
   await expect(stage).toHaveAttribute('data-running', 'true');
@@ -184,7 +197,7 @@ test('WebGL unavailable retains the true poster and catalogue counts without fet
   const requests: string[] = [];
   page.on('request', request => { if (request.url().endsWith('.bin')) requests.push(request.url()); });
   await page.emulateMedia({reducedMotion: 'no-preference'});
-  await page.goto('/en');
+  await page.goto('/en/observatorio#estruturas');
   await expect(page.getByText('Static preview. The 3D view is unavailable on this device.')).toBeVisible({timeout: 15000});
   const stage = page.locator('.desi-stage');
   await expect(stage.getByRole('img')).toBeVisible();
@@ -198,7 +211,7 @@ test('offscreen observatory avoids downloading the catalogue until it approaches
   await page.emulateMedia({reducedMotion: 'no-preference'});
   const requests: string[] = [];
   page.on('request', request => {if (/\/observatory\/.*\.bin$/.test(request.url())) requests.push(request.url());});
-  await page.goto('/pt');
+  await page.goto('/pt/observatorio#cmb');
   const stage = page.locator('.desi-stage');
   await page.waitForLoadState('load');
   await page.waitForTimeout(600);
@@ -215,10 +228,31 @@ test('packed catalogue failure falls back to the exact canonical coordinates', a
   await page.route('**/observatory/packed-v1/**', route => route.fulfill({status: 503, body: ''}));
   const raw: string[] = [];
   page.on('request', request => {if (/\/observatory\/(desi|erosita)-.*\.bin$/.test(request.url())) raw.push(request.url());});
-  await page.goto('/pt');
-  await page.getByRole('button', {name: 'Ativar 3D'}).click();
+  await page.goto('/pt/observatorio#estruturas');
+  await page.locator('.desi-observatory').getByRole('button', {name: 'Ativar 3D'}).click();
   await expect(page.locator('.desi-stage')).toHaveAttribute('data-backend', 'webgl2', {timeout: 30_000});
   await expect(page.locator('.desi-stage')).toHaveAttribute('data-renderer', 'worker');
   await expect(page.locator('.desi-layers output')).toHaveText(['143.633', '941']);
   expect(raw).toHaveLength(5);
+});
+
+test('a slow connection keeps the catalogue poster and a lost context can be retried', async ({page}) => {
+  await forceMainRenderer(page);
+  await page.addInitScript(() => Object.defineProperty(navigator, 'connection', {
+    value: {effectiveType: '2g', saveData: true}, configurable: true,
+  }));
+  await page.emulateMedia({reducedMotion: 'no-preference'});
+  await page.goto('/en/observatorio#estruturas');
+  const map = page.locator('.desi-observatory'), stage = map.locator('.desi-stage');
+  await stage.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(800);
+  await expect(map).toHaveAttribute('data-mode', 'preview');
+  await expect(stage.getByRole('img')).toBeVisible();
+  await map.getByRole('button', {name: 'Enable 3D'}).click();
+  await expect(map).toHaveAttribute('data-mode', 'live');
+  await stage.locator('canvas').evaluate(node => (node as HTMLCanvasElement).getContext('webgl2')!.getExtension('WEBGL_lose_context')!.loseContext());
+  await expect(map).toHaveAttribute('data-mode', 'fallback');
+  await expect(stage.getByRole('img')).toBeVisible();
+  await map.getByRole('button', {name: 'Try 3D again'}).click();
+  await expect(map).toHaveAttribute('data-mode', 'live');
 });

@@ -23,13 +23,13 @@ test('vertical touch scroll passes through inline 3D views on mobile',async({pag
   test.setTimeout(90_000);
   await page.setViewportSize({width:390,height:844});
   await page.emulateMedia({reducedMotion:'reduce'});
-  await page.goto('/pt');
+  await page.goto('/pt/observatorio#estruturas');
   await page.getByRole('button',{name:'Ativar 3D'}).click();
   await expect(page.locator('.desi-stage')).toHaveAttribute('data-backend','webgl2',{timeout:30_000});
   await swipeUp(page,'.desi-stage canvas');
   await page.goto('/pt/observatorio');
   await page.locator('.cmb-stage canvas').scrollIntoViewIfNeeded();
-  await expect(page.getByRole('button',{name:'Retomar rotação',exact:true})).toBeEnabled({timeout:20_000});
+  await expect(page.locator('#cmb').getByRole('button',{name:'Retomar rotação',exact:true})).toBeEnabled({timeout:20_000});
   await swipeUp(page,'.cmb-stage canvas');
   await page.goto('/pt/resultado-vivo');
   await page.getByRole('button',{name:'3D · BAO'}).click();
@@ -95,7 +95,7 @@ test('DESI adaptive motion restores full static resolution when paused',async({p
       draw.call(this,mode,first,count);
     };
   });
-  await page.goto('/pt');
+  await page.goto('/pt/observatorio#estruturas');
   await page.getByRole('button',{name:'Ativar 3D'}).click();
   const stage=page.locator('.desi-stage'), canvas=stage.locator('canvas');
   await expect(stage).toHaveAttribute('data-backend','webgl2',{timeout:30_000});
@@ -103,11 +103,11 @@ test('DESI adaptive motion restores full static resolution when paused',async({p
   await canvas.scrollIntoViewIfNeeded();
   const full=await canvas.evaluate(n=>(n as HTMLCanvasElement).width);
   await page.evaluate(()=>{(window as SceneWindow).slowScene=true;});
-  await page.getByRole('button',{name:'Retomar rotação',exact:true}).click();
+  await page.locator('.desi-observatory').getByRole('button',{name:'Retomar rotação',exact:true}).click();
   await canvas.scrollIntoViewIfNeeded();
   await expect.poll(()=>canvas.evaluate(n=>(n as HTMLCanvasElement).width),{timeout:15_000}).toBeLessThan(full);
   await page.evaluate(()=>{(window as SceneWindow).slowScene=false;});
-  await page.getByRole('button',{name:'Pausar rotação',exact:true}).click();
+  await page.locator('.desi-observatory').getByRole('button',{name:'Pausar rotação',exact:true}).click();
   await canvas.scrollIntoViewIfNeeded();
   await expect.poll(()=>canvas.evaluate(n=>(n as HTMLCanvasElement).width)).toBe(full);
 });

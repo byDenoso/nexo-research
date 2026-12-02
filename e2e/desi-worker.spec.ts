@@ -7,6 +7,12 @@ test.use({launchOptions: {args: ['--use-gl=angle', '--use-angle=swiftshader', '-
 const stageSelector = '.desi-stage';
 const fullCounts = [143633, 941];
 
+async function catalogueWorkers(page: Page) {
+  const workers = page.workers();
+  const names = await Promise.all(workers.map(worker => worker.evaluate(() => self.name).catch(() => null)));
+  return workers.filter((_, index) => names[index] === 'desi-observatory');
+}
+
 async function counts(page: Page) {
   return page.locator('.desi-layers output').evaluateAll(nodes => nodes.map(node => Number((node as HTMLOutputElement).dataset.count)));
 }
@@ -21,16 +27,16 @@ async function enable(page: Page, renderer: 'worker' | 'main') {
 
 async function open(page: Page, renderer: 'worker' | 'main') {
   await page.emulateMedia({reducedMotion: 'reduce'});
-  await page.goto('/pt');
+  await page.goto('/pt/observatorio#estruturas');
   await expect(page.locator(stageSelector).getByRole('img')).toBeVisible();
-  await page.getByRole('button', {name: 'Ativar 3D'}).click();
+  await page.locator('.desi-observatory').getByRole('button', {name: 'Ativar 3D'}).click();
   await enable(page, renderer);
 }
 
 async function exportImage(page: Page) {
   const [download] = await Promise.all([
     page.waitForEvent('download', {timeout: 12_000}),
-    page.getByRole('button', {name: 'Exportar PNG'}).click(),
+    page.locator('.desi-observatory').getByRole('button', {name: 'Exportar PNG'}).click(),
   ]);
   expect(download.suggestedFilename()).toBe('NEXO-DESI-eROSITA-3D.png');
   const image = await readFile((await download.path())!);
@@ -90,7 +96,7 @@ test('worker renders the exact filtered catalogue, camera gestures, rotation, fu
   await page.setViewportSize({width: isMobile ? 390 : 1440, height: isMobile ? 844 : 1000});
   await open(page, 'worker');
   const stage = page.locator(stageSelector);
-  const workers = page.workers();
+  const workers = await catalogueWorkers(page);
   expect(workers).toHaveLength(1);
   const worker = workers[0]!;
 
@@ -137,22 +143,22 @@ test('worker renders the exact filtered catalogue, camera gestures, rotation, fu
   } else {
     await page.mouse.move(x, y); await page.mouse.down();
     await page.mouse.move(x + 90, y + 38, {steps: 4}); await page.mouse.up();
-    for (let i = 0; i < 5; i++) await page.getByRole('button', {name: 'Ampliar', exact: true}).click();
+    for (let i = 0; i < 5; i++) await page.locator('.desi-observatory').getByRole('button', {name: 'Ampliar', exact: true}).click();
   }
   await expect.poll(async () => (await counts(page))[0]).toBeLessThan(fullCounts[0]!);
-  await page.getByRole('button', {name: 'Restaurar câmera'}).click();
+  await page.locator('.desi-observatory').getByRole('button', {name: 'Restaurar câmera'}).click();
   await expect.poll(() => counts(page)).toEqual(fullCounts);
   await stage.press('ArrowRight');
   const rotated = await test.step('export after keyboard rotation', () => exportImage(page));
   expect((await imageDifference(page, initial, rotated)).relativeError).toBeGreaterThan(.002);
-  await page.getByRole('button', {name: 'Restaurar câmera'}).click();
+  await page.locator('.desi-observatory').getByRole('button', {name: 'Restaurar câmera'}).click();
   await expect.poll(() => counts(page)).toEqual(fullCounts);
 
-  await page.getByRole('button', {name: 'Tela cheia', exact: true}).click();
-  await expect(page.getByRole('button', {name: 'Sair da tela cheia'})).toBeVisible();
-  await page.getByRole('button', {name: 'Sair da tela cheia'}).click();
-  await expect(page.getByRole('button', {name: 'Tela cheia', exact: true})).toBeVisible();
-  await page.getByRole('button', {name: 'Retomar rotação'}).click();
+  await page.locator('.desi-observatory').getByRole('button', {name: 'Tela cheia', exact: true}).click();
+  await expect(page.locator('.desi-observatory').getByRole('button', {name: 'Sair da tela cheia'})).toBeVisible();
+  await page.locator('.desi-observatory').getByRole('button', {name: 'Sair da tela cheia'}).click();
+  await expect(page.locator('.desi-observatory').getByRole('button', {name: 'Tela cheia', exact: true})).toBeVisible();
+  await page.locator('.desi-observatory').getByRole('button', {name: 'Retomar rotação'}).click();
   await stage.scrollIntoViewIfNeeded();
   await expect(stage).toHaveAttribute('data-running', 'true');
   await page.waitForTimeout(700);
@@ -160,7 +166,7 @@ test('worker renders the exact filtered catalogue, camera gestures, rotation, fu
   await expect(stage).toHaveAttribute('data-running', 'false');
   await stage.scrollIntoViewIfNeeded();
   await expect(stage).toHaveAttribute('data-running', 'true');
-  await page.getByRole('button', {name: 'Pausar rotação'}).click();
+  await page.locator('.desi-observatory').getByRole('button', {name: 'Pausar rotação'}).click();
   await expect(stage).toHaveAttribute('data-running', 'false');
   // Compare the actual painted data, not just the UI's running flag.
   const animated = await test.step('export after animated rotation', () => exportImage(page));
@@ -171,8 +177,8 @@ test('worker renders the exact filtered catalogue, camera gestures, rotation, fu
 
   // The desktop header link is hidden on small screens; the footer link is a
   // real Next.js client navigation available in both viewport modes.
-  await page.locator('footer a[href="/pt/resultado-vivo"]').click({timeout: 10_000});
-  await expect(page).toHaveURL(/\/pt\/resultado-vivo/);
+  await page.locator('footer a[href="/pt/research"]').click({timeout: 10_000});
+  await expect(page).toHaveURL(/\/pt\/research/);
   await expect(stage).toHaveCount(0);
   await expect.poll(() => page.workers().includes(worker)).toBe(false);
 });
@@ -228,8 +234,8 @@ test('worker startup failure falls back to a fresh working main-thread canvas', 
     let attempts = 0;
     window.Worker = class extends Original {
       constructor(url: string | URL, options?: WorkerOptions) {
-        attempts++;
-        super(attempts === 1 ? new URL('/desi-worker-regression-unavailable.js', location.href) : url, options);
+        if (options?.name === 'desi-observatory') attempts++;
+        super(options?.name === 'desi-observatory' && attempts === 1 ? new URL('/desi-worker-regression-unavailable.js', location.href) : url, options);
         (window as Window & {desiStartupAttempts?: number}).desiStartupAttempts = attempts;
       }
     };
@@ -237,7 +243,7 @@ test('worker startup failure falls back to a fresh working main-thread canvas', 
   await open(page, 'main');
   expect(await page.evaluate(() => (window as Window & {desiStartupAttempts?: number}).desiStartupAttempts)).toBe(1);
   await expect(page.locator(stageSelector).locator('canvas')).toHaveCount(1);
-  await expect.poll(() => page.workers().length).toBe(0);
+  await expect.poll(async () => (await catalogueWorkers(page)).length).toBe(0);
   const png = await exportImage(page);
   const sample = await imageDifference(page, png, png);
   expect(sample.visibleA).toBeGreaterThan(100);
@@ -254,7 +260,7 @@ test('worker restores full static resolution after adaptive rotation under contr
   const width = async () => Number(await stage.getAttribute('data-buffer-width'));
   await expect.poll(width).toBeGreaterThan(0);
   const full = await width();
-  const worker = page.workers()[0]!;
+  const worker = (await catalogueWorkers(page))[0]!;
   await worker.evaluate(() => {
     const original = WebGL2RenderingContext.prototype.drawArrays;
     (globalThis as typeof globalThis & {restoreDraw?: () => void}).restoreDraw = () => { WebGL2RenderingContext.prototype.drawArrays = original; };
@@ -265,11 +271,11 @@ test('worker restores full static resolution after adaptive rotation under contr
       original.call(this, mode, first, count);
     };
   });
-  await page.getByRole('button', {name: 'Retomar rotação', exact: true}).click();
+  await page.locator('.desi-observatory').getByRole('button', {name: 'Retomar rotação', exact: true}).click();
   await stage.scrollIntoViewIfNeeded();
   await expect.poll(width, {timeout: 15_000}).toBeLessThan(full);
   await worker.evaluate(() => (globalThis as typeof globalThis & {restoreDraw?: () => void}).restoreDraw?.());
-  await page.getByRole('button', {name: 'Pausar rotação', exact: true}).click();
+  await page.locator('.desi-observatory').getByRole('button', {name: 'Pausar rotação', exact: true}).click();
   await stage.scrollIntoViewIfNeeded();
   await expect.poll(width).toBe(full);
   const image = await exportImage(page);
