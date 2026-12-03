@@ -2,7 +2,6 @@ import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {BibtexButton} from '@/components/Bibtex';
 import {ExploreCollection} from '@/components/ExploreCollection';
-import {PantheonPlate} from '@/components/PantheonPlate';
 import {ScienceAtlas} from '@/components/ScienceAtlas';
 import {DataSequence} from '@/components/EditorialFigures';
 import {PageHead} from '@/components/ui';
@@ -11,7 +10,7 @@ import {datasetMentions, getBuildDate, getManifest, getResults} from '@/lib/data
 import {D, tr} from '@/lib/dict';
 import {fmtDate, isLocale} from '@/lib/i18n';
 import {SITE_URL, datasetMentionId, href, pageMeta} from '@/lib/seo';
-import pantheonArchive from '../../../../data/source/pantheon-sky-summary.json';
+import pantheonArchive from '../../../../data/archive/pantheon-legacy/pantheon-sky-summary.json';
 
 const hoyt = {
   url: 'https://github.com/tjhoyt/panplus_CorrectedLowZ/blob/59ccc4bbee7764094840477f5fee7b00d44ed645/Pantheon%2BSH0ES_HoytFixLowZbiasCorr.dat',
@@ -64,7 +63,7 @@ export default async function DataPage({params}: {params: Promise<{locale: strin
       <div className="wrap mt-12 grid gap-10">
         <nav className="resource-routes" aria-label={pt ? 'Recursos técnicos' : 'Technical resources'}>
           <Link href={href(locale, '/methods')}>{pt ? 'Método de validação' : 'Validation method'} <span>→</span></Link>
-          <Link href="#atlas">{pt ? 'Atlas de observáveis' : 'Observable atlas'} <span>↓</span></Link>
+          <Link href="#atlas">{pt ? 'Estado do atlas Pantheon+' : 'Pantheon+ atlas status'} <span>↓</span></Link>
           <Link href={href(locale, '/code')}>{pt ? 'Código e reprodução' : 'Code and reproduction'} <span>→</span></Link>
         </nav>
         <section id="pantheon-provenance" aria-labelledby="pantheon-provenance-title" className="card p-6">
@@ -77,20 +76,20 @@ export default async function DataPage({params}: {params: Promise<{locale: strin
           <p className="mt-2 text-sm">SHA-256 <code className="break-all">{hoyt.sha256}</code></p>
           <p className="mt-3">{pt
             ? 'O teste de degraus em redshift usou a tabela histórica do Pantheon+ e saiu dos destaques enquanto aguarda reexecução com a versão corrigida.'
-            : 'The redshift-step test used the historical Pantheon+ table and was removed from the highlights pending a rerun with the corrected release.'}{' '}
-            <a className="text-link" href="https://doi.org/10.5281/zenodo.23934478">{pt ? 'Dados derivados do teste histórico' : 'Derived data from the historical test'}</a>
+            : 'The redshift-step test used the historical Pantheon+ table and was removed from the highlights pending a rerun with the corrected release.'}
           </p>
-          <p className="mt-3">{pt
-            ? 'O mapa, o histograma e o volume 3D abaixo usam a tabela histórica Pantheon+SH0ES.dat. São visualizações didáticas da geometria e da distribuição em redshift.'
-            : 'The maps, histogram and 3D volume below use the historical Pantheon+SH0ES.dat table. These are educational views of the sample geometry and redshift distribution.'}{' '}
-            <a className="text-link" href={pantheonArchive.source}>{pt ? 'Tabela histórica do Pantheon+ e SH0ES' : 'Historical Pantheon+ and SH0ES table'}</a>
-          </p>
-          <p className="mt-2 text-sm">SHA-256 <code className="break-all">{pantheonArchive.sha256}</code></p>
+          <p className="mt-2 text-sm">{pt ? 'SHA-256 da tabela histórica' : 'Historical table SHA-256'} <code className="break-all">{pantheonArchive.sha256}</code></p>
+        </section>
+        <section id="atlas" className="card scroll-mt-24 p-6" aria-labelledby="pantheon-atlas-title">
+          <div id="pantheon-volume" className="scroll-mt-24">
+            <h2 id="pantheon-atlas-title" className="text-xl font-semibold">{pt ? 'Atlas Pantheon+ temporariamente indisponível' : 'Pantheon+ atlas temporarily unavailable'}</h2>
+            <p className="mt-3">{pt
+              ? 'O mapa celeste, a distribuição de redshift e o volume 3D foram retirados enquanto aguardam reconstrução e verificação com a tabela corrigida de Hoyt e colaboradores.'
+              : 'The sky map, redshift distribution and 3D volume are offline pending reconstruction and verification with the corrected table by Hoyt and colleagues.'}</p>
+            <p className="mt-2"><Link className="text-link" href="#pantheon-provenance">{pt ? 'Consultar proveniência das tabelas' : 'Read the data provenance'}</Link></p>
+          </div>
         </section>
         <ScienceAtlas locale={locale} />
-        <section id="pantheon-volume" className="pantheon-archive" aria-label={pt ? 'Atlas tridimensional Pantheon+' : 'Pantheon+ three-dimensional atlas'}>
-          <PantheonPlate locale={locale} />
-        </section>
         <DataSequence locale={locale} />
         <section className="source-access-section motion-reveal" aria-labelledby="public-sources">
           <div><p className="kicker">{locale === 'pt' ? 'Arquivos científicos' : 'Scientific archives'}</p><h2 id="public-sources">{locale === 'pt' ? 'Fontes de dados e software' : 'Data sources and software'}</h2><p>{locale === 'pt' ? 'Os links dão acesso aos arquivos das colaborações e ao código público do NEXO. Consulte as fontes dos registros para conhecer as versões documentadas.' : 'These links provide access to collaboration archives and NEXO public code. See the record sources for the documented releases.'}</p></div>

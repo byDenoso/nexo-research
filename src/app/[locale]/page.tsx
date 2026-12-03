@@ -25,16 +25,18 @@ const copy = {
     horizonAlt: 'A Via Láctea sobre o Observatório de La Silla, com a cúpula do telescópio de 3,6 m à direita.',
     horizonName: 'La Silla, Chile',
     horizonTreatment: 'Recorte em azul',
-    featured: 'Resultado em destaque',
-    finding: 'de preferência local por w₀–wₐ com ACT e SPT, sem o CMB primário do Planck',
-    method: 'Com BAO do DESI DR2 e supernovas, a preferência local por w₀–wₐ sobre ΛCDM ficou entre 3,08 e 3,15σ nas quatro configurações de CMB, incluindo a referência Planck PR4.',
-    scope: 'Significância local para dois parâmetros adicionais, com uma execução por combinação.',
+    featured: 'Resultado do NEXO em manuscrito submetido',
+    finding: 'O ganho de ajuste da energia escura variável cai ao liberar duas calibrações',
+    fitGain: '14,1 → 1,0',
+    method: 'No ajuste conjunto com BAO do DESI DR2, supernovas DES-Dovekie e CMB do Planck 2018, ACT DR6 e SPT-3G D1, o ganho do modelo CPL em relação ao ΛCDM caiu de Δχ² = 14,1 para 1,0 quando o degrau de calibração das supernovas DES e a escala de recombinação foram deixados livres.',
+    scope: 'O resultado mede a sensibilidade do ajuste às calibrações nesse conjunto de dados.',
     sourceLabel: 'Ler o registro do CMB',
     sourceSlug: 'w0-wa-com-cmb-medido-do-solo',
-    dataset: 'DESI DR2 BAO + supernovas',
+    dataset: 'Comparação separada · BAO DESI DR2 + supernovas',
     comparison: 'Comparação por configuração do CMB',
     configuration: 'Configuração',
     significance: 'σ local',
+    reference: 'Com a calibração de supernovas fixada nesta outra comparação, ACT e SPT deram 3,13σ local, sem o CMB primário do Planck. A significância corresponde a dois parâmetros adicionais.',
     highlights: 'Outras observações',
     cards: [
       {
@@ -52,10 +54,10 @@ const copy = {
         path: '/results/erosita-s8-em-funcao-do-redshift',
       },
       {
-        title: 'GN1242645 no catálogo JADES',
+        title: 'GN1242645 · Uma luz de 13,5 bilhões de anos. Ou um impostor?',
         metric: 'z ≈ 13,8',
-        detail: 'Melhor ajuste fotométrico do catálogo JADES DR5 para esta candidata no campo GOODS-N. A fonte não tem redshift espectroscópico no catálogo.',
-        label: 'Consultar ficha de GN1242645',
+        detail: 'O melhor ajuste fotométrico do JADES DR5 aponta para uma galáxia remota. A reanálise do NEXO mediu o sinal do JWST e encontrou uma alternativa poeirenta mais próxima que ainda é compatível com os dados.',
+        label: 'Explorar a evidência de GN1242645',
         path: '/objects/gn1242645',
       },
     ],
@@ -71,16 +73,18 @@ const copy = {
     horizonAlt: 'The Milky Way above La Silla Observatory, with the dome of the 3.6-metre telescope on the right.',
     horizonName: 'La Silla, Chile',
     horizonTreatment: 'Blue-toned crop',
-    featured: 'Featured result',
-    finding: 'local preference for w₀–wₐ with ACT and SPT, without primary Planck CMB',
-    method: 'With DESI DR2 BAO and supernovae, the local preference for w₀–wₐ over ΛCDM ranged from 3.08 to 3.15σ across the four CMB configurations, including the Planck PR4 baseline.',
-    scope: 'Local significance for two additional parameters, with one run per combination.',
+    featured: 'NEXO result in a submitted manuscript',
+    finding: 'The fit gain for evolving dark energy falls when two calibrations vary',
+    fitGain: '14.1 → 1.0',
+    method: 'In the joint fit to DESI DR2 BAO, DES-Dovekie supernovae and CMB data from Planck 2018, ACT DR6 and SPT-3G D1, the CPL fit improvement over ΛCDM fell from Δχ² = 14.1 to 1.0 when the DES supernova calibration step and the recombination scale were allowed to vary.',
+    scope: 'This result measures how sensitive the fit is to calibration choices for this combination of data.',
     sourceLabel: 'Read the CMB result',
     sourceSlug: 'w0-wa-with-ground-based-cmb',
-    dataset: 'DESI DR2 BAO + supernovae',
+    dataset: 'Separate comparison · DESI DR2 BAO + supernovae',
     comparison: 'Comparison by CMB configuration',
     configuration: 'Configuration',
     significance: 'Local σ',
+    reference: 'With the supernova calibration fixed in this separate comparison, ACT and SPT gave a local 3.13σ without primary Planck CMB. The significance is for two additional parameters.',
     highlights: 'Other observations',
     cards: [
       {
@@ -98,10 +102,10 @@ const copy = {
         path: '/results/erosita-s8-as-a-function-of-redshift',
       },
       {
-        title: 'GN1242645 in the JADES catalogue',
+        title: 'GN1242645 · Light from 13.5 billion years ago. Or an impostor?',
         metric: 'z ≈ 13.8',
-        detail: 'The JADES DR5 best-fit photometric redshift for this candidate in GOODS-N. The catalogue lists no spectroscopic redshift for this source.',
-        label: 'View the GN1242645 record',
+        detail: 'The JADES DR5 photometric best fit points to a distant galaxy. NEXO remeasured the JWST signal and found that a nearer, dusty galaxy is still compatible with the data.',
+        label: 'Explore the GN1242645 evidence',
         path: '/objects/gn1242645',
       },
     ],
@@ -146,6 +150,10 @@ function CmbComparison({locale}: {locale: Locale}) {
           ))}
         </tbody>
       </table>
+      <p className={styles.comparisonNote}>{t.reference}</p>
+      <Link className={styles.comparisonLink} href={href(locale, '/results/' + t.sourceSlug)} prefetch={false}>
+        {t.sourceLabel} <span aria-hidden="true">→</span>
+      </Link>
     </figure>
   );
 }
@@ -192,17 +200,15 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
       </div>
       <div className="wrap">
         <div className={styles.spread}>
-          <section className={styles.feature} aria-labelledby="featured-result">
+          <section className={styles.feature} aria-labelledby="featured-result" data-calibration-feature>
             <p className={styles.kicker}>{t.featured}</p>
-            <h2 id="featured-result"><strong>{locale === 'pt' ? '3,13σ' : '3.13σ'}</strong> {t.finding}</h2>
+            <h2 id="featured-result">{t.finding}</h2>
+            <p className={styles.fitGain}>Δχ² <strong>{t.fitGain}</strong></p>
           </section>
           <CmbComparison locale={locale} />
           <div className={styles.methodology}>
             <p className={styles.method}>{t.method}</p>
             <p className={styles.method}>{t.scope}</p>
-            <Link className={styles.source} href={href(locale, '/results/' + t.sourceSlug)} prefetch={false}>
-              {t.sourceLabel} <span aria-hidden="true">→</span>
-            </Link>
           </div>
         </div>
         <section className={styles.highlights} aria-labelledby="other-observations">

@@ -39,7 +39,6 @@ test('CMB renders on worker and preserves the paused visible map',async({page,co
 for(const fixture of [
   {kind:'flow',route:'/pt/resultado-vivo#expansao-em-etapas',panel:'#expansao-em-etapas',mode:'3D · Volume'},
   {kind:'bao',route:'/pt/resultado-vivo',panel:'.bao-lab',mode:'3D · BAO'},
-  {kind:'sky',route:'/pt/data#atlas',panel:'#atlas',mode:'3D · Pantheon+'},
 ])test(`${fixture.kind} worker and fallback preserve camera and PNG`,async({page,context,isMobile})=>{
   test.setTimeout(120000);const size={width:isMobile?390:1280,height:isMobile?844:900};
   const fallback=await context.newPage();try{for(const [p,mode] of [[page,'worker'],[fallback,'main']] as const){await p.setViewportSize(size);await p.emulateMedia({reducedMotion:'reduce'});if(mode==='main')await forceMainRenderer(p);await p.goto(fixture.route);await p.getByRole('button',{name:fixture.mode,exact:true}).click();const panel=p.locator(fixture.panel);await expect(panel.locator('.experiment-viewport')).toHaveAttribute('data-scene-state','ready',{timeout:30000});if(mode==='worker')await expect(panel.locator('canvas')).toHaveAttribute('data-renderer','worker');if(fixture.kind==='flow')await panel.getByRole('button',{name:'Observação',exact:true}).click();}

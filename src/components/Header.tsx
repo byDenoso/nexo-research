@@ -30,7 +30,7 @@ export function Header({locale}: {locale: Locale}) {
     {href: href(locale, '/observatorio#cmb'), label: pt ? 'Planck · radiação cósmica de fundo' : 'Planck · cosmic microwave background'},
     {href: href(locale, '/research/local-group'), label: pt ? 'Via Láctea e Andrômeda' : 'Milky Way and Andromeda'},
     {href: href(locale, '/resultado-vivo#expansao-em-etapas'), label: pt ? 'Experimento de expansão' : 'Expansion experiment'},
-    {href: href(locale, '/data#atlas'), label: pt ? 'Atlas de supernovas' : 'Supernova atlas'},
+    {href: href(locale, '/data#atlas'), label: pt ? 'Estado do atlas Pantheon+' : 'Pantheon+ atlas status'},
     {href: 'https://cosmos.denerpereira.com.br/', label: 'Cosmos do Zero'},
   ];
   return (

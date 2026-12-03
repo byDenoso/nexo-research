@@ -10,7 +10,12 @@ const paper = 'https://arxiv.org/abs/2601.15959';
 const title = 'GN1242645';
 const copy = {
   pt: {
+    headline: 'Uma luz de 13,5 bilhões de anos. Ou um impostor?',
     lead: 'Candidata fotométrica a galáxia de alto redshift no campo GOODS-N, catalogada pelo levantamento JADES.',
+    distance: 'Se o ajuste fotométrico do JADES estiver correto, a luz viajou cerca de 13,5 bilhões de anos em um modelo ΛCDM de referência (H₀ = 67,4 km/s/Mpc e Ωₘ = 0,315).',
+    reanalysis: 'O que o NEXO mediu',
+    photometry: 'Na reanálise das imagens públicas do JWST, a fonte aparece nas quatro exposições utilizáveis em F200W, com fluxo combinado de 27,4 ± 4,7 nJy. Nas seis exposições em F150W, a fonte ficou abaixo do limiar de detecção.',
+    alternative: 'Essa quebra de brilho favorece a hipótese de uma galáxia distante nos modelos ajustados. O teste de classificação ficou inconclusivo. Uma galáxia mais próxima, com poeira e linhas de emissão fortes, em z ≈ 3,4–3,9, ainda é compatível com os dados.',
     measurements: 'Identificação e redshift',
     rows: [
       ['Identificador no catálogo', 'GN+189.30913+62.35933'],
@@ -26,7 +31,12 @@ const copy = {
     back: 'Voltar à página inicial',
   },
   en: {
+    headline: 'Light from 13.5 billion years ago. Or an impostor?',
     lead: 'Photometric high-redshift galaxy candidate in GOODS-N, catalogued by the JADES survey.',
+    distance: 'If the JADES photometric fit is correct, the light travelled for about 13.5 billion years in a reference ΛCDM cosmology (H₀ = 67.4 km/s/Mpc and Ωₘ = 0.315).',
+    reanalysis: 'What NEXO measured',
+    photometry: 'In NEXO’s reanalysis of public JWST images, the source appears in all four usable F200W exposures, with a combined flux of 27.4 ± 4.7 nJy. It fell below the detection threshold in all six F150W exposures.',
+    alternative: 'This brightness break favours a distant galaxy in the fitted models. The classification test was inconclusive. A nearer, dusty galaxy with strong emission lines at z ≈ 3.4–3.9 is still compatible with the data.',
     measurements: 'Identification and redshift',
     rows: [
       ['Catalogue identifier', 'GN+189.30913+62.35933'],
@@ -55,8 +65,12 @@ export default async function Gn1242645Page({params}: {params: Promise<{locale: 
 
   return (
     <>
-      <PageHead kicker="JADES DR5" title={title} lead={t.lead} />
+      <PageHead kicker={title + ' · JADES DR5'} title={t.headline} lead={t.lead} />
       <article className="wrap prose-nx inst-prose">
+        <p>{t.distance}</p>
+        <h2>{t.reanalysis}</h2>
+        <p>{t.photometry}</p>
+        <p>{t.alternative}</p>
         <h2>{t.measurements}</h2>
         <dl>
           {t.rows.map(([label, value]) => (

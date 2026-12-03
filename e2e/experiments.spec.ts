@@ -62,31 +62,6 @@ test('DESI and the illustrative model expose matched numbers, filters and access
   expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBe(0);
 });
 
-test('atlas handles a missing catalogue, retries, and filters exact positions without WebGL',async({page})=>{
-  await disableGpu(page);
-  let release!:()=>void;
-  const waiting=new Promise<void>(resolve=>{release=resolve;});
-  let fail=true;
-  await page.route('**/pantheon-positions.csv',async route=>{
-    if (!fail) return route.continue();
-    await waiting;
-    await route.fulfill({status:503,body:'Unavailable'});
-  });
-  await page.goto('/pt/data#atlas');const atlas=page.locator('#atlas');
-  await atlas.getByRole('button',{name:'3D · Pantheon+'}).click();
-  await expect(atlas.locator('.experiment-viewport').getByRole('status')).toHaveText('Carregando cena 3D…');
-  await expect(atlas.getByRole('img',{name:/Mapa celeste/})).toBeVisible();
-  release();
-  await expect(atlas.getByRole('button',{name:'Recarregar catálogo'})).toBeVisible();
-  fail=false;await atlas.getByRole('button',{name:'Recarregar catálogo'}).click();
-  await expect(atlas.locator('.experiment-viewport')).toHaveAttribute('data-scene-state','fallback',{timeout:20000});
-  await expect(atlas.getByRole('combobox',{name:'Supernova selecionada'}).locator('option')).toHaveCount(1543);
-  const z=atlas.getByRole('slider',{name:'Redshift máximo'});await z.focus();await z.press('Home');
-  await expect(atlas.getByRole('combobox',{name:'Supernova selecionada'}).locator('option')).not.toHaveCount(1543);
-  await expect(atlas.getByRole('table')).toContainText('2011fe');
-  await expect(atlas.getByRole('img',{name:'Mapa celeste da seleção'})).toBeVisible();
-});
-
 test('BAO fallback exposes the exact minimum and posterior with its prior and export',async({page})=>{
   await disableGpu(page);
   await page.goto('/pt/resultado-vivo');await page.getByRole('button',{name:'3D · BAO'}).click();

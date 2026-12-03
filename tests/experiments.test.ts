@@ -1,9 +1,9 @@
-import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {existsSync, readFileSync} from 'node:fs';
 import {describe,expect,it} from 'vitest';
-import {ageAtScale,comovingDistance,expansionPoint,hubble,LIGHT_KM_S,referenceModel,scaleAtAge,skyPositions} from '@/lib/expansion';
+import {ageAtScale,comovingDistance,expansionPoint,hubble,LIGHT_KM_S,referenceModel,scaleAtAge} from '@/lib/expansion';
 import {baoGrid,baoMarginal} from '@/lib/bao-grid';
 import {BAO_LEVEL,baoDelta,evaluateProfile,makeBaoFootprint} from '@/lib/live-result-bao';
-import sky from '../data/source/pantheon-sky-summary.json';
 
 describe('physical quantities shared by the plots, scenes and exports',()=>{
   it('recovers the analytic Einstein–de Sitter distance and expansion',()=>{
@@ -18,20 +18,6 @@ describe('physical quantities shared by the plots, scenes and exports',()=>{
       expect(scaleAtAge(ageAtScale(a))).toBeCloseTo(a,12);
       expect(expansionPoint(1/a-1,referenceModel).lookback).toBeCloseTo(ageAtScale(1)-ageAtScale(a),5);
     }
-  });
-  it('retains all 1543 unique CIDs, published redshift bins and equatorial positions',()=>{
-    const rows=skyPositions(readFileSync(new URL('../public/pantheon-positions.csv',import.meta.url),'utf8'));
-    const counts=sky.redshiftCounts.map(()=>0);
-    for(const row of rows){
-      const b=Math.floor(row.z/sky.redshiftBinWidth);
-      counts[b]=counts[b]!+1;
-      expect(Math.hypot(...row.xyz)).toBeCloseTo(row.distance,7);
-      expect(Math.asin(row.xyz[1]/row.distance)*180/Math.PI).toBeCloseTo(row.dec,6);
-      expect((Math.atan2(row.xyz[2],row.xyz[0])*180/Math.PI+360)%360).toBeCloseTo(row.ra,6);
-    }
-    expect(new Set(rows.map(p=>p.cid)).size).toBe(sky.uniqueCID);
-    expect(counts).toEqual(sky.redshiftCounts);
-    expect(rows[0]).toMatchObject({cid:'2011fe',ra:210.774,dec:54.2737,z:.00122});
   });
   for(const cut of [false,true])it('3D heights reproduce both published 2D contours, posterior normalises; omit LRG2='+cut,()=>{
     const {best,rows}=baoGrid(cut);
@@ -73,4 +59,20 @@ describe('observed DESI residuals',()=>{
       expect(Math.abs(chi2-baoDelta(profile,referenceModel.h0,0))).toBeLessThan(.0002);
     }
   });
+});
+
+describe('withdrawn Pantheon+ visualizations', () => {
+  const assets = [
+    ['pantheon-positions.csv', '78edff74af55271df965bdb7fb9e877eb49ac0f1de51484b82cb3b1a170e63ec'],
+    ['images/pantheon-sky.svg', 'acfe43a45386704dbfb84240d4d9c5823750345e0add385e03d2ded648a31934'],
+    ['images/pantheon-volume.jpg', '99562c885c14935a8262907367efb88e6758fb306d9b0722046780e0b1b95921'],
+  ] as const;
+
+  for (const [publicPath, digest] of assets) {
+    it(`archives ${publicPath} outside the deployed public directory`, () => {
+      expect(existsSync(new URL(`../public/${publicPath}`, import.meta.url))).toBe(false);
+      const asset = new URL(`../data/archive/pantheon-legacy/${publicPath.split('/').at(-1)}`, import.meta.url);
+      expect(createHash('sha256').update(readFileSync(asset)).digest('hex')).toBe(digest);
+    });
+  }
 });

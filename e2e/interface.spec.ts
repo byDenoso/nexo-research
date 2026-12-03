@@ -1,6 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
 import {expect, test} from '@playwright/test';
-import sample from '../data/source/pantheon-sky-summary.json' with {type: 'json'};
 
 test('the old expansion bookmark goes to the English experiment and preserves the address parameters', async ({page}) => {
   await page.emulateMedia({reducedMotion: 'reduce'});
@@ -44,27 +43,21 @@ test('the page menu finds accented destinations, handles touch, Escape and direc
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
 });
 
-test('the Pantheon+ histogram uses all ten catalogue bins, has keyboard selection and an accessible table', async ({page,isMobile}) => {
-  await page.setViewportSize({width:isMobile ? 295 : 1440,height:850});
-  await page.goto('/pt/data');
-  const plate = page.locator('.volume-plate');
-  await plate.getByRole('button', {name:'Redshift'}).click();
-  const slider = plate.getByRole('slider');
-  await slider.press('End');
-  await expect(plate.locator('output')).toHaveText('1 supernova');
-  await slider.press('ArrowLeft');
-  await expect(plate.locator('output')).toHaveText('0 supernovas');
-  await slider.press('Home');
-  await expect(plate.locator('output')).toHaveText('929 supernovas');
-  await plate.locator('summary').click();
-  const table = plate.getByRole('table', {name:'Supernovas por faixa de redshift'});
-  expect((await table.locator('tbody td').allTextContents()).map(Number)).toEqual(sample.redshiftCounts);
-  await expect(plate.getByRole('link', {name:'Dados Pantheon+'})).toHaveAttribute('href',sample.source);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth-innerWidth)).toBe(0);
-  const audit = await new AxeBuilder({page}).include('.volume-plate').withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
-  expect(audit.violations.map(v => v.id)).toEqual([]);
-  await plate.getByRole('button',{name:'Volume'}).click();
-  await expect(plate.getByRole('img',{name:/quatro superfícies de referência de redshift/})).toBeVisible();
+test('the Pantheon+ atlas bookmarks show the suspension and historical assets return 404', async ({page, request, isMobile}) => {
+  await page.setViewportSize({width: isMobile ? 295 : 1440, height: 850});
+  for (const locale of ['pt', 'en']) {
+    await page.goto(`/${locale}/data#pantheon-volume`);
+    const notice = page.locator('#atlas #pantheon-volume');
+    await expect(notice.getByRole('heading')).toHaveText(locale === 'pt'
+      ? 'Atlas Pantheon+ temporariamente indisponível' : 'Pantheon+ atlas temporarily unavailable');
+    await expect(notice.getByRole('button')).toHaveCount(0);
+    await expect(notice.getByRole('link')).toHaveAttribute('href', '#pantheon-provenance');
+    await expect(page.locator('#pantheon-provenance')).toContainText('9df8095e11d33541b95aebce2dfce9ddd95da970b7ed8bc403835cfce517128b');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+  }
+  for (const path of ['/pantheon-positions.csv', '/images/pantheon-sky.svg', '/images/pantheon-volume.jpg']) {
+    expect((await request.get(path)).status()).toBe(404);
+  }
 });
 
 test('route navigation, document outline and the reading indicator follow user navigation', async ({page}) => {

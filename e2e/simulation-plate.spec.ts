@@ -7,6 +7,9 @@ for (const locale of ['pt', 'en'] as const) {
     const pt = locale === 'pt';
     await page.goto('/' + locale);
     const table = page.getByRole('table', {name: pt ? 'Comparação por configuração do CMB' : 'Comparison by CMB configuration'});
+    const calibration = page.locator('[data-calibration-feature]');
+    await expect(calibration).toHaveText(pt ? /14,1\s*→\s*1,0/ : /14\.1\s*→\s*1\.0/);
+    await expect(page.locator('[data-cmb-plate]')).toContainText(pt ? 'Comparação separada' : 'Separate comparison');
 
     await expect(table.getByRole('row', {name: /Planck PR4/})).toContainText(pt ? '3,15' : '3.15');
     await expect(table.getByRole('row', {name: /P-ACT/})).toContainText(pt ? '3,09' : '3.09');
@@ -18,8 +21,10 @@ for (const locale of ['pt', 'en'] as const) {
     await record.focus();
     await expect(record).toBeFocused();
 
-    await page.getByRole('link', {name: pt ? 'Consultar ficha de GN1242645' : 'View the GN1242645 record'}).click();
+    await page.getByRole('link', {name: pt ? 'Explorar a evidência de GN1242645' : 'Explore the GN1242645 evidence'}).click();
     await expect(page).toHaveURL(new RegExp('/' + locale + '/objects/gn1242645$'));
-    await expect(page.getByRole('heading', {name: 'GN1242645', exact: true})).toBeVisible();
+    await expect(page.getByRole('heading', {level: 1})).toContainText(pt ? 'Uma luz de 13,5 bilhões de anos' : 'Light from 13.5 billion years ago');
+    await expect(page.locator('main')).toContainText(pt ? '27,4 ± 4,7 nJy' : '27.4 ± 4.7 nJy');
+    await expect(page.locator('main')).toContainText(pt ? 'ficou inconclusivo' : 'was inconclusive');
   });
 }

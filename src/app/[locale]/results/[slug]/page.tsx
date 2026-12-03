@@ -117,6 +117,11 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
       <section className="wrap brief-reading" aria-label={pt ? 'Contexto da análise' : 'Analysis context'}>
         <div><h2>{pt ? 'Contexto científico' : 'Scientific context'}</h2><p>{visualText(reading.why,locale)}</p></div>
         <div className="visible-limit" id={hasConditions && !limitCount ? "limits" : undefined}><strong>{pt ? 'Leitura do resultado' : 'Result interpretation'}</strong><p>{visualText(reading.limit,locale)}</p><p className="evidence-explained">{tr(D.status[item.status].d, locale)}</p></div>
+        {item.id === 'T-ce70afbc7d0f' && (
+          <p>{pt ? 'Nesta comparação, o degrau de calibração das supernovas ficou fixo. ' : 'This comparison held the supernova calibration step fixed. '}
+            <Link className="text-link" href={href(locale) + '#featured-result'} prefetch={false}>{pt ? 'Ver o ajuste separado com as calibrações livres' : 'See the separate fit with free calibrations'}</Link>.
+          </p>
+        )}
         <nav className="reading-jumps" aria-label={pt ? 'Aprofundar este resultado' : 'Explore this result'}><a href="#result">{pt ? 'O resultado' : 'The result'} ↓</a><a href="#method">{pt ? 'Como foi testado' : 'How it was tested'} ↓</a><a href="#record-provenance-title">{pt ? 'Dados, código e fontes' : 'Data, code and sources'} ↓</a></nav>
       </section>
       <div className="wrap page-body record-layout">

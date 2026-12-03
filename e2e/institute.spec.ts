@@ -3,23 +3,18 @@ import {createRequire} from 'node:module';
 import {expect, test} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-test('the atlas switches from the observed sky to counts, models and a movable line', async ({page}) => {
-  await page.goto('/pt/data#atlas');
-  const atlas = page.locator('#atlas');
+test('the illustrative models switch between expansion and a movable spectral line', async ({page}) => {
+  await page.goto('/pt/data#observable-models');
+  const atlas = page.locator('#observable-models');
   const view = atlas.getByLabel('Visualização');
-  await expect(atlas.getByRole('img')).toHaveAccessibleName(/Mapa celeste/);
-  await view.selectOption('distribution');
-  await atlas.locator('summary').click();
-  const counts = await atlas.locator('dd').allTextContents();
-  expect(counts.map(Number).reduce((a,b) => a+b, 0)).toBe(1543);
-  await view.selectOption('expansion');
+  await expect(view.locator('option')).toHaveCount(2);
   await expect(atlas.locator('path.atlas-line')).toHaveCount(2);
   await view.selectOption('spectrum');
   const slider = atlas.getByRole('slider');
   await slider.focus();
   await page.keyboard.press('End');
   await expect(atlas).toContainText('1.312,56 nm');
-  const audit = await new AxeBuilder({page}).include('#atlas').withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
+  const audit = await new AxeBuilder({page}).include('#observable-models').withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
   expect(audit.violations.map(v => v.id)).toEqual([]);
 });
 

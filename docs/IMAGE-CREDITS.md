@@ -26,9 +26,9 @@ The Research page reuses `jades-goods-south.jpg` with a landscape display crop a
   Credit: NASA, ESA, J. Lotz, M. Mountain, A. Koekemoer, HFF Team (STScI).
   Loaded from NASA Science through Next.js image optimisation.
 
-## Home cover figure
+## Archived Pantheon+ figure
 
-`pantheon-volume.jpg` (2560 × 1440 px) is an original NEXO Research rendering. It places the
+`data/archive/pantheon-legacy/pantheon-volume.jpg` (2560 × 1440 px) is an original NEXO Research rendering withdrawn from the website. It places the
 1,543 unique supernovae of the Pantheon+ compilation at their catalogued right ascension and
 declination, at comoving distances computed from the catalogued CMB-frame redshift in flat ΛCDM
 with Ωm = 0.3 and H₀ = 70 km/s/Mpc. The four shells mark z = 0.1, 0.5, 1.0 and 2.0. Point colour

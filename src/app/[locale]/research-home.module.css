@@ -145,21 +145,24 @@
 }
 
 :global(html:root[data-theme]) .feature h2 {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(.75rem, 1.6vw, 1.5rem);
   max-inline-size: 34rem;
   margin-block-start: .6rem;
   color: var(--folio-ink);
-  font: 500 clamp(1.12rem, 1.7vw, 1.55rem)/1.18 var(--folio-serif);
+  font: 500 clamp(1.5rem, 2.5vw, 2rem)/1.18 var(--folio-serif);
   text-wrap: pretty;
 }
 
-.feature h2 strong {
-  align-self: start;
+.fitGain {
+  display: flex;
+  align-items: baseline;
+  gap: .65rem;
+  margin-block: .85rem .2rem;
   color: var(--folio-accent);
-  font: 450 clamp(2.5rem, 5vw, 4.65rem)/.96 var(--folio-serif);
+  font: 500 .875rem/1.3 var(--font-mono);
+}
+
+.fitGain strong {
+  font: 450 clamp(1.95rem, 5vw, 4rem)/1.03 var(--folio-serif);
   letter-spacing: -.07em;
   font-variant-numeric: lining-nums tabular-nums;
   white-space: nowrap;
@@ -232,6 +235,23 @@
 
 .comparison tbody th {
   font-weight: 500;
+}
+
+.comparisonNote {
+  margin-block: .8rem .5rem;
+  color: var(--plate-muted);
+  font-size: .9rem;
+  line-height: 1.5;
+}
+
+.comparisonLink {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-block-size: 2.75rem;
+  color: var(--plate-signal);
+  text-decoration: underline;
+  text-underline-offset: .25em;
 }
 
 .comparison td {

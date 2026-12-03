@@ -2,6 +2,8 @@
 import {existsSync, readdirSync, readFileSync} from 'node:fs';
 import {join} from 'node:path';
 
+const withdrawnPantheonAssets = ['pantheon-positions.csv', 'images/pantheon-sky.svg', 'images/pantheon-volume.jpg'];
+
 export function verifyPublicCopy(text) {
   // N2 is also the astronomical name of the [N II]/Hα metallicity diagnostic.
   const scientific = text.replace(/calibra(?:ção|tion) N2\b|\bN2 calibration\b/g, '');
@@ -11,6 +13,7 @@ export function verifyPublicCopy(text) {
     ['local path', /(?:\b[A-Z]:[\\/]+|\/(?:Users|home|workspace|mnt\/data|tmp)\/)[\w.~%-]+/i],
     ['internal research board', /nexo-atlas-investigacao\.bydenoso\.chatgpt\.site/i],
     ['private resource', /(?:docs\.google\.com\/(?:spreadsheets|document)\/d|drive\.google\.com\/(?:file\/d|drive\/folders))\//i],
+    ['withdrawn Pantheon+ visualization', /\bpantheon-(?:positions\.csv|sky\.svg|volume\.jpg)\b/i],
   ].filter(([,rule]) => rule.test(scientific)).map(([name]) => name);
 }
 
@@ -24,6 +27,9 @@ function* files(root) {
 }
 
 if (process.argv[1]?.endsWith('check-public-copy.mjs')) {
+  for (const file of withdrawnPantheonAssets) {
+    if (existsSync(join('public', file))) throw new Error(file + ' is a withdrawn Pantheon+ asset.');
+  }
   const app = '.next/server/app';
   if (!existsSync(app)) throw new Error('Build the site before checking its public copy.');
   let count = 0;
