@@ -6,10 +6,28 @@ import {PantheonPlate} from '@/components/PantheonPlate';
 import {ScienceAtlas} from '@/components/ScienceAtlas';
 import {DataSequence} from '@/components/EditorialFigures';
 import {PageHead} from '@/components/ui';
+import {BRAND_NAME} from '@/lib/brand';
 import {datasetMentions, getBuildDate, getManifest, getResults} from '@/lib/data';
 import {D, tr} from '@/lib/dict';
 import {fmtDate, isLocale} from '@/lib/i18n';
 import {SITE_URL, datasetMentionId, href, pageMeta} from '@/lib/seo';
+import pantheonArchive from '../../../../data/source/pantheon-sky-summary.json';
+
+const hoyt = {
+  url: 'https://github.com/tjhoyt/panplus_CorrectedLowZ/blob/59ccc4bbee7764094840477f5fee7b00d44ed645/Pantheon%2BSH0ES_HoytFixLowZbiasCorr.dat',
+  sha256: '9df8095e11d33541b95aebce2dfce9ddd95da970b7ed8bc403835cfce517128b',
+};
+
+const releases = [
+  {name: 'DESI', url: 'https://data.desi.lbl.gov/doc/releases/', pt: 'Colaboração DESI', en: 'DESI Collaboration'},
+  {name: 'DES-SN5YR', url: 'https://doi.org/10.5281/zenodo.12720778', pt: 'Programa de supernovas do Dark Energy Survey', en: 'Dark Energy Survey Supernova Program'},
+  {name: 'Union3', url: 'https://github.com/rubind/union3_release', pt: 'Rubin e colaboradores · Supernova Cosmology Project', en: 'Rubin and colleagues · Supernova Cosmology Project'},
+  {name: 'ACT DR6', url: 'https://act.princeton.edu/act-dr6-data-products', pt: 'Colaboração Atacama Cosmology Telescope', en: 'Atacama Cosmology Telescope Collaboration'},
+  {name: 'SPT-3G', url: 'https://pole.uchicago.edu/public/Data%20Releases.html', pt: 'Colaboração South Pole Telescope', en: 'South Pole Telescope Collaboration'},
+  {name: 'Planck PR4 (NPIPE)', url: 'https://portal.nersc.gov/cfs/cmb/planck2020/', pt: 'Colaboração Planck · produtos e verossimilhanças', en: 'Planck Collaboration · products and likelihoods'},
+  {name: 'eROSITA eRASS1', url: 'https://erosita.mpe.mpg.de/dr1/AllSkySurveyData_dr1/Catalogues_dr1/', pt: 'Consórcio eROSITA-DE · catálogo cosmológico de aglomerados', en: 'eROSITA-DE consortium · cosmology cluster catalogue'},
+  {name: 'MAST', url: 'https://archive.stsci.edu/', pt: 'Arquivo de telescópios espaciais do STScI', en: 'STScI space telescope archive'},
+] as const;
 
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}) {
   const {locale} = await params;
@@ -21,17 +39,20 @@ export default async function DataPage({params}: {params: Promise<{locale: strin
   const {locale} = await params;
   if (!isLocale(locale)) notFound();
   const {generatedFrom: source, catalogue} = getManifest();
-  const mentions = datasetMentions(getResults());
+  const results = getResults();
+  const mentions = datasetMentions(results);
+  const visibleTests = catalogue.tests - catalogue.supplements;
+  const visibleFigures = results.filter(item => item.figure).length;
   const d = D.data;
   const pt = locale === 'pt';
   const buildDate = getBuildDate();
   const day = source.latestUpdate.slice(0, 10), year = day.slice(0, 4);
   const file = `${SITE_URL}/atlas-public.json`;
   const citation = pt
-    ? `NEXO Research Institute (${year}). Catálogo público de testes cosmológicos, versão de ${fmtDate(source.latestUpdate, locale)}. ${file}`
-    : `NEXO Research Institute (${year}). Public catalogue of cosmological tests, release of ${fmtDate(source.latestUpdate, locale)}. ${file}`;
+    ? `${BRAND_NAME} (${year}). Catálogo público de testes cosmológicos, versão de ${fmtDate(source.latestUpdate, locale)}. ${file}`
+    : `${BRAND_NAME} (${year}). Public catalogue of cosmological tests, release of ${fmtDate(source.latestUpdate, locale)}. ${file}`;
   const bibtex = `@misc{nexo${year}catalogue,
-  author = {{NEXO Research Institute}},
+  author = {{${BRAND_NAME}}},
   title = {Public catalogue of cosmological tests},
   year = {${year}},
   note = {Catalogue release of ${day}},
@@ -46,6 +67,26 @@ export default async function DataPage({params}: {params: Promise<{locale: strin
           <Link href="#atlas">{pt ? 'Atlas de observáveis' : 'Observable atlas'} <span>↓</span></Link>
           <Link href={href(locale, '/code')}>{pt ? 'Código e reprodução' : 'Code and reproduction'} <span>→</span></Link>
         </nav>
+        <section id="pantheon-provenance" aria-labelledby="pantheon-provenance-title" className="card p-6">
+          <h2 id="pantheon-provenance-title" className="text-xl font-semibold">{pt ? 'Versões do Pantheon+' : 'Pantheon+ data releases'}</h2>
+          <p className="mt-3">{pt
+            ? 'Para inferência cosmológica com Pantheon+, a referência do NEXO é a tabela de Hoyt e colaboradores (2026), com correção do viés em baixo redshift.'
+            : 'The NEXO reference for cosmological inference with Pantheon+ is the table from Hoyt and colleagues (2026), with the low-redshift bias correction.'}{' '}
+            <a className="text-link" href={hoyt.url}>{pt ? 'Tabela corrigida, versão fixada' : 'Corrected table, pinned version'}</a>
+          </p>
+          <p className="mt-2 text-sm">SHA-256 <code className="break-all">{hoyt.sha256}</code></p>
+          <p className="mt-3">{pt
+            ? 'O teste de degraus em redshift usou a tabela histórica do Pantheon+ e saiu dos destaques enquanto aguarda reexecução com a versão corrigida.'
+            : 'The redshift-step test used the historical Pantheon+ table and was removed from the highlights pending a rerun with the corrected release.'}{' '}
+            <a className="text-link" href="https://doi.org/10.5281/zenodo.23934478">{pt ? 'Dados derivados do teste histórico' : 'Derived data from the historical test'}</a>
+          </p>
+          <p className="mt-3">{pt
+            ? 'O mapa, o histograma e o volume 3D abaixo usam a tabela histórica Pantheon+SH0ES.dat. São visualizações didáticas da geometria e da distribuição em redshift.'
+            : 'The maps, histogram and 3D volume below use the historical Pantheon+SH0ES.dat table. These are educational views of the sample geometry and redshift distribution.'}{' '}
+            <a className="text-link" href={pantheonArchive.source}>{pt ? 'Tabela histórica do Pantheon+ e SH0ES' : 'Historical Pantheon+ and SH0ES table'}</a>
+          </p>
+          <p className="mt-2 text-sm">SHA-256 <code className="break-all">{pantheonArchive.sha256}</code></p>
+        </section>
         <ScienceAtlas locale={locale} />
         <section id="pantheon-volume" className="pantheon-archive" aria-label={pt ? 'Atlas tridimensional Pantheon+' : 'Pantheon+ three-dimensional atlas'}>
           <PantheonPlate locale={locale} />
@@ -54,21 +95,22 @@ export default async function DataPage({params}: {params: Promise<{locale: strin
         <section className="source-access-section motion-reveal" aria-labelledby="public-sources">
           <div><p className="kicker">{locale === 'pt' ? 'Arquivos científicos' : 'Scientific archives'}</p><h2 id="public-sources">{locale === 'pt' ? 'Fontes de dados e software' : 'Data sources and software'}</h2><p>{locale === 'pt' ? 'Os links dão acesso aos arquivos das colaborações e ao código público do NEXO. Consulte as fontes dos registros para conhecer as versões documentadas.' : 'These links provide access to collaboration archives and NEXO public code. See the record sources for the documented releases.'}</p></div>
           <ul>
-            <li><a href="https://data.desi.lbl.gov/doc/releases/" target="_blank" rel="noopener noreferrer">DESI · {locale === 'pt' ? 'Dados e documentação' : 'Data and documentation'} ↗</a></li>
-            <li><a href="https://github.com/PantheonPlusSH0ES/DataRelease" target="_blank" rel="noopener noreferrer">Pantheon+ · {locale === 'pt' ? 'Dados publicados' : 'Public data release'} ↗</a></li>
-            <li><a href="https://archive.stsci.edu/" target="_blank" rel="noopener noreferrer">MAST · {locale === 'pt' ? 'Arquivo espacial' : 'Space telescope archive'} ↗</a></li>
-            <li><Link href={href(locale, '/code')}>NEXO Research Institute · {locale === 'pt' ? 'Validador e código do site' : 'Validator and site source'}</Link></li>
+            {releases.map(release => (
+              <li key={release.name}><a href={release.url} target="_blank" rel="noopener noreferrer">{release.name} · {release[locale]} ↗</a></li>
+            ))}
+            <li><Link href="#pantheon-provenance">{pt ? 'Pantheon+ · versões e proveniência' : 'Pantheon+ · releases and provenance'}</Link></li>
+            <li><Link href={href(locale, '/code')}>{BRAND_NAME} · {pt ? 'Validador e código do site' : 'Validator and site source'}</Link></li>
           </ul>
         </section>
         <section aria-labelledby="snap" className="card motion-reveal p-6">
           <h2 id="snap" className="text-xl font-semibold">{pt ? 'Catálogo público e suas fontes' : 'Public catalogue and its sources'}</h2>
-          <p className="mt-3">{pt ? `${catalogue.tests} registros públicos: ${source.tests} no catálogo de testes e ${catalogue.supplements} resumos editoriais de fontes públicas.` : `${catalogue.tests} public records: ${source.tests} in the test catalogue and ${catalogue.supplements} editorial summaries of public sources.`}</p>
-          <p className="mt-2 text-sm text-muted">{pt ? 'Atualizado em:' : 'Updated:'} <time dateTime={buildDate}>{fmtDate(buildDate, locale)}</time></p>
+          <p className="mt-3">{pt ? `${catalogue.tests} registros públicos: ${visibleTests} no catálogo de testes e ${catalogue.supplements} resumos editoriais de fontes públicas.` : `${catalogue.tests} public records: ${visibleTests} in the test catalogue and ${catalogue.supplements} editorial summaries of public sources.`}</p>
+          <p className="mt-2 text-sm text-muted">{pt ? 'Página gerada em:' : 'Page generated:'} <time dateTime={buildDate}>{fmtDate(buildDate, locale)}</time></p>
           <h3 className="mt-4 font-semibold">{pt ? 'Catálogo de testes' : 'Test catalogue'}</h3>
           <dl className="mt-4 grid grid-cols-1 gap-x-8 gap-y-1 text-sm sm:grid-cols-[max-content_minmax(0,1fr)] sm:gap-y-2 [&_dd]:mb-3 sm:[&_dd]:mb-0">
             <dt className="text-muted">{pt ? 'Fonte' : 'Source'}</dt><dd className="font-mono">{pt ? 'Catálogo público' : 'Public catalogue'}</dd>
-            <dt className="text-muted">{tr(d.tests, locale)}</dt><dd className="font-mono">{source.tests}</dd>
-            <dt className="text-muted">{tr(d.visuals, locale)}</dt><dd className="font-mono">{source.visuals}</dd>
+            <dt className="text-muted">{tr(d.tests, locale)}</dt><dd className="font-mono">{visibleTests}</dd>
+            <dt className="text-muted">{tr(d.visuals, locale)}</dt><dd className="font-mono">{visibleFigures}</dd>
             <dt className="text-muted">{pt ? 'Formato' : 'Format'}</dt><dd className="font-mono">JSON</dd>
           </dl>
           <p className="mt-4"><a className="text-link" href="/atlas-public.json" download>{pt ? 'Baixar catálogo público (JSON)' : 'Download public catalogue (JSON)'}</a></p>

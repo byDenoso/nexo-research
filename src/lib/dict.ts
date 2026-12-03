@@ -45,7 +45,7 @@ export const D = {
   who: {
     kicker: t('Pesquisador responsável', 'Research lead'),
     role: t('Direção científica', 'Scientific direction'),
-    affiliation: t('Universidade Federal do Rio de Janeiro', 'Federal University of Rio de Janeiro'),
+    roleAtNexo: t('Responsável pelo NEXO Research', 'NEXO Research lead'),
     orcid: t('ORCID', 'ORCID'), profile: t('Perfil científico', 'Scientific profile'), contact: t('Contato profissional', 'Professional contact'),
     pending: t('A ser informado pelo pesquisador', 'To be provided by the researcher')
   },
@@ -104,7 +104,7 @@ export const D = {
   pubState: {INTERNAL: t('Interno', 'Internal'), PREPRINT: t('Preprint', 'Preprint'), SUBMITTED: t('Submetido', 'Submitted'), UNDER_REVIEW: t('Em avaliação editorial', 'Under editorial review'), ACCEPTED: t('Aceito', 'Accepted'), PUBLISHED: t('Publicado', 'Published')},
   pubs: {
     title: t('Publicações', 'Publications'),
-    lead: t('Trabalhos com DOI e manuscritos em avaliação editorial. Cada registro indica a situação do artigo.', 'Papers with a DOI and manuscripts under editorial review. Each entry identifies the article’s status.'),
+    lead: t('Preprints e manuscritos de Dener Pereira, com links para os materiais públicos disponíveis.', 'Preprints and manuscripts by Dener Pereira, with links to the available public materials.'),
     empty: t('Nenhum artigo catalogado.', 'No articles are currently indexed.'),
     bibtex: t('Copiar BibTeX', 'Copy BibTeX'), copied: t('BibTeX copiado', 'BibTeX copied'), pdf: t('PDF', 'PDF'), related: t('Resultados relacionados', 'Related results'),
     authors: t('Autores', 'Authors'), topic: t('Tema', 'Topic'), year: t('Ano', 'Year'), type: t('Estado', 'State')
@@ -128,7 +128,7 @@ export const D = {
     private: t('O catálogo reúne os registros de pesquisa disponíveis ao público.', 'The catalogue brings together publicly available research records.')
   },
   code: {title: t('Código', 'Code'), lead: t('Código público do NEXO, incluindo as regras de validação e o código-fonte do site.', 'NEXO’s public software, including validation rules and the website source code.'), site: t('Código-fonte deste site', 'Source code of this site'), partial: t('O código de análise é liberado após reexecução. Cada resultado indica o material correspondente, quando disponível.', 'Analysis code is released after it has been rerun. Each result links to the corresponding material where available.'), none: t('Os materiais de análise disponíveis estão vinculados aos respectivos resultados.', 'Available analysis materials are linked from their corresponding results.')},
-  about: {title: t('O instituto', 'The institute'), lead: t(`${BRAND_SIGNATURE}. Investigação independente do setor escuro e da evolução cósmica, dirigida por Dener Pereira. Os testes são publicados com suas condições e limites.`, `${BRAND_SIGNATURE}. Independent investigation of the dark sector and cosmic evolution, directed by Dener Pereira. Tests are published with their conditions and limits.`)},
+  about: {title: t('Sobre o NEXO', 'About NEXO'), lead: t(`${BRAND_SIGNATURE}. Iniciativa independente de pesquisa sobre o setor escuro e a evolução cósmica, dirigida por Dener Pereira. Os testes são publicados com suas condições e limites.`, `${BRAND_SIGNATURE}. An independent research initiative on the dark sector and cosmic evolution, led by Dener Pereira. Tests are published with their conditions and limits.`)},
   contact: {title: t('Contato e colaboração', 'Contact and collaboration'), lead: t('Para propor uma verificação independente, indique o registro do catálogo e a análise que pretende repetir.', 'To propose an independent check, identify the catalogue record and the analysis you would repeat.'), none: t('O canal de contato público será divulgado aqui pelo pesquisador.', 'The public contact channel will be published here by the researcher.')},
   footer: {navigation: t('Navegação do rodapé', 'Footer navigation'), line: t('Pesquisa independente em cosmologia com dados observacionais e testes computacionais.', 'Independent cosmology research using observational data and computational tests.'), source: t('Código-fonte', 'Source code'), private: t('Área privada', 'Private area'), data: t('Dados e referências', 'Data and references')},
   notFound: {title: t('Página não encontrada', 'Page not found'), back: t('Voltar ao início', 'Back to home')}

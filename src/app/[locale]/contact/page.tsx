@@ -23,7 +23,7 @@ export default async function ContactPage({params}: {params: Promise<{locale: st
       <PageHead kicker={tr(D.nav.contact, locale)} title={tr(D.contact.title, locale)} lead={tr(D.contact.lead, locale)} />
       <div className="wrap page-body contact-panel">
         <dl className="card contact-card">
-          <div><dt>{profile.name}</dt><dd>{profile.affiliation}</dd></div>
+          <div><dt>{profile.name}</dt><dd>{tr(D.who.roleAtNexo, locale)}</dd></div>
           <div>
             <dt>E-mail</dt>
             <dd>{profile.email ? <a className="text-link" href={`mailto:${profile.email}`}>{profile.email}</a> : <span className="text-muted">{pending}</span>}</dd>

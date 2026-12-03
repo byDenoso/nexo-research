@@ -155,15 +155,15 @@
       }
     ],
     "method": {
-      "pt-BR": "O ajuste de cada compilação (DES-SN5YR e Union3) é repetido após excluir, uma por vez, as faixas z = 0,01–0,15; 0,15–0,5; 0,5–2,3. A diferença de χ² compara ΛCDM plano com o modelo w0wa, com BAO do DESI DR2 fixas e prior Ωm = 0,3 ± 0,01 no lugar da likelihood de CMB.",
-      "en": "The fit to each compilation (DES-SN5YR and Union3) is repeated after excluding, one at a time, the ranges z = 0.01–0.15; 0.15–0.5; 0.5–2.3. The χ² difference compares flat ΛCDM with the w0wa model, holding DESI DR2 BAO measurements fixed and adopting Ωm = 0.3 ± 0.01 in place of a CMB likelihood."
+      "pt-BR": "Os ajustes usam BAO do DESI DR2 e um prior gaussiano Ωm = 0,30 ± 0,01 no lugar da likelihood de CMB. Para cada compilação, o script compara ΛCDM plano com w₀–wₐ na amostra completa e após excluir, separadamente, z = 0,01–0,15, 0,15–0,5 e 0,5–2,3. O ganho é Δχ² = χ²(ΛCDM) − χ²(w₀–wₐ). A fração removida divide a queda do ganho pelo valor absoluto do ganho da amostra completa.",
+      "en": "The fits use DESI DR2 BAO and a Gaussian prior Ωm = 0.30 ± 0.01 in place of a CMB likelihood. For each compilation, the script compares flat ΛCDM with w₀–wₐ in the full sample and after separately excluding z = 0.01–0.15, 0.15–0.5 and 0.5–2.3. The improvement is Δχ² = χ²(ΛCDM) − χ²(w₀–wₐ). The fraction removed is the drop in improvement divided by the absolute improvement in the full sample."
     },
     "corrections": [
       {
         "date": "2026-11-12",
         "note": {
-          "pt-BR": "A correção especifica o prior em Ωm adotado no lugar da likelihood de CMB e acrescenta os valores dos demais cortes obtidos na reexecução. Permanecem o estado científico do registro e o valor de cerca de 94%.",
-          "en": "The correction specifies the Ωm prior adopted in place of the CMB likelihood and adds the other exclusion values from the rerun. The scientific status and the value of about 94% remain unchanged."
+          "pt-BR": "A reexecução com prior Ωm = 0,30 ± 0,01 dá Δχ² de 6,7756 para a amostra completa do DES-SN5YR e de 0,3896 após excluir z = 0,01–0,15. A redução de 94,2% aparece arredondada como cerca de 94%. Os resumos que informam um prior para a redução de cerca de 75% no mesmo corte descrevem uma variante com Ωm = 0,315 ± 0,007. O código e as saídas dessa variante seguem sem verificação independente.",
+          "en": "The rerun with the Ωm = 0.30 ± 0.01 prior gives Δχ² of 6.7756 for the full DES-SN5YR sample and 0.3896 after excluding z = 0.01–0.15. The 94.2% reduction is also quoted as about 94%. The summaries that identify a prior for the roughly 75% reduction at the same cut describe a variant with Ωm = 0.315 ± 0.007. The code and outputs for that variant remain independently unverified."
         }
       }
     ],
@@ -182,8 +182,8 @@
         },
         {
           "label": {
-            "pt-BR": "DES-SN5YR sem z = 0,01–0,15: parcela da melhora removida",
-            "en": "DES-SN5YR without z = 0.01–0.15: share of the improvement removed"
+            "pt-BR": "Parcela do ganho removida no DES-SN5YR sem z = 0,01–0,15 (Δχ² = 0,3896)",
+            "en": "Share of the improvement removed in DES-SN5YR without z = 0.01–0.15 (Δχ² = 0.3896)"
           },
           "value": {
             "pt-BR": "94,2%",

@@ -1,28 +1,27 @@
 import {notFound} from 'next/navigation';
 import {PageHead} from '@/components/ui';
 import {getPublications} from '@/lib/data';
+import {D, tr} from '@/lib/dict';
 import {isLocale, pick, type Locale} from '@/lib/i18n';
 import type {Publication} from '@/lib/schemas';
 import {pageMeta} from '@/lib/seo';
 
 const copy = {
-  pt: {title: 'Publicações', lead: 'Artigos e preprints de Dener Pereira, organizados por situação editorial.', published: 'Publicados (com DOI)', review: 'Em avaliação', preprint: 'Preprint em repositório', article: 'Artigo publicado', accepted: 'Aceito', underReview: 'Em avaliação', data: 'Dados', code: 'Código'},
-  en: {title: 'Publications', lead: 'Papers and preprints by Dener Pereira, grouped by editorial status.', published: 'Published (with DOI)', review: 'Under review', preprint: 'Repository preprint', article: 'Published article', accepted: 'Accepted', underReview: 'Under review', data: 'Data', code: 'Code'},
+  pt: {articles: 'Artigos publicados', preprints: 'Preprints', manuscripts: 'Manuscritos', preprint: 'Preprint em repositório', article: 'Artigo publicado', manuscript: 'Manuscrito', data: 'Dados', code: 'Código'},
+  en: {articles: 'Published articles', preprints: 'Preprints', manuscripts: 'Manuscripts', preprint: 'Repository preprint', article: 'Published article', manuscript: 'Manuscript', data: 'Data', code: 'Code'},
 };
 
 type Props = {params: Promise<{locale: string}>};
 
 export async function generateMetadata({params}: Props) {
   const {locale} = await params;
-  return isLocale(locale) ? pageMeta(locale, '/publications', copy[locale].title, copy[locale].lead) : {};
+  return isLocale(locale) ? pageMeta(locale, '/publications', tr(D.pubs.title, locale), tr(D.pubs.lead, locale)) : {};
 }
 
-function Entry({paper, locale}: {paper: Publication; locale: Locale}) {
+function Entry({paper, locale, status}: {paper: Publication; locale: Locale; status: string}) {
   const t = copy[locale];
-  const status = paper.editorialStage ? pick(paper.editorialStage, locale) :
-    ({PREPRINT: t.preprint, PUBLISHED: t.article, ACCEPTED: t.accepted, SUBMITTED: locale === 'pt' ? 'Submetido' : 'Submitted', UNDER_REVIEW: t.underReview} as Partial<Record<Publication['state'], string>>)[paper.state];
   return <li id={paper.id} className="scroll-mt-24">
-    <p className="inst-label">{status}{paper.venue && <> · {paper.venue}</>}</p>
+    <p className="inst-label">{status}{paper.state === 'PUBLISHED' && paper.venue && <> · {paper.venue}</>}</p>
     <h3 className="mt-2 text-xl font-semibold">{paper.title}</h3>
     <p className="mt-1 text-sm">{paper.authors.join(', ')} · {paper.date.slice(0, 4)}</p>
     <p className="mt-2">{pick(paper.abstract, locale)}</p>
@@ -40,15 +39,16 @@ export default async function PublicationsPage({params}: Props) {
   const t = copy[locale];
   const papers = getPublications().sort((a, b) => Number(b.topic === 'expansion') - Number(a.topic === 'expansion'));
   const groups = [
-    {id: 'published', title: t.published, entries: papers.filter(p => p.doi && ['PUBLISHED','PREPRINT','ACCEPTED'].includes(p.state))},
-    {id: 'review', title: t.review, entries: papers.filter(p => p.state === 'UNDER_REVIEW' || p.state === 'SUBMITTED')},
+    {id: 'published', title: t.articles, label: t.article, entries: papers.filter(p => p.state === 'PUBLISHED')},
+    {id: 'preprints', title: t.preprints, label: t.preprint, entries: papers.filter(p => p.state === 'PREPRINT')},
+    {id: 'manuscripts', title: t.manuscripts, label: t.manuscript, entries: papers.filter(p => p.state === 'ACCEPTED' || p.state === 'UNDER_REVIEW' || p.state === 'SUBMITTED')},
   ];
   return <>
-    <PageHead title={t.title} lead={t.lead}/>
+    <PageHead title={tr(D.pubs.title, locale)} lead={tr(D.pubs.lead, locale)}/>
     <div className="wrap page-body">
-      {groups.map(group => <section key={group.id} className="mb-12" aria-labelledby={group.id}>
+      {groups.filter(group => group.entries.length > 0).map(group => <section key={group.id} className="mb-12" aria-labelledby={group.id}>
         <h2 id={group.id} className="mb-4 text-2xl font-semibold">{group.title}</h2>
-        <ul role="list" className="bibliography">{group.entries.map(paper => <Entry key={paper.id} paper={paper} locale={locale}/>)}</ul>
+        <ul role="list" className="bibliography">{group.entries.map(paper => <Entry key={paper.id} paper={paper} locale={locale} status={group.label}/>)}</ul>
       </section>)}
     </div>
   </>;

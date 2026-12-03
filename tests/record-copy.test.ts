@@ -3,7 +3,8 @@ import {describe, expect, it} from 'vitest';
 import {recordCopy} from '../src/lib/record-copy.ts';
 import {pick} from '../src/lib/i18n.ts';
 
-const originals = JSON.parse(readFileSync('data/source/atlas-public.json', 'utf8'));
+const originals = ['data/source/atlas-public.json', 'data/curated/public-test-summaries.json']
+  .map(path => JSON.parse(readFileSync(path, 'utf8')));
 const overrides: Array<{before: string; after: string; paths: string[]}> = JSON.parse(readFileSync('data/curated/record-copy.json', 'utf8'));
 const collect = (value: unknown): string[] => typeof value === 'string' ? [value] : value && typeof value === 'object' ? Object.values(value).flatMap(collect) : [];
 const numericTokens = (value: string) => value.match(/[0-9]+|[⁰¹²³⁴⁵⁶⁷⁸⁹]+|[₀₁₂₃₄₅₆₇₈₉]+/g) ?? [];

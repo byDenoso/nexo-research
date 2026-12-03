@@ -1,10 +1,11 @@
+import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {MethodsSequence} from '@/components/EditorialFigures';
 import {MethodJourney} from '@/components/MethodJourney';
 import {PageHead} from '@/components/ui';
 import {D, tr} from '@/lib/dict';
 import {isLocale} from '@/lib/i18n';
-import {pageMeta} from '@/lib/seo';
+import {href, pageMeta} from '@/lib/seo';
 
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}) {
   const {locale} = await params;
@@ -21,6 +22,16 @@ export default async function MethodsPage({params}: {params: Promise<{locale: st
     <>
       <PageHead kicker={tr(D.nav.methods, locale)} title={tr(D.methods.title, locale)} lead={tr(D.methods.lead, locale)} />
       <div className="wrap page-body"><MethodJourney locale={locale} /><MethodsSequence locale={locale} /></div>
+      <section className="wrap page-body source-access-section" id="selecao-desi" aria-labelledby="selecao-desi-heading">
+        <div>
+          <p className="kicker">DESI DR1</p>
+          <h2 id="selecao-desi-heading">{locale === 'pt' ? 'Como ler o mapa tridimensional' : 'How to read the three-dimensional map'}</h2>
+          <p>{locale === 'pt'
+            ? 'A área observada e os critérios de seleção do levantamento afetam onde há pontos no mapa. Antes de associar uma concentração a uma estrutura física, compare-a com a cobertura do céu e com a faixa de redshift usada.'
+            : 'The observed area and survey selection criteria affect where points appear on the map. Before associating a concentration with a physical structure, compare it with the sky coverage and the selected redshift range.'}</p>
+          <Link className="text-link" href={href(locale, '/observatorio#estruturas')}>{locale === 'pt' ? 'Abrir o mapa de galáxias e aglomerados' : 'Open the galaxy and cluster map'}</Link>
+        </div>
+      </section>
       <div className="wrap page-body methods-layout">
         <nav className="card methods-index" aria-labelledby="methods-index-title">
           <p className="kicker" id="methods-index-title">{contents}</p>

@@ -107,10 +107,10 @@ test('CMB rotation stops offscreen, on pause, and for reduced motion', async ({p
 
 test.describe('no JavaScript', () => {
   test.use({javaScriptEnabled: false});
-  test('the cover title, evidence and links are present before hydration', async ({page}) => {
+  test('the cover title, CMB evidence and links are present before hydration', async ({page}) => {
     await page.goto('/pt');
     await expect(page.getByRole('heading', {level: 1})).toBeVisible();
-    await expect(page.locator('[data-simulation-plate]')).toBeVisible();
+    await expect(page.locator('[data-cmb-plate]')).toBeVisible();
     await expect(page.locator('[data-results-cta]')).toHaveAttribute('href', '/pt/results');
     await expect(page.locator('html')).not.toHaveAttribute('data-lab-motion', '');
   });

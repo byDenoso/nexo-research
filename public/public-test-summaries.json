@@ -149,43 +149,5 @@
         "en": "Editorial verification of the values in the public package report and tables."
       }
     }
-  },
-  {
-    "question": {
-      "pt-BR": "Há uma feição localizada robusta nos resíduos de supernovas do Pantheon+?",
-      "en": "Is there a robust localized feature in Pantheon+ supernova residuals?"
-    },
-    "answer": {
-      "pt-BR": "Os resíduos são compatíveis com a hierarquia nula sob a estatística testada.",
-      "en": "The residuals are consistent with the null hierarchy under the tested statistic."
-    },
-    "method": {
-      "pt-BR": "Amostra fiducial sem calibradores, zHD > 0,0233 (N = 1365); varredura cega e calibração nula global com 10.000 simulações.",
-      "en": "Fiducial non-calibrator sample, zHD > 0.0233 (N = 1365); blind scan and global covariance-null calibration using 10,000 mocks."
-    },
-    "result": {
-      "pt-BR": "Δχ² máximo = 2,224 em zt = 0,03; p global = 0,8378, compatível com a hipótese nula na varredura. O diagnóstico histórico em zt = 0,36 teve Δχ² = 1,841. Valores reportados pelo pacote público.",
-      "en": "Maximum Δχ² = 2.224 at zt = 0.03; global p = 0.8378, consistent with the null hypothesis in the scan. The historical zt = 0.36 diagnostic yielded Δχ² = 1.841. Values reported by the public package."
-    },
-    "lines": [
-      "probes",
-      "reproducibility"
-    ],
-    "updatedAt": "2026-11-25",
-    "provenance": {
-      "publicAuthorized": true,
-      "sourceDate": "2026-11-02",
-      "source": {
-        "label": {
-          "pt-BR": "Pacote público de reprodução Pantheon+",
-          "en": "Public Pantheon+ reproducibility package"
-        },
-        "url": "https://github.com/byDenoso/AAS77733-Reproducibility"
-      },
-      "review": {
-        "pt-BR": "Conferência editorial dos números reportados nos arquivos do repositório público.",
-        "en": "Editorial verification of the reported checkpoints in the public repository files."
-      }
-    }
   }
 ]

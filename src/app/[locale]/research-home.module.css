@@ -187,9 +187,7 @@
   --plate-muted: #c0cee2;
   --plate-rule: #526887;
   --plate-signal: #a1c8ff;
-  --plate-complement: #7f98ac;
   grid-area: figure;
-  container-type: inline-size;
   min-inline-size: 0;
   margin: 0;
   padding: clamp(1rem, 2.15vw, 1.9rem);
@@ -197,146 +195,98 @@
   color: var(--plate-ink);
 }
 
-.figure figcaption {
-  display: grid;
-  gap: .4rem;
-  padding-block-end: .7rem;
-  border-block-end: 1px solid var(--plate-rule);
-}
-
-.figure figcaption strong {
-  font: 450 clamp(1.2rem, 2.2vw, 1.7rem)/1.15 var(--folio-serif);
-}
-
 .dataset {
   color: var(--plate-signal);
   font: 500 .75rem/1.4 var(--font-mono);
-  letter-spacing: .1em;
+  letter-spacing: .09em;
   text-transform: uppercase;
 }
 
-.dial {
-  display: block;
+.comparison {
   inline-size: 100%;
-  max-inline-size: 27.5rem;
-  margin: .45rem auto;
-  overflow: visible;
+  border-collapse: collapse;
+  font-size: clamp(.81rem, 1.25vw, .94rem);
 }
 
-.reticle {
-  stroke: #7791ad;
-  stroke-width: .85;
+.comparison caption {
+  padding-block: .45rem .8rem;
+  text-align: start;
+  font: 450 clamp(1.2rem, 2.2vw, 1.7rem)/1.15 var(--folio-serif);
 }
 
-.dialCenter {
-  fill: var(--plate-bg);
+.comparison :is(th, td) {
+  padding: .68rem .2rem .68rem .45rem;
+  border-block-start: 1px solid var(--plate-rule);
+  text-align: end;
 }
 
-.dialText {
-  fill: var(--plate-muted);
-  font: 500 12px var(--font-mono);
-  paint-order: stroke;
-  stroke: var(--plate-bg);
-  stroke-width: 4px;
+.comparison th:first-child {
+  padding-inline-start: 0;
+  text-align: start;
 }
 
-.sampleLabel {
-  fill: var(--plate-muted);
-  font-size: 13px;
+.comparison thead th {
+  color: var(--plate-muted);
+  font-weight: 500;
 }
 
-.sampleSize {
-  fill: var(--plate-ink);
-  font: 450 29px var(--folio-serif);
-  font-variant-numeric: lining-nums tabular-nums;
+.comparison tbody th {
+  font-weight: 500;
 }
 
-.sector[data-sector="comparable"] {
+.comparison td {
+  font: 500 .9em/1.25 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.comparison tbody tr:last-child {
   color: var(--plate-signal);
 }
 
-.sector[data-sector="smaller"] {
-  color: var(--plate-complement);
+.highlights {
+  margin-block-start: clamp(2.5rem, 6vw, 5.5rem);
 }
 
-.figure:has(input[value="comparable"]:checked) .sector[data-sector="smaller"],
-.figure:has(input[value="smaller"]:checked) .sector[data-sector="comparable"] {
-  opacity: .28;
+:global(html:root[data-theme]) .highlights h2 {
+  margin: 0 0 1rem;
+  color: var(--folio-ink);
+  font: 500 clamp(1.6rem, 3.3vw, 2.8rem)/1.12 var(--folio-serif);
 }
 
-.readout {
-  min-inline-size: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.readout legend {
-  margin-block-end: .35rem;
-  color: var(--plate-muted);
-  font: 500 .72rem/1.4 var(--font-mono);
-}
-
-.readout label {
+.highlightGrid {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: .65rem;
-  min-block-size: 2.75rem;
-  padding: .45rem .45rem;
-  border-block-start: 1px solid var(--plate-rule);
-  cursor: pointer;
-  font-size: .85rem;
-  line-height: 1.25;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid var(--folio-rule);
 }
 
-.readout label:has(input[value="comparable"]) {
-  box-shadow: inset 2px 0 var(--plate-signal);
+.highlight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1rem clamp(.9rem, 2.45vw, 2rem);
 }
 
-.readout label:has(input[value="smaller"]) {
-  box-shadow: inset 2px 0 var(--plate-complement);
+.highlight + .highlight {
+  border-inline-start: 1px solid var(--folio-rule);
 }
 
-.readout label:is(:hover, :has(:checked)) {
-  background: #253753;
-}
-
-.readout label:has(:focus-visible) {
-  outline: 2px solid var(--plate-signal);
-  outline-offset: 1px;
-}
-
-.readout input {
-  inline-size: 1rem;
-  block-size: 1rem;
+:global(html:root[data-theme]) .highlight h3 {
   margin: 0;
-  accent-color: var(--plate-signal);
-  color-scheme: dark;
+  color: var(--folio-ink);
+  font: 500 clamp(1.12rem, 2vw, 1.45rem)/1.2 var(--folio-serif);
+  text-wrap: pretty;
 }
 
-.readout input[value="smaller"] {
-  accent-color: var(--plate-complement);
+.metric {
+  margin-block-start: .5rem;
+  color: var(--folio-accent);
+  font: 450 clamp(1.75rem, 3.3vw, 2.65rem)/1.1 var(--folio-serif);
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
-.readout strong {
-  text-align: end;
-  white-space: nowrap;
-  font: 500 .8rem/1.25 var(--font-mono);
-}
-
-.readout small {
-  display: inline-block;
-  min-inline-size: 5.5ch;
-  margin-inline-start: .45rem;
-  color: var(--plate-muted);
-  font: inherit;
-}
-
-.scale {
-  margin-block-start: .65rem;
-  color: var(--plate-muted);
-  font-size: .8125rem;
+.highlight .source {
+  margin-block-start: auto;
 }
 
 .links {
@@ -381,13 +331,6 @@
   color: var(--folio-accent);
 }
 
-@container (max-width: 23rem) {
-  .readout small {
-    display: block;
-    margin-inline-start: 0;
-  }
-}
-
 @media (max-width: 52rem) {
   .spread {
     grid-template-columns: minmax(0, 1fr);
@@ -408,10 +351,12 @@
     margin-block-start: .35rem;
   }
 
+  .highlightGrid,
   .links {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .highlight + .highlight,
   .links a + a {
     border-inline-start: 0;
     border-block-start: 1px solid var(--folio-rule);
@@ -447,10 +392,6 @@
     content: none;
   }
 
-  .dial {
-    forced-color-adjust: none;
-  }
-
   .figure {
     border: 1px solid CanvasText;
   }
@@ -468,27 +409,7 @@
   pointer-events: none;
 }
 
-.needle {
-  fill: var(--atlas-accent);
-  transform-origin: 50% 50%;
-  opacity: 0;
-}
-
-.figure:has(input[value="comparable"]:checked) .needle {
-  rotate: var(--comparable-bearing);
-  opacity: 1;
-}
-
-.figure:has(input[value="smaller"]:checked) .needle {
-  rotate: var(--smaller-bearing);
-  opacity: 1;
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .needle {
-    transition: rotate 430ms var(--atlas-spring), opacity 150ms ease-out;
-  }
-
   @supports (animation-timeline: scroll(root block)) {
     @keyframes atlas-horizon-drift {
       from { transform: scale(1.085); }

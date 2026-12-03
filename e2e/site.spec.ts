@@ -144,14 +144,22 @@ test('the code page lists the public repositories and how to run the validator t
   await expect(page.getByRole('main')).toContainText('python test_nexo_v32.py');
 });
 
-test('institute, projects, data and updates carry the institutional content', async ({page, request}) => {
+test('about, projects, data and updates carry public research information', async ({page, request}) => {
   await page.goto('/pt/about');
   for (const name of ['Missão', 'Integridade', 'Direção', 'Como citar']) await expect(page.getByRole('heading', {name, exact: true})).toBeVisible();
   await page.goto('/pt/projects');
-  await expect(page.locator('.inst-projects > li')).toHaveCount(8);
+  for (const project of await page.locator('.inst-projects > li').all()) {
+    await expect(project.locator('[data-project-results], [data-project-publications]').first()).toBeVisible();
+  }
   await expect(page.locator('.inst-projects > li').filter({hasText: 'Grupo Local'})).toContainText('Em andamento');
   await page.goto('/en/data');
-  await expect(page.locator('#cite')).toContainText('NEXO Research Institute (2026). Public catalogue of cosmological tests');
+  await expect(page.locator('#cite')).toContainText('NEXO Research (2026). Public catalogue of cosmological tests');
+  const provenance = page.locator('#pantheon-provenance');
+  await expect(provenance).toContainText('9df8095e11d33541b95aebce2dfce9ddd95da970b7ed8bc403835cfce517128b');
+  await expect(provenance).toContainText('1cb0fc379ef066afdc2ffd1857681cc478024570d8a3eba284fb645775198cf8');
+  for (const release of ['DES-SN5YR', 'Union3', 'ACT DR6', 'SPT-3G', 'Planck PR4', 'eROSITA eRASS1']) {
+    await expect(page.locator('.source-access-section').getByRole('link', {name: new RegExp(release)})).toBeVisible();
+  }
   await expect(page.getByRole('link', {name: 'Download public catalogue (JSON)'})).toHaveAttribute('href', '/atlas-public.json');
   await expect(page.getByRole('link', {name: 'Download additional summaries (JSON)'})).toHaveAttribute('href', '/public-test-summaries.json');
   await page.goto('/pt/updates');
@@ -318,9 +326,10 @@ test('the homepage is responsive and shows a sourced result without a canvas', a
     await expect(horizon).toBeVisible();
     await expect.poll(() => horizon.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(width <= 768 ? 760 : 1600);
     await expect(page.getByRole('link', {name: 'ESO/P. Horálek', exact: true})).toHaveAttribute('href', 'https://www.eso.org/public/images/potw2217a/');
-    await expect(page.locator('figure[data-simulation-plate]')).toBeVisible();
+    await expect(page.locator('figure[data-cmb-plate]')).toBeVisible();
     await expect(page.locator('main canvas')).toHaveCount(0);
-    await expect(page.getByRole('link', {name: 'Dados e figuras no Zenodo'})).toBeVisible();
+    await expect(page.locator('main a[href$="/w0-wa-com-cmb-medido-do-solo"]')).toBeVisible();
+    await expect(page.locator('figure[data-cmb-plate]')).toContainText('3,13');
     await expect(page.getByRole('heading',{level:1})).toHaveCount(1);
   }
 });

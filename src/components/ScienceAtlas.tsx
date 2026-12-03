@@ -44,7 +44,7 @@ export function ScienceAtlas({locale}: {locale: Locale}) {
     spectrum: pt ? 'Linha Hα ilustrativa. O pico de repouso em 656,28 nm se desloca para λ = λ₀(1 + z). O perfil gaussiano tem largura observada fixa de 10 nm (σ) e altura normalizada.' : 'Illustrative Hα line. Its rest peak at 656.28 nm shifts to λ = λ₀(1 + z). The Gaussian profile has fixed observed width of 10 nm (σ) and normalised height.',
   };
   const source = sky || dist ? sample.source : expansion ? 'https://arxiv.org/abs/astro-ph/9905116' : 'https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable2.htm';
-  const sourceName = sky || dist ? 'Pantheon+ · Pantheon+SH0ES.dat' : expansion ? 'Hogg (1999)' : 'NIST · H I';
+  const sourceName = sky || dist ? (pt ? 'Pantheon+ · tabela histórica' : 'Pantheon+ · historical table') : expansion ? 'Hogg (1999)' : 'NIST · H I';
   const title = views.find(entry => entry[0] === view)![pt ? 1 : 2];
   const chart = (
       <svg viewBox="0 0 580 248" role="img" aria-label={title+', '+yLabel+' / '+xLabel}>

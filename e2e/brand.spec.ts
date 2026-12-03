@@ -45,7 +45,8 @@ for (const locale of ['pt', 'en'] as const) {
     await expect(page.locator('.site-footer .brand-signature')).toHaveText(signature);
     await expect(page.locator('.inst-prose')).toContainText(signature);
     await expect(page.locator('.inst-prose strong').filter({hasText: signature})).toHaveCount(1);
-    await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute('content', 'NEXO Research Institute — ' + signature);
+    await expect(page.locator('.inst-prose')).toContainText(locale === 'pt' ? 'iniciativa independente de pesquisa' : 'independent cosmology research initiative');
+    await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute('content', 'NEXO Research — ' + signature);
     const html = await (await request.get('/' + locale)).text();
     expect(html).toContain('Nature, Exploration &amp; Origins');
     expect(html).toContain('og:image');
@@ -61,5 +62,9 @@ for (const locale of ['pt', 'en'] as const) {
     const image = await request.get('/opengraph-image');
     expect(image.ok()).toBeTruthy();
     await info.attach('social-' + locale, {body: await image.body(), contentType: 'image/png'});
+    await page.goto('/' + locale + (locale === 'pt' ? '/autor' : '/author'));
+    await expect(page.getByRole('main')).toContainText(/(Graduando em Física|Physics undergraduate).*UFRJ/);
+    await page.goto('/' + locale + '/contact');
+    await expect(page.getByRole('main')).not.toContainText(/UFRJ|Universidade Federal|Federal University/);
   });
 }

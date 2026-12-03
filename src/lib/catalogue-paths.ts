@@ -1,3 +1,4 @@
+import {getCatalogueGroups} from './catalogue-index.ts';
 import {getFamilies} from './families.ts';
 import type {Result} from './schemas.ts';
 
@@ -23,5 +24,6 @@ export function cataloguePaths(results: Result[]) {
     const legacy = family.records.length === 1 ? [family.records[0]!.id.toLowerCase()] : [];
     add('/results/families/', family.slugs, legacy);
   }
+  for (const group of getCatalogueGroups(results)) add('/results/families/', group.slugs, []);
   return {redirects, translations};
 }

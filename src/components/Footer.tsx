@@ -22,8 +22,8 @@ export function Footer({locale}: {locale: Locale}) {
             <li><Link prefetch={false} href={href(locale, '/resultado-vivo')}>{pt ? 'Resultado vivo' : 'Living result'}</Link></li>
           </ul>
         </nav>
-        <nav aria-label={pt ? 'Instituto e recursos' : 'Institute and resources'}>
-          <h2>{pt ? 'Instituto' : 'Institute'}</h2>
+        <nav aria-label={pt ? 'NEXO e recursos' : 'NEXO and resources'}>
+          <h2>NEXO</h2>
           <ul className="footer-links" role="list">
             {(['about', 'data', 'code', 'updates', 'contact'] as const).map(route => (
               <li key={route}><Link href={href(locale, '/' + route)} prefetch={false}>{tr(D.nav[route], locale)}</Link></li>

@@ -1,6 +1,7 @@
 import {notFound} from 'next/navigation';
 import {PageHead} from '@/components/ui';
 import {SectionNavigator} from '@/components/ExploreCollection';
+import {BRAND_NAME} from '@/lib/brand';
 import {D,tr} from '@/lib/dict';
 import {isLocale} from '@/lib/i18n';
 import {pageMeta} from '@/lib/seo';
@@ -14,7 +15,7 @@ export default async function AboutPage({params}:{params:Promise<{locale:string}
   if(!isLocale(locale))notFound();
   const Content=locale==='pt'?(await import('@/content/about.pt.mdx')).default:(await import('@/content/about.en.mdx')).default;
   return <>
-    <PageHead kicker={tr(D.nav.about,locale)} title="NEXO Research Institute" lead={tr(D.about.lead,locale)}/>
+    <PageHead kicker={tr(D.nav.about,locale)} title={BRAND_NAME} lead={tr(D.about.lead,locale)}/>
     <div className="wrap about-layout"><SectionNavigator locale={locale} sections={ [['mission','Missão','Mission'],['integrity','Integridade','Integrity'],['direction','Direção','Leadership'],['cite','Como citar','How to cite'],['collaborate','Contato','Contact']].map(([id,pt,en])=>({id:id!,label:(locale==='pt'?pt:en)!})) }/><article className="prose-nx inst-prose"><Content/></article></div>
   </>;
 }

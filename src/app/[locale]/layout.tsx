@@ -41,7 +41,7 @@ export default async function LocaleLayout({children, params}: {children: ReactN
     '@context': 'https://schema.org',
     '@graph': [
       {'@type': 'WebSite', '@id': `${SITE_URL}/#site`, name: BRAND_NAME, alternateName: `NEXO — ${BRAND_SIGNATURE}`, url: SITE_URL, inLanguage: LOCALES.map(code => HTML_LANG[code]), description: tr(D.tagline, locale)},
-      {'@type': 'Person', '@id': `${SITE_URL}/#director`, name: profile.name, affiliation: {'@type': 'CollegeOrUniversity', name: profile.affiliation}, ...(profile.orcid ? {sameAs: [`https://orcid.org/${profile.orcid}`]} : {})}
+      {'@type': 'Person', '@id': `${SITE_URL}/#director`, name: profile.name, ...(profile.orcid ? {sameAs: [`https://orcid.org/${profile.orcid}`]} : {})}
     ]
   };
   return (

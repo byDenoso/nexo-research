@@ -1,7 +1,7 @@
 import {getUpdates} from '@/lib/data';
 import {updateLink} from '@/lib/update-links';
 import {SITE_URL} from '@/lib/seo';
-import {BRAND_FULL_NAME} from '@/lib/brand';
+import {BRAND_FULL_NAME, BRAND_NAME} from '@/lib/brand';
 
 export const dynamic = 'force-static';
 
@@ -26,7 +26,7 @@ export function GET() {
   <id>${SITE_URL}/feed.xml</id>
   <title>${escape(BRAND_FULL_NAME)} · Updates</title>
   <updated>${updates[0] ? updates[0].date + 'T12:00:00Z' : new Date(0).toISOString()}</updated>
-  <author><name>NEXO Research Institute</name></author>
+  <author><name>${escape(BRAND_NAME)}</name></author>
   <link rel="self" href="${SITE_URL}/feed.xml"/>
   <link href="${SITE_URL}/en/updates"/>
 ${entries}

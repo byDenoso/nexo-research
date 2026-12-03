@@ -9,6 +9,7 @@ export function verifyPublicCopy(text) {
     ['internal vocabulary', /\b(?:Hedron|Lumia?|Polaris|Vesper|Tower)\b/i],
     ['internal evidence level', /\bN[0-8]\b/],
     ['local path', /(?:\b[A-Z]:[\\/]+|\/(?:Users|home|workspace|mnt\/data|tmp)\/)[\w.~%-]+/i],
+    ['internal research board', /nexo-atlas-investigacao\.bydenoso\.chatgpt\.site/i],
     ['private resource', /(?:docs\.google\.com\/(?:spreadsheets|document)\/d|drive\.google\.com\/(?:file\/d|drive\/folders))\//i],
   ].filter(([,rule]) => rule.test(scientific)).map(([name]) => name);
 }

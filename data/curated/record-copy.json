@@ -33,7 +33,7 @@
   },
   {
     "before": "A exclusão de z = 0,01–0,1 em DES-SN5YR reduziu em cerca de 93% a melhora do ajuste, a maior redução entre as exclusões testadas. A influência variou entre as faixas, sem estabelecer dependência exclusiva de uma delas. A conclusão vale para as compilações, faixas e hipóteses examinadas.",
-    "after": "A exclusão de z = 0,01–0,1 em DES-SN5YR reduziu em cerca de 93% a melhora do ajuste, a maior redução entre as exclusões testadas. A resposta variou por faixa nos ajustes examinados.",
+    "after": "A exclusão de z = 0,01–0,1 em DES-SN5YR reduziu em cerca de 93% a melhora do ajuste, a maior redução entre as exclusões testadas. A resposta variou por faixa nos ajustes examinados. O resumo público apresenta esse valor. O cálculo segue sem verificação independente.",
     "paths": [
       "data/source/atlas-public.json:.tests[2].result.pt-BR",
       "data/source/atlas-public.json:.tests[6].result.pt-BR",
@@ -51,7 +51,7 @@
   },
   {
     "before": "Excluding z = 0.01–0.1 from DES-SN5YR reduced the fit improvement by about 93%, the largest reduction among the exclusions tested. The ranges had unequal influence, without establishing exclusive dependence on any one of them. The conclusion applies to the compilations, ranges and assumptions examined.",
-    "after": "Excluding z = 0.01–0.1 from DES-SN5YR reduced the fit improvement by about 93%, the largest reduction among the exclusions tested. The response varied across redshift ranges in the fits examined.",
+    "after": "Excluding z = 0.01–0.1 from DES-SN5YR reduced the fit improvement by about 93%, the largest reduction among the exclusions tested. The response varied across redshift ranges in the fits examined. This value comes from the public summary. The calculation awaits independent verification.",
     "paths": [
       "data/source/atlas-public.json:.tests[2].result.en",
       "data/source/atlas-public.json:.tests[6].result.en",
@@ -149,7 +149,7 @@
   },
   {
     "before": "A exclusão de z = 0,01–0,15 em DES-SN5YR reduziu em cerca de 75% a melhora do ajuste, a maior redução observada nessa comparação. As faixas tiveram influência desigual, sem estabelecer dependência exclusiva de uma delas.",
-    "after": "A exclusão de z = 0,01–0,15 em DES-SN5YR reduziu em cerca de 75% a melhora do ajuste, a maior redução observada nessa comparação. A resposta variou por faixa.",
+    "after": "A exclusão de z = 0,01–0,15 em DES-SN5YR reduziu em cerca de 75% a melhora do ajuste, a maior redução observada nessa comparação. A resposta variou por faixa. O resumo público não especifica o prior de matéria. O cálculo segue sem verificação independente.",
     "paths": [
       "data/source/atlas-public.json:.tests[31].result.pt-BR",
       "data/source/atlas-public.json:.visuals[18].subject.result.pt-BR"
@@ -157,7 +157,7 @@
   },
   {
     "before": "Excluding z = 0.01–0.15 from DES-SN5YR reduced the fit improvement by about 75%, the largest reduction in this comparison. The ranges had unequal influence, without establishing exclusive dependence on any one of them.",
-    "after": "Excluding z = 0.01–0.15 from DES-SN5YR reduced the fit improvement by about 75%, the largest reduction in this comparison. The response varied across redshift ranges in the fits examined.",
+    "after": "Excluding z = 0.01–0.15 from DES-SN5YR reduced the fit improvement by about 75%, the largest reduction in this comparison. The response varied across redshift ranges in the fits examined. The public summary leaves the matter prior unspecified. The calculation awaits independent verification.",
     "paths": [
       "data/source/atlas-public.json:.tests[31].result.en",
       "data/source/atlas-public.json:.visuals[18].subject.result.en"
@@ -205,7 +205,7 @@
   },
   {
     "before": "A exclusão de z = 0,01–0,15 em DES-SN5YR reduziu em cerca de 75% a melhora do ajuste, a maior redução entre as exclusões testadas. A influência variou entre as faixas, sem estabelecer dependência exclusiva de uma delas. A conclusão vale para as compilações, faixas e hipóteses examinadas.",
-    "after": "A exclusão de z = 0,01–0,15 em DES-SN5YR reduziu em cerca de 75% a melhora do ajuste, a maior redução entre as exclusões testadas. A resposta variou por faixa nos ajustes examinados.",
+    "after": "A exclusão de z = 0,01–0,15 em DES-SN5YR reduziu em cerca de 75% a melhora do ajuste, a maior redução entre as exclusões testadas. A resposta variou por faixa nos ajustes examinados. O resumo público apresenta esse valor. O cálculo segue sem verificação independente.",
     "paths": [
       "data/source/atlas-public.json:.tests[39].result.pt-BR",
       "data/source/atlas-public.json:.tests[44].result.pt-BR",
@@ -215,7 +215,7 @@
   },
   {
     "before": "Excluding z = 0.01–0.15 from DES-SN5YR reduced the fit improvement by about 75%, the largest reduction among the exclusions tested. The ranges had unequal influence, without establishing exclusive dependence on any one of them. The conclusion applies to the compilations, ranges and assumptions examined.",
-    "after": "Excluding z = 0.01–0.15 from DES-SN5YR reduced the fit improvement by about 75%, the largest reduction among the exclusions tested. The response varied across redshift ranges in the fits examined.",
+    "after": "Excluding z = 0.01–0.15 from DES-SN5YR reduced the fit improvement by about 75%, the largest reduction among the exclusions tested. The response varied across redshift ranges in the fits examined. This value comes from the public summary. The calculation awaits independent verification.",
     "paths": [
       "data/source/atlas-public.json:.tests[39].result.en",
       "data/source/atlas-public.json:.tests[44].result.en",
@@ -257,7 +257,7 @@
   },
   {
     "before": "A exclusão de z = 0,01–0,2 em DES-SN5YR reduziu em cerca de 84% a melhora do ajuste, a maior redução entre as exclusões testadas. A influência variou entre as faixas, sem estabelecer dependência exclusiva de uma delas. A conclusão vale para as compilações, faixas e hipóteses examinadas.",
-    "after": "A exclusão de z = 0,01–0,2 em DES-SN5YR reduziu em cerca de 84% a melhora do ajuste, a maior redução entre as exclusões testadas. A resposta variou por faixa nos ajustes examinados.",
+    "after": "A exclusão de z = 0,01–0,2 em DES-SN5YR reduziu em cerca de 84% a melhora do ajuste, a maior redução entre as exclusões testadas. A resposta variou por faixa nos ajustes examinados. O resumo público apresenta esse valor. O cálculo segue sem verificação independente.",
     "paths": [
       "data/source/atlas-public.json:.tests[54].result.pt-BR",
       "data/source/atlas-public.json:.visuals[38].subject.result.pt-BR"
@@ -265,7 +265,7 @@
   },
   {
     "before": "Excluding z = 0.01–0.2 from DES-SN5YR reduced the fit improvement by about 84%, the largest reduction among the exclusions tested. The ranges had unequal influence, without establishing exclusive dependence on any one of them. The conclusion applies to the compilations, ranges and assumptions examined.",
-    "after": "Excluding z = 0.01–0.2 from DES-SN5YR reduced the fit improvement by about 84%, the largest reduction among the exclusions tested. The response varied across redshift ranges in the fits examined.",
+    "after": "Excluding z = 0.01–0.2 from DES-SN5YR reduced the fit improvement by about 84%, the largest reduction among the exclusions tested. The response varied across redshift ranges in the fits examined. This value comes from the public summary. The calculation awaits independent verification.",
     "paths": [
       "data/source/atlas-public.json:.tests[54].result.en",
       "data/source/atlas-public.json:.visuals[38].subject.result.en"
@@ -273,7 +273,7 @@
   },
   {
     "before": "A exclusão de z = 0,01–0,3 em DES-SN5YR reduziu em cerca de 69% a melhora do ajuste, a maior redução entre as exclusões testadas. A influência variou entre as faixas, sem estabelecer dependência exclusiva de uma delas. A conclusão vale para as compilações, faixas e hipóteses examinadas.",
-    "after": "A exclusão de z = 0,01–0,3 em DES-SN5YR reduziu em cerca de 69% a melhora do ajuste, a maior redução entre as exclusões testadas. A resposta variou por faixa nos ajustes examinados.",
+    "after": "A exclusão de z = 0,01–0,3 em DES-SN5YR reduziu em cerca de 69% a melhora do ajuste, a maior redução entre as exclusões testadas. A resposta variou por faixa nos ajustes examinados. O resumo público apresenta esse valor. O cálculo segue sem verificação independente.",
     "paths": [
       "data/source/atlas-public.json:.tests[55].result.pt-BR",
       "data/source/atlas-public.json:.visuals[39].subject.result.pt-BR"
@@ -281,7 +281,7 @@
   },
   {
     "before": "Excluding z = 0.01–0.3 from DES-SN5YR reduced the fit improvement by about 69%, the largest reduction among the exclusions tested. The ranges had unequal influence, without establishing exclusive dependence on any one of them. The conclusion applies to the compilations, ranges and assumptions examined.",
-    "after": "Excluding z = 0.01–0.3 from DES-SN5YR reduced the fit improvement by about 69%, the largest reduction among the exclusions tested. The response varied across redshift ranges in the fits examined.",
+    "after": "Excluding z = 0.01–0.3 from DES-SN5YR reduced the fit improvement by about 69%, the largest reduction among the exclusions tested. The response varied across redshift ranges in the fits examined. This value comes from the public summary. The calculation awaits independent verification.",
     "paths": [
       "data/source/atlas-public.json:.tests[55].result.en",
       "data/source/atlas-public.json:.visuals[39].subject.result.en"
@@ -289,7 +289,7 @@
   },
   {
     "before": "A exclusão de z = 0,01–0,08 em DES-SN5YR reduziu em cerca de 70% a melhora do ajuste, a maior redução entre as exclusões testadas. A influência variou entre as faixas, sem estabelecer dependência exclusiva de uma delas. A conclusão vale para as compilações, faixas e hipóteses examinadas.",
-    "after": "A exclusão de z = 0,01–0,08 em DES-SN5YR reduziu em cerca de 70% a melhora do ajuste, a maior redução entre as exclusões testadas. A resposta variou por faixa nos ajustes examinados.",
+    "after": "A exclusão de z = 0,01–0,08 em DES-SN5YR reduziu em cerca de 70% a melhora do ajuste, a maior redução entre as exclusões testadas. A resposta variou por faixa nos ajustes examinados. O resumo público apresenta esse valor. O cálculo segue sem verificação independente.",
     "paths": [
       "data/source/atlas-public.json:.tests[56].result.pt-BR",
       "data/source/atlas-public.json:.visuals[40].subject.result.pt-BR"
@@ -297,7 +297,7 @@
   },
   {
     "before": "Excluding z = 0.01–0.08 from DES-SN5YR reduced the fit improvement by about 70%, the largest reduction among the exclusions tested. The ranges had unequal influence, without establishing exclusive dependence on any one of them. The conclusion applies to the compilations, ranges and assumptions examined.",
-    "after": "Excluding z = 0.01–0.08 from DES-SN5YR reduced the fit improvement by about 70%, the largest reduction among the exclusions tested. The response varied across redshift ranges in the fits examined.",
+    "after": "Excluding z = 0.01–0.08 from DES-SN5YR reduced the fit improvement by about 70%, the largest reduction among the exclusions tested. The response varied across redshift ranges in the fits examined. This value comes from the public summary. The calculation awaits independent verification.",
     "paths": [
       "data/source/atlas-public.json:.tests[56].result.en",
       "data/source/atlas-public.json:.visuals[40].subject.result.en"
@@ -305,7 +305,7 @@
   },
   {
     "before": "A exclusão de z = 0,01–0,1 em DES-SN5YR reduziu em cerca de 75% a melhora do ajuste, a maior redução entre as exclusões testadas. A influência variou entre as faixas, sem estabelecer dependência exclusiva de uma delas. A conclusão vale para as compilações, faixas e hipóteses examinadas.",
-    "after": "A exclusão de z = 0,01–0,1 em DES-SN5YR reduziu em cerca de 75% a melhora do ajuste, a maior redução entre as exclusões testadas. A resposta variou por faixa nos ajustes examinados.",
+    "after": "A exclusão de z = 0,01–0,1 em DES-SN5YR reduziu em cerca de 75% a melhora do ajuste, a maior redução entre as exclusões testadas. A resposta variou por faixa nos ajustes examinados. O resumo público apresenta esse valor. O cálculo segue sem verificação independente.",
     "paths": [
       "data/source/atlas-public.json:.tests[57].result.pt-BR",
       "data/source/atlas-public.json:.tests[58].result.pt-BR",
@@ -317,7 +317,7 @@
   },
   {
     "before": "Excluding z = 0.01–0.1 from DES-SN5YR reduced the fit improvement by about 75%, the largest reduction among the exclusions tested. The ranges had unequal influence, without establishing exclusive dependence on any one of them. The conclusion applies to the compilations, ranges and assumptions examined.",
-    "after": "Excluding z = 0.01–0.1 from DES-SN5YR reduced the fit improvement by about 75%, the largest reduction among the exclusions tested. The response varied across redshift ranges in the fits examined.",
+    "after": "Excluding z = 0.01–0.1 from DES-SN5YR reduced the fit improvement by about 75%, the largest reduction among the exclusions tested. The response varied across redshift ranges in the fits examined. This value comes from the public summary. The calculation awaits independent verification.",
     "paths": [
       "data/source/atlas-public.json:.tests[57].result.en",
       "data/source/atlas-public.json:.tests[58].result.en",
@@ -329,7 +329,7 @@
   },
   {
     "before": "A exclusão de z = 0,01–0,2 em DES-SN5YR reduziu em cerca de 63% a melhora do ajuste, a maior redução entre as exclusões testadas. A influência variou entre as faixas, sem estabelecer dependência exclusiva de uma delas. A conclusão vale para as compilações, faixas e hipóteses examinadas.",
-    "after": "A exclusão de z = 0,01–0,2 em DES-SN5YR reduziu em cerca de 63% a melhora do ajuste, a maior redução entre as exclusões testadas. A resposta variou por faixa nos ajustes examinados.",
+    "after": "A exclusão de z = 0,01–0,2 em DES-SN5YR reduziu em cerca de 63% a melhora do ajuste, a maior redução entre as exclusões testadas. A resposta variou por faixa nos ajustes examinados. O resumo público apresenta esse valor. O cálculo segue sem verificação independente.",
     "paths": [
       "data/source/atlas-public.json:.tests[60].result.pt-BR",
       "data/source/atlas-public.json:.tests[61].result.pt-BR",
@@ -339,7 +339,7 @@
   },
   {
     "before": "Excluding z = 0.01–0.2 from DES-SN5YR reduced the fit improvement by about 63%, the largest reduction among the exclusions tested. The ranges had unequal influence, without establishing exclusive dependence on any one of them. The conclusion applies to the compilations, ranges and assumptions examined.",
-    "after": "Excluding z = 0.01–0.2 from DES-SN5YR reduced the fit improvement by about 63%, the largest reduction among the exclusions tested. The response varied across redshift ranges in the fits examined.",
+    "after": "Excluding z = 0.01–0.2 from DES-SN5YR reduced the fit improvement by about 63%, the largest reduction among the exclusions tested. The response varied across redshift ranges in the fits examined. This value comes from the public summary. The calculation awaits independent verification.",
     "paths": [
       "data/source/atlas-public.json:.tests[60].result.en",
       "data/source/atlas-public.json:.tests[61].result.en",
@@ -349,7 +349,7 @@
   },
   {
     "before": "A exclusão de z = 0,023–0,15 em DES-SN5YR reduziu em cerca de 75% a melhora do ajuste, a maior redução entre as exclusões testadas. A influência variou entre as faixas, sem estabelecer dependência exclusiva de uma delas. A conclusão vale para as compilações, faixas e hipóteses examinadas.",
-    "after": "A exclusão de z = 0,023–0,15 em DES-SN5YR reduziu em cerca de 75% a melhora do ajuste, a maior redução entre as exclusões testadas. A resposta variou por faixa nos ajustes examinados.",
+    "after": "A exclusão de z = 0,023–0,15 em DES-SN5YR reduziu em cerca de 75% a melhora do ajuste, a maior redução entre as exclusões testadas. A resposta variou por faixa nos ajustes examinados. O resumo público apresenta esse valor. O cálculo segue sem verificação independente.",
     "paths": [
       "data/source/atlas-public.json:.tests[64].result.pt-BR",
       "data/source/atlas-public.json:.visuals[48].subject.result.pt-BR"
@@ -357,7 +357,7 @@
   },
   {
     "before": "Excluding z = 0.023–0.15 from DES-SN5YR reduced the fit improvement by about 75%, the largest reduction among the exclusions tested. The ranges had unequal influence, without establishing exclusive dependence on any one of them. The conclusion applies to the compilations, ranges and assumptions examined.",
-    "after": "Excluding z = 0.023–0.15 from DES-SN5YR reduced the fit improvement by about 75%, the largest reduction among the exclusions tested. The response varied across redshift ranges in the fits examined.",
+    "after": "Excluding z = 0.023–0.15 from DES-SN5YR reduced the fit improvement by about 75%, the largest reduction among the exclusions tested. The response varied across redshift ranges in the fits examined. This value comes from the public summary. The calculation awaits independent verification.",
     "paths": [
       "data/source/atlas-public.json:.tests[64].result.en",
       "data/source/atlas-public.json:.visuals[48].subject.result.en"
@@ -477,7 +477,7 @@
   },
   {
     "before": "Retirar a faixa de redshift 0,01–0,1 reduziu em cerca de 93% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. O resultado se limita aos dados, faixas e priors testados e não estabelece dependência exclusiva de uma única faixa.",
-    "after": "Retirar a faixa de redshift 0,01–0,1 reduziu em cerca de 93% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação.",
+    "after": "Retirar a faixa de redshift 0,01–0,1 reduziu em cerca de 93% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. O resumo público apresenta esse valor. O cálculo segue sem verificação independente.",
     "paths": [
       "data/source/atlas-public.json:.visuals[1].caption.pt-BR",
       "data/source/atlas-public.json:.visuals[5].caption.pt-BR",
@@ -489,7 +489,7 @@
   },
   {
     "before": "Removing redshifts 0.01–0.1 reduced the fit improvement in DES-SN5YR by about 93%, the largest reduction in this comparison. The result is limited to the tested data, bands and priors and does not establish exclusive dependence on a single band.",
-    "after": "Removing redshifts 0.01–0.1 reduced the fit improvement in DES-SN5YR by about 93%, the largest reduction in this comparison.",
+    "after": "Removing redshifts 0.01–0.1 reduced the fit improvement in DES-SN5YR by about 93%, the largest reduction in this comparison. This value comes from the public summary. The calculation awaits independent verification.",
     "paths": [
       "data/source/atlas-public.json:.visuals[1].caption.en",
       "data/source/atlas-public.json:.visuals[5].caption.en",
@@ -541,7 +541,7 @@
   },
   {
     "before": "Retirar a faixa de redshift 0,01–0,1 reduziu em cerca de 59% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. A preferência persistiu em todas as retiradas testadas. O resultado se limita aos dados, faixas e priors testados e não estabelece dependência exclusiva de uma única faixa.",
-    "after": "Retirar a faixa de redshift 0,01–0,1 reduziu em cerca de 59% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. A preferência persistiu em todas as retiradas testadas.",
+    "after": "Retirar a faixa de redshift 0,01–0,1 reduziu em cerca de 59% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. A preferência persistiu em todas as retiradas testadas. O resumo público apresenta esse valor. O cálculo segue sem verificação independente.",
     "paths": [
       "data/source/atlas-public.json:.visuals[12].caption.pt-BR",
       "data/source/atlas-public.json:.visuals[49].caption.pt-BR"
@@ -549,7 +549,7 @@
   },
   {
     "before": "Removing redshifts 0.01–0.1 reduced the fit improvement in DES-SN5YR by about 59%, the largest reduction in this comparison. The preference persisted in every tested removal. The result is limited to the tested data, bands and priors and does not establish exclusive dependence on a single band.",
-    "after": "Removing redshifts 0.01–0.1 reduced the fit improvement in DES-SN5YR by about 59%, the largest reduction in this comparison. The preference persisted in every tested removal.",
+    "after": "Removing redshifts 0.01–0.1 reduced the fit improvement in DES-SN5YR by about 59%, the largest reduction in this comparison. The preference persisted in every tested removal. This value comes from the public summary. The calculation awaits independent verification.",
     "paths": [
       "data/source/atlas-public.json:.visuals[12].caption.en",
       "data/source/atlas-public.json:.visuals[49].caption.en"
@@ -619,7 +619,7 @@
   },
   {
     "before": "Retirar a faixa de redshift 0,01–0,15 reduziu em cerca de 75% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. O resultado se limita aos dados, faixas e priors testados e não estabelece dependência exclusiva de uma única faixa.",
-    "after": "Retirar a faixa de redshift 0,01–0,15 reduziu em cerca de 75% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação.",
+    "after": "Retirar a faixa de redshift 0,01–0,15 reduziu em cerca de 75% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. O resumo público apresenta esse valor. O cálculo segue sem verificação independente.",
     "paths": [
       "data/source/atlas-public.json:.visuals[18].caption.pt-BR",
       "data/source/atlas-public.json:.visuals[23].caption.pt-BR",
@@ -628,7 +628,7 @@
   },
   {
     "before": "Removing redshifts 0.01–0.15 reduced the fit improvement in DES-SN5YR by about 75%, the largest reduction in this comparison. The result is limited to the tested data, bands and priors and does not establish exclusive dependence on a single band.",
-    "after": "Removing redshifts 0.01–0.15 reduced the fit improvement in DES-SN5YR by about 75%, the largest reduction in this comparison.",
+    "after": "Removing redshifts 0.01–0.15 reduced the fit improvement in DES-SN5YR by about 75%, the largest reduction in this comparison. This value comes from the public summary. The calculation awaits independent verification.",
     "paths": [
       "data/source/atlas-public.json:.visuals[18].caption.en",
       "data/source/atlas-public.json:.visuals[23].caption.en",
@@ -711,49 +711,49 @@
   },
   {
     "before": "Retirar a faixa de redshift 0,01–0,2 reduziu em cerca de 84% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. O resultado se limita aos dados, faixas e priors testados e não estabelece dependência exclusiva de uma única faixa.",
-    "after": "Retirar a faixa de redshift 0,01–0,2 reduziu em cerca de 84% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação.",
+    "after": "Retirar a faixa de redshift 0,01–0,2 reduziu em cerca de 84% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. O resumo público apresenta esse valor. O cálculo segue sem verificação independente.",
     "paths": [
       "data/source/atlas-public.json:.visuals[38].caption.pt-BR"
     ]
   },
   {
     "before": "Removing redshifts 0.01–0.2 reduced the fit improvement in DES-SN5YR by about 84%, the largest reduction in this comparison. The result is limited to the tested data, bands and priors and does not establish exclusive dependence on a single band.",
-    "after": "Removing redshifts 0.01–0.2 reduced the fit improvement in DES-SN5YR by about 84%, the largest reduction in this comparison.",
+    "after": "Removing redshifts 0.01–0.2 reduced the fit improvement in DES-SN5YR by about 84%, the largest reduction in this comparison. This value comes from the public summary. The calculation awaits independent verification.",
     "paths": [
       "data/source/atlas-public.json:.visuals[38].caption.en"
     ]
   },
   {
     "before": "Retirar a faixa de redshift 0,01–0,3 reduziu em cerca de 69% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. O resultado se limita aos dados, faixas e priors testados e não estabelece dependência exclusiva de uma única faixa.",
-    "after": "Retirar a faixa de redshift 0,01–0,3 reduziu em cerca de 69% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação.",
+    "after": "Retirar a faixa de redshift 0,01–0,3 reduziu em cerca de 69% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. O resumo público apresenta esse valor. O cálculo segue sem verificação independente.",
     "paths": [
       "data/source/atlas-public.json:.visuals[39].caption.pt-BR"
     ]
   },
   {
     "before": "Removing redshifts 0.01–0.3 reduced the fit improvement in DES-SN5YR by about 69%, the largest reduction in this comparison. The result is limited to the tested data, bands and priors and does not establish exclusive dependence on a single band.",
-    "after": "Removing redshifts 0.01–0.3 reduced the fit improvement in DES-SN5YR by about 69%, the largest reduction in this comparison.",
+    "after": "Removing redshifts 0.01–0.3 reduced the fit improvement in DES-SN5YR by about 69%, the largest reduction in this comparison. This value comes from the public summary. The calculation awaits independent verification.",
     "paths": [
       "data/source/atlas-public.json:.visuals[39].caption.en"
     ]
   },
   {
     "before": "Retirar a faixa de redshift 0,01–0,08 reduziu em cerca de 70% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. O resultado se limita aos dados, faixas e priors testados e não estabelece dependência exclusiva de uma única faixa.",
-    "after": "Retirar a faixa de redshift 0,01–0,08 reduziu em cerca de 70% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação.",
+    "after": "Retirar a faixa de redshift 0,01–0,08 reduziu em cerca de 70% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. O resumo público apresenta esse valor. O cálculo segue sem verificação independente.",
     "paths": [
       "data/source/atlas-public.json:.visuals[40].caption.pt-BR"
     ]
   },
   {
     "before": "Removing redshifts 0.01–0.08 reduced the fit improvement in DES-SN5YR by about 70%, the largest reduction in this comparison. The result is limited to the tested data, bands and priors and does not establish exclusive dependence on a single band.",
-    "after": "Removing redshifts 0.01–0.08 reduced the fit improvement in DES-SN5YR by about 70%, the largest reduction in this comparison.",
+    "after": "Removing redshifts 0.01–0.08 reduced the fit improvement in DES-SN5YR by about 70%, the largest reduction in this comparison. This value comes from the public summary. The calculation awaits independent verification.",
     "paths": [
       "data/source/atlas-public.json:.visuals[40].caption.en"
     ]
   },
   {
     "before": "Retirar a faixa de redshift 0,01–0,1 reduziu em cerca de 75% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. O resultado se limita aos dados, faixas e priors testados e não estabelece dependência exclusiva de uma única faixa.",
-    "after": "Retirar a faixa de redshift 0,01–0,1 reduziu em cerca de 75% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação.",
+    "after": "Retirar a faixa de redshift 0,01–0,1 reduziu em cerca de 75% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. O resumo público apresenta esse valor. O cálculo segue sem verificação independente.",
     "paths": [
       "data/source/atlas-public.json:.visuals[41].caption.pt-BR",
       "data/source/atlas-public.json:.visuals[42].caption.pt-BR",
@@ -762,7 +762,7 @@
   },
   {
     "before": "Removing redshifts 0.01–0.1 reduced the fit improvement in DES-SN5YR by about 75%, the largest reduction in this comparison. The result is limited to the tested data, bands and priors and does not establish exclusive dependence on a single band.",
-    "after": "Removing redshifts 0.01–0.1 reduced the fit improvement in DES-SN5YR by about 75%, the largest reduction in this comparison.",
+    "after": "Removing redshifts 0.01–0.1 reduced the fit improvement in DES-SN5YR by about 75%, the largest reduction in this comparison. This value comes from the public summary. The calculation awaits independent verification.",
     "paths": [
       "data/source/atlas-public.json:.visuals[41].caption.en",
       "data/source/atlas-public.json:.visuals[42].caption.en",
@@ -771,7 +771,7 @@
   },
   {
     "before": "Retirar a faixa de redshift 0,01–0,2 reduziu em cerca de 63% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. O resultado se limita aos dados, faixas e priors testados e não estabelece dependência exclusiva de uma única faixa.",
-    "after": "Retirar a faixa de redshift 0,01–0,2 reduziu em cerca de 63% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação.",
+    "after": "Retirar a faixa de redshift 0,01–0,2 reduziu em cerca de 63% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. O resumo público apresenta esse valor. O cálculo segue sem verificação independente.",
     "paths": [
       "data/source/atlas-public.json:.visuals[44].caption.pt-BR",
       "data/source/atlas-public.json:.visuals[45].caption.pt-BR"
@@ -779,7 +779,7 @@
   },
   {
     "before": "Removing redshifts 0.01–0.2 reduced the fit improvement in DES-SN5YR by about 63%, the largest reduction in this comparison. The result is limited to the tested data, bands and priors and does not establish exclusive dependence on a single band.",
-    "after": "Removing redshifts 0.01–0.2 reduced the fit improvement in DES-SN5YR by about 63%, the largest reduction in this comparison.",
+    "after": "Removing redshifts 0.01–0.2 reduced the fit improvement in DES-SN5YR by about 63%, the largest reduction in this comparison. This value comes from the public summary. The calculation awaits independent verification.",
     "paths": [
       "data/source/atlas-public.json:.visuals[44].caption.en",
       "data/source/atlas-public.json:.visuals[45].caption.en"
@@ -787,7 +787,7 @@
   },
   {
     "before": "Retirar a faixa de redshift 0,01–0,3 reduziu em cerca de 44% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. A preferência persistiu em todas as retiradas testadas. O resultado se limita aos dados, faixas e priors testados e não estabelece dependência exclusiva de uma única faixa.",
-    "after": "Retirar a faixa de redshift 0,01–0,3 reduziu em cerca de 44% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. A preferência persistiu em todas as retiradas testadas.",
+    "after": "Retirar a faixa de redshift 0,01–0,3 reduziu em cerca de 44% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. A preferência persistiu em todas as retiradas testadas. O resumo público apresenta esse valor. O cálculo segue sem verificação independente.",
     "paths": [
       "data/source/atlas-public.json:.visuals[46].caption.pt-BR",
       "data/source/atlas-public.json:.visuals[47].caption.pt-BR"
@@ -795,7 +795,7 @@
   },
   {
     "before": "Removing redshifts 0.01–0.3 reduced the fit improvement in DES-SN5YR by about 44%, the largest reduction in this comparison. The preference persisted in every tested removal. The result is limited to the tested data, bands and priors and does not establish exclusive dependence on a single band.",
-    "after": "Removing redshifts 0.01–0.3 reduced the fit improvement in DES-SN5YR by about 44%, the largest reduction in this comparison. The preference persisted in every tested removal.",
+    "after": "Removing redshifts 0.01–0.3 reduced the fit improvement in DES-SN5YR by about 44%, the largest reduction in this comparison. The preference persisted in every tested removal. This value comes from the public summary. The calculation awaits independent verification.",
     "paths": [
       "data/source/atlas-public.json:.visuals[46].caption.en",
       "data/source/atlas-public.json:.visuals[47].caption.en"
@@ -803,42 +803,42 @@
   },
   {
     "before": "Retirar a faixa de redshift 0,023–0,15 reduziu em cerca de 75% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. O resultado se limita aos dados, faixas e priors testados e não estabelece dependência exclusiva de uma única faixa.",
-    "after": "Retirar a faixa de redshift 0,023–0,15 reduziu em cerca de 75% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação.",
+    "after": "Retirar a faixa de redshift 0,023–0,15 reduziu em cerca de 75% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. O resumo público apresenta esse valor. O cálculo segue sem verificação independente.",
     "paths": [
       "data/source/atlas-public.json:.visuals[48].caption.pt-BR"
     ]
   },
   {
     "before": "Removing redshifts 0.023–0.15 reduced the fit improvement in DES-SN5YR by about 75%, the largest reduction in this comparison. The result is limited to the tested data, bands and priors and does not establish exclusive dependence on a single band.",
-    "after": "Removing redshifts 0.023–0.15 reduced the fit improvement in DES-SN5YR by about 75%, the largest reduction in this comparison.",
+    "after": "Removing redshifts 0.023–0.15 reduced the fit improvement in DES-SN5YR by about 75%, the largest reduction in this comparison. This value comes from the public summary. The calculation awaits independent verification.",
     "paths": [
       "data/source/atlas-public.json:.visuals[48].caption.en"
     ]
   },
   {
     "before": "Retirar a faixa de redshift 0,01–0,2 reduziu em cerca de 43% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. A preferência persistiu em todas as retiradas testadas. O resultado se limita aos dados, faixas e priors testados e não estabelece dependência exclusiva de uma única faixa.",
-    "after": "Retirar a faixa de redshift 0,01–0,2 reduziu em cerca de 43% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. A preferência persistiu em todas as retiradas testadas.",
+    "after": "Retirar a faixa de redshift 0,01–0,2 reduziu em cerca de 43% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. A preferência persistiu em todas as retiradas testadas. O resumo público apresenta esse valor. O cálculo segue sem verificação independente.",
     "paths": [
       "data/source/atlas-public.json:.visuals[50].caption.pt-BR"
     ]
   },
   {
     "before": "Removing redshifts 0.01–0.2 reduced the fit improvement in DES-SN5YR by about 43%, the largest reduction in this comparison. The preference persisted in every tested removal. The result is limited to the tested data, bands and priors and does not establish exclusive dependence on a single band.",
-    "after": "Removing redshifts 0.01–0.2 reduced the fit improvement in DES-SN5YR by about 43%, the largest reduction in this comparison. The preference persisted in every tested removal.",
+    "after": "Removing redshifts 0.01–0.2 reduced the fit improvement in DES-SN5YR by about 43%, the largest reduction in this comparison. The preference persisted in every tested removal. This value comes from the public summary. The calculation awaits independent verification.",
     "paths": [
       "data/source/atlas-public.json:.visuals[50].caption.en"
     ]
   },
   {
     "before": "Retirar a faixa de redshift 0,01–0,3 reduziu em cerca de 18% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. A preferência persistiu em todas as retiradas testadas. O resultado se limita aos dados, faixas e priors testados e não estabelece dependência exclusiva de uma única faixa.",
-    "after": "Retirar a faixa de redshift 0,01–0,3 reduziu em cerca de 18% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. A preferência persistiu em todas as retiradas testadas.",
+    "after": "Retirar a faixa de redshift 0,01–0,3 reduziu em cerca de 18% a melhora do ajuste em DES-SN5YR, a maior redução desta comparação. A preferência persistiu em todas as retiradas testadas. O resumo público apresenta esse valor. O cálculo segue sem verificação independente.",
     "paths": [
       "data/source/atlas-public.json:.visuals[51].caption.pt-BR"
     ]
   },
   {
     "before": "Removing redshifts 0.01–0.3 reduced the fit improvement in DES-SN5YR by about 18%, the largest reduction in this comparison. The preference persisted in every tested removal. The result is limited to the tested data, bands and priors and does not establish exclusive dependence on a single band.",
-    "after": "Removing redshifts 0.01–0.3 reduced the fit improvement in DES-SN5YR by about 18%, the largest reduction in this comparison. The preference persisted in every tested removal.",
+    "after": "Removing redshifts 0.01–0.3 reduced the fit improvement in DES-SN5YR by about 18%, the largest reduction in this comparison. The preference persisted in every tested removal. This value comes from the public summary. The calculation awaits independent verification.",
     "paths": [
       "data/source/atlas-public.json:.visuals[51].caption.en"
     ]
@@ -2579,6 +2579,88 @@
       "data/source/atlas-public.json:.visuals[50].limitations[0].en",
       "data/source/atlas-public.json:.visuals[51].subject.answers.en",
       "data/source/atlas-public.json:.visuals[51].limitations[0].en"
+    ]
+  },
+  {
+    "before": "A exclusão de z = 0,01–0,3 em DES-SN5YR reduziu em cerca de 44% a melhora do ajuste, a maior redução entre as exclusões testadas. A preferência persistiu após a exclusão de cada faixa. A conclusão vale para as compilações, faixas e hipóteses examinadas.",
+    "after": "A exclusão de z = 0,01–0,3 em DES-SN5YR reduziu em cerca de 44% a melhora do ajuste, a maior redução entre as exclusões testadas. A preferência persistiu após a exclusão de cada faixa. A conclusão vale para as compilações, faixas e hipóteses examinadas. O resumo público apresenta esse valor. O cálculo segue sem verificação independente.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[62].result.pt-BR",
+      "data/source/atlas-public.json:.tests[63].result.pt-BR",
+      "data/source/atlas-public.json:.visuals[46].subject.result.pt-BR",
+      "data/source/atlas-public.json:.visuals[47].subject.result.pt-BR"
+    ]
+  },
+  {
+    "before": "Excluding z = 0.01–0.3 from DES-SN5YR reduced the fit improvement by about 44%, the largest reduction among the exclusions tested. The preference persisted after each range was excluded. The conclusion applies to the compilations, ranges and assumptions examined.",
+    "after": "Excluding z = 0.01–0.3 from DES-SN5YR reduced the fit improvement by about 44%, the largest reduction among the exclusions tested. The preference persisted after each range was excluded. The conclusion applies to the compilations, ranges and assumptions examined. This value comes from the public summary. The calculation awaits independent verification.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[62].result.en",
+      "data/source/atlas-public.json:.tests[63].result.en",
+      "data/source/atlas-public.json:.visuals[46].subject.result.en",
+      "data/source/atlas-public.json:.visuals[47].subject.result.en"
+    ]
+  },
+  {
+    "before": "A exclusão de z = 0,01–0,1 em DES-SN5YR reduziu em cerca de 59% a melhora do ajuste, a maior redução entre as exclusões testadas. A preferência persistiu após a exclusão de cada faixa. A conclusão vale para as compilações, faixas e hipóteses examinadas.",
+    "after": "A exclusão de z = 0,01–0,1 em DES-SN5YR reduziu em cerca de 59% a melhora do ajuste, a maior redução entre as exclusões testadas. A preferência persistiu após a exclusão de cada faixa. A conclusão vale para as compilações, faixas e hipóteses examinadas. O resumo público apresenta esse valor. O cálculo segue sem verificação independente.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[65].result.pt-BR",
+      "data/source/atlas-public.json:.visuals[49].subject.result.pt-BR"
+    ]
+  },
+  {
+    "before": "Excluding z = 0.01–0.1 from DES-SN5YR reduced the fit improvement by about 59%, the largest reduction among the exclusions tested. The preference persisted after each range was excluded. The conclusion applies to the compilations, ranges and assumptions examined.",
+    "after": "Excluding z = 0.01–0.1 from DES-SN5YR reduced the fit improvement by about 59%, the largest reduction among the exclusions tested. The preference persisted after each range was excluded. The conclusion applies to the compilations, ranges and assumptions examined. This value comes from the public summary. The calculation awaits independent verification.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[65].result.en",
+      "data/source/atlas-public.json:.visuals[49].subject.result.en"
+    ]
+  },
+  {
+    "before": "A exclusão de z = 0,01–0,2 em DES-SN5YR reduziu em cerca de 43% a melhora do ajuste, a maior redução entre as exclusões testadas. A preferência persistiu após a exclusão de cada faixa. A conclusão vale para as compilações, faixas e hipóteses examinadas.",
+    "after": "A exclusão de z = 0,01–0,2 em DES-SN5YR reduziu em cerca de 43% a melhora do ajuste, a maior redução entre as exclusões testadas. A preferência persistiu após a exclusão de cada faixa. A conclusão vale para as compilações, faixas e hipóteses examinadas. O resumo público apresenta esse valor. O cálculo segue sem verificação independente.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[66].result.pt-BR",
+      "data/source/atlas-public.json:.visuals[50].subject.result.pt-BR"
+    ]
+  },
+  {
+    "before": "Excluding z = 0.01–0.2 from DES-SN5YR reduced the fit improvement by about 43%, the largest reduction among the exclusions tested. The preference persisted after each range was excluded. The conclusion applies to the compilations, ranges and assumptions examined.",
+    "after": "Excluding z = 0.01–0.2 from DES-SN5YR reduced the fit improvement by about 43%, the largest reduction among the exclusions tested. The preference persisted after each range was excluded. The conclusion applies to the compilations, ranges and assumptions examined. This value comes from the public summary. The calculation awaits independent verification.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[66].result.en",
+      "data/source/atlas-public.json:.visuals[50].subject.result.en"
+    ]
+  },
+  {
+    "before": "A exclusão de z = 0,01–0,3 em DES-SN5YR reduziu em cerca de 18% a melhora do ajuste, a maior redução entre as exclusões testadas. A preferência persistiu após a exclusão de cada faixa. A conclusão vale para as compilações, faixas e hipóteses examinadas.",
+    "after": "A exclusão de z = 0,01–0,3 em DES-SN5YR reduziu em cerca de 18% a melhora do ajuste, a maior redução entre as exclusões testadas. A preferência persistiu após a exclusão de cada faixa. A conclusão vale para as compilações, faixas e hipóteses examinadas. O resumo público apresenta esse valor. O cálculo segue sem verificação independente.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[67].result.pt-BR",
+      "data/source/atlas-public.json:.visuals[51].subject.result.pt-BR"
+    ]
+  },
+  {
+    "before": "Excluding z = 0.01–0.3 from DES-SN5YR reduced the fit improvement by about 18%, the largest reduction among the exclusions tested. The preference persisted after each range was excluded. The conclusion applies to the compilations, ranges and assumptions examined.",
+    "after": "Excluding z = 0.01–0.3 from DES-SN5YR reduced the fit improvement by about 18%, the largest reduction among the exclusions tested. The preference persisted after each range was excluded. The conclusion applies to the compilations, ranges and assumptions examined. This value comes from the public summary. The calculation awaits independent verification.",
+    "paths": [
+      "data/source/atlas-public.json:.tests[67].result.en",
+      "data/source/atlas-public.json:.visuals[51].subject.result.en"
+    ]
+  },
+  {
+    "before": "43/60 ingressos no integrador principal e 36/60 no controlado; diferença de +11,7 pontos percentuais. Entre 36 pares com ingresso nos dois, ΔT = −1,047 ± 0,193 Gyr (erro-padrão). O efeito é descritivo do lote selecionado e da troca de implementação como um todo. As entradas foram recriadas por procedimento numérico, em vez de cópia byte a byte do NPZ.",
+    "after": "43/60 ingressos no integrador principal e 36/60 no controlado; diferença de +11,7 pontos percentuais. Entre 36 pares com ingresso nos dois, ΔT = −1,047 ± 0,193 Gyr (erro-padrão). O efeito é descritivo do lote selecionado e da troca de implementação como um todo.",
+    "paths": [
+      "data/curated/public-test-summaries.json:[3].result.pt-BR"
+    ]
+  },
+  {
+    "before": "43/60 entries in the main integrator versus 36/60 in the controlled one (+11.7 percentage points). For 36 pairs with entry in both, ΔT = −1.047 ± 0.193 Gyr (standard error). The effect is descriptive of the selected batch and the implementation change as a whole. Inputs were regenerated numerically rather than reconstructed byte for byte as an NPZ.",
+    "after": "43/60 entries in the main integrator versus 36/60 in the controlled one (+11.7 percentage points). For 36 pairs with entry in both, ΔT = −1.047 ± 0.193 Gyr (standard error). The effect is descriptive of the selected batch and the implementation change as a whole.",
+    "paths": [
+      "data/curated/public-test-summaries.json:[3].result.en"
     ]
   }
 ]

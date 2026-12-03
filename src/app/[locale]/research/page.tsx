@@ -7,7 +7,7 @@ import {PageHead} from '@/components/ui';
 import {getProjects, getResults} from '@/lib/data';
 import {D, tr} from '@/lib/dict';
 import {isLocale, pick} from '@/lib/i18n';
-import {LINES} from '@/lib/schemas';
+import {publicResearchAreas} from '@/lib/catalogue-index';
 import {href, pageMeta} from '@/lib/seo';
 
 const questions = {
@@ -39,7 +39,7 @@ export default async function ResearchPage({params}: {params: Promise<{locale: s
         title={pt ? 'Linhas de pesquisa' : 'Research areas'}
         lead={pt ? 'A pesquisa abrange cosmologia observacional, modelos de energia escura, primeiras galáxias e astrofísica extragaláctica.' : 'Research covers observational cosmology, dark energy models, the earliest galaxies and extragalactic astrophysics.'}
       />
-      <ResearchAreas locale={locale} figure={<ResearchObservation locale={locale}/>} areas={LINES.map(line=>{
+      <ResearchAreas locale={locale} figure={<ResearchObservation locale={locale}/>} areas={publicResearchAreas.map(line=>{
             const count = results.filter(item => item.lines.includes(line)).length;
             const areaProjects = projects.filter(project => project.line === line);
             return {line,statuses:results.filter(item=>item.lines.includes(line)).map(item=>item.status),content:(

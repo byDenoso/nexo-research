@@ -1,19 +1,12 @@
 import {expect, test} from '@playwright/test';
 
-test('the cover figure stays still while its data selection changes', async ({page}) => {
+test('the homepage CMB comparison stays still with motion enabled', async ({page}) => {
   await page.emulateMedia({reducedMotion: 'no-preference'});
   await page.goto('/pt');
-  const plate = page.locator('[data-simulation-plate]');
-  const figure = plate.locator('svg');
-  const size = () => figure.evaluate(el => ({width: el.clientWidth, height: el.clientHeight}));
-  const before = await size();
-  await plate.getByRole('radio', {name: /Sinal menor/}).check();
-  await expect(plate.locator('[data-sector="comparable"]')).toHaveCSS('opacity', '0.28');
-  expect(await size()).toEqual(before);
-  const needle = figure.locator('[data-simulation-needle]');
-  await expect(needle).toHaveCSS('opacity', '1');
-  await expect(needle).not.toHaveCSS('rotate', 'none');
-  await expect(plate.locator('[data-sector="comparable"]')).toHaveCSS('transform', 'none');
+  const table = page.getByRole('table', {name: 'Comparação por configuração do CMB'});
+  await table.scrollIntoViewIfNeeded();
+  await expect(table).toHaveCSS('animation-name', 'none');
+  await expect(table).toHaveCSS('transform', 'none');
   expect(await page.locator('body').evaluate(el => getComputedStyle(el, '::before').animationName)).toBe('none');
 });
 

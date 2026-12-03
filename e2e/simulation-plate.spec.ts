@@ -3,25 +3,23 @@ import {expect, test} from '@playwright/test';
 test.use({javaScriptEnabled: false});
 
 for (const locale of ['pt', 'en'] as const) {
-  test(`the simulation plate can be read and focused without JavaScript (${locale})`, async ({page}) => {
+  test(`the homepage links the CMB comparison and the catalogue object without JavaScript (${locale})`, async ({page}) => {
+    const pt = locale === 'pt';
     await page.goto('/' + locale);
-    const plate = page.locator('figure[data-simulation-plate]');
-    const readout = plate.getByRole('radio');
-    const comparable = plate.locator('[data-sector="comparable"]');
-    const smaller = plate.locator('[data-sector="smaller"]');
+    const table = page.getByRole('table', {name: pt ? 'Comparação por configuração do CMB' : 'Comparison by CMB configuration'});
 
-    await expect(plate).toContainText(locale === 'pt' ? '6.480' : '6,480');
-    await expect(plate).toContainText(locale === 'pt' ? '3.520' : '3,520');
-    await expect(readout.nth(0)).toBeChecked();
-    await expect(comparable).toHaveCSS('opacity', '1');
-    await expect(smaller).toHaveCSS('opacity', '1');
-    await readout.nth(0).focus();
-    await page.keyboard.press('ArrowDown');
-    await expect(readout.nth(1)).toBeChecked();
-    await expect(smaller).toHaveCSS('opacity', '0.28');
-    await page.keyboard.press('ArrowDown');
-    await expect(readout.nth(2)).toBeChecked();
-    await expect(comparable).toHaveCSS('opacity', '0.28');
-    await expect(smaller).toHaveCSS('opacity', '1');
+    await expect(table.getByRole('row', {name: /Planck PR4/})).toContainText(pt ? '3,15' : '3.15');
+    await expect(table.getByRole('row', {name: /P-ACT/})).toContainText(pt ? '3,09' : '3.09');
+    await expect(table.getByRole('row', {name: /SPT-3G D1/})).toContainText(pt ? '3,08' : '3.08');
+    await expect(table.getByRole('row', {name: /ACT DR6.*SPT-3G/})).toContainText(pt ? '3,13' : '3.13');
+
+    const record = page.getByRole('link', {name: pt ? 'Ler o registro do CMB' : 'Read the CMB result'});
+    await expect(record).toHaveAttribute('href', pt ? '/pt/results/w0-wa-com-cmb-medido-do-solo' : '/en/results/w0-wa-with-ground-based-cmb');
+    await record.focus();
+    await expect(record).toBeFocused();
+
+    await page.getByRole('link', {name: pt ? 'Consultar ficha de GN1242645' : 'View the GN1242645 record'}).click();
+    await expect(page).toHaveURL(new RegExp('/' + locale + '/objects/gn1242645$'));
+    await expect(page.getByRole('heading', {name: 'GN1242645', exact: true})).toBeVisible();
   });
 }

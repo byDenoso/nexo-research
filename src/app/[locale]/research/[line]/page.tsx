@@ -3,18 +3,19 @@ import {notFound} from 'next/navigation';
 import {getProjects, getResults} from '@/lib/data';
 import {D, tr} from '@/lib/dict';
 import {isLocale, pick} from '@/lib/i18n';
-import {LINES, line as researchLine} from '@/lib/schemas';
+import {publicResearchAreas} from '@/lib/catalogue-index';
+import {line as researchLine} from '@/lib/schemas';
 import {href, pageMeta} from '@/lib/seo';
 import {pathSlug} from '@/lib/families';
 
 type Props = {params: Promise<{locale: string; line: string}>};
 export const dynamicParams = false;
-export const generateStaticParams = () => LINES.map(line => ({line}));
+export const generateStaticParams = () => publicResearchAreas.map(line => ({line}));
 
 async function areaDetails(props: Props) {
   const {locale, line} = await props.params;
   const area = researchLine.safeParse(line);
-  if (!isLocale(locale) || !area.success) notFound();
+  if (!isLocale(locale) || !area.success || line === 'anomalies') notFound();
   const copy = D.lines.items[area.data];
   return {locale, line: area.data, title: tr(copy.n, locale), lead: tr(copy.d, locale)};
 }

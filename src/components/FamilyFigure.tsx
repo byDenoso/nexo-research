@@ -19,7 +19,9 @@ export function FamilyFigure({family, locale}: {family: Family; locale: Locale})
       <div className="card family-figure">
         <SensitivityChart rows={sensitivityRows(points)} series={compilations(points)} locale={locale}
           title={pt ? 'Redução da melhora do ajuste' : 'Reduction in fit improvement'}
-          lead={pt ? 'Uma execução por ponto, agrupada por compilação e faixa excluída.' : 'One run per dot, grouped by compilation and excluded range.'} />
+          lead={family.slug === 'redshift-concentration'
+            ? (pt ? 'No DES-SN5YR, os resumos reportam reduções máximas entre cerca de 18% e 93% ao variar as faixas e o prior de Ωm. Cada ponto representa uma execução. Os cálculos legados ainda aguardam verificação independente.' : 'For DES-SN5YR, archived summaries report maximum reductions of about 18% to 93% across binning and matter-prior choices. Each point is one run. The legacy calculations still await independent verification.')
+            : (pt ? 'Uma execução por ponto. Resultados para o mesmo corte podem usar priors diferentes. Abra a execução para conferir as condições.' : 'One run per dot. Runs for the same cut can use different priors. Open a run to see its conditions.')} />
       </div>
     );
   }

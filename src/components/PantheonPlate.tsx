@@ -42,7 +42,7 @@ export function PantheonPlate({locale}: {locale: Locale}) {
   const number = new Intl.NumberFormat(pt ? 'pt-BR' : 'en-GB');
   return <figure className="volume-plate">
     <figcaption><strong>Pantheon+</strong>
-      <span>{number.format(sample.uniqueCID)} {pt ? 'supernovas nesta amostra' : 'supernovae in this sample'}</span>
+      <span>{pt ? 'Acervo histórico' : 'Historical archive'} · {number.format(sample.uniqueCID)} {pt ? 'supernovas' : 'supernovae'}</span>
     </figcaption>
     <div className="plate-modes" role="group" aria-label={pt ? 'Vista da amostra Pantheon+' : 'Pantheon+ sample view'}>
       <button type="button" aria-pressed={!distribution} onClick={() => setDistribution(false)}>Volume</button>
@@ -58,7 +58,7 @@ export function PantheonPlate({locale}: {locale: Locale}) {
         <p>{distribution
           ? (pt ? 'Cada objeto entra uma vez, pelo CID. As faixas têm largura de 0,25 em redshift no referencial do CMB e incluem o limite inferior.' : 'Each CID is counted once. CMB-frame redshift bins have width 0.25 and include their lower edge.')
           : (pt ? 'As cascas marcam z = 0,1, 0,5, 1 e 2. As distâncias comóveis usam ΛCDM plano, Ωₘ = 0,3 e H₀ = 70 km/s/Mpc. Cor e brilho ilustrativos destacam a geometria espacial do catálogo Pantheon+.' : 'Shells mark z = 0.1, 0.5, 1 and 2. Comoving distances assume flat ΛCDM, Ωₘ = 0.3 and H₀ = 70 km/s/Mpc. Illustrative colour and brightness highlight the spatial geometry of the Pantheon+ catalogue.')}
-          {' '}<a href={sample.source}>{pt ? 'Dados Pantheon+' : 'Pantheon+ data'}</a> · <a href="https://arxiv.org/abs/2112.03863">Scolnic et al. (2022)</a>.
+          {' '}<a href={sample.source}>{pt ? 'Tabela histórica Pantheon+' : 'Historical Pantheon+ table'}</a> · <a href="https://arxiv.org/abs/2112.03863">Scolnic et al. (2022)</a>.
         </p>
         {distribution && <table><caption>{pt ? 'Supernovas por faixa de redshift' : 'Supernovae per redshift bin'}</caption>
           <thead><tr><th scope="col">{pt ? 'Faixa' : 'Bin'} z</th><th scope="col">N</th></tr></thead>

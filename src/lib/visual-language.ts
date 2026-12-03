@@ -5,18 +5,14 @@ import type {Locale} from './i18n';
 export function visualText(text: string, locale: Locale): string {
   const pt = locale === 'pt';
   const names: [RegExp,string,string][] = [
-    [/Δχ(?:²|\^2|2)/gu,'diferença no ajuste','fit difference'],
-    [/χ(?:²|\^2|2)/gu,'desvio do ajuste','fit deviation'],
     [/Ωₘh²|Ω_m\s*h\^?2|Ωm\s*h²/gu,'densidade física da matéria','physical matter density'],
-    [/Ωₘ|Ω_m|Ωm/gu,'fração de matéria','matter fraction'],
     [/tensão de H₀/giu,'divergência nas medidas da expansão atual','disagreement between measurements of expansion today'],
     [/the H₀ tension/giu,'divergência nas medidas da expansão atual','Disagreement between measurements of expansion today'],
     [/H₀|\bH0\b/gu,'ritmo de expansão atual','expansion rate today'],
     [/H\(z\)/gu,'taxa de expansão','expansion rate'],
     [/w₀[–−-]?wₐ|\bw0[–−-]?wa\b/gu,'energia escura variável','evolving dark energy'],
-    [/w₀|\bw0\b/gu,'pressão/densidade da energia escura hoje','dark energy pressure/density today'],
-    [/wₐ|\bwa\b/gu,'variação da energia escura','dark energy evolution'],
     [/\bfσ₈|\bfsigma8/gu,'crescimento ponderado pela amplitude das estruturas','growth weighted by structure amplitude'],
+    [/high[–−-]?ℓ Planck/giu,'pequenas escalas angulares do Planck','Planck data at small angular scales'],
     [/alto\s+ℓ/giu,'pequenas escalas angulares','small angular scales'],
     [/baixo\s+ℓ/giu,'grandes escalas angulares','large angular scales'],
     [/high[–−-]?ℓ/giu,'pequenas escalas angulares','small angular scales'],

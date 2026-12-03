@@ -101,6 +101,8 @@ export type Family = {
   lines: Line[];
   statuses: Status[];
   updatedAt: string;
+  sections?: Family[];
+  featured?: string;
 };
 
 export function getFamilies(results: Result[]): Family[] {

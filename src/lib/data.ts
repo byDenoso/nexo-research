@@ -14,7 +14,7 @@ export function getManifest(): Manifest {
 export const getResults = (): Result[] => getManifest().results;
 export const getBuildDate = (): string => z.object({date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/)}).parse(json('generated/site-build.json')).date;
 export const getResult = (slug: string): Result | undefined => getResults().find(item => item.slugs.pt === slug || item.slugs.en === slug);
-export const getProjects = (): Project[] => projectsSchema.parse(json('curated/projects.json'));
+export const getProjects = (): Project[] => projectsSchema.parse(json('curated/projects.json')).filter(project => project.id !== 'h0-tension' && project.id !== 'catalog-anomalies');
 export const getPublications = (): Publication[] => publicationsSchema.parse(json('curated/publications.json')).sort((a, b) => b.date.localeCompare(a.date));
 
 let dossierCache: Map<string, Dossier> | undefined;
@@ -56,7 +56,7 @@ export function getUpdates(): Update[] {
   const snapshot: Update = {
     date: source.latestUpdate.slice(0, 10), kind: 'catalogue',
     title: {'pt-BR': 'Versão do catálogo público', en: 'Public catalogue release'},
-    body: {'pt-BR': `O catálogo reúne ${source.tests} registros de testes. A data corresponde ao registro mais recente.`, en: `The catalogue holds ${source.tests} test records. The date corresponds to the most recent record.`}
+    body: {'pt-BR': `O catálogo reúne ${catalogue.tests - catalogue.supplements} registros de testes. A data corresponde ao registro mais recente.`, en: `The catalogue holds ${catalogue.tests - catalogue.supplements} test records. The date corresponds to the most recent record.`}
   };
   // One derived entry per date on which summaries were added, unless a written entry already
   // describes that date.
@@ -74,8 +74,8 @@ export function getUpdates(): Update[] {
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://nexoresearch.org';
 
 export const DATASETS: ReadonlyArray<[string, RegExp]> = [
-  ['DESI DR2 BAO', /DESI/i], ['DES-SN5YR', /DES-SN5YR/i], ['Union3', /Union3/i], ['Pantheon+', /Pantheon/i],
-  ['Planck', /Planck/i], ['SH0ES', /SH0ES/i], ['TRGB', /TRGB/i], ['JWST', /JWST/i], ['Euclid', /Euclid/i], ['Gaia', /Gaia/i]
+  ['DESI DR2 BAO', /DESI[ -]+DR2[^.]{0,60}BAO|BAO[^.]{0,60}DESI[ -]+DR2/i], ['DESI DR1', /DESI[ -]+DR1/i], ['DES-SN5YR', /DES-SN5YR/i], ['Union3', /Union3/i], ['Pantheon+', /Pantheon/i],
+  ['Planck', /Planck/i], ['ACT', /\bACT\b/], ['SPT', /\bSPT\b/], ['eROSITA', /eROSITA/i], ['SH0ES', /SH0ES/i], ['TRGB', /TRGB/i], ['JWST', /JWST/i], ['Euclid', /Euclid/i], ['Gaia', /Gaia/i]
 ];
 export function datasetMentions(results: Result[]): Array<{name: string; count: number}> {
   return DATASETS.map(([name, pattern]) => ({name, count: results.filter(item => pattern.test(`${item.question.en} ${item.method.en} ${item.result.en}`)).length}))

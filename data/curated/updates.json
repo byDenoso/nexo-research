@@ -19,8 +19,8 @@
       "en": "Correction to the redshift-exclusion analysis"
     },
     "body": {
-      "pt-BR": "O texto corrigido especifica o prior em Ωm usado no lugar da likelihood de CMB. A página reúne os valores de todas as exclusões obtidos na reexecução. O estado científico do registro permanece o mesmo.",
-      "en": "The corrected text specifies the Ωm prior used in place of the CMB likelihood. The page gives all exclusion values from the rerun. The record's scientific status is unchanged."
+      "pt-BR": "A reexecução usa um prior gaussiano Ωm = 0,30 ± 0,01 no lugar da likelihood de CMB. A página reúne os valores obtidos para cada exclusão.",
+      "en": "The rerun uses a Gaussian Ωm = 0.30 ± 0.01 prior in place of a CMB likelihood. The record gives the results for each exclusion."
     },
     "url": "https://nexoresearch.org/en/results/redshift-sensitivity-des-sn5yr-and-union3"
   },
@@ -32,9 +32,10 @@
       "en": "Code for the redshift-exclusion analysis published"
     },
     "body": {
-      "pt-BR": "O script do teste de exclusão de faixas de redshift foi reexecutado e publicado com as versões exatas das entradas. No DES-SN5YR, retirar z = 0,01–0,15 remove 94,2% da melhora do ajuste. Os dados e métodos do registro especificam os releases usados e o prior em Ωm adotado no lugar da likelihood de CMB.",
-      "en": "The redshift-range exclusion script was rerun and published with exact input versions. In DES-SN5YR, removing z = 0.01–0.15 takes away 94.2% of the fit improvement. The record's data and methods specify the releases used and the Ωm prior adopted in place of the CMB likelihood."
-    }
+      "pt-BR": "Com DESI DR2 BAO e Ωm = 0,30 ± 0,01, a retirada de z = 0,01–0,15 no DES-SN5YR reduziu em 94,2% o ganho de ajuste de w₀–wₐ sobre ΛCDM plano, de Δχ² = 6,7756 para 0,3896. O código publicado inclui as versões e os hashes dos insumos.",
+      "en": "With DESI DR2 BAO and Ωm = 0.30 ± 0.01, excluding z = 0.01–0.15 from DES-SN5YR reduced the fit improvement of w₀–wₐ over flat ΛCDM by 94.2%, from Δχ² = 6.7756 to 0.3896. The published code includes input versions and hashes."
+    },
+    "url": "https://nexoresearch.org/en/results/redshift-sensitivity-des-sn5yr-and-union3"
   },
   {
     "date": "2026-11-11",
