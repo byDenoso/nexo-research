@@ -100,8 +100,7 @@
 .spread {
   display: grid;
   grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
-  grid-template-rows: max-content 1fr;
-  grid-template-areas: "feature figure" "method figure";
+  grid-template-areas: "feature figure";
   column-gap: clamp(1.75rem, 5.25vw, 5.5rem);
   align-items: start;
   padding-block-start: clamp(1.85rem, 4.3vw, 4rem);
@@ -166,10 +165,6 @@
   letter-spacing: -.07em;
   font-variant-numeric: lining-nums tabular-nums;
   white-space: nowrap;
-}
-
-.methodology {
-  grid-area: method;
 }
 
 .method {
@@ -355,7 +350,7 @@
   .spread {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto;
-    grid-template-areas: "feature" "figure" "method";
+    grid-template-areas: "feature" "figure";
   }
 
   :global(html:root[data-theme]) .home h1 {
@@ -365,10 +360,6 @@
 
   .figure {
     margin-block-start: 1rem;
-  }
-
-  .methodology {
-    margin-block-start: .35rem;
   }
 
   .highlightGrid,

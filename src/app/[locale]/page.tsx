@@ -204,12 +204,10 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
             <p className={styles.kicker}>{t.featured}</p>
             <h2 id="featured-result">{t.finding}</h2>
             <p className={styles.fitGain}>Δχ² <strong>{t.fitGain}</strong></p>
-          </section>
-          <CmbComparison locale={locale} />
-          <div className={styles.methodology}>
             <p className={styles.method}>{t.method}</p>
             <p className={styles.method}>{t.scope}</p>
-          </div>
+          </section>
+          <CmbComparison locale={locale} />
         </div>
         <section className={styles.highlights} aria-labelledby="other-observations">
           <h2 id="other-observations">{t.highlights}</h2>
