@@ -3,6 +3,8 @@ import {ExpansionBookmark} from '@/components/ExpansionBookmark';
 import {notFound} from 'next/navigation';
 import {isLocale, type Locale} from '@/lib/i18n';
 import {href, pageMeta} from '@/lib/seo';
+import type {CSSProperties} from 'react';
+import {HomeChapters} from './home-chapters';
 import styles from './research-home.module.css';
 
 const simulations = {total: 10_000, comparable: 6_480, source: 'https://doi.org/10.5281/zenodo.23934478'} as const;
@@ -92,6 +94,16 @@ const sectors = [
   {id: 'smaller', count: simulations.total - simulations.comparable, share: 1 - share, path: annularSector(share, 1)},
 ] as const;
 
+const bearings = {
+  '--comparable-bearing': `${share * 180}deg`,
+  '--smaller-bearing': `${(share - 1) * 180}deg`,
+} as CSSProperties;
+
+const horizonTicks = Array.from({length: 21}, (_, i) => {
+  const x = 28 + i * 10;
+  return `M${x} 86v${i % 5 === 0 ? 9 : 4}`;
+}).join(' ');
+
 function SimulationShare({locale}: {locale: Locale}) {
   const t = copy[locale];
   const integer = new Intl.NumberFormat(locale === 'pt' ? 'pt-BR' : 'en');
@@ -134,6 +146,7 @@ function SimulationShare({locale}: {locale: Locale}) {
           <text x="230" y="177" className={styles.sampleLabel}>N</text>
           <text x="230" y="207" className={styles.sampleSize}>{total}</text>
         </g>
+        <path data-simulation-needle className={styles.needle} style={bearings} d="M226 31 230 38 234 31" />
       </svg>
       <fieldset className={styles.readout}>
         <legend>{t.selection}</legend>
@@ -186,6 +199,11 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
             <img src="/images/la-silla-horizon-1600.webp" width="1600" height="592"
               alt={t.horizonAlt} fetchPriority="high" />
           </picture>
+          <svg className={styles.horizonMarks} viewBox="0 0 256 128" aria-hidden="true" focusable="false">
+            <path d="M28 65h200 M128 20v54 M28 55V43h12 M228 55V43h-12 M28 104v12h12 M228 104v12h-12" />
+            <path d={horizonTicks} />
+            <circle cx="128" cy="65" r="20" />
+          </svg>
           <figcaption className={`wrap ${styles.horizonCredit}`}>
             <span>{t.horizonName} · {t.horizonTreatment}</span>
             <a href={horizon.source}>{horizon.credit}</a>
@@ -204,6 +222,7 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
             <a className={styles.source} href={simulations.source}>{t.sourceLabel} <span aria-hidden="true">→</span></a>
           </div>
         </div>
+        <HomeChapters locale={locale} />
         <nav className={styles.links} aria-label={locale === 'pt' ? 'Explore o NEXO' : 'Explore NEXO'}>
           {t.links.map(([title, detail, path]) => (
             <Link key={path} href={href(locale, path)} prefetch={false}>

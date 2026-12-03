@@ -1,184 +1,163 @@
-/* Selective motion layer. The older global animation reset stays as a safety net:
-   re-enable only these bounded effects, never all legacy animations at once. */
+/* Atlas instruments use the same line weight and different directions of travel. */
 :root {
   --nx-interaction: 180ms;
-  --nx-cinematic: 620ms;
-  --nx-cinematic-ease: cubic-bezier(.22, 1, .36, 1);
+  --atlas-spring: linear(0, .32 13%, .77 29%, 1.025 49%, 1.035 62%, 1);
 }
 
-/* Interaction feedback retains the existing colors, outlines and glass surfaces. */
+[data-motion-chapter] {
+  --chapter-rail-width: min(50%, 26rem);
+  --chapter-rail-style: solid;
+  --chapter-rail-origin: left;
+  --chapter-rail-range: exit 3% exit 86%;
+}
+
+[data-motion-chapter="research"],
+[data-motion-chapter="research-line"],
+[data-motion-chapter="knowledge"] {
+  --chapter-rail-width: min(78%, 45rem);
+  --chapter-rail-style: dashed;
+}
+
+[data-motion-chapter="catalogue"],
+[data-motion-chapter="family"],
+[data-motion-chapter="record"] {
+  --chapter-rail-width: min(65%, 38rem);
+  --chapter-rail-style: double;
+}
+
+[data-motion-chapter="catalogue"] { --chapter-rail-origin: right; }
+
+[data-motion-chapter="observatory"],
+[data-motion-chapter="experiment"] {
+  --chapter-rail-width: min(86%, 52rem);
+  --chapter-rail-origin: center;
+  --chapter-rail-range: exit 0% exit 65%;
+}
+
+[data-motion-chapter="method"],
+[data-motion-chapter="archive"],
+[data-motion-chapter="code"] {
+  --chapter-rail-width: min(56%, 28rem);
+  --chapter-rail-style: dotted;
+  --chapter-rail-range: exit 12% exit 85%;
+}
+
+[data-motion-chapter="updates"],
+[data-motion-chapter="projects"],
+[data-motion-chapter="bibliography"] {
+  --chapter-rail-width: min(74%, 32rem);
+  --chapter-rail-origin: right;
+  --chapter-rail-range: exit 5% exit 100%;
+}
+
+[data-motion-chapter="profile"],
+[data-motion-chapter="contact"] {
+  --chapter-rail-width: min(32%, 12rem);
+  --chapter-rail-range: exit 10% exit 75%;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   :is(.primary-nav a, .footer-links a, .text-link, .arrow-link, .menu-groups a, .chapter-nav a, .living-tabs a) {
-    transition: color var(--nx-interaction) ease, background-color var(--nx-interaction) ease,
-      text-decoration-color var(--nx-interaction) ease;
-  }
-  .primary-nav a::after {
-    transition: transform 280ms var(--nx-cinematic-ease);
-  }
-  .primary-nav a:is([aria-current], :hover, :focus-visible)::after { transform: scaleX(1); }
-  :is(.btn, .header-control, .header-living, .nx-primary, .cover-actions a,
-      .home-card-go, .desi-tool, .desi-activate, .desi-layer, .hl-buttons button,
-      .plate-modes button, .living-tabs a, .experiment-tools button, .model-legend button,
-      .results-filters select, .results-filters input, .area-filters select) {
-    transition: translate var(--nx-interaction) var(--nx-cinematic-ease),
-      scale var(--nx-interaction) var(--nx-cinematic-ease),
-      background-color var(--nx-interaction) ease, border-color var(--nx-interaction) ease,
-      color var(--nx-interaction) ease;
-  }
-  :is(.btn, .header-control, .header-living, .nx-primary, .cover-actions a, .home-card-go,
-      .desi-tool, .desi-activate, .hl-buttons button, .plate-modes button, .experiment-tools button):not(:disabled):active {
-    scale: .98; translate: 0 1px;
-  }
-  :is(.home-card, .observatory-call a, .result-card, .nx-question-index article,
-      .research-photo-card, .editorial-featured-card, .project-row, .inst-projects li, .resource-routes a) {
-    transition: translate 300ms var(--nx-cinematic-ease),
-      border-color var(--nx-interaction) ease, background-color var(--nx-interaction) ease;
-  }
-  :is(.home-card-go, .header-living, .arrow-link) > span[aria-hidden] {
-    transition: translate 260ms var(--nx-cinematic-ease);
-  }
-  :is(.home-card-go, .header-living, .arrow-link):is(:hover, :focus-visible) > span[aria-hidden] {
-    translate: 3px 0;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    :is(.home-card, .observatory-call a, .result-card, .research-photo-card, .editorial-featured-card):hover {
-      translate: 0 -3px;
-      border-color: var(--accent);
-    }
-    :is(.cover-actions a, .nx-primary, .home-card-go, .header-living):hover { translate: 0 -2px; }
-    :is(.research-photo-frame, .science-cover, .editorial-featured-card figure) { overflow: clip; }
-    :is(.research-photo-frame, .science-cover, .editorial-featured-card figure) img {
-      transition: scale 720ms var(--nx-cinematic-ease);
-    }
-    :is(.research-photo-frame, .science-cover, .editorial-featured-card):hover img { scale: 1.035; }
-  }
-  :is(.home-card, .observatory-call a, .result-card, .research-photo-card, .editorial-featured-card):focus-within {
-    border-color: var(--accent);
+    transition: color var(--nx-interaction) ease, background-color var(--nx-interaction) ease;
   }
 
-  /* No hidden waiting state: the server-rendered result is always readable.
-     Entrance animates once; scientific graphics move as intact groups. */
-  @keyframes nx-section-entry {
-    from { translate: 0 12px; }
-    to { translate: none; }
+  @keyframes atlas-menu-open {
+    from { clip-path: inset(0 0 1.1rem); }
+    to { clip-path: inset(0); }
   }
-  @keyframes nx-title-arrive {
-    from { translate: 0 14px; opacity: .84; }
-    to { translate: none; opacity: 1; }
-  }
-  @keyframes nx-secondary-arrive {
-    from { opacity: .83; }
-    to { opacity: 1; }
-  }
-  @keyframes nx-readout-arrive {
-    from { opacity: .65; }
-    to { opacity: 1; }
-  }
-  @keyframes nx-menu-arrive {
-    from { translate: 0 -5px; opacity: .78; }
-    to { translate: none; opacity: 1; }
-  }
-  html[data-lab-motion] :is(main, .site-footer) [data-scroll-enter] {
-    animation: nx-section-entry var(--nx-cinematic) var(--nx-cinematic-ease) backwards !important;
-    animation-delay: var(--section-delay, 0ms) !important;
-  }
-  html[data-lab-motion] :is(main, .site-footer) [data-motion-arrive] {
-    animation: nx-secondary-arrive 320ms ease-out both !important;
-  }
-  html[data-lab-motion] :is(main, .site-footer) [data-scroll-enter="1"] { --section-delay: 55ms; }
-  html[data-lab-motion] :is(main, .site-footer) [data-scroll-enter="2"] { --section-delay: 110ms; }
-  html[data-lab-motion] main [data-route-enter] {
-    animation: nx-title-arrive 700ms var(--nx-cinematic-ease) backwards !important;
-  }
-  html[data-lab-motion] .cover-copy > :is(.cover-label, p:not(.cover-label), .cover-actions) {
-    animation: nx-title-arrive 620ms var(--nx-cinematic-ease) backwards !important;
-  }
-  html[data-lab-motion] .cover-copy > p:not(.cover-label) { animation-delay: 100ms !important; }
-  html[data-lab-motion] .cover-copy > .cover-actions { animation-delay: 200ms !important; }
+
   html[data-lab-motion] .site-menu[open] > .site-menu-panel {
-    animation: nx-menu-arrive 240ms var(--nx-cinematic-ease) both !important;
+    animation: atlas-menu-open 170ms ease-out backwards !important;
   }
-  html[data-lab-motion] details:not(.site-menu)[open] > :is(.activity-table, .pipeline-copy, table, .disclosure-body) {
-    animation: nx-section-entry 300ms var(--nx-cinematic-ease) backwards !important;
+
+  @keyframes atlas-count-update {
+    from { opacity: .7; }
+    to { opacity: 1; }
   }
-  /* Secondary data/table controls, catalogue status readout and native
-     disclosure content animate as complete groups, not individual digits. */
-  html[data-lab-motion] .results-count > span,
-  html[data-lab-motion] .filter-precision-note:focus-within {
-    animation: nx-readout-arrive 230ms ease-out both !important;
+
+  html[data-lab-motion] .results-count > span {
+    animation: atlas-count-update 200ms ease-out both !important;
   }
-  html[data-lab-motion] details:not(.site-menu)[open] > :is(.viz-table-scroll, .record-rerun, .nx-fit-table, .bao-residuals, ul, ol) {
-    animation: nx-secondary-arrive 240ms ease-out both !important;
-  }
-  html[data-lab-motion] .site-menu[open] .menu-groups > div {
-    animation: nx-secondary-arrive 280ms ease-out both !important;
-  }
-  html[data-lab-motion] .site-menu[open] .menu-groups > div + div {
-    animation-delay: 45ms !important;
-  }
-  html[data-lab-motion] .living-sections[data-enhanced] .living-panel:not([hidden]) :is(.lab-select, .story-steps > article:first-child) {
-    animation: nx-readout-arrive 250ms ease-out both !important;
-  }
-  /* Preserve input geometry. Motion conveys feedback on controls, not a shift
-     in the position of the selected physical quantity. */
-  :is(.results-filters, .area-filters, .menu-search, .experiment-sliders, .lab-time, .atlas-intro) :is(input, select) {
-    transition: border-color var(--nx-interaction) ease, background-color var(--nx-interaction) ease,
-      outline-color var(--nx-interaction) ease;
-  }
-  :is(.nx-question-index article, .inst-repos > li, .resource-routes a, .bibliography > li,
-      .external-references a, .family-entry, .pipeline-step summary, .story-steps article) {
-    transition: border-color var(--nx-interaction) ease, color var(--nx-interaction) ease,
-      background-color var(--nx-interaction) ease, translate var(--nx-interaction) var(--nx-cinematic-ease);
-  }
-  :is(.resource-routes a, .living-tabs a, .footer-links a, .menu-groups a, .nx-question-index article a, .atlas-intro a):active {
-    translate: 0 1px;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    :is(.resource-routes a, .inst-repos > li, .nx-question-index article, .family-entry):hover { translate: 2px 0; }
-  }
-  /* Native details closes immediately so Escape and Ctrl+K always transfer
-     focus synchronously. The menu icon still transitions between its states. */
-  @supports selector(:active-view-transition-type(nx-catalogue-title)) {
-    :root:active-view-transition-type(nx-catalogue-title) main [data-route-enter] { animation: none !important; }
-  }
-  @media (max-width: 40rem), (pointer: coarse) {
-    :root { --nx-cinematic: 300ms; --nx-interaction: 150ms; }
-    @keyframes nx-section-entry { from { translate: 0 6px; } to { translate: none; } }
-    html[data-lab-motion] main [data-route-enter] { animation-duration: 420ms !important; }
-    html[data-lab-motion] .cover-copy > :is(.cover-label, p:not(.cover-label), .cover-actions) {
-      animation-duration: 380ms !important; animation-delay: 0ms !important;
+
+  @supports selector(:active-view-transition) {
+    :root:active-view-transition :is([data-atlas-family-source], [data-atlas-family-target]) {
+      view-transition-name: atlas-family-title;
     }
-    html[data-lab-motion] :is(main, .site-footer) [data-scroll-enter] { animation-delay: 0ms !important; }
-    html[data-lab-motion] :is(main, .site-footer) [data-motion-arrive] { animation-duration: 220ms !important; }
-    html[data-lab-motion] .site-menu[open] .menu-groups > div + div { animation-delay: 0ms !important; }
+
+    ::view-transition-group(atlas-family-title) {
+      animation-duration: 320ms;
+      animation-timing-function: cubic-bezier(.26, .79, .23, 1);
+    }
+
+    ::view-transition-new(atlas-family-title):only-child { animation: none; }
+    ::view-transition-old(atlas-family-title):only-child { display: none; }
+  }
+
+  @media (forced-colors: none) {
+    @supports (animation-timeline: view()) {
+      @keyframes atlas-chapter-trace {
+        from { transform: scaleX(.14); }
+        to { transform: scaleX(1); }
+      }
+
+      main[data-motion-chapter] :is(header:has(h1), .not-found-copy) {
+        view-timeline: --atlas-masthead block;
+      }
+
+      html:root[data-theme] main[data-motion-chapter] :is(header:has(h1), .not-found-copy)::after {
+        position: absolute;
+        inset-block-end: 0;
+        inset-inline-start: 0;
+        inline-size: var(--chapter-rail-width);
+        border-block-end: 3px var(--chapter-rail-style) var(--atlas-accent);
+        transform-origin: var(--chapter-rail-origin);
+        content: "";
+        pointer-events: none;
+        animation: atlas-chapter-trace auto linear both !important;
+        animation-timeline: --atlas-masthead !important;
+        animation-range: var(--chapter-rail-range) !important;
+      }
+
+      /* These are rules in the reading layout. Neither the plot nor the text is clipped. */
+      :is(.research-question, .research-story > section, .record-block, .source-access-section, .cmb-copy, .expansion-story > header, [data-atlas-index] [data-explore-item]) :is(h2, h3):first-of-type::after {
+        display: block;
+        inline-size: min(100%, 4.5rem);
+        block-size: 1px;
+        margin-block-start: .45rem;
+        background: var(--folio-accent);
+        transform-origin: left;
+        content: "";
+        animation: atlas-chapter-trace auto linear both !important;
+        animation-timeline: view(block) !important;
+        animation-range: entry 0% cover 32% !important;
+      }
+
+      :is(.record-block, .source-access-section) :is(h2, h3):first-of-type::after {
+        transform-origin: right;
+        inline-size: min(100%, 2.8rem);
+      }
+
+      :is(.cmb-copy, .expansion-story > header) :is(h2, h3):first-of-type::after {
+        transform-origin: center;
+        inline-size: min(100%, 6rem);
+      }
+    }
+
+    @supports (animation-timeline: view()) and (timeline-scope: --nx-methods) {
+      html[data-lab-motion] body:has(.methods-article) .site-header::after {
+        animation-timeline: --nx-methods !important;
+        animation-range: contain !important;
+      }
+    }
   }
 }
 
-/* Finite effects also stop consuming work while the page is hidden. */
-html[data-motion-hidden] :is(main, .site-footer) :is([data-scroll-enter], [data-motion-arrive], [data-route-enter]),
-html[data-motion-hidden] :is(main, .site-footer) :is([data-scroll-enter], [data-motion-arrive]) *,
-html[data-motion-hidden] .results-count > span,
-html[data-motion-hidden] .site-menu-panel,
-html[data-motion-hidden] .site-menu-panel .menu-groups > div {
-  animation-play-state: paused !important;
-}
-html[data-motion-hidden] body::before,
-html[data-motion-hidden] body::after,
-html[data-motion-hidden] .cosmic-field canvas,
-html[data-motion-hidden] .desi-loading > span {
-  animation-play-state: paused !important;
-}
-
+/* Keep the pre-existing opaque reading surface while the app changes themes. */
 html[data-theme-changing] *, html[data-theme-changing] *::before, html[data-theme-changing] *::after {
   transition: none !important;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html[data-lab-motion] main [data-route-enter],
-  html[data-lab-motion] :is(main, .site-footer) [data-scroll-enter],
-  html[data-lab-motion] :is(main, .site-footer) [data-motion-arrive],
-  html[data-lab-motion] .cover-copy > *,
-  html[data-lab-motion] .site-menu[open] > .site-menu-panel,
-  html:root[data-theme="dark"] body::before,
-  html:root[data-theme="dark"] body::after { animation: none !important; }
+html[data-motion-hidden] :is(.site-menu-panel, .results-count > span, .desi-loading > span),
+html[data-motion-hidden] main[data-motion-chapter] :is(header:has(h1), .not-found-copy)::after {
+  animation-play-state: paused !important;
 }

@@ -11,5 +11,5 @@ export function CatalogueHeading({title}: {title: string}) {
       window.scrollTo({top: 0, behavior: 'instant'});
     }
   }, []);
-  return <h1>{title}</h1>;
+  return <h1 data-atlas-family-target>{title}</h1>;
 }

@@ -182,11 +182,6 @@ html[data-js] .living-sections:not([data-enhanced]):has(#expansao-em-etapas:targ
   .living-tabs svg {flex: none; width: 16px}
 }
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes workspace-enter {from {transform: translateY(.38rem)} to {transform: translateY(0)}}
-  main:not(:has(.external-references,.bibliography)) .section-intro h1, .nx-catalogue-head h1, .nx-record-header h1,
-  .record-head h1, .living-panel:not([hidden]) > section > header, .plate-stage > .plate-distribution {
-    animation: workspace-enter .3s var(--lab-ease) both !important;
-  }
   .living-tabs a::after, :is(.chapter-experiment span,.site-footer .footer-links a,.menu-groups a,.plate-modes button,.nx-question-index article) {
     transition: transform .2s var(--lab-ease), background-color .18s, color .18s, border-color .18s;
   }

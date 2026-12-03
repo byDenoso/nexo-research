@@ -96,13 +96,12 @@ export function ResultsBrowser({rows, locale}: {rows: FamilyRow[]; locale: Local
   }, [sort, locale, rows, query, line, status, survey, year, outcome]);
   const shown = filtered.slice(0, page * PAGE);
   const indexRef = useRef<HTMLUListElement>(null);
+  const activeTitle = useRef<HTMLAnchorElement>(null);
   const before = useRef(new Map<string, DOMRect>());
   // Capture before React commits the new order; use layout coordinates independent of page scroll.
   const remember = () => {
     before.current.clear();
-    // Touch keyboards and rapid search do not need a layout measurement for
-    // every catalogue row. Newly inserted rows have a one-shot observer fade;
-    // FLIP is reserved for desktop select/sort changes, on screen only.
+    // Measure visible rows for desktop select and sort changes only.
     if (document.hidden || matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)').matches) return;
     indexRef.current?.querySelectorAll<HTMLElement>('[data-family]').forEach(el => {
       const box = el.getBoundingClientRect();
@@ -191,7 +190,12 @@ export function ResultsBrowser({rows, locale}: {rows: FamilyRow[]; locale: Local
             <li data-family={row.slug} key={row.slug}>
               <article>
                 <div>
-                  <h3><Link prefetch={false} href={href(locale, '/results/families/' + row.slug)}>{row.title}</Link></h3>
+                  <h3><a href={href(locale, '/results/families/' + row.slug)} onClick={event => {
+                    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                    activeTitle.current?.removeAttribute('data-atlas-family-source');
+                    activeTitle.current = event.currentTarget;
+                    event.currentTarget.dataset.atlasFamilySource = '';
+                  }}>{row.title}</a></h3>
                   <p>{row.surveys.length ? (locale==='pt'?'Observações mencionadas: ':'Observations mentioned: ')+row.surveys.join(' · ') : locale==='pt'?'Explore os testes e as condições da análise.':'Explore the tests and analysis conditions.'}</p>
                   <details className="nx-catalogue-detail"><summary>{locale==='pt'?'Contexto científico':'Scientific context'}</summary>{row.technicalTitle!==row.title && <p>{row.technicalTitle}</p>}<p>{row.description}</p></details>
                 </div>

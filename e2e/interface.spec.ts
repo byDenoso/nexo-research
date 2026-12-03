@@ -79,7 +79,7 @@ test('route navigation, document outline and the reading indicator follow user n
   }
   await page.emulateMedia({reducedMotion:'reduce'});
   expect(await indicator.evaluate(el=>getComputedStyle(el,'::after').animationName)).toBe('none');
-  await page.goto('/pt/resultado-vivo');
+  await page.goto('/pt/results');
   await expect(page.locator('.header-living')).toHaveAttribute('aria-current','page');
 });
 
@@ -94,15 +94,15 @@ test.describe('the server document without scripts', () => {
   });
 });
 
-test('section motion starts on entry and respects reduced motion', async ({page}) => {
+test('section motion follows the chapter and respects reduced motion', async ({page}) => {
   await page.emulateMedia({reducedMotion: 'no-preference'});
   await page.goto('/pt/data');
-  const source = page.locator('.source-access-section');
-  await expect(source).not.toHaveAttribute('data-scroll-enter', /./);
-  await source.scrollIntoViewIfNeeded();
-  await expect(source).toHaveAttribute('data-scroll-enter', /^[0-2]$/);
-  expect(await source.evaluate(node => getComputedStyle(node).animationName)).toBe('nx-section-entry');
+  await expect(page.locator('main')).toHaveAttribute('data-motion-chapter', 'archive');
+  const heading = page.getByRole('heading', {name:'Fontes de dados e software'});
+  await heading.scrollIntoViewIfNeeded();
+  const trace = () => heading.evaluate(node => getComputedStyle(node, '::after').animationName);
+  await expect.poll(trace).toBe('atlas-chapter-trace');
   await page.emulateMedia({reducedMotion: 'reduce'});
-  await expect(source).not.toHaveAttribute('data-scroll-enter', /./);
-  await expect(source.getByRole('heading', {name:'Fontes de dados e software'})).toBeVisible();
+  await expect.poll(trace).toBe('none');
+  await expect(heading).toBeVisible();
 });

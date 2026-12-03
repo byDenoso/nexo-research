@@ -455,3 +455,89 @@
     border: 1px solid CanvasText;
   }
 }
+
+.horizonMarks {
+  position: absolute;
+  z-index: 1;
+  inset: auto clamp(1rem, 7vw, 8rem) clamp(3rem, 8vw, 8rem) auto;
+  inline-size: min(32%, 19rem);
+  fill: none;
+  stroke: #d3e6ff;
+  stroke-opacity: .67;
+  stroke-width: 1;
+  pointer-events: none;
+}
+
+.needle {
+  fill: var(--atlas-accent);
+  transform-origin: 50% 50%;
+  opacity: 0;
+}
+
+.figure:has(input[value="comparable"]:checked) .needle {
+  rotate: var(--comparable-bearing);
+  opacity: 1;
+}
+
+.figure:has(input[value="smaller"]:checked) .needle {
+  rotate: var(--smaller-bearing);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .needle {
+    transition: rotate 430ms var(--atlas-spring), opacity 150ms ease-out;
+  }
+
+  @supports (animation-timeline: scroll(root block)) {
+    @keyframes atlas-horizon-drift {
+      from { transform: scale(1.085); }
+      to { transform: translateY(var(--horizon-drift, 1.5rem)) scale(1.11); }
+    }
+
+    @keyframes atlas-reticle-drift {
+      from { transform: translateY(0); clip-path: inset(0); }
+      to { transform: translateY(var(--reticle-drift, -2rem)); clip-path: inset(0 0 20%); }
+    }
+
+    @keyframes atlas-title-settle {
+      from { transform: translateY(0); }
+      to { transform: translateY(-.85rem); }
+    }
+
+    .horizon picture,
+    .horizonMarks {
+      animation: atlas-horizon-drift auto linear both !important;
+      animation-timeline: scroll(root block) !important;
+      animation-range: 0px 72vh !important;
+    }
+
+    .horizonMarks { animation-name: atlas-reticle-drift !important; }
+
+    @media (min-width: 48.01rem) and (pointer: fine) {
+      .lead h1 {
+        animation: atlas-title-settle auto linear both !important;
+        animation-timeline: scroll(root block) !important;
+        animation-range: 0px 55vh !important;
+      }
+    }
+
+    @media (max-width: 48rem), (pointer: coarse) {
+      .horizon {
+        --horizon-drift: .35rem;
+        --reticle-drift: -.65rem;
+      }
+    }
+  }
+}
+
+@media (max-width: 48rem) {
+  .horizonMarks {
+    inset-block-end: 2.65rem;
+    inline-size: min(43%, 10rem);
+  }
+}
+
+@media print, (forced-colors: active) {
+  .horizonMarks { display: none; }
+}

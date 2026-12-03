@@ -1,0 +1,122 @@
+.chapter {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: clamp(1.4rem, 6vw, 6rem);
+  padding-block: clamp(2.5rem, 6vw, 5.5rem);
+  border-block-start: 1px solid var(--folio-rule);
+  scroll-margin-block-start: 1rem;
+}
+
+.chapter:first-of-type {
+  margin-block-start: clamp(2.5rem, 6vw, 5.5rem);
+}
+
+.chapterIntro h2 {
+  margin-block: .6rem .85rem;
+  max-inline-size: 18ch;
+  color: var(--folio-ink);
+  font: 550 clamp(2rem, 4.8vw, 4.4rem)/1.02 var(--folio-serif);
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+.chapterIntro > p:not(.label),
+.chaptersList p {
+  max-inline-size: 52ch;
+  color: var(--folio-muted);
+  line-height: 1.55;
+}
+
+.label,
+.plate figcaption {
+  font: 500 .75rem/1.5 var(--font-mono);
+}
+
+.label {
+  color: var(--folio-accent);
+  letter-spacing: .065em;
+  text-transform: uppercase;
+}
+
+.chapterIntro > a {
+  display: flex;
+  align-items: baseline;
+  gap: .4em;
+  inline-size: fit-content;
+  margin-block-start: .7rem;
+  padding-block: .45rem;
+  color: var(--folio-accent);
+  font-weight: 600;
+  text-wrap: pretty;
+}
+
+.chaptersList { margin: 0; padding: 0; }
+
+.chaptersList li {
+  list-style: none;
+  border-block-end: 1px solid var(--folio-rule);
+  padding-block: clamp(.85rem, 2.25vw, 1.45rem);
+}
+
+.chaptersList li:first-child { border-block-start: 1px solid var(--folio-rule); }
+
+.chaptersList h3 {
+  color: var(--folio-ink);
+  font: 550 clamp(1.15rem, 1.75vw, 1.55rem)/1.22 var(--font-sans);
+}
+
+.chaptersList h3 a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .6rem;
+  text-decoration: none;
+}
+
+.chaptersList h3 a:is(:hover, :focus-visible) { text-decoration: underline; }
+.chaptersList h3 span { color: var(--folio-accent); }
+.chaptersList p { margin-block-start: .4rem; }
+
+.observatory { align-items: center; }
+
+.plate {
+  margin: 0;
+  background: var(--atlas-navy);
+  color: var(--atlas-muted);
+}
+
+.plate img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.plate figcaption {
+  border-block-start: 1px solid var(--atlas-rule);
+  padding: .65rem 1rem;
+}
+
+@media (max-width: 48rem) {
+  .chapter { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @keyframes chapter-rule { from { transform: scaleX(.25); } to { transform: scaleX(1); } }
+
+    .chapterIntro h2::after {
+      display: block;
+      inline-size: 3rem;
+      margin-block-start: .75rem;
+      border-block-end: 1px solid var(--folio-accent);
+      content: "";
+      transform-origin: left;
+      animation: chapter-rule auto linear both !important;
+      animation-timeline: view(block) !important;
+      animation-range: entry 0% cover 30% !important;
+    }
+
+    .observatory .chapterIntro h2::after { transform-origin: center; }
+  }
+}

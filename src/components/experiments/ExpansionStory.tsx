@@ -11,6 +11,7 @@ const stages=[
   {a:1,pt:['Observação','Uma linha emitida a 500 nm chega a 1.500 nm. O comprimento de onda triplicou desde a emissão.'],en:['Observation','A line emitted at 500 nm arrives at 1,500 nm. Its wavelength has tripled since emission.']},
 ] as const;
 const start=ageAtScale(1/3), end=ageAtScale(1);
+const epochAges = stages.map(stage => ageAtScale(stage.a));
 const positions=[[-2,-1],[-1,1],[1,1],[2,-1],[1,-1],[-2,1],[0,-1],[2,1]] as const;
 
 export function ExpansionStory({locale}:{locale:Locale}) {
@@ -28,14 +29,48 @@ export function ExpansionStory({locale}:{locale:Locale}) {
     return ()=>query.removeEventListener('change',update);
   },[]);
   useEffect(()=>{
-    if(!section.current || !follow || reduced) return;
-    const observer=new IntersectionObserver(entries=>{
-      const visible=entries.filter(e=>e.isIntersecting).sort((x,y)=>Math.abs(x.boundingClientRect.top)-Math.abs(y.boundingClientRect.top));
-      const selected=visible[0]?.target.getAttribute('data-epoch');
-      if(selected!=null)setAge(ageAtScale(stages[Number(selected)]!.a));
-    },{rootMargin:'-20% 0px -48% 0px'});
-    section.current.querySelectorAll('[data-epoch]').forEach(el=>observer.observe(el));
-    return ()=>observer.disconnect();
+    if (!section.current || !follow || reduced || !('IntersectionObserver' in window)) return;
+    const chapters = Array.from(section.current.querySelectorAll<HTMLElement>('[data-epoch]'));
+    if (chapters.length !== epochAges.length) return;
+    let inView = false;
+    let frame = 0;
+    function scrub() {
+      frame = 0;
+      if (!inView || document.hidden) return;
+      const centers = chapters.map(chapter => {
+        const box = chapter.getBoundingClientRect();
+        return box.top + box.height / 2;
+      });
+      const cursor = innerHeight * .55;
+      const first = centers[0]!, middle = centers[1]!, last = centers[2]!;
+      if (cursor <= first) return setAge(start);
+      if (cursor >= last) return setAge(end);
+      // A linear scroll interval follows the same cosmic time as the slider.
+      // The chapter centers retain their existing calibrated epoch values.
+      const segment = cursor < middle ? 0 : 1;
+      const fraction = (cursor - centers[segment]!) / (centers[segment + 1]! - centers[segment]!);
+      const before = epochAges[segment]!, after = epochAges[segment + 1]!;
+      const time = before + (after - before) * fraction;
+      setAge(Math.min(end, start + Math.round((time - start) * 100) / 100));
+    }
+    const queue = () => {
+      if (inView && !frame && !document.hidden) frame = requestAnimationFrame(scrub);
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry?.isIntersecting ?? false;
+      queue();
+    });
+    observer.observe(section.current);
+    window.addEventListener('scroll', queue, {passive: true});
+    window.addEventListener('resize', queue);
+    document.addEventListener('visibilitychange', queue);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener('scroll', queue);
+      window.removeEventListener('resize', queue);
+      document.removeEventListener('visibilitychange', queue);
+    };
   },[follow,reduced]);
   useEffect(()=>{
     if(!playing || !section.current) return;
@@ -88,8 +123,13 @@ export function ExpansionStory({locale}:{locale:Locale}) {
       <details><summary>{pt?'Configuração física':'Physical configuration'}</summary><p>{pt?'Emissão em z = 2. ΛCDM plano, Ωₘ = 0,3 e H₀ = 70 km/s/Mpc.':'Emission at z = 2. Flat ΛCDM, Ωₘ = 0.3 and H₀ = 70 km/s/Mpc.'}</p></details>
       <p className="lab-sources">{pt?'¹ Par com separação comóvel de 10 Mpc.':'¹ Pair with comoving separation of 10 Mpc.'} <a href="https://arxiv.org/abs/astro-ph/9905116">Hogg (1999)</a></p>
     </figure>
-    <div className="story-steps">{stages.map((s,i)=><article key={i} data-epoch={i} data-selected={current===i}>
-      <button type="button" aria-pressed={current===i} onClick={()=>seek(ageAtScale(s.a))}>{s[locale][0]}</button><p>{s[locale][1]}</p>
+    <div className="story-steps">
+      <div className="story-scrub-readout" aria-hidden="true">
+        <svg viewBox="42 151 395 32" focusable="false"><polyline points={svgWave} fill="none" stroke="var(--model-b)" strokeWidth="2" /></svg>
+        <span>{format(wavelength,0)} nm</span>
+      </div>
+      {stages.map((s,i)=><article key={i} data-epoch={i} data-selected={current===i}>
+      <button type="button" aria-pressed={current===i} onClick={()=>seek(epochAges[i]!)}>{s[locale][0]}</button><p>{s[locale][1]}</p>
     </article>)}</div>
     </div>
   </section>;

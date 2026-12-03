@@ -17,6 +17,26 @@
 .story-grid,.lab-columns {display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;margin-top:1rem;align-items:start}
 .story-steps article {border-inline-start:2px solid var(--line);padding:.55rem .9rem;margin:0 0 .6rem}
 .story-steps article[data-selected=true] {border-color:var(--accent);background:var(--raised)}
+.story-steps > .story-scrub-readout {display:none}
+@media (max-width:47.99rem) and (prefers-reduced-motion:no-preference) {
+  .story-steps > .story-scrub-readout {
+    position: sticky;
+    z-index: 1;
+    inset-block-start: var(--header-size, 4rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .85rem;
+    padding: .5rem .65rem;
+    border-block-start: 1px solid var(--control-line);
+    background: var(--surface);
+    color: var(--ink);
+    font: 500 .8rem/1.4 var(--font-mono);
+    white-space: nowrap;
+  }
+  .story-scrub-readout svg {min-inline-size:0;inline-size:min(48%,10rem);block-size:1.6rem}
+  .story-steps article {min-block-size:8.5rem}
+}
 .story-steps button {font:600 1.05rem var(--font-sans);min-height:38px;text-align:start;cursor:pointer}
 .story-steps article p,.experiment-note,.lab-sources,.model-lab aside>p {font-size:.88rem;line-height:1.52;color:var(--muted);max-width:74ch}
 .story-figure,.model-lab>.lab-columns {padding:clamp(.7rem,2.1vw,1.4rem);border:1px solid var(--line);border-radius:var(--lab-radius);background:var(--surface);box-shadow:0 8px 26px #0818290c}
@@ -51,7 +71,7 @@
 @media (min-width:48rem) {
   .story-grid {grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(1.25rem,3vw,3.2rem)}
   .story-steps article {min-height:30vh;display:grid;align-content:center}
-  .story-figure {position:sticky;top:1rem}
+  .story-figure {position:sticky;top:calc(var(--header-size, 4rem) + .5rem)}
   .lab-columns {grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
   .experiment-static svg {max-height:24rem}
 }
