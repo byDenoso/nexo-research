@@ -10,7 +10,6 @@ import {datasetMentions, getBuildDate, getManifest, getResults} from '@/lib/data
 import {D, tr} from '@/lib/dict';
 import {fmtDate, isLocale} from '@/lib/i18n';
 import {SITE_URL, datasetMentionId, href, pageMeta} from '@/lib/seo';
-import pantheonArchive from '../../../../data/archive/pantheon-legacy/pantheon-sky-summary.json';
 
 const hoyt = {
   url: 'https://github.com/tjhoyt/panplus_CorrectedLowZ/blob/59ccc4bbee7764094840477f5fee7b00d44ed645/Pantheon%2BSH0ES_HoytFixLowZbiasCorr.dat',
@@ -67,7 +66,7 @@ export default async function DataPage({params}: {params: Promise<{locale: strin
           <Link href={href(locale, '/code')}>{pt ? 'Código e reprodução' : 'Code and reproduction'} <span>→</span></Link>
         </nav>
         <section id="pantheon-provenance" aria-labelledby="pantheon-provenance-title" className="card p-6">
-          <h2 id="pantheon-provenance-title" className="text-xl font-semibold">{pt ? 'Versões do Pantheon+' : 'Pantheon+ data releases'}</h2>
+          <h2 id="pantheon-provenance-title" className="text-xl font-semibold">{pt ? 'Fonte do Pantheon+' : 'Pantheon+ data source'}</h2>
           <p className="mt-3">{pt
             ? 'Para inferência cosmológica com Pantheon+, a referência do NEXO é a tabela de Hoyt e colaboradores (2026), com correção do viés em baixo redshift.'
             : 'The NEXO reference for cosmological inference with Pantheon+ is the table from Hoyt and colleagues (2026), with the low-redshift bias correction.'}{' '}
@@ -75,10 +74,9 @@ export default async function DataPage({params}: {params: Promise<{locale: strin
           </p>
           <p className="mt-2 text-sm">SHA-256 <code className="break-all">{hoyt.sha256}</code></p>
           <p className="mt-3">{pt
-            ? 'O teste de degraus em redshift usou a tabela histórica do Pantheon+ e saiu dos destaques enquanto aguarda reexecução com a versão corrigida.'
-            : 'The redshift-step test used the historical Pantheon+ table and was removed from the highlights pending a rerun with the corrected release.'}
+            ? 'O teste de degraus em redshift aguarda reexecução com a tabela corrigida.'
+            : 'The redshift-step test awaits a rerun with the corrected table.'}
           </p>
-          <p className="mt-2 text-sm">{pt ? 'SHA-256 da tabela histórica' : 'Historical table SHA-256'} <code className="break-all">{pantheonArchive.sha256}</code></p>
         </section>
         <section id="atlas" className="card scroll-mt-24 p-6" aria-labelledby="pantheon-atlas-title">
           <div id="pantheon-volume" className="scroll-mt-24">
@@ -86,7 +84,7 @@ export default async function DataPage({params}: {params: Promise<{locale: strin
             <p className="mt-3">{pt
               ? 'O mapa celeste, a distribuição de redshift e o volume 3D foram retirados enquanto aguardam reconstrução e verificação com a tabela corrigida de Hoyt e colaboradores.'
               : 'The sky map, redshift distribution and 3D volume are offline pending reconstruction and verification with the corrected table by Hoyt and colleagues.'}</p>
-            <p className="mt-2"><Link className="text-link" href="#pantheon-provenance">{pt ? 'Consultar proveniência das tabelas' : 'Read the data provenance'}</Link></p>
+            <p className="mt-2"><Link className="text-link" href="#pantheon-provenance">{pt ? 'Consultar a fonte e a versão' : 'See the source and version'}</Link></p>
           </div>
         </section>
         <ScienceAtlas locale={locale} />
@@ -97,7 +95,7 @@ export default async function DataPage({params}: {params: Promise<{locale: strin
             {releases.map(release => (
               <li key={release.name}><a href={release.url} target="_blank" rel="noopener noreferrer">{release.name} · {release[locale]} ↗</a></li>
             ))}
-            <li><Link href="#pantheon-provenance">{pt ? 'Pantheon+ · versões e proveniência' : 'Pantheon+ · releases and provenance'}</Link></li>
+            <li><Link href="#pantheon-provenance">{pt ? 'Pantheon+ · fonte e versão' : 'Pantheon+ · source and version'}</Link></li>
             <li><Link href={href(locale, '/code')}>{BRAND_NAME} · {pt ? 'Validador e código do site' : 'Validator and site source'}</Link></li>
           </ul>
         </section>

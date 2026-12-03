@@ -154,9 +154,6 @@ test('about, projects, data and updates carry public research information', asyn
   await expect(page.locator('.inst-projects > li').filter({hasText: 'Grupo Local'})).toContainText('Em andamento');
   await page.goto('/en/data');
   await expect(page.locator('#cite')).toContainText('NEXO Research (2026). Public catalogue of cosmological tests');
-  const provenance = page.locator('#pantheon-provenance');
-  await expect(provenance).toContainText('9df8095e11d33541b95aebce2dfce9ddd95da970b7ed8bc403835cfce517128b');
-  await expect(provenance).toContainText('1cb0fc379ef066afdc2ffd1857681cc478024570d8a3eba284fb645775198cf8');
   for (const release of ['DES-SN5YR', 'Union3', 'ACT DR6', 'SPT-3G', 'Planck PR4', 'eROSITA eRASS1']) {
     await expect(page.locator('.source-access-section').getByRole('link', {name: new RegExp(release)})).toBeVisible();
   }

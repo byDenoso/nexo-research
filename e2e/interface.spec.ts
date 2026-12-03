@@ -46,13 +46,17 @@ test('the page menu finds accented destinations, handles touch, Escape and direc
 test('the Pantheon+ atlas bookmarks show the suspension and historical assets return 404', async ({page, request, isMobile}) => {
   await page.setViewportSize({width: isMobile ? 295 : 1440, height: 850});
   for (const locale of ['pt', 'en']) {
-    await page.goto(`/${locale}/data#pantheon-volume`);
+    const response = await page.goto(`/${locale}/data#pantheon-volume`);
+    expect(response?.status()).toBe(200);
+    expect((await response!.text()).match(/1cb0fc37|Pantheon(?:\+|%2b)SH0ES\.dat/i)).toBeNull();
     const notice = page.locator('#atlas #pantheon-volume');
     await expect(notice.getByRole('heading')).toHaveText(locale === 'pt'
       ? 'Atlas Pantheon+ temporariamente indisponível' : 'Pantheon+ atlas temporarily unavailable');
     await expect(notice.getByRole('button')).toHaveCount(0);
     await expect(notice.getByRole('link')).toHaveAttribute('href', '#pantheon-provenance');
-    await expect(page.locator('#pantheon-provenance')).toContainText('9df8095e11d33541b95aebce2dfce9ddd95da970b7ed8bc403835cfce517128b');
+    const provenance = page.locator('#pantheon-provenance');
+    await expect(provenance.locator('code')).toHaveText('9df8095e11d33541b95aebce2dfce9ddd95da970b7ed8bc403835cfce517128b');
+    await expect(provenance.getByRole('link')).toHaveAttribute('href', 'https://github.com/tjhoyt/panplus_CorrectedLowZ/blob/59ccc4bbee7764094840477f5fee7b00d44ed645/Pantheon%2BSH0ES_HoytFixLowZbiasCorr.dat');
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
   }
   for (const path of ['/pantheon-positions.csv', '/images/pantheon-sky.svg', '/images/pantheon-volume.jpg']) {

@@ -14,6 +14,7 @@ export function verifyPublicCopy(text) {
     ['internal research board', /nexo-atlas-investigacao\.bydenoso\.chatgpt\.site/i],
     ['private resource', /(?:docs\.google\.com\/(?:spreadsheets|document)\/d|drive\.google\.com\/(?:file\/d|drive\/folders))\//i],
     ['withdrawn Pantheon+ visualization', /\bpantheon-(?:positions\.csv|sky\.svg|volume\.jpg)\b/i],
+    ['withdrawn Pantheon+ table reference', /1cb0fc37|Pantheon(?:\+|%2b)SH0ES\.dat/i],
   ].filter(([,rule]) => rule.test(scientific)).map(([name]) => name);
 }
 
