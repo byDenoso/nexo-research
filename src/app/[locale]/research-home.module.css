@@ -5,7 +5,7 @@
 .cover {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  min-block-size: calc(100svh - var(--header-size));
+  min-block-size: calc(100svh - var(--header-size) - 1px);
   background: var(--folio-paper);
   border-block-end: 1px solid var(--folio-rule);
 }
@@ -14,20 +14,22 @@
   display: grid;
   grid-template-rows: 1fr auto;
   min-inline-size: 0;
-  padding: clamp(1.25rem, 4.4vw, 4.75rem);
-  padding-inline-start: max(var(--gutter), (100vw - var(--frame)) / 2);
+  padding-block: clamp(1.25rem, 4.25svh, 3.5rem);
+  padding-inline-end: clamp(1rem, 3.2vw, 3.75rem);
+  padding-inline-start: clamp(var(--gutter), (100vw - var(--frame)) / 2, 34%);
+  container-type: inline-size;
 }
 
 .leadCopy { align-self: center; }
 
-:global(html:root[data-theme]) .home h1 {
-  max-inline-size: 14ch;
+:global(html:root[data-theme]) .leadCopy h1 {
   margin: 0;
   color: var(--folio-ink);
-  font: 480 clamp(2.8rem, 5.3vw, 5.5rem)/1.01 var(--folio-serif);
+  font: 480 clamp(1.75rem, 15cqi, 5.5rem)/1.01 var(--folio-serif);
   letter-spacing: -.06em;
-  text-wrap: balance;
 }
+
+.leadCopy h1 > span { display: block; }
 
 .introduction {
   max-inline-size: 43ch;
@@ -46,10 +48,10 @@
 }
 
 .telemetry {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .85rem clamp(.7rem, 2vw, 2rem);
-  margin: clamp(1.75rem, 4vw, 3rem) 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .65rem clamp(.5rem, 2cqi, 1.15rem);
+  margin: clamp(1.125rem, 3svh, 2.4rem) 0 0;
   padding-block-start: .85rem;
   border-block-start: 1px solid var(--folio-rule);
   font: 500 .6875rem/1.45 var(--font-mono);
@@ -58,6 +60,11 @@
 
 .telemetry dt { color: var(--folio-muted); text-transform: uppercase; }
 .telemetry dd { margin: .18rem 0 0; color: var(--folio-ink); }
+
+@container (max-width: 20rem) {
+  .telemetry { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .telemetry > :last-child { grid-column: 1 / -1; }
+}
 
 .instrument {
   display: grid;
@@ -74,8 +81,11 @@
   --desi-muted: #bbc3c7;
   color: var(--desi-ink);
   color-scheme: dark;
+}
+
+.instrument :global(.desi-observatory[data-manual]:not(:fullscreen, [data-expanded="true"])) {
   display: grid;
-  grid-template-rows: auto minmax(17rem, 1fr) auto auto;
+  grid-template-rows: auto minmax(14rem, 1fr) auto auto;
 }
 
 .instrument :global(.desi-heading) {
@@ -401,9 +411,8 @@
   .cover { min-block-size: 0; }
   .lead { padding: clamp(1.4rem, 6.5vw, 3.5rem) var(--gutter); }
 
-  :global(html:root[data-theme]) .home h1 {
-    max-inline-size: 16ch;
-    font-size: clamp(2.85rem, 9vw, 4.6rem);
+  :global(html:root[data-theme]) .leadCopy h1 {
+    font-size: clamp(1.75rem, 14cqi, 4.6rem);
   }
 
   .instrument {
@@ -411,7 +420,7 @@
     border-block-start: 1px solid var(--folio-rule);
   }
 
-  .instrument :global(.desi-observatory[data-manual]) {
+  .instrument :global(.desi-observatory[data-manual]:not(:fullscreen, [data-expanded="true"])) {
     grid-template-rows: auto clamp(11rem, 55vw, 25rem) auto auto;
   }
 

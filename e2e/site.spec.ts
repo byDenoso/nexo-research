@@ -338,16 +338,27 @@ test('the homepage shows the sourced observatory preview without starting 3D', a
   }
 });
 
-test('the homepage title and actions are in the first viewport without an entrance animation', async ({page, isMobile}) => {
-  await page.setViewportSize({width: isMobile ? 390 : 1024, height: 600});
-  await page.goto('/pt');
-  const cover = page.locator('[data-atlas-cover]');
-  const title = cover.getByRole('heading', {level: 1});
-  await expect(title).toBeInViewport({ratio: 1});
-  await expect(title).toHaveCSS('animation-name', 'none');
-  await expect(cover.getByRole('link', {name: 'Explorar resultados'})).toBeInViewport({ratio: 1});
-  await expect(cover.getByRole('link', {name: 'Ler o destaque de expansão'})).toBeInViewport({ratio: 1});
-  expect(await page.evaluate(() => scrollY)).toBe(0);
+test('the homepage title and actions fit on short, wide and narrow screens', async ({page, isMobile}) => {
+  const sizes: [number, number][] = isMobile ? [[320, 700], [390, 600]] : [[1024, 600], [1614, 912], [1920, 800], [2560, 900]];
+  for (const [width, height] of sizes) {
+    await page.setViewportSize({width, height});
+    for (const locale of ['pt', 'en']) {
+      await page.goto(`/${locale}`);
+      await page.evaluate(() => document.fonts.ready);
+      const cover = page.locator('[data-atlas-cover]');
+      const title = cover.getByRole('heading', {level: 1});
+      await expect(title).toBeInViewport({ratio: 1});
+      await expect(title).toHaveCSS('animation-name', 'none');
+      expect(await title.evaluate(element => Math.round(
+        element.getBoundingClientRect().height / Number.parseFloat(getComputedStyle(element).lineHeight),
+      ))).toBe(2);
+      const actions = cover.locator('[data-results-cta], a[href="#featured-result"]');
+      await expect(actions).toHaveCount(2);
+      for (const action of await actions.all()) await expect(action).toBeInViewport({ratio: 1});
+      if (!isMobile) await expect(cover.locator('figure > figcaption')).toBeInViewport({ratio: 1});
+      expect(await page.evaluate(() => ({y: scrollY, excess: document.documentElement.scrollWidth - innerWidth}))).toEqual({y: 0, excess: 0});
+    }
+  }
 });
 
 

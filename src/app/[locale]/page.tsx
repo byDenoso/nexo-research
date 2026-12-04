@@ -30,7 +30,7 @@ const summariesSha = () => createHash('sha256').update(readFileSync('public' + s
 
 const copy = {
   pt: {
-    title: 'O Universo em expansão',
+    title: ['O Universo', 'em expansão'],
     seoTitle: 'Energia escura e expansão do Universo',
     introduction: 'O NEXO investiga como o Universo se expande e quanto essa resposta depende da calibração das observações.',
     featured: '01 · Expansão / supernovas Ia',
@@ -84,7 +84,7 @@ const copy = {
     ],
   },
   en: {
-    title: 'The expanding Universe',
+    title: ['The expanding', 'Universe'],
     seoTitle: 'Dark energy and the expansion of the Universe',
     introduction: 'NEXO studies how the Universe expands and how much the answer depends on the calibration of observations.',
     featured: '01 · Expansion / Type Ia supernovae',
@@ -204,7 +204,7 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
       <div className={styles.cover} data-atlas-cover>
         <div className={styles.lead}>
           <div className={styles.leadCopy}>
-            <h1>{t.title}</h1>
+            <h1><span>{t.title[0]}</span>{' '}<span>{t.title[1]}</span></h1>
             <p className={styles.introduction}>{t.introduction}</p>
             <div className={styles.coverActions}>
               <Link data-results-cta className={styles.explore} href={href(locale, '/results')} prefetch={false}>
