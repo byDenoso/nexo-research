@@ -27,8 +27,8 @@ for (const locale of ['pt', 'en'] as const) {
 
 test('the chart table is keyboard accessible and compares the public values', async ({page}) => {
   await page.goto('/pt' + records.pt);
-  const figure = page.getByRole('figure', {name: 'Ganho de ajuste por corte'});
-  await expect(page.locator('#result, #em-foco').first()).toContainText('94%');
+  const figure = page.getByRole('figure', {name: 'Ganho do CPL sobre ΛCDM por corte de redshift'});
+  await expect(page.locator('#result')).toContainText('94,2%');
   await expect(figure.locator('.nx-plot .nx-solid')).toHaveCount(5);
   await expect(figure.locator('.nx-plot .nx-hatched')).toHaveCount(4);
   const control = figure.locator('summary');
@@ -52,10 +52,10 @@ test.describe('without scripts', () => {
 
   test('numerical evidence and scope are in the served HTML', async ({page}) => {
     await page.goto('/en');
-    const figure = page.getByRole('figure', {name: 'Fit improvement by cut'});
+    const figure = page.getByRole('figure', {name: 'CPL fit improvement over ΛCDM by redshift cut'});
     await figure.locator('summary').press('Enter');
     await expect(figure.getByRole('row').nth(2).getByRole('cell')).toHaveText(['0.39', '3.62']);
-    await expect(page.locator('#limits')).toContainText('fraction of Δχ²');
+    await expect(figure).toContainText('Δχ² = χ²(ΛCDM) − χ²(CPL)');
     await expect(page.locator('main video, main canvas')).toHaveCount(0);
   });
 });

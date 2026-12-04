@@ -13,7 +13,7 @@ export function RedshiftPlot({rows, locale}: {rows:{label:string;values:(number|
           {keyButton(1,"Union3")}
         </div>
         <div className="nx-plot-axis">
-          <span>{locale==='pt'?'Ganho do ajuste':'Fit improvement'}</span>
+          <span>{locale==='pt'?'Δχ² · CPL sobre ΛCDM':'Δχ² · CPL over ΛCDM'}</span>
           <div>{ticks.map(tick => <span key={tick}>{tick}</span>)}</div>
         </div>
         {rows.map((row, index) => (

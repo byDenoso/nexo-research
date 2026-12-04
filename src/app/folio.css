@@ -1,30 +1,32 @@
 /* Shared reading surfaces. Scientific plots keep their own series colours. */
 :root {
-  --atlas-navy: #091b3b;
-  --atlas-ink: #f4f7ff;
-  --atlas-muted: #d1def3;
-  --atlas-accent: #b8d9ff;
-  --atlas-panel: #172e54;
-  --atlas-rule: #567097;
-  --atlas-control: #7896bf;
+  --atlas-navy: #0d1014;
+  --atlas-ink: #f4f4f1;
+  --atlas-muted: #c4c9ca;
+  --atlas-accent: #9cc8d0;
+  --atlas-panel: #181d25;
+  --atlas-rule: #353e45;
+  --atlas-control: #849198;
   --folio-serif: var(--font-nexo-serif, Georgia), serif;
-  --folio-paper: #111b2c;
-  --folio-panel: #1d2a40;
-  --folio-ink: #edf4ff;
-  --folio-muted: #b8c8dd;
-  --folio-rule: #586c87;
-  --folio-accent: #a1c8ff;
-  --folio-control: #8a9db9;
+  --folio-paper: #0d1014;
+  --folio-surface: #12161c;
+  --folio-panel: #181d25;
+  --folio-ink: #f4f4f1;
+  --folio-muted: #b9c1c3;
+  --folio-rule: #3e484f;
+  --folio-accent: #9cc8d0;
+  --folio-control: #849198;
 }
 
 :root[data-theme="light"] {
-  --folio-paper: #f3f5f8;
-  --folio-panel: #e7edf4;
-  --folio-ink: #172740;
-  --folio-muted: #455775;
-  --folio-rule: #afbacb;
-  --folio-accent: #164b87;
-  --folio-control: #647894;
+  --folio-paper: #f6f5f1;
+  --folio-surface: #fff;
+  --folio-panel: #edece6;
+  --folio-ink: #111315;
+  --folio-muted: #4b5355;
+  --folio-rule: #d9d7ce;
+  --folio-accent: #28616a;
+  --folio-control: #626e70;
 }
 
 /* Opaque paper replaces the inherited full-screen sky and glass chrome. */
@@ -129,6 +131,18 @@ html:root[data-theme] body .site-header .header-living:is(:hover, :focus-visible
 
 .site-header .header-controls .header-control {
   border-radius: 0;
+}
+
+.site-menu-shortcut { display: none; }
+@media (min-width: 76rem) {
+  .site-menu-shortcut {
+    display: inline;
+    padding-inline-start: .5rem;
+    border-inline-start: 1px solid var(--folio-rule);
+    color: var(--folio-muted);
+    font: 500 .6875rem/1.3 var(--font-mono);
+    white-space: nowrap;
+  }
 }
 
 html:root[data-theme] body .site-header .site-menu-panel {
@@ -342,8 +356,15 @@ html:root[data-theme] main :is(.nx-paper-figure, .catalogue-note, .nx-observatio
 html:root[data-theme] main :is(.desi-tool, .desi-layer, .desi-activate) {
   border-radius: 0 !important;
   box-shadow: none !important;
+}
+
+html:root[data-theme] main .desi-observatory:not([data-manual]) .desi-activate {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
+}
+
+html:root[data-theme] main .desi-observatory[data-manual]:is(:fullscreen, [data-expanded="true"]) {
+  background: var(--atlas-navy) !important;
 }
 
 @media (max-width: 30rem) {

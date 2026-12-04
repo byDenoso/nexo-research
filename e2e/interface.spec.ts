@@ -25,6 +25,10 @@ test('the page menu finds accented destinations, handles touch, Escape and direc
   await search.fill('observatorios');
   await expect(menu.getByRole('link')).toHaveCount(1);
   await expect(menu.getByRole('link')).toHaveAccessibleName('Observatórios');
+  await search.fill('M31');
+  await expect(menu.getByRole('link')).toHaveAttribute('href', '/pt/research/local-group');
+  await search.fill('CAMB Next');
+  await expect(menu.getByRole('link')).toHaveAttribute('href', '/pt/publications#camb-next');
   await search.press('Escape');
   await expect(menu.locator('summary')).toBeFocused();
   if (isMobile) await menu.locator('summary').press('Enter');

@@ -314,21 +314,40 @@ test('language switch preserves records and URL filters', async ({page}) => {
   await expect(page).toHaveURL(/\/en\/results\/redshift-sensitivity-des-sn5yr-and-union3$/);
 });
 
-test('the homepage is responsive and shows a sourced result without a canvas', async ({page}) => {
+test('the homepage shows the sourced observatory preview without starting 3D', async ({page}) => {
   for (const width of [360,390,768,1440]) {
     await page.setViewportSize({width,height:900});
     await page.goto('/pt');
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-    const horizon = page.getByRole('img', {name: /Via Láctea.+La Silla/});
-    await expect(horizon).toBeVisible();
-    await expect.poll(() => horizon.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(width <= 768 ? 760 : 1600);
-    await expect(page.getByRole('link', {name: 'ESO/P. Horálek', exact: true})).toHaveAttribute('href', 'https://www.eso.org/public/images/potw2217a/');
+    const instrument = page.locator('[data-atlas-cover] .desi-observatory');
+    await expect(instrument).toHaveAttribute('data-mode', 'preview');
+    await expect(instrument.getByRole('img', {name: /Primeiro quadro do mapa observado/})).toBeVisible();
+    await expect(instrument.locator('.desi-layer').first()).toContainText('DESI DR1 galáxias 143.633');
+    await expect(instrument.locator('.desi-layer').last()).toContainText('eROSITA eRASS1 grupos e aglomerados 941');
+    await expect(instrument.getByRole('button', {name: 'Ativar 3D'})).toHaveCSS('color', 'rgb(246, 245, 241)');
+    for (const layer of await instrument.locator('.desi-layer').all()) {
+      await expect(layer).toHaveCSS('background-color', 'rgb(16, 21, 28)');
+      await expect(layer).toHaveCSS('background-image', 'none');
+    }
+    await expect(instrument.locator('figcaption a[href="/observatory/provenance.json"]')).toHaveCount(1);
     await expect(page.locator('figure[data-cmb-plate]')).toBeVisible();
     await expect(page.locator('main canvas')).toHaveCount(0);
     await expect(page.locator('main a[href$="/w0-wa-com-cmb-medido-do-solo"]')).toBeVisible();
     await expect(page.locator('figure[data-cmb-plate]')).toContainText('3,13');
     await expect(page.getByRole('heading',{level:1})).toHaveCount(1);
   }
+});
+
+test('the homepage title and actions are in the first viewport without an entrance animation', async ({page, isMobile}) => {
+  await page.setViewportSize({width: isMobile ? 390 : 1024, height: 600});
+  await page.goto('/pt');
+  const cover = page.locator('[data-atlas-cover]');
+  const title = cover.getByRole('heading', {level: 1});
+  await expect(title).toBeInViewport({ratio: 1});
+  await expect(title).toHaveCSS('animation-name', 'none');
+  await expect(cover.getByRole('link', {name: 'Explorar resultados'})).toBeInViewport({ratio: 1});
+  await expect(cover.getByRole('link', {name: 'Ler o destaque de expansão'})).toBeInViewport({ratio: 1});
+  expect(await page.evaluate(() => scrollY)).toBe(0);
 });
 
 

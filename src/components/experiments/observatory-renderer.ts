@@ -116,13 +116,13 @@ function sameEnvironment(a: Environment, b: Environment) {
 
 /** DOM/camera controls stay on the host. All catalogue and GL work is shared
  * by a dedicated worker and a compatibility path running the same engine. */
-export async function mountObservatory(host: HTMLElement, callbacks: Callbacks, signal: AbortSignal): Promise<Observatory> {
+export async function mountObservatory(host: HTMLElement, callbacks: Callbacks, signal: AbortSignal, colorScheme: 'site' | 'dark' = 'site'): Promise<Observatory> {
   signal.throwIfAborted();
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let visible = false;
   const readEnvironment = (): Environment => ({
     width: host.clientWidth, height: host.clientHeight, dpr: window.devicePixelRatio || 1,
-    visible, hidden: document.hidden, light: document.documentElement.dataset.theme === 'light', reduced: motion.matches,
+    visible, hidden: document.hidden, light: colorScheme === 'site' && document.documentElement.dataset.theme === 'light', reduced: motion.matches,
   });
   let environment = readEnvironment();
   let canvas = makeCanvas();

@@ -9,6 +9,10 @@
   .stage .poster { background-image: url('/observatory/frame-dark-640.webp'); }
   :global(html[data-theme="light"]) .stage .poster { background-image: url('/observatory/frame-light-640.webp'); }
 }
+:global(.desi-observatory[data-manual]) .stage .poster { background-image: url('/observatory/frame-dark-1200.webp'); }
+@media (max-width: 44rem) {
+  :global(.desi-observatory[data-manual]) .stage .poster { background-image: url('/observatory/frame-dark-640.webp'); }
+}
 .stage .poster[aria-hidden="true"], .stage:not([data-backend]) canvas { visibility: hidden; }
 .stage[data-backend] canvas { animation: none; }
 .scale {
@@ -28,6 +32,7 @@
 .scale > span { height: 5px; border: solid currentColor; border-width: 0 1px 1px; }
 .scale small { font: 500 .65rem/1.15 var(--font-mono, monospace); }
 :global(html[data-theme="light"]) .scale { color: #102542; background: #f7f8fbe8; }
+:global(.desi-observatory[data-manual]) .scale { color: #eef3f3; background: #12161ce8; }
 .retry { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
 .retry p { margin: 0; }
 .range {

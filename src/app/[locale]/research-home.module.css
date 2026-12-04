@@ -3,114 +3,179 @@
 }
 
 .cover {
-  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  min-block-size: clamp(31rem, 43vw, 41rem);
-  isolation: isolate;
-  background: var(--atlas-navy);
-  color: var(--atlas-ink);
-}
-
-.cover > * {
-  grid-area: 1 / 1;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  min-block-size: calc(100svh - var(--header-size));
+  background: var(--folio-paper);
+  border-block-end: 1px solid var(--folio-rule);
 }
 
 .lead {
-  position: relative;
-  z-index: 1;
-  align-self: center;
-  padding-block: clamp(2.25rem, 5vw, 4.5rem);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-inline-size: 0;
+  padding: clamp(1.25rem, 4.4vw, 4.75rem);
+  padding-inline-start: max(var(--gutter), (100vw - var(--frame)) / 2);
 }
 
+.leadCopy { align-self: center; }
+
 :global(html:root[data-theme]) .home h1 {
-  max-inline-size: 15ch;
+  max-inline-size: 14ch;
   margin: 0;
-  color: var(--atlas-ink);
-  font: 600 clamp(3rem, 6.1vw, 5.65rem)/.98 var(--font-sans);
-  letter-spacing: -.061em;
-  text-wrap: pretty;
-  overflow-wrap: anywhere;
+  color: var(--folio-ink);
+  font: 480 clamp(2.8rem, 5.3vw, 5.5rem)/1.01 var(--folio-serif);
+  letter-spacing: -.06em;
+  text-wrap: balance;
 }
 
 .introduction {
-  max-inline-size: 49ch;
-  margin-block-start: 1.25rem;
-  color: var(--atlas-muted);
-  font-size: clamp(1rem, 1.45vw, 1.24rem);
-  line-height: 1.52;
+  max-inline-size: 43ch;
+  margin-block-start: 1.35rem;
+  color: var(--folio-muted);
+  font-size: clamp(1rem, 1.32vw, 1.18rem);
+  line-height: 1.65;
 }
 
-.horizon {
-  position: relative;
-  isolation: isolate;
-  margin: 0;
-  overflow: hidden;
-  background: #133f87;
+.coverActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .2rem 1.1rem;
+  margin-block-start: 1.2rem;
 }
 
-.horizon picture {
+.telemetry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .85rem clamp(.7rem, 2vw, 2rem);
+  margin: clamp(1.75rem, 4vw, 3rem) 0 0;
+  padding-block-start: .85rem;
+  border-block-start: 1px solid var(--folio-rule);
+  font: 500 .6875rem/1.45 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.telemetry dt { color: var(--folio-muted); text-transform: uppercase; }
+.telemetry dd { margin: .18rem 0 0; color: var(--folio-ink); }
+
+.instrument {
+  display: grid;
+  min-inline-size: 0;
+  background: #0d1014;
+  border-inline-start: 1px solid var(--folio-rule);
+}
+
+.instrument :global(.desi-observatory[data-manual]) {
+  --desi-cyan: #87bec8;
+  --desi-amber: #d3a46b;
+  --desi-line: #3e484f;
+  --desi-ink: #f1f2ef;
+  --desi-muted: #bbc3c7;
+  color: var(--desi-ink);
+  color-scheme: dark;
+  display: grid;
+  grid-template-rows: auto minmax(17rem, 1fr) auto auto;
+}
+
+.instrument :global(.desi-heading) {
+  padding: clamp(.8rem, 2vw, 1.35rem);
+}
+
+.instrument :global(.desi-heading h2) { color: var(--desi-ink) !important; }
+.instrument :global(.desi-observatory[data-manual] .desi-stage) {
+  aspect-ratio: auto;
+  border-radius: 0;
+  box-shadow: none;
+  background: #0d1014 !important;
+}
+
+.instrument :global(.desi-stage)::after {
   position: absolute;
-  inset: 0;
-  mix-blend-mode: luminosity;
-  opacity: .84;
-}
-
-.horizon img {
-  display: block;
-  inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
-  object-position: 60% 57%;
-}
-
-.horizon::after {
-  position: absolute;
-  inset: 0;
+  inset: clamp(.75rem, 2vw, 1.6rem);
+  z-index: 1;
   pointer-events: none;
-  /* Keep body copy legible where the Milky Way crosses the left column. */
-  background: linear-gradient(90deg, #061638f5, #071b3fc9 39%, #081c401a 80%);
+  color: #adb6bc;
+  opacity: .58;
+  --reticle: linear-gradient(currentColor, currentColor);
+  background:
+    var(--reticle) left top / 12px 1px, var(--reticle) left top / 1px 12px,
+    var(--reticle) right top / 12px 1px, var(--reticle) right top / 1px 12px,
+    var(--reticle) left bottom / 12px 1px, var(--reticle) left bottom / 1px 12px,
+    var(--reticle) right bottom / 12px 1px, var(--reticle) right bottom / 1px 12px;
+  background-repeat: no-repeat;
   content: "";
 }
 
-.horizonCredit {
-  position: absolute;
-  z-index: 1;
-  inset: auto 0 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: .25rem 1rem;
-  padding: .55rem .75rem;
-  background: #081a36;
-  color: #e0ebff;
-  font: 500 .75rem/1.45 var(--font-mono);
+.instrument :global(.desi-stage-status) { z-index: 2; inset: auto 1.15rem 1.15rem; }
+.instrument :global(.desi-observatory[data-manual] .desi-stage-status > *) {
+  color: var(--desi-ink);
+  background: #181d25;
 }
-
-.horizonCredit a {
-  color: #cee5ff;
-  text-decoration: underline;
-  text-underline-offset: .22em;
+.instrument :global(.desi-observatory[data-manual] .desi-stage-status .desi-activate) {
+  border: 1px solid rgb(255 255 255 / .38) !important;
+  border-radius: 0;
+  color: #f6f5f1 !important;
+  background: rgb(255 255 255 / .08) !important;
+  backdrop-filter: blur(8px);
 }
+.instrument :global(.desi-observatory[data-manual] .desi-stage-status .desi-activate:is(:hover, :focus-visible)) {
+  background: rgb(255 255 255 / .14) !important;
+}
+.instrument :global(.desi-console) { gap: 0; margin: 0; }
+.instrument :global(.desi-layers) { gap: 0; }
+:global(html:root[data-theme]) .instrument :global(.desi-observatory[data-manual] .desi-layer) {
+  border: 1px solid rgb(255 255 255 / .12) !important;
+  border-radius: 0;
+  color: var(--desi-ink) !important;
+  background: #10151c !important;
+  backdrop-filter: none;
+  padding: .6rem .9rem;
+}
+:global(html:root[data-theme]) .instrument :global(.desi-observatory[data-manual] .desi-tool) {
+  color: var(--desi-ink) !important;
+  background: #181d25 !important;
+}
+:global(html:root[data-theme]) .instrument :global(.desi-observatory[data-manual] .desi-layer + .desi-layer) {
+  border-inline-start: 0 !important;
+}
+.instrument :global(.desi-toolbar), .instrument :global(.desi-observatory > figcaption) { padding: .35rem .9rem; }
+.instrument :global(.desi-observatory:not([data-mode="live"]) .desi-toolbar),
+.instrument :global(.desi-observatory:not([data-mode="live"]) .desi-console > p) { display: none; }
+.instrument :global(.desi-tool:enabled:hover), .instrument :global(.desi-tool:enabled:active) { translate: none; }
+.instrument :global(.desi-tool:focus-visible) { outline-color: var(--desi-cyan); }
 
-.cover :is(a, button):focus-visible {
-  outline-color: var(--atlas-accent);
+.expansion { margin-block-start: clamp(3rem, 7vw, 7rem); }
+:global(html:root[data-theme]) .expansion > h2 {
+  margin-block: .45rem 1.35rem;
+  color: var(--folio-ink);
+  font: 480 clamp(1.8rem, 4.4vw, 3.6rem)/1.1 var(--folio-serif);
+  letter-spacing: -.035em;
 }
 
 .spread {
   display: grid;
   grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
-  grid-template-areas: "feature figure";
-  column-gap: clamp(1.75rem, 5.25vw, 5.5rem);
-  align-items: start;
-  padding-block-start: clamp(1.85rem, 4.3vw, 4rem);
+  gap: 1px;
+  border: 1px solid var(--folio-rule);
+  background: var(--folio-rule);
 }
+
+.redshift {
+  grid-column: 1 / -1;
+  min-inline-size: 0;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  background: var(--folio-surface);
+}
+
+.redshift :global(.nx-paper-figure) { margin: 0; padding: 0; }
+.redshift :global(.nx-plot-track) { border-block-end: 1px dotted var(--folio-rule); }
 
 .explore,
 .source {
   display: inline-flex;
   align-items: center;
-  gap: 1rem;
+  gap: .5rem;
   min-block-size: 2.75rem;
   color: var(--folio-accent);
   font-weight: 600;
@@ -118,22 +183,20 @@
 }
 
 .explore {
-  margin-block-start: 1.15rem;
-  padding-inline: .9rem;
-  color: var(--atlas-accent);
-  border: 1px solid currentColor;
+  padding-inline: .85rem;
+  border: 1px solid var(--folio-control);
+  color: var(--folio-ink);
   text-decoration: none;
 }
 
-.explore:is(:hover, :focus-visible) {
-  background: var(--atlas-accent);
-  color: var(--atlas-navy);
-}
+.explore:is(:hover, :focus-visible) { background: var(--folio-panel); }
 
-.feature {
-  grid-area: feature;
-  padding-block-start: .85rem;
-  border-block-start: 1px solid var(--folio-rule);
+.feature, .figure {
+  min-inline-size: 0;
+  margin: 0;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  background: var(--folio-surface);
+  color: var(--folio-ink);
 }
 
 .kicker {
@@ -143,35 +206,23 @@
   text-transform: uppercase;
 }
 
-:global(html:root[data-theme]) .feature h2 {
-  max-inline-size: 34rem;
-  margin-block-start: .6rem;
-  color: var(--folio-ink);
-  font: 500 clamp(1.5rem, 2.5vw, 2rem)/1.18 var(--folio-serif);
-  text-wrap: pretty;
-}
-
-.fitGain {
-  display: flex;
-  align-items: baseline;
-  gap: .65rem;
-  margin-block: .85rem .2rem;
+.integrity {
+  display: block;
+  inline-size: fit-content;
+  margin-block: .3rem .55rem;
   color: var(--folio-accent);
-  font: 500 .875rem/1.3 var(--font-mono);
+  font: 500 .6875rem/1.55 var(--font-mono);
+  text-decoration: underline;
+  text-underline-offset: .22em;
 }
 
-.fitGain strong {
-  font: 450 clamp(1.95rem, 5vw, 4rem)/1.03 var(--folio-serif);
-  letter-spacing: -.07em;
-  font-variant-numeric: lining-nums tabular-nums;
-  white-space: nowrap;
-}
+.integrity span { white-space: nowrap; }
 
 .method {
-  max-inline-size: 58ch;
+  max-inline-size: 62ch;
   margin-block-start: .75rem;
   color: var(--folio-muted);
-  line-height: 1.55;
+  line-height: 1.65;
 }
 
 .source {
@@ -179,22 +230,8 @@
   text-decoration: underline;
 }
 
-.figure {
-  --plate-bg: #111e34;
-  --plate-ink: #eef5ff;
-  --plate-muted: #c0cee2;
-  --plate-rule: #526887;
-  --plate-signal: #a1c8ff;
-  grid-area: figure;
-  min-inline-size: 0;
-  margin: 0;
-  padding: clamp(1rem, 2.15vw, 1.9rem);
-  background: var(--plate-bg);
-  color: var(--plate-ink);
-}
-
 .dataset {
-  color: var(--plate-signal);
+  color: var(--folio-accent);
   font: 500 .75rem/1.4 var(--font-mono);
   letter-spacing: .09em;
   text-transform: uppercase;
@@ -214,7 +251,7 @@
 
 .comparison :is(th, td) {
   padding: .68rem .2rem .68rem .45rem;
-  border-block-start: 1px solid var(--plate-rule);
+  border-block-start: 1px solid var(--folio-rule);
   text-align: end;
 }
 
@@ -224,7 +261,7 @@
 }
 
 .comparison thead th {
-  color: var(--plate-muted);
+  color: var(--folio-muted);
   font-weight: 500;
 }
 
@@ -234,7 +271,7 @@
 
 .comparisonNote {
   margin-block: .8rem .5rem;
-  color: var(--plate-muted);
+  color: var(--folio-muted);
   font-size: .9rem;
   line-height: 1.5;
 }
@@ -244,7 +281,7 @@
   align-items: center;
   gap: .5rem;
   min-block-size: 2.75rem;
-  color: var(--plate-signal);
+  color: var(--folio-accent);
   text-decoration: underline;
   text-underline-offset: .25em;
 }
@@ -255,10 +292,12 @@
   white-space: nowrap;
 }
 
-.comparison tbody tr:last-child {
-  color: var(--plate-signal);
+.comparison tbody tr:is(:hover, :focus-within) { background: var(--folio-panel); }
+.comparison tbody tr:is(:hover, :focus-within) td:last-child {
+  color: var(--folio-accent);
+  box-shadow: inset 1px 0 var(--folio-control);
 }
-
+.feature .comparison td:last-child { color: var(--folio-accent); }
 .highlights {
   margin-block-start: clamp(2.5rem, 6vw, 5.5rem);
 }
@@ -279,8 +318,10 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: 1rem clamp(.9rem, 2.45vw, 2rem);
+  padding: clamp(1rem, 2.8vw, 2.5rem);
 }
+
+.highlightGrid.recentGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 .highlight + .highlight {
   border-inline-start: 1px solid var(--folio-rule);
@@ -296,7 +337,7 @@
 .metric {
   margin-block-start: .5rem;
   color: var(--folio-accent);
-  font: 450 clamp(1.75rem, 3.3vw, 2.65rem)/1.1 var(--folio-serif);
+  font: 500 clamp(1.5rem, 2.8vw, 2.25rem)/1.2 var(--font-mono);
   font-variant-numeric: lining-nums tabular-nums;
 }
 
@@ -346,130 +387,43 @@
   color: var(--folio-accent);
 }
 
-@media (max-width: 52rem) {
-  .spread {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto;
-    grid-template-areas: "feature" "figure";
+@media (prefers-reduced-motion: no-preference) {
+  .explore, .links a, .comparison tbody tr, .comparison td {
+    transition: background-color 150ms cubic-bezier(.2, 0, 0, 1), color 150ms cubic-bezier(.2, 0, 0, 1);
   }
+}
+
+@media (max-width: 52rem) {
+  .cover, .spread, .highlightGrid, .highlightGrid.recentGrid, .links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cover { min-block-size: 0; }
+  .lead { padding: clamp(1.4rem, 6.5vw, 3.5rem) var(--gutter); }
 
   :global(html:root[data-theme]) .home h1 {
     max-inline-size: 16ch;
-    font-size: clamp(2.65rem, 8.4vw, 4.65rem);
+    font-size: clamp(2.85rem, 9vw, 4.6rem);
   }
 
-  .figure {
-    margin-block-start: 1rem;
+  .instrument {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--folio-rule);
   }
 
-  .highlightGrid,
-  .links {
-    grid-template-columns: minmax(0, 1fr);
+  .instrument :global(.desi-observatory[data-manual]) {
+    grid-template-rows: auto clamp(11rem, 55vw, 25rem) auto auto;
   }
 
-  .highlight + .highlight,
-  .links a + a {
+  :global(html:root[data-theme]) .instrument :global(.desi-observatory[data-manual] .desi-layer) { padding-inline: .5rem; }
+
+  .highlight + .highlight, .links a + a {
     border-inline-start: 0;
     border-block-start: 1px solid var(--folio-rule);
   }
 }
 
-@media (max-width: 48rem) {
-  .cover > * {
-    grid-area: auto;
-  }
-
-  .horizon {
-    min-block-size: clamp(12rem, 48vw, 21rem);
-  }
-
-  .horizon img {
-    object-position: 74% 58%;
-  }
-
-  .horizon::after {
-    background: transparent;
-  }
-}
-
 @media (forced-colors: active) {
-  .cover,
-  .horizonCredit {
-    background: Canvas;
-    color: CanvasText;
-  }
-
-  .horizon::after {
-    content: none;
-  }
-
-  .figure {
-    border: 1px solid CanvasText;
-  }
-}
-
-.horizonMarks {
-  position: absolute;
-  z-index: 1;
-  inset: auto clamp(1rem, 7vw, 8rem) clamp(3rem, 8vw, 8rem) auto;
-  inline-size: min(32%, 19rem);
-  fill: none;
-  stroke: #d3e6ff;
-  stroke-opacity: .67;
-  stroke-width: 1;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: scroll(root block)) {
-    @keyframes atlas-horizon-drift {
-      from { transform: scale(1.085); }
-      to { transform: translateY(var(--horizon-drift, 1.5rem)) scale(1.11); }
-    }
-
-    @keyframes atlas-reticle-drift {
-      from { transform: translateY(0); clip-path: inset(0); }
-      to { transform: translateY(var(--reticle-drift, -2rem)); clip-path: inset(0 0 20%); }
-    }
-
-    @keyframes atlas-title-settle {
-      from { transform: translateY(0); }
-      to { transform: translateY(-.85rem); }
-    }
-
-    .horizon picture,
-    .horizonMarks {
-      animation: atlas-horizon-drift auto linear both !important;
-      animation-timeline: scroll(root block) !important;
-      animation-range: 0px 72vh !important;
-    }
-
-    .horizonMarks { animation-name: atlas-reticle-drift !important; }
-
-    @media (min-width: 48.01rem) and (pointer: fine) {
-      .lead h1 {
-        animation: atlas-title-settle auto linear both !important;
-        animation-timeline: scroll(root block) !important;
-        animation-range: 0px 55vh !important;
-      }
-    }
-
-    @media (max-width: 48rem), (pointer: coarse) {
-      .horizon {
-        --horizon-drift: .35rem;
-        --reticle-drift: -.65rem;
-      }
-    }
-  }
-}
-
-@media (max-width: 48rem) {
-  .horizonMarks {
-    inset-block-end: 2.65rem;
-    inline-size: min(43%, 10rem);
-  }
-}
-
-@media print, (forced-colors: active) {
-  .horizonMarks { display: none; }
+  .instrument :global(.desi-stage)::after { display: none; }
+  .comparison :is(td, th) { border-color: CanvasText; }
 }

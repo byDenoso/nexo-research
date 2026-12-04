@@ -7,9 +7,13 @@ for (const locale of ['pt', 'en'] as const) {
     const pt = locale === 'pt';
     await page.goto('/' + locale);
     const table = page.getByRole('table', {name: pt ? 'Comparação por configuração do CMB' : 'Comparison by CMB configuration'});
-    const calibration = page.locator('[data-calibration-feature]');
-    await expect(calibration).toHaveText(pt ? /14,1\s*→\s*1,0/ : /14\.1\s*→\s*1\.0/);
-    await expect(page.locator('[data-cmb-plate]')).toContainText(pt ? 'Comparação separada' : 'Separate comparison');
+    const calibration = page.getByRole('table', {name: /CPL.*ΛCDM/});
+    await expect(calibration.getByRole('row', {name: /DES-Dovekie/}).getByRole('cell')).toHaveText(pt ? ['14,1', '1,0'] : ['14.1', '1.0']);
+    await expect(calibration.getByRole('row', {name: /Pantheon\+/}).getByRole('cell')).toHaveText(pt ? ['10,8', '4,0'] : ['10.8', '4.0']);
+    await expect(page.locator('[data-calibration-feature] time')).toHaveAttribute('datetime', '2026-12-03');
+    const cmb = page.locator('[data-cmb-plate]');
+    await expect(cmb.locator('figcaption')).toHaveText(pt ? 'BAO DESI DR2 + Pantheon+ (DES travado)' : 'DESI DR2 BAO + Pantheon+ (DES zero point tied)');
+    await expect(cmb).toContainText(pt ? 'comparação separada' : 'separate comparison');
 
     await expect(table.getByRole('row', {name: /Planck PR4/})).toContainText(pt ? '3,15' : '3.15');
     await expect(table.getByRole('row', {name: /P-ACT/})).toContainText(pt ? '3,09' : '3.09');

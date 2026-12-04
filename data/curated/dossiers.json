@@ -34,9 +34,9 @@
       },
       {
         "name": "Pantheon+",
-        "role": {"pt-BR": "Supernovas Ia.", "en": "Type Ia supernovae."},
-        "release": "Pantheon+ (2022)",
-        "reference": {"label": "Brout et al. (2022), ApJ 938, 110 · doi:10.3847/1538-4357/ac8e04", "url": "https://doi.org/10.3847/1538-4357/ac8e04", "doi": "10.3847/1538-4357/ac8e04"}
+        "role": {"pt-BR": "Supernovas Ia com o ponto zero do DES fixado ao dos demais levantamentos na comparação principal.", "en": "Type Ia supernovae with the DES zero point tied to that of the other surveys in the main comparison."},
+        "release": "Pantheon+ corrigido por Hoyt et al. (2026)",
+        "reference": {"label": "Hoyt et al. (2026) · versão fixada da tabela corrigida / pinned corrected table", "url": "https://github.com/tjhoyt/panplus_CorrectedLowZ/blob/59ccc4bbee7764094840477f5fee7b00d44ed645/Pantheon%2BSH0ES_HoytFixLowZbiasCorr.dat"}
       },
       {
         "name": "Planck PR4",

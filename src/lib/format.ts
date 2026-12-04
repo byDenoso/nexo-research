@@ -1,6 +1,8 @@
 import type {Locale} from './i18n.ts';
 import {recordCopy} from './record-copy.ts';
 
+export const scientificMinus = (number: string): string => number.replace(/^-/, '−');
+
 // Presentational only. The Tower text and hashes remain byte-for-byte unchanged.
 // Protect version-like and DOI/URL sequences with slash or letters after the number.
 export function scientificText(text: string, locale: Locale): string {

@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs';
 import {describe, it, expect} from 'vitest';
 import {buildManifest} from '../src/lib/build.ts';
 import {getFamilies, familyFor} from '../src/lib/families.ts';
-import {scientificText} from '../src/lib/format.ts';
+import {scientificMinus, scientificText} from '../src/lib/format.ts';
 import {towerPublic} from '../src/lib/schemas.ts';
 
 const bytes = readFileSync('data/source/atlas-public.json');
@@ -32,5 +32,8 @@ describe('editorial research families', () => {
     expect(scientificText('w₀ = -0.838, wₐ = -0.62', 'pt')).toBe('w₀ = −0,838, wₐ = −0,62');
     expect(scientificText('w₀ = -0.838, wₐ = -0.62', 'en')).toBe('w₀ = -0.838, wₐ = -0.62');
     expect(scientificText('doi:10.5281/zenodo.12345', 'pt')).toBe('doi:10.5281/zenodo.12345');
+    expect(scientificMinus('-0,08')).toBe('−0,08');
+    expect(scientificMinus('-0.08')).toBe('−0.08');
+    expect(scientificMinus('+0.08')).toBe('+0.08');
   });
 });

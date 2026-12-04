@@ -35,8 +35,8 @@ export function RedshiftFigure({locale}: {locale: Locale}) {
     <figure className="nx-paper-figure" aria-labelledby="redshift-figure-title">
       <figcaption>
         <p className="nx-eyebrow">{pt ? 'Figura · DES-SN5YR × Union3' : 'Figure · DES-SN5YR × Union3'}</p>
-        <h2 id="redshift-figure-title">{pt ? 'Ganho de ajuste por corte' : 'Fit improvement by cut'}</h2>
-        <p>{pt ? 'A altura das barras mede quanto a energia escura variável melhora o ajuste em relação ao modelo padrão. Cada faixa é retirada separadamente.' : 'Bar height measures how much evolving dark energy improves the fit over the standard model. Each interval is removed separately.'}</p>
+        <h2 id="redshift-figure-title">{pt ? 'Ganho do CPL sobre ΛCDM por corte de redshift' : 'CPL fit improvement over ΛCDM by redshift cut'}</h2>
+        <p>{pt ? 'Δχ² = χ²(ΛCDM) − χ²(CPL), com BAO do DESI DR2 e prior Ωₘ = 0,30 ± 0,01. Cada faixa é retirada separadamente.' : 'Δχ² = χ²(ΛCDM) − χ²(CPL), with DESI DR2 BAO and an Ωₘ = 0.30 ± 0.01 prior. Each interval is removed separately.'}</p>
       </figcaption>
       <RedshiftPlot locale={locale} rows={rows}/>
       <p className="nx-figure-note">{pt ? 'Barras mais curtas indicam menor ganho de ajuste. Union3 fica com menos de 10 pontos no último corte.' : 'Shorter bars indicate a smaller improvement. Fewer than 10 Union3 points remain after the final cut.'}</p>
@@ -44,14 +44,16 @@ export function RedshiftFigure({locale}: {locale: Locale}) {
         <details className="nx-values">
           <summary>{pt ? 'Ler os valores em tabela' : 'Read values as a table'}</summary>
           <table>
-            <caption>{pt ? 'Ganho de ajuste, Δχ²' : 'Fit improvement, Δχ²'}</caption>
+            <caption>{pt ? 'Δχ² do CPL sobre ΛCDM por faixa retirada' : 'Δχ² of CPL over ΛCDM by excluded range'}</caption>
             <thead><tr><th scope="col">{pt ? 'Faixa retirada' : 'Excluded range'}</th><th scope="col">DES-SN5YR</th><th scope="col">Union3</th></tr></thead>
             <tbody>
               {rows.map(row => <tr key={row.label}><th scope="row">{row.label}</th>{row.values.map((value, index) => <td key={index}>{value === undefined ? missing : number.format(value)}</td>)}</tr>)}
             </tbody>
           </table>
         </details>
-        {data && <a className="text-link" href={data.url}>{pt ? 'Ver dados da figura' : 'View figure data'}</a>}
+        {data && <a className="text-link" href={data.url} title={data.sha256 ? `SHA-256 ${data.sha256}` : undefined}>
+          {pt ? 'Ver dados da figura' : 'View figure data'}{data.sha256 && <small> · SHA-256 {data.sha256.slice(0, 8)}…{data.sha256.slice(-4)}</small>}
+        </a>}
       </div>
     </figure>
   );

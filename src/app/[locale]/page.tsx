@@ -1,7 +1,14 @@
 import Link from 'next/link';
+import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+import {DesiObservatory} from '@/components/DesiObservatory';
 import {ExpansionBookmark} from '@/components/ExpansionBookmark';
+import {RedshiftFigure} from '@/components/RedshiftFigure';
 import {notFound} from 'next/navigation';
-import {isLocale, type Locale} from '@/lib/i18n';
+import {getCatalogueIndex} from '@/lib/catalogue-index';
+import {getResults} from '@/lib/data';
+import {fmtDate, isLocale, type Locale} from '@/lib/i18n';
+import {hoytPantheon} from '@/lib/pantheon-source';
 import {href, pageMeta} from '@/lib/seo';
 import {HomeChapters} from './home-chapters';
 import styles from './research-home.module.css';
@@ -13,30 +20,39 @@ const cmbComparisons = [
   {configuration: 'ACT DR6 + SPT-3G', delta: 12.70, sigma: 3.13},
 ] as const;
 
-const horizon = {
-  source: 'https://www.eso.org/public/images/potw2217a/',
-  credit: 'ESO/P. Horálek',
-} as const;
+const calibrationDate = '2026-12-03';
+const calibrationComparisons = [
+  {compilation: 'DES-Dovekie', fixed: 14.117, free: 1.041},
+  {compilation: 'Pantheon+ · Hoyt+2026', fixed: 10.839, free: 3.980},
+] as const;
+const summariesPath = '/public-test-summaries.json';
+const summariesSha = () => createHash('sha256').update(readFileSync('public' + summariesPath)).digest('hex');
 
 const copy = {
   pt: {
-    title: 'Energia escura e expansão do Universo',
+    title: 'O Universo em expansão',
+    seoTitle: 'Energia escura e expansão do Universo',
     introduction: 'O NEXO investiga como o Universo se expande e quanto essa resposta depende da calibração das observações.',
-    horizonAlt: 'A Via Láctea sobre o Observatório de La Silla, com a cúpula do telescópio de 3,6 m à direita.',
-    horizonName: 'La Silla, Chile',
-    horizonTreatment: 'Recorte em azul',
-    featured: 'Resultado do NEXO em manuscrito submetido',
-    finding: 'O ganho de ajuste da energia escura variável cai ao liberar duas calibrações',
-    fitGain: '14,1 → 1,0',
-    method: 'No ajuste conjunto com BAO do DESI DR2, supernovas DES-Dovekie e CMB do Planck 2018, ACT DR6 e SPT-3G D1, o ganho do modelo CPL em relação ao ΛCDM caiu de Δχ² = 14,1 para 1,0 quando o degrau de calibração das supernovas DES e a escala de recombinação foram deixados livres.',
-    scope: 'O resultado mede a sensibilidade do ajuste às calibrações nesse conjunto de dados.',
+    featured: '01 · Expansão / supernovas Ia',
+    finding: 'Duas calibrações reduzem o ganho do CPL',
+    method: 'O ajuste combina BAO do DESI DR2 e CMB do Planck 2018, ACT DR6 e SPT-3G D1, usando uma compilação de supernovas por vez. Variamos juntos o degrau de calibração em z = 0,1 e o parâmetro de massa do elétron no Universo primordial, que desloca a época da recombinação.',
+    scope: 'Nos dois casos, Δχ² = χ²(ΛCDM) − χ²(CPL). O manuscrito submetido à PDU mede a sensibilidade do ajuste a essas escolhas.',
+    fixed: 'Fixos', free: 'Livres',
+    calibrations: 'Ganho do CPL sobre ΛCDM, em Δχ²',
+    tableSource: 'Fonte da tabela corrigida de Pantheon+',
+    coverAction: 'Ler o destaque de expansão',
+    work: 'Trabalhos de dezembro',
+    recent: [
+      {title: 'Seis testes no céu de micro-ondas', state: 'Teste de grande escala', detail: 'Seis estatísticas pré-registradas no mapa SMICA do Planck são confrontadas com simulações de ΛCDM. O teste da estatística mais extrema considera que seis foram examinadas.', action: 'Explorar o mapa do Planck', path: '/observatorio#cmb'},
+      {title: 'Andrômeda × Gaia DR4', state: 'Manuscrito submetido', detail: 'O movimento das supergigantes azuis de Andrômeda ajuda a avaliar como a calibração astrométrica altera as trajetórias simuladas da Via Láctea e de Andrômeda.', action: 'Conhecer a pesquisa do Grupo Local', path: '/research/local-group'},
+    ],
     sourceLabel: 'Ler o registro do CMB',
     sourceSlug: 'w0-wa-com-cmb-medido-do-solo',
-    dataset: 'Comparação separada · BAO DESI DR2 + supernovas',
+    dataset: 'BAO DESI DR2 + Pantheon+ (DES travado)',
     comparison: 'Comparação por configuração do CMB',
     configuration: 'Configuração',
     significance: 'σ local',
-    reference: 'Com a calibração de supernovas fixada nesta outra comparação, ACT e SPT deram 3,13σ local, sem o CMB primário do Planck. A significância corresponde a dois parâmetros adicionais.',
+    reference: 'Nesta comparação separada, o ponto zero das supernovas do DES ficou fixado ao dos demais levantamentos do Pantheon+ corrigido por Hoyt et al. ACT e SPT deram 3,13σ local sem o CMB primário do Planck, para dois parâmetros adicionais.',
     highlights: 'Outras observações',
     cards: [
       {
@@ -68,23 +84,29 @@ const copy = {
     ],
   },
   en: {
-    title: 'Dark energy and the expansion of the Universe',
+    title: 'The expanding Universe',
+    seoTitle: 'Dark energy and the expansion of the Universe',
     introduction: 'NEXO studies how the Universe expands and how much the answer depends on the calibration of observations.',
-    horizonAlt: 'The Milky Way above La Silla Observatory, with the dome of the 3.6-metre telescope on the right.',
-    horizonName: 'La Silla, Chile',
-    horizonTreatment: 'Blue-toned crop',
-    featured: 'NEXO result in a submitted manuscript',
-    finding: 'The fit gain for evolving dark energy falls when two calibrations vary',
-    fitGain: '14.1 → 1.0',
-    method: 'In the joint fit to DESI DR2 BAO, DES-Dovekie supernovae and CMB data from Planck 2018, ACT DR6 and SPT-3G D1, the CPL fit improvement over ΛCDM fell from Δχ² = 14.1 to 1.0 when the DES supernova calibration step and the recombination scale were allowed to vary.',
-    scope: 'This result measures how sensitive the fit is to calibration choices for this combination of data.',
+    featured: '01 · Expansion / Type Ia supernovae',
+    finding: 'Two calibrations reduce the CPL fit gain',
+    method: 'The fit combines DESI DR2 BAO and CMB data from Planck 2018, ACT DR6 and SPT-3G D1, using one supernova compilation at a time. We varied both the calibration step at z = 0.1 and the early-Universe electron-mass parameter, which shifts the epoch of recombination.',
+    scope: 'In both cases, Δχ² = χ²(ΛCDM) − χ²(CPL). The manuscript submitted to PDU measures how sensitive the fit is to these choices.',
+    fixed: 'Fixed', free: 'Free',
+    calibrations: 'CPL fit improvement over ΛCDM, in Δχ²',
+    tableSource: 'Corrected Pantheon+ table source',
+    coverAction: 'Read the expansion result',
+    work: 'December research',
+    recent: [
+      {title: 'Six tests of the microwave sky', state: 'Large-scale test', detail: 'Six preregistered statistics on the Planck SMICA map are compared with ΛCDM simulations. The test of the most extreme statistic accounts for all six comparisons.', action: 'Explore the Planck map', path: '/observatorio#cmb'},
+      {title: 'Andromeda × Gaia DR4', state: 'Submitted manuscript', detail: 'The motion of Andromeda’s blue supergiants is used to assess how astrometric calibration affects simulated trajectories of the Milky Way and Andromeda.', action: 'Explore the Local Group research', path: '/research/local-group'},
+    ],
     sourceLabel: 'Read the CMB result',
     sourceSlug: 'w0-wa-with-ground-based-cmb',
-    dataset: 'Separate comparison · DESI DR2 BAO + supernovae',
+    dataset: 'DESI DR2 BAO + Pantheon+ (DES zero point tied)',
     comparison: 'Comparison by CMB configuration',
     configuration: 'Configuration',
     significance: 'Local σ',
-    reference: 'With the supernova calibration fixed in this separate comparison, ACT and SPT gave a local 3.13σ without primary Planck CMB. The significance is for two additional parameters.',
+    reference: 'In this separate comparison, the DES supernova zero point was tied to that of the other surveys in the Hoyt et al. corrected Pantheon+ compilation. ACT and SPT gave a local 3.13σ without primary Planck CMB, for two additional parameters.',
     highlights: 'Other observations',
     cards: [
       {
@@ -117,12 +139,13 @@ const copy = {
   },
 } as const;
 
-const horizonTicks = Array.from({length: 21}, (_, i) => {
-  const x = 28 + i * 10;
-  return `M${x} 86v${i % 5 === 0 ? 9 : 4}`;
-}).join(' ');
+function IntegrityLine({path, sha256, label}: {path: string; sha256: string; label: string}) {
+  return <a className={styles.integrity} href={path} title={`SHA-256 ${sha256}`}>
+    <span>SHA-256 {sha256.slice(0, 8)}…{sha256.slice(-4)}</span> · {label}
+  </a>;
+}
 
-function CmbComparison({locale}: {locale: Locale}) {
+function CmbComparison({locale, summarySha}: {locale: Locale; summarySha: string}) {
   const t = copy[locale];
   const decimal = new Intl.NumberFormat(locale === 'pt' ? 'pt-BR' : 'en', {
     minimumFractionDigits: 2,
@@ -131,6 +154,7 @@ function CmbComparison({locale}: {locale: Locale}) {
   return (
     <figure className={styles.figure} data-cmb-plate>
       <figcaption className={styles.dataset}>{t.dataset}</figcaption>
+      <IntegrityLine path={summariesPath} sha256={summarySha} label={locale === 'pt' ? 'Registro público' : 'Public record'} />
       <table className={styles.comparison}>
         <caption>{t.comparison}</caption>
         <thead>
@@ -160,55 +184,81 @@ function CmbComparison({locale}: {locale: Locale}) {
 
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}) {
   const {locale} = await params;
-  return isLocale(locale) ? pageMeta(locale, '', copy[locale].title, copy[locale].introduction) : {};
+  return isLocale(locale) ? pageMeta(locale, '', copy[locale].seoTitle, copy[locale].introduction) : {};
 }
 
 export default async function Home({params}: {params: Promise<{locale: string}>}) {
   const {locale} = await params;
   if (!isLocale(locale)) notFound();
   const t = copy[locale];
+  const pt = locale === 'pt';
+  const records = getResults();
+  const questions = getCatalogueIndex(records).length;
+  const summarySha = summariesSha();
+  const count = new Intl.NumberFormat(pt ? 'pt-BR' : 'en-GB');
+  const delta = new Intl.NumberFormat(pt ? 'pt-BR' : 'en-GB', {minimumFractionDigits: 1, maximumFractionDigits: 1});
 
   return (
     <div className={styles.home}>
       <ExpansionBookmark locale={locale}/>
       <div className={styles.cover} data-atlas-cover>
-        <div className={`wrap ${styles.lead}`}>
-          <h1>{t.title}</h1>
-          <p className={styles.introduction}>{t.introduction}</p>
-          <Link data-results-cta className={styles.explore} href={href(locale, '/results')} prefetch={false}>
-            {locale === 'pt' ? 'Explorar resultados' : 'Explore results'} <span aria-hidden="true">→</span>
-          </Link>
+        <div className={styles.lead}>
+          <div className={styles.leadCopy}>
+            <h1>{t.title}</h1>
+            <p className={styles.introduction}>{t.introduction}</p>
+            <div className={styles.coverActions}>
+              <Link data-results-cta className={styles.explore} href={href(locale, '/results')} prefetch={false}>
+                {pt ? 'Explorar resultados' : 'Explore results'} <span aria-hidden="true">→</span>
+              </Link>
+              <a className={styles.source} href="#featured-result">{t.coverAction} <span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+          <dl className={styles.telemetry}>
+            <div><dt>{pt ? 'Registros públicos' : 'Public records'}</dt>{' '}<dd>{count.format(records.length)}</dd></div>
+            <div><dt>{pt ? 'Perguntas no catálogo' : 'Catalogue questions'}</dt>{' '}<dd>{count.format(questions)}</dd></div>
+            <div><dt>{pt ? 'Destaque atualizado' : 'Featured update'}</dt>{' '}<dd><time dateTime={calibrationDate}>{fmtDate(calibrationDate, locale)}</time></dd></div>
+          </dl>
         </div>
-        <figure className={styles.horizon}>
-          <picture>
-            <source media="(max-width: 48rem)" srcSet="/images/la-silla-horizon-760.webp" />
-            {/* Pre-sized local sources let the browser select the photograph without on-demand processing. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/la-silla-horizon-1600.webp" width="1600" height="592"
-              alt={t.horizonAlt} fetchPriority="high" />
-          </picture>
-          <svg className={styles.horizonMarks} viewBox="0 0 256 128" aria-hidden="true" focusable="false">
-            <path d="M28 65h200 M128 20v54 M28 55V43h12 M228 55V43h-12 M28 104v12h12 M228 104v12h-12" />
-            <path d={horizonTicks} />
-            <circle cx="128" cy="65" r="20" />
-          </svg>
-          <figcaption className={`wrap ${styles.horizonCredit}`}>
-            <span>{t.horizonName} · {t.horizonTreatment}</span>
-            <a href={horizon.source}>{horizon.credit}</a>
-          </figcaption>
-        </figure>
+        <div className={styles.instrument}>
+          <DesiObservatory locale={locale} manual />
+        </div>
       </div>
       <div className="wrap">
-        <div className={styles.spread}>
-          <section className={styles.feature} aria-labelledby="featured-result" data-calibration-feature>
-            <p className={styles.kicker}>{t.featured}</p>
-            <h2 id="featured-result">{t.finding}</h2>
-            <p className={styles.fitGain}>Δχ² <strong>{t.fitGain}</strong></p>
-            <p className={styles.method}>{t.method}</p>
-            <p className={styles.method}>{t.scope}</p>
-          </section>
-          <CmbComparison locale={locale} />
-        </div>
+        <section className={styles.expansion} aria-labelledby="featured-result" data-calibration-feature>
+          <p className={styles.kicker}>{t.featured} <span aria-hidden="true">·</span> <time dateTime={calibrationDate}>{fmtDate(calibrationDate, locale)}</time></p>
+          <h2 id="featured-result">{t.finding}</h2>
+          <div className={styles.spread}>
+            <div className={styles.feature}>
+              <IntegrityLine path={href(locale, '/data') + '#pantheon-provenance'} sha256={hoytPantheon.sha256} label={t.tableSource} />
+              <table className={styles.comparison}>
+                <caption>{t.calibrations}</caption>
+                <thead><tr>
+                  <th scope="col">{pt ? 'Supernovas' : 'Supernovae'}</th>
+                  <th scope="col">μ, δ<sub>low</sub> {t.fixed.toLowerCase()}</th>
+                  <th scope="col">μ, δ<sub>low</sub> {t.free.toLowerCase()}</th>
+                </tr></thead>
+                <tbody>{calibrationComparisons.map(row => <tr key={row.compilation}>
+                  <th scope="row">{row.compilation}</th><td>{delta.format(row.fixed)}</td><td>{delta.format(row.free)}</td>
+                </tr>)}</tbody>
+              </table>
+              <p className={styles.method}>{t.method}</p>
+              <p className={styles.method}>{t.scope}</p>
+            </div>
+            <CmbComparison locale={locale} summarySha={summarySha} />
+            <div className={styles.redshift}><RedshiftFigure locale={locale} /></div>
+          </div>
+        </section>
+        <section className={styles.highlights} aria-labelledby="home-december">
+          <h2 id="home-december">{t.work}</h2>
+          <div className={`${styles.highlightGrid} ${styles.recentGrid}`}>
+            {t.recent.map(({title, state, detail, action, path}) => <article className={styles.highlight} key={path}>
+              <p className={styles.kicker}>{state}</p>
+              <h3>{title}</h3>
+              <p className={styles.method}>{detail}</p>
+              <Link className={styles.source} href={href(locale, path)} prefetch={false}>{action} <span aria-hidden="true">→</span></Link>
+            </article>)}
+          </div>
+        </section>
         <section className={styles.highlights} aria-labelledby="other-observations">
           <h2 id="other-observations">{t.highlights}</h2>
           <div className={styles.highlightGrid}>

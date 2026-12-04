@@ -109,7 +109,7 @@ function RedshiftRange({value, disabled, labels, format, change}: {
   </div>;
 }
 
-export function DesiObservatory({locale}: {locale: Locale}) {
+export function DesiObservatory({locale, manual = false}: {locale: Locale; manual?: boolean}) {
   const t = words[locale];
   const pt = locale === 'pt';
   const number = new Intl.NumberFormat(pt ? 'pt-BR' : 'en-US');
@@ -174,13 +174,13 @@ export function DesiObservatory({locale}: {locale: Locale}) {
           scale: setScale,
           running: running => { host.dataset.running = String(running); },
           failed: fail,
-        }, abort.signal);
+        }, abort.signal, manual ? 'dark' : 'site');
         if (abort.signal.aborted) {
           engine.dispose();
           return;
         }
         observer.current = engine;
-        setPlaying(!motion.matches);
+        setPlaying(!manual && !motion.matches);
         setMode('live');
       } catch {
         if (!abort.signal.aborted) fail();
@@ -189,7 +189,7 @@ export function DesiObservatory({locale}: {locale: Locale}) {
 
     start.current = begin;
     const schedule = () => {
-      if (!nearViewport || autoFailed || constrained() || motion.matches || started || document.hidden || paintFrame || loadFrame || idleTimer || document.readyState !== 'complete') return;
+      if (manual || !nearViewport || autoFailed || constrained() || motion.matches || started || document.hidden || paintFrame || loadFrame || idleTimer || document.readyState !== 'complete') return;
       paintFrame = requestAnimationFrame(() => {
         paintFrame = 0;
         loadFrame = requestAnimationFrame(() => {
@@ -238,7 +238,7 @@ export function DesiObservatory({locale}: {locale: Locale}) {
       observer.current?.dispose();
       observer.current = null;
     };
-  }, []);
+  }, [manual]);
 
   useEffect(() => { observer.current?.select(selection); }, [selection, live]);
   useEffect(() => { observer.current?.play(playing && !interacting.current); }, [playing, live]);
@@ -345,7 +345,7 @@ export function DesiObservatory({locale}: {locale: Locale}) {
     });
   }
 
-  return <figure ref={figure} className="desi-observatory" data-mode={mode} data-expanded={localFull || undefined}
+  return <figure ref={figure} className="desi-observatory" data-mode={mode} data-manual={manual || undefined} data-expanded={localFull || undefined}
     role={localFull ? 'dialog' : undefined} aria-modal={localFull || undefined} aria-labelledby="desi-title">
     <div className="desi-heading">
       <h2 id="desi-title">{t.title}</h2>
@@ -361,7 +361,7 @@ export function DesiObservatory({locale}: {locale: Locale}) {
         <small><span className="sr-only">{t.scale} </span>{ruler.mpc >= 1000 ? `${number.format(ruler.mpc / 1000)} Gpc` : `${number.format(ruler.mpc)} Mpc`}</small>
       </div>}
       {!live && <div className="desi-stage-status" role="status">
-        {mode === 'preview' && <button type="button" className="desi-activate" onClick={() => start.current()}><span aria-hidden="true">◇</span> {t.activate}</button>}
+        {mode === 'preview' && <button type="button" className="desi-activate" onClick={() => start.current()}>{t.activate}</button>}
         {mode === 'loading' && <span className="desi-loading"><span aria-hidden="true" />{t.loading}</span>}
         {mode === 'fallback' && <div className={styles.retry}><p>{t.fallback}</p>
           <button type="button" className="desi-activate" onClick={() => start.current()}>{t.retry}</button></div>}
@@ -376,7 +376,7 @@ export function DesiObservatory({locale}: {locale: Locale}) {
             setSelection(current => ({...current, layers: i === 0 ? [checked, current.layers[1]] : [current.layers[0], checked]}));
           }} aria-label={name} />
           <span className="desi-dot" aria-hidden="true"/>
-          <span>{name}<small>{i === 0 ? t.galaxies : t.clusters}</small></span>
+          <span>{name}{' '}<small>{i === 0 ? t.galaxies : t.clusters}</small></span>{' '}
           <output aria-live="off" data-count={counts[i]}>{number.format(counts[i]!)}</output>
         </label>)}
       </div>

@@ -1,20 +1,16 @@
 import {expect, test} from '@playwright/test';
 
-test('cover layers scrub reversibly and reduced motion leaves the full page readable', async ({page, isMobile}) => {
+test('the cover preserves a static preview with either motion setting and the menu returns focus', async ({page}) => {
   await page.emulateMedia({reducedMotion: 'no-preference'});
   await page.goto('/pt');
   const cover = page.locator('[data-atlas-cover]');
-  const picture = cover.locator('picture');
+  const instrument = cover.locator('.desi-observatory');
   const title = cover.getByRole('heading', {level: 1});
   await expect(title).toBeVisible();
-  await expect(title).toHaveCSS('animation-name', isMobile ? 'none' : /atlas-title-settle$/);
-  await expect(picture).toHaveCSS('animation-name', /atlas-horizon-drift$/);
-  const pictureTransform = () => picture.evaluate(element => getComputedStyle(element).transform);
-  const initial = await pictureTransform();
+  await expect(title).toHaveCSS('animation-name', 'none');
   await page.evaluate(() => window.scrollTo({top: 360, behavior: 'instant'}));
-  await expect.poll(pictureTransform).not.toEqual(initial);
   await page.evaluate(() => window.scrollTo({top: 0, behavior: 'instant'}));
-  await expect.poll(pictureTransform).toEqual(initial);
+  await expect(instrument).toHaveAttribute('data-mode', 'preview');
   const menu = page.locator('.site-menu');
   await menu.locator('summary').click();
   await expect(menu.locator('.site-menu-panel')).toBeVisible();
@@ -23,7 +19,7 @@ test('cover layers scrub reversibly and reduced motion leaves the full page read
   await expect(menu.locator('summary')).toBeFocused();
   await expect(menu).not.toHaveAttribute('open', '');
   await page.emulateMedia({reducedMotion: 'reduce'});
-  await expect(picture).toHaveCSS('animation-name', 'none');
+  await expect(instrument).toHaveAttribute('data-mode', 'preview');
   await expect(title).toHaveCSS('animation-name', 'none');
   await expect(title).toBeVisible();
 });

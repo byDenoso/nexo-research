@@ -23,7 +23,7 @@ const editorialSerif = localFont({
 
 export const dynamicParams = false;
 export const generateStaticParams = () => LOCALES.map(locale => ({locale}));
-export const viewport: Viewport = {themeColor: [{media: '(prefers-color-scheme: dark)', color: '#111b2c'}, {media: '(prefers-color-scheme: light)', color: '#f3f5f8'}]};
+export const viewport: Viewport = {themeColor: [{media: '(prefers-color-scheme: dark)', color: '#0d1014'}, {media: '(prefers-color-scheme: light)', color: '#f6f5f1'}]};
 
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}): Promise<Metadata> {
   const {locale} = await params;

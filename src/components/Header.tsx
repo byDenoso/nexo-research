@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import {D, tr} from '@/lib/dict';
 import {NAV_ROUTES, type Locale} from '@/lib/i18n';
+import {getCatalogueIndex} from '@/lib/catalogue-index';
+import {getPublications, getResults} from '@/lib/data';
 import {href} from '@/lib/seo';
 import {SiteMenu} from './SiteMenu';
 import {BrandWordmark} from './BrandWordmark';
@@ -33,6 +35,20 @@ export function Header({locale}: {locale: Locale}) {
     {href: href(locale, '/data#atlas'), label: pt ? 'Estado do atlas Pantheon+' : 'Pantheon+ atlas status'},
     {href: 'https://cosmos.denerpereira.com.br/', label: 'Cosmos do Zero'},
   ];
+  const subjects = [
+    {href: href(locale, '/objects/gn1242645'), label: 'GN1242645 · JWST / JADES'},
+    {href: href(locale, '/research/local-group'), label: pt ? 'M31 · Andrômeda / Gaia' : 'M31 · Andromeda / Gaia'},
+    {href: href(locale, '/results?survey=DESI%20DR2%20BAO'), label: 'DESI DR2 · BAO'},
+    {href: href(locale, '/observatorio#cmb'), label: 'Planck · CMB / SMICA'},
+  ];
+  const papers = getPublications()
+    .filter(paper => paper.publicAuthorized && !['pantheon-transition', 'pantheon-redshift-step'].includes(paper.id))
+    .map(paper => ({href: href(locale, '/publications') + '#' + paper.id, label: paper.title, terms: pt ? 'artigo manuscrito paper ' + paper.venue : 'paper manuscript ' + paper.venue}));
+  const questions = getCatalogueIndex(getResults()).map(family => ({
+    href: href(locale, '/results/families/' + family.slugs[locale]),
+    label: family.title[pt ? 'pt-BR' : 'en'],
+    terms: pt ? 'pergunta' : 'question',
+  }));
   return (
     <header className="site-header">
       <div className="wrap header-inner">
@@ -47,7 +63,11 @@ export function Header({locale}: {locale: Locale}) {
           <Link className="header-living" href={href(locale, '/results')} prefetch={false}>{label('results', locale)}</Link>
           <LanguageSwitch locale={locale} />
           <ThemeToggle label={tr(D.theme, locale)} />
-          <SiteMenu locale={locale} sections={sections} tools={shortcuts} />
+          <SiteMenu locale={locale} sections={sections} tools={shortcuts} searchGroups={[
+            {title: pt ? 'Objetos e sondas' : 'Objects and probes', links: subjects},
+            {title: pt ? 'Perguntas de pesquisa' : 'Research questions', links: questions},
+            {title: pt ? 'Artigos e manuscritos' : 'Papers and manuscripts', links: papers},
+          ]} />
         </div>
       </div>
     </header>

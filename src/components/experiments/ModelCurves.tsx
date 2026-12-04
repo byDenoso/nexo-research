@@ -4,6 +4,7 @@ import {scaleLinear} from 'd3-scale';
 import {line} from 'd3-shape';
 import {expansionPoint,referenceModel} from '@/lib/expansion';
 import type {Locale} from '@/lib/i18n';
+import {scientificMinus} from '@/lib/format';
 import {BaoResiduals} from './BaoResiduals';
 import {captureSvg, csvDownload} from './download';
 
@@ -20,7 +21,7 @@ export function ModelCurves({locale,desi=false}:{locale:Locale;desi?:boolean}) {
   const [view,setView]=useState<Observable>('h'),[index,setIndex]=useState(40);
   const [showResiduals,setShowResiduals]=useState(false);
   const [captureError,setCaptureError]=useState(false);
-  const f=(n:number,d=2)=>n.toLocaleString(pt?'pt-BR':'en-GB',{maximumFractionDigits:d});
+  const f=(n:number,d=2)=>scientificMinus(n.toLocaleString(pt?'pt-BR':'en-GB',{maximumFractionDigits:d}));
   const data=useMemo(()=>Array.from({length:101},(_,i)=>{
     const z=i/50, ref=expansionPoint(z,{...model,w0:-1,wa:0}), alt=expansionPoint(z,model);
     return {z,ref,alt,residual:100*(alt.h/ref.h-1)};

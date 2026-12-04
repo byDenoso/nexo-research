@@ -2,6 +2,7 @@
 import {useMemo,useState} from 'react';
 import {scaleLinear} from 'd3-scale';
 import type {Locale} from '@/lib/i18n';
+import {scientificMinus} from '@/lib/format';
 import {baoResiduals} from '@/lib/bao-residuals';
 import type {Cosmology} from '@/lib/expansion';
 import {LIVE_RESULT_SOURCE_LINKS as sources} from '@/lib/live-result';
@@ -9,7 +10,7 @@ import {csvDownload} from './download';
 import {ChartInspector} from '../ChartInspector';
 
 export function BaoResiduals({locale,model}:{locale:Locale;model:Cosmology}) {
-  const pt=locale==='pt',f=(n:number,d=2)=>n.toLocaleString(pt?'pt-BR':'en-GB',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const pt=locale==='pt',f=(n:number,d=2)=>scientificMinus(n.toLocaleString(pt?'pt-BR':'en-GB',{minimumFractionDigits:d,maximumFractionDigits:d}));
   const [filter,setFilter]=useState('all');
   const rows=useMemo(()=>{
     const ref=baoResiduals({...model,w0:-1,wa:0}),alt=baoResiduals(model);
@@ -33,7 +34,7 @@ export function BaoResiduals({locale,model}:{locale:Locale;model:Cosmology}) {
             <circle cx={ref} cy={y} r="3.5" fill="var(--accent)"/>
             <path d={'M'+alt+' '+(y-4)+'l4 4 -4 4 -4 -4Z'} fill="var(--surface)" stroke="var(--model-b)" strokeWidth="1.8"/></g>;
         })}
-        {[-bound,0,bound].map(n=><text key={n} x={x(n)} y={height-12} textAnchor="middle" fill="currentColor" fontSize="12">{n} σ</text>)}
+        {[-bound,0,bound].map(n=><text key={n} x={x(n)} y={height-12} textAnchor="middle" fill="currentColor" fontSize="12">{f(n,0)} σ</text>)}
       </svg>
       </ChartInspector>
       <p className="lab-legend"><span>● ΛCDM</span><span>◇ CPL</span></p>

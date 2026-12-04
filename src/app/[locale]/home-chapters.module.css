@@ -28,13 +28,9 @@
   line-height: 1.55;
 }
 
-.label,
-.plate figcaption {
-  font: 500 .75rem/1.5 var(--font-mono);
-}
-
 .label {
   color: var(--folio-accent);
+  font: 500 .75rem/1.5 var(--font-mono);
   letter-spacing: .065em;
   text-transform: uppercase;
 }
@@ -77,25 +73,6 @@
 .chaptersList h3 a:is(:hover, :focus-visible) { text-decoration: underline; }
 .chaptersList h3 span { color: var(--folio-accent); }
 .chaptersList p { margin-block-start: .4rem; }
-
-.observatory { align-items: center; }
-
-.plate {
-  margin: 0;
-  background: var(--atlas-navy);
-  color: var(--atlas-muted);
-}
-
-.plate img {
-  display: block;
-  inline-size: 100%;
-  block-size: auto;
-}
-
-.plate figcaption {
-  border-block-start: 1px solid var(--atlas-rule);
-  padding: .65rem 1rem;
-}
 
 @media (max-width: 48rem) {
   .chapter { grid-template-columns: minmax(0, 1fr); }
