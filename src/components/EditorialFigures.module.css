@@ -6,7 +6,7 @@
 .photo {
   position: relative;
   aspect-ratio: 16 / 9;
-  background: #02050b;
+  background: var(--surface) url("/images/jades-goods-south-preview.webp") center 48% / cover no-repeat;
 }
 
 .photo img {

@@ -13,6 +13,27 @@ test('research observation has its original source and is readable in both langu
   }
 });
 
+test('the research image has a visible preview before the large image decodes', async ({page}) => {
+  let resumeImage!: () => void;
+  const release = new Promise<void>(resolve => { resumeImage = resolve; });
+  await page.route(/\/_next\/image\?.*jades-goods-south/, async route => {
+    await release;
+    await route.continue();
+  });
+  try {
+    const preview = page.waitForResponse('**/images/jades-goods-south-preview.webp');
+    await page.goto('/pt/research', {waitUntil: 'domcontentloaded'});
+    const image = page.getByRole('img', {name: /GOODS-Sul/});
+    await expect(image).toHaveAttribute('loading', 'eager');
+    expect((await preview).ok()).toBe(true);
+    await expect(image.locator('..')).toHaveCSS('background-image', /jades-goods-south-preview\.webp/);
+    expect(await image.evaluate(node => (node as HTMLImageElement).naturalWidth)).toBe(0);
+  } finally {
+    resumeImage();
+  }
+  await expect.poll(() => page.getByRole('img', {name: /GOODS-Sul/}).evaluate(node => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+});
+
 test('methods and data diagrams expose their ordered steps and sources', async ({page}) => {
   await page.goto('/pt/methods');
   const methods = page.getByRole('figure', {name: 'Percurso de um teste'});

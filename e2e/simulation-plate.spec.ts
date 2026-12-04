@@ -6,8 +6,14 @@ for (const locale of ['pt', 'en'] as const) {
   test(`the homepage links the CMB comparison and the catalogue object without JavaScript (${locale})`, async ({page}) => {
     const pt = locale === 'pt';
     await page.goto('/' + locale);
+    const feature = page.locator('[data-calibration-feature]');
+    const key = feature.locator('[data-calibration-key]');
+    await expect(key).toBeVisible();
+    await expect(key).toContainText(pt ? /14,1.*1,0/ : /14\.1.*1\.0/);
     const table = page.getByRole('table', {name: pt ? 'Comparação por configuração do CMB' : 'Comparison by CMB configuration'});
     const calibration = page.getByRole('table', {name: /CPL.*ΛCDM/});
+    await expect(table).toBeHidden();
+    await page.locator('summary').getByText(pt ? 'Método, calibrações e comparação com o CMB' : 'Methods, calibrations and CMB comparison', {exact: true}).press('Enter');
     await expect(calibration.getByRole('row', {name: /DES-Dovekie/}).getByRole('cell')).toHaveText(pt ? ['14,1', '1,0'] : ['14.1', '1.0']);
     await expect(calibration.getByRole('row', {name: /Pantheon\+/}).getByRole('cell')).toHaveText(pt ? ['10,8', '4,0'] : ['10.8', '4.0']);
     await expect(page.locator('[data-calibration-feature] time')).toHaveAttribute('datetime', '2026-12-03');

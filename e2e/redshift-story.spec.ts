@@ -25,7 +25,8 @@ for (const locale of ['pt', 'en'] as const) {
   });
 }
 
-test('the chart table is keyboard accessible and compares the public values', async ({page}) => {
+test('the desktop chart table is keyboard accessible and compares the public values', async ({page, isMobile}) => {
+  test.skip(isMobile, 'The mobile table is visible without the chart controls.');
   await page.goto('/pt' + records.pt);
   const figure = page.getByRole('figure', {name: 'Ganho do CPL sobre ΛCDM por corte de redshift'});
   await expect(page.locator('#result')).toContainText('94,2%');
@@ -50,12 +51,34 @@ test('the chart table is keyboard accessible and compares the public values', as
 test.describe('without scripts', () => {
   test.use({javaScriptEnabled: false});
 
-  test('numerical evidence and scope are in the served HTML', async ({page}) => {
+  test('the homepage keeps the chart collapsed with numerical evidence in the served HTML', async ({page, isMobile}) => {
     await page.goto('/en');
+    const control = page.locator('summary').getByText('CPL fit gain by redshift cut', {exact: true});
     const figure = page.getByRole('figure', {name: 'CPL fit improvement over ΛCDM by redshift cut'});
-    await figure.locator('summary').press('Enter');
+    await expect(figure).toBeHidden();
+    await control.press('Enter');
+    await expect(figure).toBeVisible();
+    if (!isMobile) await figure.locator('summary').press('Enter');
     await expect(figure.getByRole('row').nth(2).getByRole('cell')).toHaveText(['0.39', '3.62']);
     await expect(figure).toContainText('Δχ² = χ²(ΛCDM) − χ²(CPL)');
     await expect(page.locator('main video, main canvas')).toHaveCount(0);
+    await control.press('Space');
+    await expect(figure).toBeHidden();
+  });
+
+  test('the narrow layout keeps public values and bars in a single readable table', async ({page}) => {
+    await page.setViewportSize({width: 320, height: 740});
+    await page.goto('/pt' + records.pt);
+    const figure = page.getByRole('figure', {name: 'Ganho do CPL sobre ΛCDM por corte de redshift'});
+    const table = figure.getByRole('table');
+    await expect(figure.locator('.nx-plot')).toBeHidden();
+    await expect(table).toBeVisible();
+    await expect(table.getByRole('row').nth(1).getByRole('cell')).toHaveText(['6,78', '7,86']);
+    await expect(table.getByRole('row').nth(2).getByRole('cell')).toHaveText(['0,39', '3,62']);
+    const finalCell = table.getByRole('row').last().getByRole('cell').last();
+    await expect(finalCell).toHaveText('Sem ajuste');
+    await expect(finalCell.locator('.nx-redshift-track')).toHaveCount(0);
+    await expect(table.locator('.nx-redshift-track')).toHaveCount(7);
+    expect(await table.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
   });
 });

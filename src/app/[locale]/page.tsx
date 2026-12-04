@@ -35,6 +35,9 @@ const copy = {
     introduction: 'O NEXO investiga como o Universo se expande e quanto essa resposta depende da calibração das observações.',
     featured: '01 · Expansão / supernovas Ia',
     finding: 'Duas calibrações reduzem o ganho do CPL',
+    resultCondition: 'Ao liberar juntos o degrau do DES em z = 0,1 e a escala de recombinação.',
+    evidence: 'Método, calibrações e comparação com o CMB',
+    byRedshift: 'Ganho do CPL por corte de redshift',
     method: 'O ajuste combina BAO do DESI DR2 e CMB do Planck 2018, ACT DR6 e SPT-3G D1, usando uma compilação de supernovas por vez. Variamos juntos o degrau de calibração em z = 0,1 e o parâmetro de massa do elétron no Universo primordial, que desloca a época da recombinação.',
     scope: 'Nos dois casos, Δχ² = χ²(ΛCDM) − χ²(CPL). O manuscrito submetido à Physics of the Dark Universe mede a sensibilidade do ajuste a essas escolhas.',
     manuscript: 'Ver o registro do manuscrito',
@@ -90,6 +93,9 @@ const copy = {
     introduction: 'NEXO studies how the Universe expands and how much the answer depends on the calibration of observations.',
     featured: '01 · Expansion / Type Ia supernovae',
     finding: 'Two calibrations reduce the CPL fit gain',
+    resultCondition: 'With the DES step at z = 0.1 and the recombination scale both free.',
+    evidence: 'Methods, calibrations and CMB comparison',
+    byRedshift: 'CPL fit gain by redshift cut',
     method: 'The fit combines DESI DR2 BAO and CMB data from Planck 2018, ACT DR6 and SPT-3G D1, using one supernova compilation at a time. We varied both the calibration step at z = 0.1 and the early-Universe electron-mass parameter, which shifts the epoch of recombination.',
     scope: 'In both cases, Δχ² = χ²(ΛCDM) − χ²(CPL). The manuscript submitted to Physics of the Dark Universe measures how sensitive the fit is to these choices.',
     manuscript: 'View the manuscript record',
@@ -199,6 +205,7 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
   const summarySha = summariesSha();
   const count = new Intl.NumberFormat(pt ? 'pt-BR' : 'en-GB');
   const delta = new Intl.NumberFormat(pt ? 'pt-BR' : 'en-GB', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+  const dovekie = calibrationComparisons[0];
 
   return (
     <div className={styles.home}>
@@ -227,29 +234,47 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
       </div>
       <div className="wrap">
         <section className={styles.expansion} aria-labelledby="featured-result" data-calibration-feature>
-          <p className={styles.kicker}>{t.featured} <span aria-hidden="true">·</span> <time dateTime={calibrationDate}>{fmtDate(calibrationDate, locale)}</time></p>
-          <h2 id="featured-result">{t.finding}</h2>
-          <div className={styles.spread}>
-            <div className={styles.feature}>
-              <IntegrityLine path={href(locale, '/data') + '#pantheon-provenance'} sha256={hoytPantheon.sha256} label={t.tableSource} />
-              <table className={styles.comparison}>
-                <caption>{t.calibrations}</caption>
-                <thead><tr>
-                  <th scope="col">{pt ? 'Supernovas' : 'Supernovae'}</th>
-                  <th scope="col">μ, δ<sub>low</sub> {t.fixed.toLowerCase()}</th>
-                  <th scope="col">μ, δ<sub>low</sub> {t.free.toLowerCase()}</th>
-                </tr></thead>
-                <tbody>{calibrationComparisons.map(row => <tr key={row.compilation}>
-                  <th scope="row">{row.compilation}</th><td>{delta.format(row.fixed)}</td><td>{delta.format(row.free)}</td>
-                </tr>)}</tbody>
-              </table>
-              <p className={styles.method}>{t.method}</p>
-              <p className={styles.method}>{t.scope}</p>
+          <div className={styles.result}>
+            <div className={styles.resultIntro}>
+              <p className={styles.kicker}>{t.featured} <span aria-hidden="true">·</span> <time dateTime={calibrationDate}>{fmtDate(calibrationDate, locale)}</time></p>
+              <h2 id="featured-result">{t.finding}</h2>
               <Link className={styles.source} href={href(locale, '/publications#dde-supernova-recombination')} prefetch={false}>{t.manuscript} <span aria-hidden="true">→</span></Link>
             </div>
-            <CmbComparison locale={locale} summarySha={summarySha} />
-            <div className={styles.redshift}><RedshiftFigure locale={locale} /></div>
+            <div className={styles.keyResult}>
+              <p className={styles.dataset}>{dovekie.compilation} · {t.calibrations}</p>
+              <p className={styles.keyNumber} data-calibration-key>
+                {delta.format(dovekie.fixed)} <span className="sr-only">{pt ? 'para' : 'to'}</span>
+                <span aria-hidden="true">→</span> {delta.format(dovekie.free)}
+              </p>
+              <p className={styles.method}>{t.resultCondition}</p>
+            </div>
           </div>
+          <details className={styles.disclosure}>
+            <summary>{t.evidence}</summary>
+            <div className={styles.spread}>
+              <div className={styles.feature}>
+                <IntegrityLine path={href(locale, '/data') + '#pantheon-provenance'} sha256={hoytPantheon.sha256} label={t.tableSource} />
+                <table className={styles.comparison}>
+                  <caption>{t.calibrations}</caption>
+                  <thead><tr>
+                    <th scope="col">{pt ? 'Supernovas' : 'Supernovae'}</th>
+                    <th scope="col">μ, δ<sub>low</sub> {t.fixed.toLowerCase()}</th>
+                    <th scope="col">μ, δ<sub>low</sub> {t.free.toLowerCase()}</th>
+                  </tr></thead>
+                  <tbody>{calibrationComparisons.map(row => <tr key={row.compilation}>
+                    <th scope="row">{row.compilation}</th><td>{delta.format(row.fixed)}</td><td>{delta.format(row.free)}</td>
+                  </tr>)}</tbody>
+                </table>
+                <p className={styles.method}>{t.method}</p>
+                <p className={styles.method}>{t.scope}</p>
+              </div>
+              <CmbComparison locale={locale} summarySha={summarySha} />
+            </div>
+          </details>
+          <details className={styles.disclosure}>
+            <summary>{t.byRedshift}</summary>
+            <div className={styles.redshift}><RedshiftFigure locale={locale} /></div>
+          </details>
         </section>
         <section className={styles.highlights} aria-labelledby="home-december">
           <h2 id="home-december">{t.work}</h2>

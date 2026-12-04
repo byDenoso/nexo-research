@@ -10,7 +10,13 @@ export function ResearchObservation({locale}: {locale: Locale}) {
   return (
     <figure className={styles.observation} aria-labelledby="research-observation-title">
       <div className={styles.photo}>
-        <Image src={goodsSouth.image} alt={pt ? 'Campo GOODS-Sul, com galáxias de diferentes cores e formas' : 'GOODS-South field, with galaxies of different colours and shapes'} fill sizes="(min-width: 64rem) 56vw, 92vw" />
+        <Image
+          src={goodsSouth.image}
+          alt={pt ? 'Campo GOODS-Sul, com galáxias de diferentes cores e formas' : 'GOODS-South field, with galaxies of different colours and shapes'}
+          fill
+          loading="eager"
+          sizes="(min-width: 64rem) 44vw, 92vw"
+        />
       </div>
       <figcaption className={styles.photoCaption}>
         <span className="kicker">{pt ? 'Observação externa · JWST / NIRCam' : 'External observation · JWST / NIRCam'}</span>

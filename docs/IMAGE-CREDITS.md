@@ -19,6 +19,7 @@ re-encoded; nothing else was changed. The credit is shown next to each image wit
 The social card reuses `jades-gs-z14-0-field.jpg` with a display crop and a dark overlay.
 The credit and source address appear on the card.
 The Research page reuses `jades-goods-south.jpg` with a landscape display crop and the original credit.
+Its loading preview is a 320 × 400 px WebP resize of the same image.
 
 ## Hubble
 

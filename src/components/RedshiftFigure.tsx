@@ -28,8 +28,32 @@ export function RedshiftFigure({locale}: {locale: Locale}) {
     })),
   ];
   const missing = pt ? 'Sem ajuste' : 'No fit';
+  const maximum = 10;
   const dossier = getDossier(redshiftId);
   const data = dossier?.artefacts?.[0];
+  const table = (
+    <table className="nx-redshift-table">
+      <caption>{pt ? 'Δχ² do CPL sobre ΛCDM por faixa retirada' : 'Δχ² of CPL over ΛCDM by excluded range'}</caption>
+      <thead><tr><th scope="col">{pt ? 'Faixa retirada' : 'Excluded range'}</th><th scope="col">DES-SN5YR</th><th scope="col">Union3</th></tr></thead>
+      <tbody>
+        {rows.map(row => (
+          <tr key={row.label}>
+            <th scope="row">{row.label}</th>
+            {row.values.map((value, series) => (
+              <td key={series}>
+                {value === undefined ? <span className="nx-redshift-missing">{missing}</span> : <>
+                  {number.format(value)}
+                  <span className="nx-redshift-track" aria-hidden="true">
+                    <span className={series === 0 ? 'nx-solid' : 'nx-hatched'} style={{inlineSize: `${value / maximum * 100}%`}} />
+                  </span>
+                </>}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
 
   return (
     <figure className="nx-paper-figure" aria-labelledby="redshift-figure-title">
@@ -38,18 +62,13 @@ export function RedshiftFigure({locale}: {locale: Locale}) {
         <h2 id="redshift-figure-title">{pt ? 'Ganho do CPL sobre ΛCDM por corte de redshift' : 'CPL fit improvement over ΛCDM by redshift cut'}</h2>
         <p>{pt ? 'Δχ² = χ²(ΛCDM) − χ²(CPL), com BAO do DESI DR2 e prior Ωₘ = 0,30 ± 0,01. Cada faixa é retirada separadamente.' : 'Δχ² = χ²(ΛCDM) − χ²(CPL), with DESI DR2 BAO and an Ωₘ = 0.30 ± 0.01 prior. Each interval is removed separately.'}</p>
       </figcaption>
-      <RedshiftPlot locale={locale} rows={rows}/>
+      <RedshiftPlot locale={locale} rows={rows} maximum={maximum} />
+      <div className="nx-redshift-compact">{table}</div>
       <p className="nx-figure-note">{pt ? 'Barras mais curtas indicam menor ganho de ajuste. Union3 fica com menos de 10 pontos no último corte.' : 'Shorter bars indicate a smaller improvement. Fewer than 10 Union3 points remain after the final cut.'}</p>
       <div className="nx-figure-links">
         <details className="nx-values">
           <summary>{pt ? 'Ler os valores em tabela' : 'Read values as a table'}</summary>
-          <table>
-            <caption>{pt ? 'Δχ² do CPL sobre ΛCDM por faixa retirada' : 'Δχ² of CPL over ΛCDM by excluded range'}</caption>
-            <thead><tr><th scope="col">{pt ? 'Faixa retirada' : 'Excluded range'}</th><th scope="col">DES-SN5YR</th><th scope="col">Union3</th></tr></thead>
-            <tbody>
-              {rows.map(row => <tr key={row.label}><th scope="row">{row.label}</th>{row.values.map((value, index) => <td key={index}>{value === undefined ? missing : number.format(value)}</td>)}</tr>)}
-            </tbody>
-          </table>
+          {table}
         </details>
         {data && <a className="text-link" href={data.url} title={data.sha256 ? `SHA-256 ${data.sha256}` : undefined}>
           {pt ? 'Ver dados da figura' : 'View figure data'}{data.sha256 && <small> · SHA-256 {data.sha256.slice(0, 8)}…{data.sha256.slice(-4)}</small>}

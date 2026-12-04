@@ -1,12 +1,12 @@
 'use client';
 import {useState} from 'react';
 import type {Locale} from '@/lib/i18n';
-export function RedshiftPlot({rows, locale}: {rows:{label:string;values:(number|undefined)[]}[];locale:Locale}) {
+export function RedshiftPlot({rows, locale, maximum}: {rows:{label:string;values:(number|undefined)[]}[];locale:Locale;maximum:number}) {
  const [selected,select]=useState<number|null>(null),[emphasis,highlight]=useState<number|null>(null);
  const keyButton=(id:number,name:string)=><button type="button" aria-pressed={selected===id} onClick={()=>select(selected===id?null:id)} onFocus={()=>highlight(id)} onBlur={()=>highlight(null)} onMouseEnter={()=>highlight(id)} onMouseLeave={()=>highlight(null)}><i className={'nx-swatch '+(id===0?'nx-solid':'nx-hatched')}/>{name}</button>;
  const missing=locale==='pt'?'Sem ajuste':'No fit';
  const number=new Intl.NumberFormat(locale==='pt'?'pt-BR':'en',{minimumFractionDigits:2,maximumFractionDigits:2});
- const ticks=[0,2,4,6,8,10], maximum=10;
+ const ticks=[0,1,2,3,4,5].map(step => step * maximum / 5);
  return (      <div className="nx-plot motion-reveal" data-emphasis={emphasis ?? selected ?? "both"}>
         <div className="nx-plot-legend">
           {keyButton(0,"DES-SN5YR")}

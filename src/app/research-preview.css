@@ -200,15 +200,25 @@ body:has(.nexo-editorial) .header-living:is(:hover, :focus-visible) {
   right: 0;
   top: 0;
 }
-.nx-values table {
+.nx-redshift-compact { display: none; }
+.nx-redshift-table {
   width: 100%;
   margin-block-end: .5rem;
   border-collapse: collapse;
   font-variant-numeric: tabular-nums;
 }
-.nx-values caption { text-align: start; color: var(--muted); }
-.nx-values :is(th, td) { padding: .35rem .2rem; border-bottom: 1px solid var(--line); text-align: start; }
-.nx-values td, .nx-values thead th:not(:first-child) { text-align: end; }
+.nx-redshift-table caption { text-align: start; color: var(--muted); }
+.nx-redshift-table :is(th, td) { padding: .45rem .3rem; border-block-end: 1px solid var(--line); text-align: start; }
+.nx-redshift-table td, .nx-redshift-table thead th:not(:first-child) { text-align: end; }
+.nx-redshift-table td { font-family: var(--font-mono); }
+.nx-redshift-missing { color: var(--muted); font-family: var(--font-sans); }
+.nx-redshift-track {
+  display: block;
+  block-size: .35rem;
+  margin-block-start: .3rem;
+  background: var(--line);
+}
+.nx-redshift-track > span { display: block; block-size: 100%; }
 
 .nx-observation {
   display: grid;
@@ -350,10 +360,16 @@ body:has(.nexo-editorial) .header-living:is(:hover, :focus-visible) {
   .nx-filters .wide-filter:first-child { grid-column: auto; }
   .nx-record-body { grid-template-columns: minmax(0, 1.45fr) minmax(0, .8fr); }
 }
+@media (max-width: 42rem) {
+  .nx-paper-figure .nx-plot, .nx-figure-links .nx-values { display: none; }
+  .nx-redshift-compact { display: block; margin-block: .9rem; }
+  .nx-redshift-table { table-layout: fixed; font-size: .875rem; }
+  .nx-redshift-table thead th:first-child { inline-size: 42%; }
+  .nx-redshift-table thead th { font-size: .75rem; }
+  .nx-redshift-table tbody tr:nth-child(2) { background: var(--paper-blue); }
+  .nx-figure-links .nx-values:not([open]) + a { position: static; }
+}
 @media (max-width: 31rem) {
   .nx-lead h1, .nx-catalogue-head h1, .nx-record-header h1 { font-size: clamp(2.35rem, 10.2vw, 3.2rem); }
-  .nx-plot { --plot-label-width: 6.3rem; --plot-value-room: 2.25rem; }
-  .nx-plot-label { font-size: .82rem; }
-  .nx-values:not([open]) + a { position: static; }
   .nx-figure-links > a { min-block-size: 2rem; }
 }

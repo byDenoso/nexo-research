@@ -155,13 +155,63 @@
 .instrument :global(.desi-tool:enabled:hover), .instrument :global(.desi-tool:enabled:active) { translate: none; }
 .instrument :global(.desi-tool:focus-visible) { outline-color: var(--desi-cyan); }
 
-.expansion { margin-block-start: clamp(3rem, 7vw, 7rem); }
-:global(html:root[data-theme]) .expansion > h2 {
-  margin-block: .45rem 1.35rem;
+.expansion { margin-block-start: clamp(2.5rem, 5vw, 5rem); }
+.result {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 2.5rem);
+  align-items: center;
+  padding-block-end: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+:global(html:root[data-theme]) .resultIntro h2 {
+  margin-block: .45rem .3rem;
   color: var(--folio-ink);
   font: 480 clamp(1.8rem, 4.4vw, 3.6rem)/1.1 var(--folio-serif);
   letter-spacing: -.035em;
 }
+
+.keyResult {
+  container-type: inline-size;
+  padding-inline-start: clamp(.8rem, 2.6vw, 2rem);
+  border-inline-start: 1px solid var(--folio-control);
+}
+
+.keyNumber {
+  margin-block: .35rem;
+  color: var(--folio-accent);
+  font: 500 clamp(1.875rem, 17cqi, 4.65rem)/1.05 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.065em;
+  white-space: nowrap;
+}
+
+.keyResult .method { margin-block-start: .55rem; }
+
+.disclosure { border-block-start: 1px solid var(--folio-rule); }
+.disclosure:last-child { border-block-end: 1px solid var(--folio-rule); }
+.disclosure > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  min-block-size: 2.75rem;
+  padding: .7rem .7rem .7rem .35rem;
+  color: var(--folio-accent);
+  cursor: pointer;
+  font-size: .92rem;
+  font-weight: 600;
+}
+.disclosure > summary::after {
+  content: "";
+  flex: 0 0 .5rem;
+  block-size: .5rem;
+  border-block-end: 1px solid currentColor;
+  border-inline-end: 1px solid currentColor;
+  rotate: 45deg;
+}
+.disclosure[open] > summary::after { rotate: 225deg; }
+.disclosure > summary:is(:hover, :focus-visible) { background: var(--folio-panel); }
 
 .spread {
   display: grid;
@@ -172,7 +222,6 @@
 }
 
 .redshift {
-  grid-column: 1 / -1;
   min-inline-size: 0;
   padding: clamp(1rem, 3vw, 2.5rem);
   background: var(--folio-surface);
@@ -404,7 +453,7 @@
 }
 
 @media (max-width: 52rem) {
-  .cover, .spread, .highlightGrid, .highlightGrid.recentGrid, .links {
+  .cover, .result, .spread, .highlightGrid, .highlightGrid.recentGrid, .links {
     grid-template-columns: minmax(0, 1fr);
   }
 
