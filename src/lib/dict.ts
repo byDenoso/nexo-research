@@ -101,7 +101,7 @@ export const D = {
     REFUTED: {n: t('Refutado', 'Refuted'), d: t('Contrariado por um teste posterior.', 'Contradicted by a later test.')},
     PUBLISHED: {n: t('Publicado', 'Published'), d: t('Descrito em publicação autorizada.', 'Described in an authorised publication.')}
   } satisfies Record<Status, {n: Pair; d: Pair}>,
-  pubState: {INTERNAL: t('Interno', 'Internal'), PREPRINT: t('Preprint', 'Preprint'), SUBMITTED: t('Submetido', 'Submitted'), UNDER_REVIEW: t('Em avaliação editorial', 'Under editorial review'), ACCEPTED: t('Aceito', 'Accepted'), PUBLISHED: t('Publicado', 'Published')},
+  pubState: {INTERNAL: t('Interno', 'Internal'), PREPRINT: t('Preprint', 'Preprint'), SUBMITTED: t('Submetido', 'Submitted'), RETURNED: t('Devolvido ao autor', 'Returned to author'), UNDER_REVIEW: t('Em avaliação editorial', 'Under editorial review'), ACCEPTED: t('Aceito', 'Accepted'), PUBLISHED: t('Publicado', 'Published'), WITHDRAWN: t('Retirado', 'Withdrawn')},
   pubs: {
     title: t('Publicações', 'Publications'),
     lead: t('Preprints e manuscritos de Dener Pereira, com links para os materiais públicos disponíveis.', 'Preprints and manuscripts by Dener Pereira, with links to the available public materials.'),

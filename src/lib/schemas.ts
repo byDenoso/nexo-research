@@ -119,7 +119,7 @@ export const dossier = z.object({
 export const dossiers = z.array(dossier);
 export type Dossier = z.infer<typeof dossier>;
 
-export const PUB_STATES = ['INTERNAL', 'PREPRINT', 'SUBMITTED', 'UNDER_REVIEW', 'ACCEPTED', 'PUBLISHED'] as const;
+export const PUB_STATES = ['INTERNAL', 'PREPRINT', 'SUBMITTED', 'RETURNED', 'UNDER_REVIEW', 'ACCEPTED', 'PUBLISHED', 'WITHDRAWN'] as const;
 export const publication = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   title: z.string(),
@@ -130,7 +130,9 @@ export const publication = z.object({
   editorialStage: localized.optional(),
   date: z.string().regex(/^\d{4}-\d{2}(-\d{2})?$/),
   venue: z.string().optional(),
+  repository: z.string().optional(),
   doi: z.string().regex(/^10\.\d{4,9}\/\S+$/).optional(),
+  preprintDoi: z.string().regex(/^10\.\d{4,9}\/\S+$/).optional(),
   arxiv: z.string().regex(/^\d{4}\.\d{4,5}(v\d+)?$/).optional(),
   pdf: url.optional(),
   code: url.optional(),
@@ -138,10 +140,11 @@ export const publication = z.object({
   resultIds: z.array(z.string()).optional(),
   publicAuthorized: z.literal(true)
 });
-export const publications = z.array(publication.refine(
-  paper => paper.state !== 'INTERNAL' && (Boolean(paper.doi) || paper.state === 'UNDER_REVIEW'),
-  {message: 'The public bibliography requires an article DOI or confirmed editorial review.'}
-));
+export const publications = z.array(publication.refine(paper => {
+  if (paper.state === 'INTERNAL') return false;
+  if (paper.state === 'PREPRINT' || paper.state === 'PUBLISHED') return Boolean(paper.doi);
+  return Boolean(paper.venue && paper.editorialStage);
+}, {message: 'The public bibliography requires a DOI or a documented journal and editorial stage.'}));
 export type Publication = z.infer<typeof publication>;
 
 export const project = z.object({

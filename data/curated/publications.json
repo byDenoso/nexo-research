@@ -1,5 +1,77 @@
 [
   {
+    "id": "dde-supernova-recombination",
+    "title": "A supernova calibration step and the recombination scale absorb the DESI DR2 preference for evolving dark energy",
+    "authors": ["Dener Pereira"],
+    "abstract": {
+      "pt-BR": "O ajuste mede quanto o ganho do modelo CPL sobre ΛCDM muda ao liberar o degrau de calibração das supernovas próximas e o parâmetro que desloca a recombinação.",
+      "en": "The fit measures how the CPL improvement over ΛCDM changes when varying the nearby-supernova calibration step and the parameter that shifts recombination."
+    },
+    "topic": "expansion",
+    "state": "SUBMITTED",
+    "date": "2026-12-03",
+    "venue": "Physics of the Dark Universe",
+    "editorialStage": {
+      "pt-BR": "Recebimento confirmado em 3 dez. 2026.",
+      "en": "Receipt confirmed on 3 December 2026."
+    },
+    "publicAuthorized": true
+  },
+  {
+    "id": "m31-gaia-dr4-letter",
+    "title": "The proper motion of M31 from Gaia DR4 blue supergiants: a close Milky Way passage in 58–73 per cent of orbits",
+    "authors": ["Dener Pereira"],
+    "abstract": {
+      "pt-BR": "O estudo usa o movimento próprio das supergigantes azuis de Andrômeda no Gaia DR4 para estimar a fração de órbitas simuladas com passagem próxima da Via Láctea, sob as hipóteses do modelo.",
+      "en": "The study uses the Gaia DR4 proper motion of Andromeda’s blue supergiants to estimate the fraction of simulated orbits with a close Milky Way passage under the assumptions of the model."
+    },
+    "topic": "local-group",
+    "state": "SUBMITTED",
+    "date": "2026-12-03",
+    "venue": "MNRAS Letters",
+    "editorialStage": {
+      "pt-BR": "Recebimento confirmado em 3 dez. 2026.",
+      "en": "Receipt confirmed on 3 December 2026."
+    },
+    "publicAuthorized": true
+  },
+  {
+    "id": "m31-gaia-dr4-rnaas",
+    "title": "The Proper Motion of M31 from Gaia DR4 Blue Supergiants",
+    "authors": ["Dener Pereira"],
+    "abstract": {
+      "pt-BR": "Nota de pesquisa sobre a medição do movimento próprio de Andrômeda com supergigantes azuis do Gaia DR4.",
+      "en": "Research note on measuring Andromeda’s proper motion with Gaia DR4 blue supergiants."
+    },
+    "topic": "local-group",
+    "state": "RETURNED",
+    "date": "2026-12-02",
+    "venue": "Research Notes of the AAS",
+    "editorialStage": {
+      "pt-BR": "A triagem editorial solicitou os arquivos-fonte em 3 dez. 2026.",
+      "en": "The initial editorial check requested source files on 3 December 2026."
+    },
+    "publicAuthorized": true
+  },
+  {
+    "id": "eclipse-tide",
+    "title": "The external shear of Euclid strong-lens models contains the tide of neighbouring galaxies",
+    "authors": ["Dener Pereira"],
+    "abstract": {
+      "pt-BR": "O ECLIPSE-TIDE analisa como galáxias vizinhas contribuem para o cisalhamento externo dos modelos de lentes gravitacionais fortes observadas pelo Euclid.",
+      "en": "ECLIPSE-TIDE examines how neighbouring galaxies contribute to external shear in Euclid strong gravitational lens models."
+    },
+    "topic": "probes",
+    "state": "SUBMITTED",
+    "date": "2026-11-19",
+    "venue": "Monthly Notices of the Royal Astronomical Society",
+    "editorialStage": {
+      "pt-BR": "Recebimento confirmado pelo periódico.",
+      "en": "Receipt confirmed by the journal."
+    },
+    "publicAuthorized": true
+  },
+  {
     "id": "pantheon-redshift-step",
     "title": "How Large a Redshift Step Can Hide in Pantheon+? Limits from a Covariance-matched Search, and Why Such Searches Miss Survey Zero Points",
     "authors": [
@@ -51,14 +123,14 @@
       "en": "Simulated orbits separate the effects of Andromeda’s transverse velocity and of its satellites on forecasts of an encounter with the Milky Way."
     },
     "topic": "local-group",
-    "state": "UNDER_REVIEW",
+    "state": "WITHDRAWN",
     "date": "2026-11-23",
     "venue": "New Astronomy",
     "data": "https://doi.org/10.5281/zenodo.24455170",
     "publicAuthorized": true,
     "editorialStage": {
-      "pt-BR": "Editor designado",
-      "en": "Handling editor assigned"
+      "pt-BR": "Retirada confirmada pelo periódico.",
+      "en": "Withdrawal confirmed by the journal."
     }
   },
   {
@@ -66,6 +138,8 @@
     "title": "CAMB Next: Reproducible Model Extensions for Cosmological Inference",
     "date": "2026-11-22",
     "venue": "Astronomy and Computing",
+    "repository": "SSRN",
+    "preprintDoi": "10.2139/ssrn.7738818",
     "topic": "reproducibility",
     "authors": [
       "Dener Pereira"
@@ -95,6 +169,7 @@
     "topic": "expansion",
     "state": "PREPRINT",
     "date": "2026-04-06",
+    "repository": "Zenodo",
     "doi": "10.5281/zenodo.19433374",
     "publicAuthorized": true
   }

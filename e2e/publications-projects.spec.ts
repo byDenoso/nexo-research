@@ -5,16 +5,29 @@ for (const locale of ['pt', 'en']) {
     await page.goto(`/${locale}/publications`);
     const archive = page.locator('section[aria-labelledby="preprints"]');
     const manuscripts = page.locator('section[aria-labelledby="manuscripts"]');
+    const closed = page.locator('section[aria-labelledby="returned-withdrawn"]');
     await expect(archive.getByRole('heading', {name: 'Preprints'})).toBeVisible();
     await expect(archive.locator('li')).toHaveCount(1);
     await expect(archive.locator('li').first()).toHaveId('pantheon-transition');
-    await expect(archive.locator('li').first()).toContainText(/preprint/i);
+    await expect(archive.locator('.inst-label')).toHaveText('Preprint · Zenodo');
     await expect(archive.getByRole('link', {name:/DOI/})).toHaveAttribute('href','https://doi.org/10.5281/zenodo.19433374');
-    await expect(manuscripts.locator('li')).toHaveCount(4);
-    await expect(manuscripts.locator('li').first()).toHaveId('pantheon-redshift-step');
-    for (const row of await manuscripts.locator('li').all()) {
-      await expect(row.locator('.inst-label')).toHaveText(locale === 'pt' ? 'Manuscrito' : 'Manuscript');
-    }
+    const submitted = locale === 'pt' ? 'Submetido' : 'Submitted';
+    const inReview = locale === 'pt' ? 'Em avaliação editorial' : 'Under editorial review';
+    await expect(manuscripts.locator('.inst-label')).toHaveText([
+      `${submitted} · Physics of the Dark Universe`,
+      `${inReview} · The Astrophysical Journal`,
+      `${submitted} · MNRAS Letters`,
+      `${inReview} · New Astronomy`,
+      `${inReview} · Astronomy and Computing`,
+      `${submitted} · Monthly Notices of the Royal Astronomical Society`,
+    ]);
+    await expect(closed.locator('#m31-gaia-dr4-rnaas .inst-label')).toHaveText(
+      `${locale === 'pt' ? 'Devolvido ao autor' : 'Returned to author'} · Research Notes of the AAS`,
+    );
+    await expect(closed.locator('#andromeda-proper-motion .inst-label')).toHaveText(
+      `${locale === 'pt' ? 'Retirado' : 'Withdrawn'} · New Astronomy`,
+    );
+    await expect(manuscripts.locator('#camb-next').getByRole('link', {name: 'Preprint · SSRN'})).toHaveAttribute('href', 'https://doi.org/10.2139/ssrn.7738818');
     const ids = await page.locator('li[id]').evaluateAll(nodes => nodes.map(n => n.id));
     await page.goto(`/${locale}/projects`);
     const papers = page.locator('[data-project-publications] a');

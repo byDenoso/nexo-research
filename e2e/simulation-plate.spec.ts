@@ -14,6 +14,9 @@ for (const locale of ['pt', 'en'] as const) {
     const cmb = page.locator('[data-cmb-plate]');
     await expect(cmb.locator('figcaption')).toHaveText(pt ? 'BAO DESI DR2 + Pantheon+ (DES travado)' : 'DESI DR2 BAO + Pantheon+ (DES zero point tied)');
     await expect(cmb).toContainText(pt ? 'comparação separada' : 'separate comparison');
+    await expect(cmb).toContainText(pt ? 'significância global entre as configurações testadas' : 'global significance across the configurations tested');
+    await expect(page.locator('[data-calibration-feature]')).toContainText('Physics of the Dark Universe');
+    await expect(page.getByRole('link', {name: pt ? 'Ver o registro do manuscrito' : 'View the manuscript record'})).toHaveAttribute('href', `/${locale}/publications#dde-supernova-recombination`);
 
     await expect(table.getByRole('row', {name: /Planck PR4/})).toContainText(pt ? '3,15' : '3.15');
     await expect(table.getByRole('row', {name: /P-ACT/})).toContainText(pt ? '3,09' : '3.09');

@@ -36,7 +36,8 @@ const copy = {
     featured: '01 · Expansão / supernovas Ia',
     finding: 'Duas calibrações reduzem o ganho do CPL',
     method: 'O ajuste combina BAO do DESI DR2 e CMB do Planck 2018, ACT DR6 e SPT-3G D1, usando uma compilação de supernovas por vez. Variamos juntos o degrau de calibração em z = 0,1 e o parâmetro de massa do elétron no Universo primordial, que desloca a época da recombinação.',
-    scope: 'Nos dois casos, Δχ² = χ²(ΛCDM) − χ²(CPL). O manuscrito submetido à PDU mede a sensibilidade do ajuste a essas escolhas.',
+    scope: 'Nos dois casos, Δχ² = χ²(ΛCDM) − χ²(CPL). O manuscrito submetido à Physics of the Dark Universe mede a sensibilidade do ajuste a essas escolhas.',
+    manuscript: 'Ver o registro do manuscrito',
     fixed: 'Fixos', free: 'Livres',
     calibrations: 'Ganho do CPL sobre ΛCDM, em Δχ²',
     tableSource: 'Fonte da tabela corrigida de Pantheon+',
@@ -52,7 +53,7 @@ const copy = {
     comparison: 'Comparação por configuração do CMB',
     configuration: 'Configuração',
     significance: 'σ local',
-    reference: 'Nesta comparação separada, o ponto zero das supernovas do DES ficou fixado ao dos demais levantamentos do Pantheon+ corrigido por Hoyt et al. ACT e SPT deram 3,13σ local sem o CMB primário do Planck, para dois parâmetros adicionais.',
+    reference: 'Nesta comparação separada, o ponto zero do DES ficou fixado ao dos demais levantamentos no Pantheon+ corrigido por Hoyt et al. Os 3,13σ são locais à combinação ACT+SPT, sem os espectros primários do Planck, para dois parâmetros adicionais. A análise não estima a significância global entre as configurações testadas.',
     highlights: 'Outras observações',
     cards: [
       {
@@ -90,7 +91,8 @@ const copy = {
     featured: '01 · Expansion / Type Ia supernovae',
     finding: 'Two calibrations reduce the CPL fit gain',
     method: 'The fit combines DESI DR2 BAO and CMB data from Planck 2018, ACT DR6 and SPT-3G D1, using one supernova compilation at a time. We varied both the calibration step at z = 0.1 and the early-Universe electron-mass parameter, which shifts the epoch of recombination.',
-    scope: 'In both cases, Δχ² = χ²(ΛCDM) − χ²(CPL). The manuscript submitted to PDU measures how sensitive the fit is to these choices.',
+    scope: 'In both cases, Δχ² = χ²(ΛCDM) − χ²(CPL). The manuscript submitted to Physics of the Dark Universe measures how sensitive the fit is to these choices.',
+    manuscript: 'View the manuscript record',
     fixed: 'Fixed', free: 'Free',
     calibrations: 'CPL fit improvement over ΛCDM, in Δχ²',
     tableSource: 'Corrected Pantheon+ table source',
@@ -106,7 +108,7 @@ const copy = {
     comparison: 'Comparison by CMB configuration',
     configuration: 'Configuration',
     significance: 'Local σ',
-    reference: 'In this separate comparison, the DES supernova zero point was tied to that of the other surveys in the Hoyt et al. corrected Pantheon+ compilation. ACT and SPT gave a local 3.13σ without primary Planck CMB, for two additional parameters.',
+    reference: 'In this separate comparison, the DES zero point was tied to that of the other surveys in the Hoyt et al. corrected Pantheon+ compilation. The 3.13σ value is local to the ACT+SPT fit without the primary Planck spectra, for two additional parameters. The analysis provides no global significance across the configurations tested.',
     highlights: 'Other observations',
     cards: [
       {
@@ -243,6 +245,7 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
               </table>
               <p className={styles.method}>{t.method}</p>
               <p className={styles.method}>{t.scope}</p>
+              <Link className={styles.source} href={href(locale, '/publications#dde-supernova-recombination')} prefetch={false}>{t.manuscript} <span aria-hidden="true">→</span></Link>
             </div>
             <CmbComparison locale={locale} summarySha={summarySha} />
             <div className={styles.redshift}><RedshiftFigure locale={locale} /></div>

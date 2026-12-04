@@ -68,11 +68,14 @@ describe('editorial approvals', () => {
 
 describe('publications', () => {
   const base = {id: 'example', title: 'T', authors: ['A'], abstract: {'pt-BR': 'a', en: 'a'}, topic: 'expansion', state: 'PREPRINT', date: '2026-01'};
-  it('limits public listings to papers with an article DOI or verified editorial review', () => {
+  it('requires a DOI or a documented journal and editorial stage', () => {
     const paper = {...base, publicAuthorized: true};
+    const editorial = {...paper, venue: 'Journal', editorialStage: {'pt-BR': 'Etapa confirmada pelo periódico.', en: 'Stage confirmed by the journal.'}};
     expect(publications.safeParse([paper]).success).toBe(false);
-    expect(publications.safeParse([{...paper, state: 'SUBMITTED'}]).success).toBe(false);
-    expect(publications.safeParse([{...paper, state: 'UNDER_REVIEW'}]).success).toBe(true);
+    for (const state of ['SUBMITTED', 'RETURNED', 'UNDER_REVIEW', 'WITHDRAWN']) {
+      expect(publications.safeParse([{...paper, state}]).success).toBe(false);
+      expect(publications.safeParse([{...editorial, state}]).success).toBe(true);
+    }
     expect(publications.safeParse([{...paper, doi: '10.1000/example'}]).success).toBe(true);
     expect(publications.safeParse([{...paper, state: 'INTERNAL', doi: '10.1000/example'}]).success).toBe(false);
   });
