@@ -7,7 +7,7 @@ import {BrandWordmark} from './BrandWordmark';
 import {ThemeToggle} from './ThemeToggle';
 import {LanguageSwitch} from './LanguageSwitch';
 
-const primary = ['research', 'publications', 'about'] as const;
+const primary = ['research', 'campaigns', 'about'] as const;
 function label(route: typeof NAV_ROUTES[number], locale: Locale) {
   if (route === 'data') return locale === 'pt' ? 'Dados e métodos' : 'Data & Methods';
   if (route === 'results') return locale === 'pt' ? 'Explorar resultados' : 'Explore results';

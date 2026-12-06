@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import {expect, test} from '@playwright/test';
 
 const PAGES = ['/pt', '/en', '/pt/results', '/en/results', '/en/results/t-05ae703af393', '/pt/results/t-9cdf8dcdf082', '/en/methods', '/pt/data', '/en/research', '/en/contact',
-  '/pt/publications', '/en/publications', '/en/author', '/pt/projects', '/en/projects', '/pt/research/expansion', '/pt/results/families/exclusao-de-faixas-de-redshift', '/en/results/families/bao-prior', '/pt/results/t-05ae703af393', '/en/results/t-0e94e9e2951b', '/pt/results/page/2', '/pt/code'];
+  '/pt/publications', '/en/publications', '/pt/campaigns', '/en/campaigns', '/en/author', '/pt/projects', '/en/projects', '/pt/research/expansion', '/pt/results/families/exclusao-de-faixas-de-redshift', '/en/results/families/bao-prior', '/pt/results/t-05ae703af393', '/en/results/t-0e94e9e2951b', '/pt/results/page/2', '/pt/code'];
 
 for (const scheme of ['dark', 'light'] as const) {
   test.describe(scheme, () => {

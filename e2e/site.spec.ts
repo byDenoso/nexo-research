@@ -8,7 +8,7 @@ const families = getFamilies(getResults()).length;
 const catalogue = getManifest().catalogue;
 const allFamilies = `${families} de ${families}`;
 
-const ROUTES = ['', '/autor', '/research/expansion', '/research', '/results', '/publications', '/projects', '/methods', '/data', '/code', '/updates', '/about', '/contact', '/conhecimento', '/observatorio', '/resultado-vivo'];
+const ROUTES = ['', '/autor', '/research/expansion', '/research', '/results', '/campaigns', '/publications', '/projects', '/methods', '/data', '/code', '/updates', '/about', '/contact', '/conhecimento', '/observatorio', '/resultado-vivo'];
 
 test('root redirects to the visitor language', async ({request}) => {
   const pt = await request.get('/', {maxRedirects: 0, headers: {'accept-language': 'pt-BR,pt;q=0.9'}});
@@ -24,8 +24,8 @@ test('the home and menu expose the catalogue and bibliography in each language',
     const catalogue = page.locator('main [data-results-cta]');
     await expect(catalogue).toHaveAccessibleName(locale === 'pt' ? 'Explorar resultados' : 'Explore results');
     await expect(catalogue).toHaveAttribute('href', `/${locale}/results`);
-    await expect(page.locator(`header a[href="/${locale}/publications"]`)).toHaveCount(2);
-    await expect(page.locator(`footer a[href="/${locale}/publications"]`)).toHaveCount(1);
+    await expect(page.locator(`header a[href="/${locale}/campaigns"]`)).toHaveCount(2);
+    await expect(page.locator(`footer a[href="/${locale}/campaigns"]`)).toHaveCount(1);
     await expect(page.locator('a[href*="/resultados-abertos"]')).toHaveCount(0);
     expect((await request.get(`/${locale}/publications`)).status()).toBe(200);
   }
