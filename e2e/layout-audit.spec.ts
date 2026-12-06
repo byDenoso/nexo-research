@@ -4,7 +4,7 @@ import {href} from '../src/lib/seo';
 
 const routeTypes = [
   '', '/about', '/code', '/conhecimento', '/contact', '/data', '/methods', '/observatorio',
-  '/projects', '/publications', '/research', '/resultado-vivo', '/results', '/updates',
+  '/projects', '/publications', '/campaigns', '/research', '/resultado-vivo', '/results', '/updates',
   '/results/families/bao-tracer-exclusion', '/results/t-05ae703af393',
   '/results/t-0e94e9e2951b', '/results/page/2',
 ];

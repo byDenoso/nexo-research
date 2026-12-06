@@ -14,7 +14,7 @@ export const D = {
   ),
   skip: t('Ir para o conteúdo', 'Skip to content'),
   nav: {
-    research: t('Pesquisa', 'Research'), results: t('Resultados', 'Results'), publications: t('Publicações', 'Publications'),
+    research: t('Pesquisa', 'Research'), results: t('Resultados', 'Results'), campaigns: t('Campanhas', 'Campaigns'), publications: t('Publicações', 'Publications'),
     projects: t('Projetos', 'Projects'), methods: t('Métodos', 'Methods'), data: t('Dados', 'Data'), code: t('Código', 'Code'),
     updates: t('Atualizações', 'Updates'), about: t('Sobre', 'About'), contact: t('Contato', 'Contact')
   },

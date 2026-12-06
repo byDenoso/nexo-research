@@ -1,0 +1,7 @@
+@import '@fontsource-variable/figtree/wght.css';
+
+/* Site typeface. The variable names predate the change of family. */
+:root {
+  --font-plex-sans: 'Figtree Variable', 'IBM Plex Sans';
+  --nx-display: 'Figtree Variable', system-ui, sans-serif;
+}

@@ -1,5 +1,5 @@
 {
-  "": "2026-12-01",
+  "": "2026-12-06",
   "/research": "2026-12-01",
   "/results": "2026-11-25",
   "/publications": "2026-12-01",
@@ -20,5 +20,6 @@
   "/research/anomalies": "2026-12-01",
   "/research/reproducibility": "2026-12-01",
   "/observatorio": "2026-12-01",
-  "/conhecimento": "2026-12-01"
+  "/conhecimento": "2026-12-01",
+  "/campaigns": "2026-12-06"
 }
