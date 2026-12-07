@@ -27,7 +27,7 @@ export const CAMPAIGNS: readonly Campaign[] = [
       'Sete estatísticas de grande ângulo e uma busca em todo o céu, comparadas com 100 mil céus simulados.',
       'Seven large-angle statistics and an all-sky search, compared with 100,000 simulated skies.'
     ),
-    image: '/imagery/planck-smica.jpg',
+    image: '/imagery/planck-smica.webp',
     code: `${REPO}/tree/main/campaigns/cmb-hawking`,
     plan: `${REPO}/blob/main/campaigns/cmb-hawking/anomalies/PREREG_ANOMALIAS_v2.md`,
     doi: '10.5281/zenodo.24908847',
@@ -41,7 +41,7 @@ export const CAMPAIGNS: readonly Campaign[] = [
       'Busca por uma mudança abrupta no brilho padronizado em 62 cortes de redshift, comparada com 10 mil simulações.',
       'A search for an abrupt change in standardised brightness at 62 redshift cuts, compared with 10,000 simulations.'
     ),
-    image: '/imagery/desi-tile.jpg',
+    image: '/imagery/desi-tile.webp',
     doi: '10.5281/zenodo.23934478',
   },
   {
@@ -53,7 +53,7 @@ export const CAMPAIGNS: readonly Campaign[] = [
       'Pacote em Python que registra versão, parâmetros e resultado de cada cálculo do CAMB 1.6.6. Os espectros foram comparados com o CLASS 3.4.5 em cinco cosmologias, com TT dentro de 0,18 %, EE de 0,37 % e TE de 0,24 % entre l = 30 e 2500.',
       'A Python package that records version, parameters and result of each CAMB 1.6.6 calculation. The spectra were compared with CLASS 3.4.5 in five cosmologies, with TT within 0.18 per cent, EE within 0.37 per cent and TE within 0.24 per cent for l = 30 to 2500.'
     ),
-    image: '/imagery/planck-smica.jpg',
+    image: '/imagery/planck-smica.webp',
     code: `${REPO}/tree/main/campaigns/camb-next`,
     doi: '10.5281/zenodo.24914948',
   },
@@ -66,7 +66,7 @@ export const CAMPAIGNS: readonly Campaign[] = [
       'Supergigantes azuis do disco de Andrômeda usadas para medir o movimento da galáxia no céu.',
       'Blue supergiants in the disc of Andromeda used to measure the motion of the galaxy on the sky.'
     ),
-    image: '/imagery/m31-unwise.jpg',
+    image: '/imagery/m31-unwise.webp',
     doi: '10.5281/zenodo.24914787',
   },
   {
@@ -78,7 +78,7 @@ export const CAMPAIGNS: readonly Campaign[] = [
       'Busca em metade do céu. A outra metade fica guardada para o teste final.',
       'A search over half of the sky. The other half is kept aside for the final test.'
     ),
-    image: '/imagery/abell370-ls.jpg',
+    image: '/imagery/abell370-ls.webp',
   },
 ];
 
