@@ -54,6 +54,7 @@ export const CAMPAIGNS: readonly Campaign[] = [
       'Blue supergiants in the disc of Andromeda used to measure the motion of the galaxy on the sky.'
     ),
     image: '/imagery/m31-unwise.jpg',
+    doi: '10.5281/zenodo.24914787',
   },
   {
     id: 'lenses',
