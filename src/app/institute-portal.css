@@ -97,10 +97,10 @@ html:root[data-theme] body:has(.research-story,.open-results)::after{content:non
 
 /* Cabeçalho: fundo semitransparente nos dois temas, para o texto que passa por trás não competir com o menu. */
 html:root[data-theme="dark"] body .site-header::before {
-  background: rgb(9 13 22 / .88) !important;
+  background: rgb(9 13 22 / .94) !important;
   -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
 }
 html:root[data-theme="light"] body .site-header::before {
-  background: rgb(255 255 255 / .9) !important;
+  background: rgb(255 255 255 / .94) !important;
   -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
 }
