@@ -23,6 +23,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci --no-audit --no-fund
+      - name: Generate the data files the type check imports
+        run: npm run data:build
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
