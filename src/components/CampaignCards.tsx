@@ -7,8 +7,8 @@ export function CampaignCards({locale, heading = 'h3'}: {locale: Locale; heading
   const Title = heading;
   return (
     <ul role="list" className={styles.grid}>
-      {CAMPAIGNS.map(campaign => (
-        <li key={campaign.id} id={campaign.id} className={styles.card}>
+      {CAMPAIGNS.map((campaign, index) => (
+        <li key={campaign.id} id={campaign.id} className={styles.card} data-glow data-reveal style={{'--i': index} as React.CSSProperties}>
           <div className={styles.image} style={{backgroundImage: `url(${campaign.image})`}} role="presentation" />
           <div className={styles.body}>
             <p className={styles.meta}>

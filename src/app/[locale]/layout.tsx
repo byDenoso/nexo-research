@@ -6,6 +6,7 @@ import '../explore-collection.css';
 import {Footer} from '@/components/Footer';
 import {Header} from '@/components/Header';
 import {MotionObserver} from '@/components/Motion';
+import {SiteFX} from '@/components/SiteFX';
 import {D, tr} from '@/lib/dict';
 import {HTML_LANG, LOCALES, isLocale} from '@/lib/i18n';
 import {SITE_URL, pageMeta} from '@/lib/seo';
@@ -48,6 +49,7 @@ export default async function LocaleLayout({children, params}: {children: ReactN
         <main id="main" className="flex-1" tabIndex={-1}>{children}</main>
         <Footer locale={locale} />
         <MotionObserver />
+        <SiteFX />
       </body>
     </html>
   );

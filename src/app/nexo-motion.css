@@ -1,0 +1,93 @@
+/* Motion and interaction layer (home, campaigns, site-wide).
+   The legacy reset (`*{animation:none!important}`) stays; keyframes here re-enable only
+   named effects with a more specific selector. Everything sits behind
+   prefers-reduced-motion: no-preference, and content is visible without it. */
+:root {
+  --nx-ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Reading progress */
+.nx-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  height: 3px;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, #1d6fd1, #5fd0e8);
+  pointer-events: none;
+}
+
+.site-header { transition: box-shadow .35s ease, background-color .35s ease; }
+html[data-scrolled] .site-header { box-shadow: 0 10px 28px -18px rgb(11 31 58 / .45); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Scroll reveals */
+  html[data-js] [data-reveal] {
+    opacity: 0;
+    translate: 0 30px;
+    transition: opacity .8s var(--nx-ease) calc(var(--i, 0) * 90ms), translate .95s var(--nx-ease) calc(var(--i, 0) * 90ms);
+  }
+  html[data-js] [data-reveal][data-in] { opacity: 1; translate: none; }
+  html[data-js] [data-reveal='fade'] { translate: none; }
+  html[data-js] [data-reveal='left'] { translate: -36px 0; }
+  html[data-js] [data-reveal='left'][data-in] { translate: none; }
+
+  /* Hero entrance */
+  @keyframes nx-word {
+    from { opacity: 0; translate: 0 .55em; filter: blur(8px); }
+    to { opacity: 1; translate: none; filter: blur(0); }
+  }
+  @keyframes nx-rise {
+    from { opacity: 0; translate: 0 22px; }
+    to { opacity: 1; translate: none; }
+  }
+  @keyframes nx-marquee {
+    to { transform: translateX(-50%); }
+  }
+  @keyframes nx-cue {
+    0%, 100% { translate: 0 0; opacity: .55; }
+    50% { translate: 0 7px; opacity: 1; }
+  }
+  @keyframes nx-pulse {
+    0% { box-shadow: 0 0 0 0 rgb(95 208 232 / .55); }
+    100% { box-shadow: 0 0 0 .8rem rgb(95 208 232 / 0); }
+  }
+  html[data-js] .nx-word {
+    display: inline-block;
+    animation: nx-word 1s var(--nx-ease) both !important;
+    animation-delay: calc(120ms + var(--w, 0) * 75ms) !important;
+  }
+  html[data-js] .nx-rise {
+    animation: nx-rise .9s var(--nx-ease) both !important;
+    animation-delay: calc(420ms + var(--w, 0) * 110ms) !important;
+  }
+  html[data-js] .nx-marquee-track { animation: nx-marquee 38s linear infinite !important; }
+  .nx-marquee:hover .nx-marquee-track { animation-play-state: paused !important; }
+  html[data-js] .nx-cue { animation: nx-cue 2.2s ease-in-out infinite !important; }
+  html[data-js] .nx-live { animation: nx-pulse 2.4s ease-out infinite !important; }
+}
+
+/* Magnetic / glow targets */
+[data-magnetic] {
+  translate: var(--tx, 0) var(--ty, 0);
+  transition: translate .35s var(--nx-ease), background-color .2s ease, box-shadow .3s ease;
+}
+[data-glow]::after,
+[data-tilt]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / .2), transparent 62%);
+  opacity: 0;
+  transition: opacity .3s ease;
+  pointer-events: none;
+}
+[data-glow]:hover::after,
+[data-tilt]:hover::after { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-glow]::after, [data-tilt]::after { display: none; }
+  .nx-cue { display: none; }
+}

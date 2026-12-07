@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {CampaignCards} from '@/components/CampaignCards';
+import {CountPercent} from '@/components/CountPercent';
 import {ExpansionBookmark} from '@/components/ExpansionBookmark';
+import {HeroField} from '@/components/HeroField';
 import {IMAGE_CREDITS} from '@/lib/campaigns';
 import {isLocale, pick, type Locale} from '@/lib/i18n';
 import {href, pageMeta} from '@/lib/seo';
@@ -13,6 +15,8 @@ const share = simulations.comparable / simulations.total;
 function percent(value: number, locale: Locale) {
   return new Intl.NumberFormat(locale === 'pt' ? 'pt-BR' : 'en', {style: 'percent', maximumFractionDigits: 1}).format(value);
 }
+
+const SOURCES = ['DESI DR1', 'Gaia DR4', 'Planck', 'JWST', 'Euclid', 'SDSS', 'Pantheon+', 'CAMB'] as const;
 
 const copy = {
   pt: {
@@ -82,10 +86,12 @@ const copy = {
 function SimulationShare({locale}: {locale: Locale}) {
   const t = copy[locale];
   return (
-    <figure className={styles.figure}>
+    <figure className={styles.figure} data-reveal style={{'--i': 2} as React.CSSProperties}>
       <figcaption>{t.figure}</figcaption>
-      <div className={styles.track} aria-hidden="true">
-        <span style={{inlineSize: share * 100 + '%'}} />
+      <div className={styles.dots} data-reveal="fade" aria-hidden="true">
+        {Array.from({length: 100}, (_, index) => (
+          <i key={index} data-on={index < Math.floor(share * 100) ? '' : index === Math.floor(share * 100) ? 'part' : undefined} style={{'--d': index} as React.CSSProperties} />
+        ))}
       </div>
       <ul className={styles.legend}>
         <li><span aria-hidden="true" /><strong>{percent(share, locale)}</strong> {t.comparable}</li>
@@ -108,19 +114,22 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
   return (
     <div className={styles.home}>
       <ExpansionBookmark locale={locale}/>
-      <section className={styles.hero}>
+      <section className={styles.hero} data-hero>
+        <HeroField />
         <div className={styles.heroShade}>
           <div className={`wrap ${styles.heroInner}`}>
             <div className={styles.heroText}>
-              <h1>{t.title}</h1>
-              <p className={styles.introduction}>{t.introduction}</p>
-              <Link data-results-cta className={styles.explore} href={href(locale, '/results')} prefetch={false}>
+              <h1>{t.title.split(' ').map((word, index, words) => (
+                <span key={index}><span className="nx-word" style={{'--w': index} as React.CSSProperties}>{word}</span>{index < words.length - 1 ? ' ' : ''}</span>
+              ))}</h1>
+              <p className={`${styles.introduction} nx-rise`} style={{'--w': 0} as React.CSSProperties}>{t.introduction}</p>
+              <Link data-results-cta data-magnetic className={`${styles.explore} nx-rise`} style={{'--w': 1} as React.CSSProperties} href={href(locale, '/results')} prefetch={false}>
                 {t.explore} <span aria-hidden="true">→</span>
               </Link>
             </div>
             <nav className={styles.shortcuts} aria-label={t.shortcutsLabel}>
-              {t.shortcuts.map(([kicker, title, path]) => (
-                <Link key={path} href={href(locale, path)} prefetch={false}>
+              {t.shortcuts.map(([kicker, title, path], index) => (
+                <Link key={path} href={href(locale, path)} prefetch={false} className="nx-rise" style={{'--w': 3 + index} as React.CSSProperties}>
                   <span className={styles.kicker}>{kicker}</span>
                   <strong>{title} <span aria-hidden="true">→</span></strong>
                 </Link>
@@ -131,18 +140,29 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
       </section>
       <p className={`wrap ${styles.credit}`}>{t.heroCredit}</p>
 
+      <div className={styles.marquee} aria-hidden="true">
+        <div className={`${styles.marqueeTrack} nx-marquee-track`}>
+          {[0, 1].map(copy => (
+            <ul key={copy}>
+              {SOURCES.map(name => <li key={name}>{name}</li>)}
+            </ul>
+          ))}
+        </div>
+      </div>
+
       <section className={`wrap ${styles.about}`}>
-        <p>{t.about}</p>
+        <p data-reveal="left">{t.about}</p>
         <dl>
-          {t.facts.map(([term, value]) => <div key={term}><dt>{term}</dt><dd>{value}</dd></div>)}
+          {t.facts.map(([term, value], index) => <div key={term} data-reveal style={{'--i': index} as React.CSSProperties}><dt>{term}</dt><dd>{value}</dd></div>)}
         </dl>
       </section>
 
       <section className={`wrap ${styles.block}`} aria-labelledby="programmes">
-        <h2 id="programmes">{t.programs}</h2>
+        <h2 id="programmes" data-reveal>{t.programs}</h2>
         <div className={styles.tiles}>
           {t.tiles.map(([title, detail, path, image], index) => (
-            <Link key={path} href={href(locale, path)} prefetch={false} className={styles.tile} data-image={image}>
+            <Link key={path} href={href(locale, path)} prefetch={false} className={styles.tile} data-image={image} data-tilt data-reveal style={{'--i': index} as React.CSSProperties}>
+              <span className={styles.go} aria-hidden="true">→</span>
               <span className={styles.kicker}>{String(index + 1).padStart(2, '0')}</span>
               <strong>{title}</strong>
               <span>{detail}</span>
@@ -152,7 +172,7 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
       </section>
 
       <section className={`wrap ${styles.block}`} aria-labelledby="campaigns">
-        <div>
+        <div data-reveal>
           <h2 id="campaigns">{t.campaigns}</h2>
           <p className={styles.lead}>{t.campaignsLead}</p>
         </div>
@@ -165,9 +185,9 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
 
       <section className={styles.feature} aria-labelledby="featured-result">
         <div className={`wrap ${styles.featureInner}`}>
-          <div>
+          <div data-reveal>
             <p className={styles.kicker}>{t.featured}</p>
-            <h2 id="featured-result"><strong>{percent(share, locale)}</strong> {t.finding}</h2>
+            <h2 id="featured-result"><CountPercent value={share} locale={locale} /> {t.finding}</h2>
             <p className={styles.method}>{t.method}</p>
             <a className={styles.source} href={simulations.source}>{t.sourceLabel}</a>
           </div>

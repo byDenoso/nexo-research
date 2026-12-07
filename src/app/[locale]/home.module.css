@@ -30,8 +30,31 @@
 
 /* Hero */
 .hero {
-  background: var(--home-night) url('/imagery/desi-hero.jpg') center / cover no-repeat;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--home-night);
   color: var(--home-on-night);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: -5%;
+  z-index: -2;
+  background: url('/imagery/desi-hero.jpg') center / cover no-repeat;
+  transform: translate3d(calc(var(--hx, 0) * -16px), calc(var(--hy, 0) * -12px + var(--hs, 0) * 70px), 0) scale(1.04);
+  transition: transform .7s cubic-bezier(.22, 1, .36, 1);
+  will-change: transform;
+}
+
+.hero :global(.nx-field) {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
 .heroShade {
@@ -84,7 +107,12 @@
   text-decoration: none;
 }
 
-.explore:hover { background: #dbe9f8; }
+.explore {
+  transition: background-color .2s ease, box-shadow .3s ease;
+}
+.explore span { display: inline-block; transition: translate .3s cubic-bezier(.22, 1, .36, 1); }
+.explore:hover { background: #dbe9f8; box-shadow: 0 0 0 .5rem rgb(255 255 255 / .14); }
+.explore:hover span { translate: 6px 0; }
 
 .shortcuts {
   display: flex;
@@ -109,6 +137,20 @@
 .shortcuts .kicker { color: #d6dde8; }
 .shortcuts strong { font-size: 1.375rem; font-weight: 700; letter-spacing: -.01em; }
 .shortcuts strong span { color: var(--home-cyan); }
+.shortcuts a { position: relative; transition: border-color .3s ease; }
+.shortcuts a::before {
+  content: '';
+  position: absolute;
+  inset: -1px 0 auto 0;
+  height: 2px;
+  background: var(--home-cyan);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform .5s cubic-bezier(.22, 1, .36, 1);
+}
+.shortcuts a:hover::before, .shortcuts a:focus-visible::before { transform: scaleX(1); }
+.shortcuts strong span { display: inline-block; transition: translate .3s cubic-bezier(.22, 1, .36, 1); }
+.shortcuts a:hover strong span { translate: 6px 0; }
 .shortcuts a:hover strong { text-decoration: underline; text-underline-offset: .2em; }
 
 .credit {
@@ -181,23 +223,54 @@
   min-width: 0;
   padding: 1.5rem;
   overflow: hidden;
+  isolation: isolate;
   border-radius: .375rem;
   background-color: var(--home-night);
-  background-size: cover;
-  background-position: center;
   color: var(--home-on-night);
   text-decoration: none;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .35s ease-out, box-shadow .4s ease;
 }
 
-.tile[data-image='desi'] { background-image: linear-gradient(180deg, rgb(5 7 11 / .05) 30%, rgb(5 7 11 / .9) 100%), url('/imagery/desi-tile.jpg'); }
-.tile[data-image='m31'] { background-image: linear-gradient(180deg, rgb(5 7 11 / .05) 30%, rgb(5 7 11 / .9) 100%), url('/imagery/m31-unwise.jpg'); }
-.tile[data-image='lens'] { background-image: linear-gradient(180deg, rgb(5 7 11 / .05) 30%, rgb(5 7 11 / .9) 100%), url('/imagery/abell370-ls.jpg'); }
-.tile[data-image='cmb'] { background-image: linear-gradient(180deg, rgb(5 7 11 / .05) 30%, rgb(5 7 11 / .9) 100%), url('/imagery/planck-smica.jpg'); }
+.tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-size: cover;
+  background-position: center;
+  transition: transform 1s cubic-bezier(.22, 1, .36, 1), filter .5s ease;
+}
+
+.tile:hover, .tile:focus-visible { box-shadow: 0 24px 40px -22px rgb(5 7 11 / .7); }
+.tile:hover::before, .tile:focus-visible::before { transform: scale(1.09); filter: saturate(1.2); }
+
+.tile[data-image='desi']::before { background-image: linear-gradient(180deg, rgb(5 7 11 / .05) 30%, rgb(5 7 11 / .9) 100%), url('/imagery/desi-tile.jpg'); }
+.tile[data-image='m31']::before { background-image: linear-gradient(180deg, rgb(5 7 11 / .05) 30%, rgb(5 7 11 / .9) 100%), url('/imagery/m31-unwise.jpg'); }
+.tile[data-image='lens']::before { background-image: linear-gradient(180deg, rgb(5 7 11 / .05) 30%, rgb(5 7 11 / .9) 100%), url('/imagery/abell370-ls.jpg'); }
+.tile[data-image='cmb']::before { background-image: linear-gradient(180deg, rgb(5 7 11 / .05) 30%, rgb(5 7 11 / .9) 100%), url('/imagery/planck-smica.jpg'); }
+
+.go {
+  position: absolute;
+  inset: 1.1rem 1.1rem auto auto;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  background: #fff;
+  color: #0b1f3a;
+  font-weight: 700;
+  opacity: 0;
+  translate: -10px 10px;
+  transition: opacity .3s ease, translate .45s cubic-bezier(.22, 1, .36, 1);
+}
+.tile:hover .go, .tile:focus-visible .go { opacity: 1; translate: 0 0; }
 
 .tile .kicker { color: #d6dde8; }
-.tile strong { font-size: 1.875rem; font-weight: 700; line-height: 1.07; letter-spacing: -.02em; }
+.tile strong { transition: translate .5s cubic-bezier(.22, 1, .36, 1); font-size: 1.875rem; font-weight: 700; line-height: 1.07; letter-spacing: -.02em; }
 .tile > span:last-child { color: var(--home-on-night-soft); font-size: .9375rem; line-height: 1.4; }
-.tile:hover strong { text-decoration: underline; text-underline-offset: .15em; }
+.tile:hover strong { translate: 0 -4px; text-decoration: underline; text-underline-offset: .15em; }
 
 .more { margin: 0; font-weight: 600; }
 .more a { color: var(--accent); }
@@ -243,15 +316,36 @@
 .figure { margin: 0; }
 .figure figcaption { margin-bottom: 1rem; color: #d6dde8; font-size: .9375rem; }
 
-.track {
-  display: flex;
-  height: 1.25rem;
-  overflow: hidden;
-  border-radius: 999px;
-  background: #2a3550;
+.dots {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: clamp(.35rem, 1.2vw, .6rem);
+  max-width: 24rem;
 }
 
-.track span { display: block; background: var(--home-cyan); }
+.dots i {
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background: #2a3550;
+  outline: 1px solid #3a476a;
+  transition: background-color .45s ease, scale .45s cubic-bezier(.34, 1.56, .64, 1), box-shadow .45s ease;
+}
+
+.dots[data-in] i[data-on] {
+  background: var(--home-cyan);
+  outline-color: transparent;
+}
+
+.dots[data-in] i[data-on='part'] { background: linear-gradient(90deg, var(--home-cyan) 80%, #2a3550 80%); }
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(html[data-js]) .dots i { scale: .55; }
+  :global(html[data-js]) .dots[data-in] i {
+    scale: 1;
+    transition-delay: calc(var(--d) * 16ms);
+  }
+  .dots[data-in] i[data-on]:hover { scale: 1.35; box-shadow: 0 0 .9rem rgb(95 208 232 / .8); transition-delay: 0s; }
+}
 
 .legend {
   display: grid;
@@ -267,3 +361,47 @@
 .legend li > span { flex: none; width: .7rem; height: .7rem; border-radius: 999px; background: var(--home-cyan); }
 .legend li:last-child > span { background: #2a3550; outline: 1px solid #6b7896; }
 .legend strong { font-variant-numeric: tabular-nums; }
+
+/* Data-source marquee */
+.marquee {
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marqueeTrack { display: flex; width: max-content; }
+
+.marqueeTrack ul {
+  display: flex;
+  flex: none;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.marqueeTrack li {
+  padding: 1rem 2.25rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: .8125rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.marqueeTrack li::after {
+  content: '';
+  display: inline-block;
+  width: .35rem;
+  height: .35rem;
+  margin-inline-start: 4.5rem;
+  border-radius: 999px;
+  background: var(--home-cyan);
+  vertical-align: middle;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee { overflow-x: auto; }
+  .marqueeTrack ul + ul { display: none; }
+}
