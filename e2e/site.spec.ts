@@ -309,13 +309,14 @@ test('language switch preserves records and URL filters', async ({page}) => {
   await expect(page).toHaveURL(/\/en\/results\/redshift-sensitivity-des-sn5yr-and-union3$/);
 });
 
-test('the homepage is responsive and shows a sourced result without a canvas', async ({page}) => {
+test('the homepage is responsive and shows a sourced result with only the decorative hero canvas', async ({page}) => {
   for (const width of [360,390,768,1440]) {
     await page.setViewportSize({width,height:900});
     await page.goto('/pt');
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
     await expect(page.locator('main figure')).toBeVisible();
-    await expect(page.locator('main canvas')).toHaveCount(0);
+    await expect(page.locator('main canvas')).toHaveCount(1);
+    await expect(page.locator('main canvas')).toHaveAttribute('aria-hidden', 'true');
     await expect(page.getByRole('link', {name: 'Dados e figuras no Zenodo'})).toBeVisible();
     await expect(page.getByRole('heading',{level:1})).toHaveCount(1);
   }

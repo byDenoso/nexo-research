@@ -7,6 +7,8 @@
 }
 
 .card {
+  position: relative;
+  transition: translate .45s cubic-bezier(.22, 1, .36, 1), box-shadow .45s ease;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -16,7 +18,11 @@
   scroll-margin-top: 6rem;
 }
 
+.card:hover { translate: 0 -6px; box-shadow: 0 26px 44px -26px rgb(11 31 58 / .5); }
+
 .image {
+  position: relative;
+  overflow: hidden;
   height: 10.5rem;
   background-color: #05070b;
   background-size: cover;
@@ -85,3 +91,16 @@
 }
 
 .links span { color: var(--muted); }
+
+.image::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  transition: transform 1s cubic-bezier(.22, 1, .36, 1);
+}
+.card:hover .image::before { transform: scale(1.08); }
+@media (prefers-reduced-motion: reduce) {
+  .card:hover { translate: none; }
+  .card:hover .image::before { transform: none; }
+}
