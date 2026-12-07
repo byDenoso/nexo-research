@@ -45,6 +45,19 @@ export const CAMPAIGNS: readonly Campaign[] = [
     doi: '10.5281/zenodo.23934478',
   },
   {
+    id: 'camb-next',
+    area: t('Códigos de cosmologia', 'Cosmology codes'),
+    state: 'done',
+    title: t('CAMB Next: cada cálculo do CAMB com seu manifesto', 'CAMB Next: every CAMB run with its manifest'),
+    summary: t(
+      'Pacote em Python que registra versão, parâmetros e resultado de cada cálculo do CAMB 1.6.6. Os espectros foram comparados com o CLASS 3.4.5 em cinco cosmologias, com TT dentro de 0,18 %, EE de 0,37 % e TE de 0,24 % entre l = 30 e 2500.',
+      'A Python package that records version, parameters and result of each CAMB 1.6.6 calculation. The spectra were compared with CLASS 3.4.5 in five cosmologies, with TT within 0.18 per cent, EE within 0.37 per cent and TE within 0.24 per cent for l = 30 to 2500.'
+    ),
+    image: '/imagery/planck-smica.jpg',
+    code: `${REPO}/tree/main/campaigns/camb-next`,
+    doi: '10.5281/zenodo.24914948',
+  },
+  {
     id: 'm31',
     area: t('Grupo Local', 'Local Group'),
     state: 'running',
