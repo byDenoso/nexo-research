@@ -7,6 +7,7 @@ import type {ResultCardData} from '../components/ui.tsx';
 import {familyQuestion, familyEntry, readResult, isNegative} from './editorial.ts';
 import {fold} from './search.ts';
 import {visualText} from './visual-language.ts';
+import {MAIN_OF} from './main-questions.ts';
 
 export function toResultCard(item: Result, locale: Locale): ResultCardData {
   return {
@@ -16,8 +17,8 @@ export function toResultCard(item: Result, locale: Locale): ResultCardData {
 }
 
 
-export function toFamilyRows(families: Family[], locale: Locale): FamilyRow[] {
-  return families.map(family => ({
+function baseRow(family: Family, locale: Locale): FamilyRow {
+  return ({
     slug: pathSlug(family, locale),
     title: visualText(familyQuestion(family, locale),locale),
     technicalTitle: familyQuestion(family, locale),
@@ -39,5 +40,29 @@ export function toFamilyRows(families: Family[], locale: Locale): FamilyRow[] {
       pick(family.title, 'pt'), pick(family.title, 'en'), pick(family.description, 'pt'), pick(family.description, 'en'), family.slug,
       ...family.records.flatMap(item => [pick(item.question, 'pt'), pick(item.question, 'en'), pick(item.result, 'pt'), pick(item.result, 'en')])
     ].join(' '))
-  }));
+  });
+}
+
+// Perguntas relacionadas ficam sob a principal; a lista mostra quais foram reunidas.
+export function toFamilyRows(families: Family[], locale: Locale): FamilyRow[] {
+  const merged = new Map<string, Family[]>();
+  for (const family of families) {
+    const main = MAIN_OF[family.slugs.en];
+    if (main) merged.set(main, [...(merged.get(main) ?? []), family]);
+  }
+  return families.filter(family => !MAIN_OF[family.slugs.en]).map(family => {
+    const row = baseRow(family, locale), extra = merged.get(family.slugs.en) ?? [];
+    if (!extra.length) return row;
+    const rest = extra.map(item => baseRow(item, locale));
+    return {
+      ...row,
+      recordCount: row.recordCount + rest.reduce((n, r) => n + r.recordCount, 0),
+      lines: [...new Set([...row.lines, ...rest.flatMap(r => r.lines)])],
+      statuses: [...new Set([...row.statuses, ...rest.flatMap(r => r.statuses)])],
+      surveys: [...new Set([...row.surveys, ...rest.flatMap(r => r.surveys)])],
+      negative: row.negative || rest.some(r => r.negative),
+      haystack: [row.haystack, ...rest.map(r => r.haystack)].join(' '),
+      related: rest.map(r => ({slug: r.slug, title: r.title, recordCount: r.recordCount}))
+    };
+  });
 }
