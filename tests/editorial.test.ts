@@ -23,7 +23,8 @@ describe('catalogue search', () => {
   it('indexes the editorial family title and description, in both languages', () => {
     expect(find('Concentração do sinal por redshift')).toContain('concentracao-do-sinal-por-redshift');
     expect(find('redshift localisation')).toContain('concentracao-do-sinal-por-redshift');
-    expect(find('floresta lyα')).toContain('direcao-do-ajuste-e-componentes-bao');
+    // Perguntas relacionadas ficam sob a principal, e a busca as encontra por ela.
+    expect(find('floresta lyα')).toContain('exclusao-de-tracadores-bao');
   });
 
   it('keeps internal identifiers out of public search', () => {
@@ -101,8 +102,8 @@ describe('public reading layer', () => {
     }
   });
   it('indexes plain-language questions without losing source terminology', () => {
-    expect(find('retirar supernovas proximas')).toContain('exclusao-de-faixas-de-redshift');
-    expect(find('fitting assumptions')).toContain('robustez-da-escala-bao');
+    expect(find('retirar supernovas proximas')).toContain('concentracao-do-sinal-por-redshift');
+    expect(find('fitting assumptions')).toContain('exclusao-de-tracadores-bao');
     expect(find('T-05ae703af393')).toEqual([]);
   });
   it('keeps a negative outcome distinct from the evidence state', () => {

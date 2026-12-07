@@ -24,6 +24,7 @@ export type FamilyRow = {
   statuses: Status[];
   surveys: string[];
   haystack: string;
+  related?: {slug: string; title: string; recordCount: number}[];
 };
 const lines = Object.keys(D.lines.items) as Line[];
 const statuses = Object.keys(D.status) as Status[];
@@ -193,6 +194,7 @@ export function ResultsBrowser({rows, locale}: {rows: FamilyRow[]; locale: Local
                 <div>
                   <h3><Link prefetch={false} href={href(locale, '/results/families/' + row.slug)}>{row.title}</Link></h3>
                   <p>{row.surveys.length ? (locale==='pt'?'Observações mencionadas: ':'Observations mentioned: ')+row.surveys.join(' · ') : locale==='pt'?'Explore os testes e as condições da análise.':'Explore the tests and analysis conditions.'}</p>
+                  {row.related?.length ? <details className="nx-catalogue-detail"><summary>{locale==='pt'?`Reúne ${row.related.length} ${row.related.length===1?'pergunta relacionada':'perguntas relacionadas'}`:`Groups ${row.related.length} related ${row.related.length===1?'question':'questions'}`}</summary><ul role="list">{row.related.map(item=><li key={item.slug}><Link prefetch={false} className="text-link" href={href(locale, '/results/families/' + item.slug)}>{item.title}</Link> · {item.recordCount} {locale==='pt'?(item.recordCount===1?'execução':'execuções'):(item.recordCount===1?'run':'runs')}</li>)}</ul></details> : null}
                   <details className="nx-catalogue-detail"><summary>{locale==='pt'?'Contexto científico':'Scientific context'}</summary>{row.technicalTitle!==row.title && <p>{row.technicalTitle}</p>}<p>{row.description}</p></details>
                 </div>
                 <div className="nx-question-run">
