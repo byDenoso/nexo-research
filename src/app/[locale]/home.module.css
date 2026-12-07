@@ -36,7 +36,7 @@
   position: absolute;
   inset: -5%;
   z-index: -2;
-  background: url('/imagery/desi-hero.jpg') center / cover no-repeat;
+  background: url('/imagery/desi-hero.webp') center / cover no-repeat;
   transform: translate3d(calc(var(--hx, 0) * -16px), calc(var(--hy, 0) * -12px + var(--hs, 0) * 70px), 0) scale(1.04);
   transition: transform .7s cubic-bezier(.22, 1, .36, 1);
   will-change: transform;
@@ -239,10 +239,10 @@
 .tile:hover, .tile:focus-visible { box-shadow: 0 24px 40px -22px rgb(5 7 11 / .7); }
 .tile:hover::before, .tile:focus-visible::before { transform: scale(1.09); filter: saturate(1.2); }
 
-.tile[data-image='desi']::before { background-image: linear-gradient(180deg, rgb(5 7 11 / .05) 30%, rgb(5 7 11 / .9) 100%), url('/imagery/desi-tile.jpg'); }
-.tile[data-image='m31']::before { background-image: linear-gradient(180deg, rgb(5 7 11 / .05) 30%, rgb(5 7 11 / .9) 100%), url('/imagery/m31-unwise.jpg'); }
-.tile[data-image='lens']::before { background-image: linear-gradient(180deg, rgb(5 7 11 / .05) 30%, rgb(5 7 11 / .9) 100%), url('/imagery/abell370-ls.jpg'); }
-.tile[data-image='cmb']::before { background-image: linear-gradient(180deg, rgb(5 7 11 / .05) 30%, rgb(5 7 11 / .9) 100%), url('/imagery/planck-smica.jpg'); }
+.tile[data-image='desi']::before { background-image: linear-gradient(180deg, rgb(5 7 11 / .05) 30%, rgb(5 7 11 / .9) 100%), url('/imagery/desi-tile.webp'); }
+.tile[data-image='m31']::before { background-image: linear-gradient(180deg, rgb(5 7 11 / .05) 30%, rgb(5 7 11 / .9) 100%), url('/imagery/m31-unwise.webp'); }
+.tile[data-image='lens']::before { background-image: linear-gradient(180deg, rgb(5 7 11 / .05) 30%, rgb(5 7 11 / .9) 100%), url('/imagery/abell370-ls.webp'); }
+.tile[data-image='cmb']::before { background-image: linear-gradient(180deg, rgb(5 7 11 / .05) 30%, rgb(5 7 11 / .9) 100%), url('/imagery/planck-smica.webp'); }
 
 .go {
   position: absolute;
