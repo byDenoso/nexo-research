@@ -46,7 +46,7 @@ export default async function PublicationsPage({params}: Props) {
   return <>
     <PageHead title={t.title} lead={t.lead}/>
     <div className="wrap page-body">
-      {groups.map(group => <section key={group.id} className="mb-12" aria-labelledby={group.id}>
+      {groups.filter(group => group.entries.length > 0).map(group => <section key={group.id} className="mb-12" aria-labelledby={group.id}>
         <h2 id={group.id} className="mb-4 text-2xl font-semibold">{group.title}</h2>
         <ul role="list" className="bibliography">{group.entries.map(paper => <Entry key={paper.id} paper={paper} locale={locale}/>)}</ul>
       </section>)}

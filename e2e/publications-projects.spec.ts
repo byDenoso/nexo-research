@@ -9,11 +9,7 @@ for (const locale of ['pt', 'en']) {
     await expect(archive.locator('li').first()).toHaveId('pantheon-transition');
     await expect(archive.locator('li').first()).toContainText(/preprint/i);
     await expect(archive.getByRole('link', {name:/DOI/})).toHaveAttribute('href','https://doi.org/10.5281/zenodo.19433374');
-    await expect(review.locator('li')).toHaveCount(4);
-    await expect(review.locator('li').first()).toHaveId('pantheon-redshift-step');
-    for (const row of await review.locator('li').all()) {
-      await expect(row.locator('.inst-label')).toContainText(/revis|editor/i);
-    }
+    await expect(review).toHaveCount(0);
     const ids = await page.locator('li[id]').evaluateAll(nodes => nodes.map(n => n.id));
     await page.goto(`/${locale}/projects`);
     const papers = page.locator('[data-project-publications] a');
