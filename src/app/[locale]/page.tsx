@@ -20,7 +20,7 @@ const SOURCES = ['DESI DR1', 'Gaia DR4', 'Planck', 'JWST', 'Euclid', 'SDSS', 'Pa
 
 const copy = {
   pt: {
-    title: 'Pesquisa independente em cosmologia',
+    title: 'Instituto de Pesquisa NEXO',
     introduction: 'Estudamos a expansão do Universo, o movimento de Andrômeda e o fundo cósmico de micro-ondas com dados públicos do DESI, do Gaia e do Planck.',
     explore: 'Explorar resultados',
     heroCredit: 'Fatia do céu com 31.845 galáxias do DESI DR1. Cada ponto é uma galáxia.',
@@ -51,7 +51,7 @@ const copy = {
     smaller: 'Sinal menor que nos dados',
   },
   en: {
-    title: 'Independent research in cosmology',
+    title: 'NEXO Research Institute',
     introduction: 'We study the expansion of the Universe, the motion of Andromeda and the cosmic microwave background with public data from DESI, Gaia and Planck.',
     explore: 'Explore results',
     heroCredit: 'A slice of the sky with 31,845 galaxies from DESI DR1. Each point is a galaxy.',

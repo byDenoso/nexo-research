@@ -74,10 +74,10 @@ export function HeroField() {
           const y = Math.random() * height;
           let nearest = Infinity;
           for (const n of nodes) nearest = Math.min(nearest, Math.hypot(n.x - x, n.y - y));
-          const score = (nodes.length ? nearest : 1) * (0.35 + 0.65 * (x / width));
+          const score = (nodes.length ? nearest : 1) * (0.8 + 0.2 * (x / width));
           if (score > bestScore) {
             bestScore = score;
-            best = {x, y, mass: Math.exp(gauss() * 0.7)};
+            best = {x, y, mass: Math.exp(gauss() * 0.22)};
           }
         }
         nodes.push(best!);
