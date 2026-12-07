@@ -10,7 +10,7 @@ import {useEffect, useRef} from 'react';
 
 type Particle = {x: number; y: number; r: number; depth: number; age: number; seed: number};
 
-const LINK = 118;
+const LINK = 100;
 const PUSH = 150;
 
 export function HeroField() {
@@ -53,7 +53,7 @@ export function HeroField() {
       canvas!.width = Math.round(width * dpr);
       canvas!.height = Math.round(height * dpr);
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.min(150, Math.round((width * height) / 9500));
+      const count = Math.min(320, Math.round((width * height) / 3600));
       particles = Array.from({length: count}, () => {
         const p = {} as Particle;
         spawn(p, true);
@@ -124,7 +124,7 @@ export function HeroField() {
           const dy = a.y - b.y;
           const d2 = dx * dx + dy * dy;
           if (d2 > LINK * LINK) continue;
-          const o = (1 - Math.sqrt(d2) / LINK) * 0.32 * Math.min(a.age, b.age);
+          const o = (1 - Math.sqrt(d2) / LINK) * 0.27 * Math.min(a.age, b.age);
           ctx!.strokeStyle = `rgba(110,210,235,${o.toFixed(3)})`;
           ctx!.beginPath();
           ctx!.moveTo(a.x, a.y);
