@@ -18,7 +18,7 @@ export function CampaignCards({locale, heading = 'h3'}: {locale: Locale; heading
             <Title className={styles.title}>{pick(campaign.title, locale)}</Title>
             <p className={styles.summary}>{pick(campaign.summary, locale)}</p>
             <p className={styles.links}>
-              {campaign.code && <a href={campaign.code}>{pt ? 'Código e pacote' : 'Code and package'}</a>}
+              {campaign.code && <a href={campaign.code}>{pt ? 'Código e pacote' : 'Code and package'} · {campaign.id === 'camb-next' ? 'CAMB Next' : campaign.id === 'cmb-hawking' ? 'CMB Hawking' : pick(campaign.area, locale)}</a>}
               {campaign.plan && <a href={campaign.plan}>{pt ? 'Pré-registro' : 'Analysis plan'}</a>}
               {campaign.doi && <a href={'https://doi.org/' + campaign.doi}>DOI {campaign.doi}</a>}
               {!campaign.code && !campaign.doi && <span>{pt ? 'Pacote em preparação' : 'Package in preparation'}</span>}

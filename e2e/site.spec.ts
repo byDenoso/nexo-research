@@ -4,7 +4,9 @@ import {getFamilies} from '../src/lib/families';
 import {href} from '../src/lib/seo';
 import {PAGE_SIZE} from '../src/lib/search';
 
-const families = getFamilies(getResults()).length;
+import {MAIN_OF} from '../src/lib/main-questions';
+const questions = getFamilies(getResults());
+const families = questions.filter(f => !MAIN_OF[f.slugs.en]).length;
 const catalogue = getManifest().catalogue;
 const allFamilies = `${families} de ${families}`;
 
@@ -49,8 +51,8 @@ for (const locale of ['pt', 'en'] as const) {
 
 test('results page filters, paginates and links to a detail page', async ({page}) => {
   await page.goto('/pt/results');
-  await expect(page.getByRole('status').filter({hasText: 'exibidas'})).toContainText('24 de');
-  await page.getByRole('button', {name: 'Mostrar mais'}).click();
+  await expect(page.getByRole('status').filter({hasText: 'exibidas'})).toContainText(`${Math.min(families,PAGE_SIZE)} de ${families}`);
+  for (let i=PAGE_SIZE; i<families; i+=PAGE_SIZE) await page.getByRole('button', {name: 'Mostrar mais'}).click();
   await expect(page.getByRole('status').filter({hasText: 'exibidas'})).toContainText(allFamilies);
   await page.getByLabel('Buscar').fill('DESI');
   const shown = page.getByRole('status').filter({hasText: 'exibidas'});
@@ -68,7 +70,7 @@ test.describe('initial results', () => {
   test('the first page is readable before browser scripts run', async ({page}) => {
     await page.goto('/pt/results');
     const records = page.getByRole('main').getByRole('article');
-    await expect(records).toHaveCount(24);
+    await expect(records).toHaveCount(Math.min(families,PAGE_SIZE));
     await expect(records.first().getByRole('heading').getByRole('link')).toHaveAttribute('href', /\/pt\/results\/families\//);
   });
 });
@@ -77,6 +79,11 @@ test.describe('catalogue without scripts', () => {
   test.use({javaScriptEnabled: false});
   test('every family is reachable through server-rendered pages', async ({page}) => {
     await page.goto('/pt/results');
+    if (families <= PAGE_SIZE) {
+      await expect(page.locator('.nx-question-index a[href*="/results/families/"]')).toHaveCount(questions.length);
+      await expect(page.getByRole('link', {name: 'Mostrar mais'})).toHaveCount(0);
+      return;
+    }
     await page.getByRole('link', {name: 'Mostrar mais'}).click();
     await expect(page).toHaveURL(/\/pt\/results\/page\/2$/);
     await expect(page.getByRole('main').getByRole('article')).toHaveCount(Math.min(PAGE_SIZE, families - PAGE_SIZE));
@@ -88,7 +95,7 @@ test.describe('catalogue without scripts', () => {
 
 test('search ignores accents and reads the editorial family titles', async ({page}) => {
   await page.goto('/pt/results');
-  await expect(page.getByRole('button', {name: 'Mostrar mais'})).toBeVisible();
+  await expect(page.locator('.nx-question-index article')).toHaveCount(Math.min(families,PAGE_SIZE));
   const shown = page.getByRole('status').filter({hasText: 'exibidas'});
   await page.getByLabel('Buscar').fill('tracadores');
   await expect(shown).not.toContainText(allFamilies);
@@ -128,9 +135,14 @@ test('a highlighted record carries its dossier and its own figure', async ({page
 
 test('the catalogue opens a family or the selected run directly', async ({page}) => {
   await page.goto('/en/results');
-  const family = page.locator('.nx-question-index article').filter({has: page.getByRole('heading', {name: 'How much does the fit change when nearby supernovae are removed?', exact: true})});
-  await expect(family.getByRole('link', {name: /^Read a run for/})).toHaveAttribute('href', '/en/results/redshift-sensitivity-des-sn5yr-and-union3');
+  const family = page.locator('li[data-family="redshift-concentration"]');
+  await expect(family.getByRole('link', {name: /^Read a run for/})).toHaveAttribute('href', /^\/en\/results\/[^/]+$/);
   await family.getByRole('heading').getByRole('link').click();
+  await expect(page).toHaveURL('/en/results/families/redshift-concentration');
+  await expect(page.locator('.journal-measure strong')).toHaveText('44%');
+  await expect(page.locator('.journal-group summary')).toContainText('16 records on this page · 63 in this group');
+  await page.locator('.journal-group summary').click();
+  await page.locator('.journal-group a[href$="/redshift-exclusion"]').click();
   await expect(page).toHaveURL('/en/results/families/redshift-exclusion');
   await expect(page.locator('main .sens-dot')).toHaveCount(34);
 });
@@ -184,7 +196,9 @@ test('the compact menu opens and navigates with the keyboard', async ({page}) =>
 
 test('result filters are labelled and operable from the keyboard', async ({page}) => {
   await page.goto('/pt/results');
-  await expect(page.getByRole('button', {name: 'Mostrar mais'})).toBeVisible();
+  await expect(page.locator('.nx-question-index article')).toHaveCount(Math.min(families,PAGE_SIZE));
+  const toggle = page.getByRole('button', {name: 'Filtros +', exact: true});
+  if (await toggle.isVisible()) await toggle.press('Enter');
   const survey = page.getByLabel('Levantamento mencionado');
   await survey.focus();
   await survey.selectOption('Planck');
@@ -309,14 +323,14 @@ test('language switch preserves records and URL filters', async ({page}) => {
   await expect(page).toHaveURL(/\/en\/results\/redshift-sensitivity-des-sn5yr-and-union3$/);
 });
 
-test('the homepage is responsive and shows a sourced result with only the decorative hero canvas', async ({page}) => {
+test('the homepage is responsive and shows a sourced result with the original DESI field', async ({page}) => {
   for (const width of [360,390,768,1440]) {
     await page.setViewportSize({width,height:900});
     await page.goto('/pt');
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
     await expect(page.locator('main figure')).toBeVisible();
-    await expect(page.locator('main canvas')).toHaveCount(1);
-    await expect(page.locator('main canvas')).toHaveAttribute('aria-hidden', 'true');
+    await expect(page.locator('main canvas')).toHaveCount(0);
+    expect(await page.locator('[data-hero]').evaluate(el => getComputedStyle(el, '::before').backgroundImage)).toContain('desi-hero.jpg');
     await expect(page.getByRole('link', {name: 'Dados e figuras no Zenodo'})).toBeVisible();
     await expect(page.getByRole('heading',{level:1})).toHaveCount(1);
   }

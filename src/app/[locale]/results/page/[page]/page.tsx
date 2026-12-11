@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import {notFound} from 'next/navigation';
+import {notFound, redirect} from 'next/navigation';
 import {FamilyCard, PageHead} from '@/components/ui';
 import {getResults} from '@/lib/data';
 import {byLatest, getFamilies} from '@/lib/families';
@@ -28,10 +28,13 @@ export async function generateMetadata({params}: {params: Promise<{locale: strin
 export default async function ResultsPageN({params}: {params: Promise<{locale: string; page: string}>}) {
   const {locale, page} = await params;
   const number = Number(page);
-  const total = pageCount();
-  if (!isLocale(locale) || !Number.isInteger(number) || number < 2 || number > total) notFound();
+  const legacyCount = pageCount();
+  if (!isLocale(locale) || !Number.isInteger(number) || number < 2 || number > legacyCount) notFound();
   const rows = toFamilyRows(byLatest(getFamilies(getResults())), locale);
+  const total = Math.ceil(rows.length / PAGE);
   const shown = rows.slice((number - 1) * PAGE, number * PAGE);
+  // Keep legacy page links valid after grouping related questions.
+  if (!shown.length) redirect(href(locale, '/results'));
   const target = (value: number) => href(locale, value === 1 ? '/results' : `/results/page/${value}`);
   return (
     <>

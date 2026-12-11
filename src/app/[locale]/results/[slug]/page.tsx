@@ -1,3 +1,4 @@
+import {SchoolLink} from '@/components/SchoolLink';
 import {ResultPointExplorer} from '@/components/ResultPointExplorer';
 import {visualText} from '@/lib/visual-language';
 import {ModelCurves} from '@/components/experiments/ModelCurves';
@@ -114,6 +115,7 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
           {item.statusSource !== 'default' && <p className="record-status-note">{approval?.statusNote ? pick(approval.statusNote, locale) : tr(D.status[item.status].d, locale)}</p>}
         </div>
       </header>
+      {item.figure && <div className="wrap journal-main-figure"><Figure item={item} locale={locale} /></div>}
       <section className="wrap brief-reading" aria-label={pt ? 'Contexto da análise' : 'Analysis context'}>
         <div><h2>{pt ? 'Contexto científico' : 'Scientific context'}</h2><p>{visualText(reading.why,locale)}</p></div>
         <div className="visible-limit" id={hasConditions && !limitCount ? "limits" : undefined}><strong>{pt ? 'Leitura do resultado' : 'Result interpretation'}</strong><p>{visualText(reading.limit,locale)}</p><p className="evidence-explained">{tr(D.status[item.status].d, locale)}</p></div>
@@ -124,7 +126,6 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
           <Block id="question" title={tr(R.question, locale)}><p>{visualText(scientificText(pick(item.question, locale), locale),locale)}</p></Block>
           <div className="card record-evidence">
             <Block id="result" title={tr(R.result, locale)}><p>{visualText(scientificText(pick(item.result, locale), locale),locale)}</p></Block>
-            <Figure item={item} locale={locale} />
             {limitCount > 0 && (
               <Block id="limits" className="record-limits" title={tr(R.limits, locale)}>{dossier?.corrections?.length ? <p className="record-correction">{pt ? 'O resumo de origem apresenta as condições do teste; as correções e os valores adicionais constam na reexecução abaixo.' : 'The source summary specifies the test conditions; corrections and additional values appear in the rerun below.'}</p> : null}<ul>{conditions.map((entry, index) => <li key={index}>{visualText(entry,locale)}</li>)}</ul></Block>
             )}
@@ -237,6 +238,7 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
           {dossier?.nonPhantomProfile && <NonPhantomProfile profile={dossier.nonPhantomProfile} locale={locale} />}
         </div>
       )}
+      <div className="wrap"><SchoolLink locale={locale} lines={item.lines} title={pick(item.question,locale)} /></div>
     </article>
   );
 }

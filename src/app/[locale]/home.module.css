@@ -42,15 +42,6 @@
   will-change: transform;
 }
 
-.hero :global(.nx-field) {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
 .heroShade {
   background: linear-gradient(90deg, rgb(5 7 11 / .86) 0%, rgb(5 7 11 / .5) 48%, rgb(5 7 11 / .12) 100%);
 }
@@ -58,7 +49,7 @@
 .heroInner {
   display: flex;
   flex-direction: column;
-  min-height: min(46rem, 88svh);
+  min-height: clamp(33rem, 69svh, 45rem);
 }
 
 .heroText {
@@ -67,14 +58,14 @@
   align-items: flex-start;
   gap: 1.6rem;
   max-width: 44rem;
-  padding-block: clamp(3rem, 9vw, 7rem) clamp(2.5rem, 5vw, 4.5rem);
+  padding-block: clamp(2.8rem, 5vw, 5.5rem) clamp(2.5rem, 5vw, 4.5rem);
 }
 
 :global(html:root[data-theme]) .home .hero h1 {
   margin: 0;
   color: var(--home-on-night);
-  font-size: clamp(2.6rem, 7vw, 5.5rem);
-  font-weight: 800;
+  font-size: clamp(2.6rem, 6.1vw, 5.35rem);
+  font-weight: 640;
   line-height: .98;
   letter-spacing: -.035em;
   text-wrap: balance;
@@ -129,7 +120,7 @@
 }
 
 .shortcuts .kicker { color: #d6dde8; }
-.shortcuts strong { font-size: 1.375rem; font-weight: 700; letter-spacing: -.01em; }
+.shortcuts strong { font-size: 1.22rem; font-weight: 700; letter-spacing: -.01em; }
 .shortcuts strong span { color: var(--home-cyan); }
 .shortcuts a { position: relative; transition: border-color .3s ease; }
 .shortcuts a::before {
@@ -271,7 +262,7 @@
 
 /* Featured result */
 .feature {
-  background: rgb(5 7 11 / .72);
+  background: #002d78;
   -webkit-backdrop-filter: blur(14px) saturate(130%);
   backdrop-filter: blur(14px) saturate(130%);
   color: var(--home-on-night);
@@ -282,7 +273,7 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
   gap: 2.5rem 4rem;
   align-items: center;
-  padding-block: clamp(3.5rem, 8vw, 6rem);
+  padding-block: clamp(2.4rem, 4vw, 4rem);
 }
 
 .feature .kicker { color: #d6dde8; }
@@ -316,7 +307,7 @@
   display: grid;
   grid-template-columns: repeat(10, 1fr);
   gap: clamp(.35rem, 1.2vw, .6rem);
-  max-width: 24rem;
+  max-width: 19rem;
 }
 
 .dots i {
@@ -358,46 +349,31 @@
 .legend li:last-child > span { background: #2a3550; outline: 1px solid #6b7896; }
 .legend strong { font-variant-numeric: tabular-nums; }
 
-/* Data-source marquee */
-.marquee {
-  overflow: hidden;
-  border-block: 1px solid var(--line);
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+.heroInner{position:relative}
+.edition,.plate{font:500 .75rem/1.5 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:#bcd6ff}
+.edition{display:flex;align-items:center;gap:1rem}
+.edition::before{content:"";width:2.7rem;height:2px;background:#69bfff}
+.plate{position:absolute;right:0;top:46%;text-decoration:none;background:#051229cc;border-left:2px solid #75c7ff;padding:.85rem 1.15rem}
+.plate span{display:block;color:#fff;font-size:1rem}
+.plate:hover{background:#0033a0}
+.hero + .credit{margin-block:.9rem}
+.explore{border-radius:5px}
+.tile small{font: .72rem/1.35 var(--font-mono);color:#e1ebff}
+.tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#030b1bbf,transparent 88%)}
+@media(min-width:52rem){
+ .tiles{grid-template-columns:1.15fr 1fr;gap:1rem}
+ .tile{min-height:14rem}
+ .tile:first-child{grid-row:span 2;padding:2.1rem}
+ .tile:first-child strong{font-size:clamp(2rem,3.5vw,3.6rem)}
+ .tile:last-child{grid-column:1/-1;min-height:10rem}
+ .figure{justify-self:center}
 }
-
-.marqueeTrack { display: flex; width: max-content; }
-
-.marqueeTrack ul {
-  display: flex;
-  flex: none;
-  align-items: center;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.marqueeTrack li {
-  padding: 1rem 2.25rem;
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: .8125rem;
-  letter-spacing: .22em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.marqueeTrack li::after {
-  content: '';
-  display: inline-block;
-  width: .35rem;
-  height: .35rem;
-  margin-inline-start: 4.5rem;
-  border-radius: 999px;
-  background: var(--home-cyan);
-  vertical-align: middle;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee { overflow-x: auto; }
-  .marqueeTrack ul + ul { display: none; }
+@media(max-width:60rem){.plate{display:none}}
+@media(max-width:47rem){
+ .heroText{gap:1.1rem;padding-block:3rem}
+ .shortcuts{gap:.65rem;padding-bottom:1.6rem}
+ .shortcuts a{flex:1 1 100%;padding-top:.65rem;gap:.2rem}
+ .shortcuts strong{font-size:1.08rem}
+ .heroShade{background:linear-gradient(90deg,#040914cc,#05091761)}
+ .tile{min-height:16rem}
 }

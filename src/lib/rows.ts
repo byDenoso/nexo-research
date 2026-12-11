@@ -18,7 +18,12 @@ export function toResultCard(item: Result, locale: Locale): ResultCardData {
 
 
 function baseRow(family: Family, locale: Locale): FamilyRow {
+  const figures = family.records.flatMap(r => r.figure ? [r.figure] : []);
+  const axis = figures[0]?.y;
+  const values = figures.filter(f => f.y.label.en === axis?.label.en && f.y.unit === axis.unit)
+    .flatMap(f => f.series.flatMap(s => s.points.map(p => p.y))).filter(Number.isFinite);
   return ({
+    preview: axis && values.length > 1 ? {label: pick(axis.label, locale), unit: axis.unit, values} : null,
     slug: pathSlug(family, locale),
     title: visualText(familyQuestion(family, locale),locale),
     technicalTitle: familyQuestion(family, locale),

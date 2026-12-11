@@ -3,7 +3,6 @@ import {notFound} from 'next/navigation';
 import {CampaignCards} from '@/components/CampaignCards';
 import {CountPercent} from '@/components/CountPercent';
 import {ExpansionBookmark} from '@/components/ExpansionBookmark';
-import {HeroField} from '@/components/HeroField';
 import {IMAGE_CREDITS} from '@/lib/campaigns';
 import {isLocale, pick, type Locale} from '@/lib/i18n';
 import {href, pageMeta} from '@/lib/seo';
@@ -15,8 +14,6 @@ const share = simulations.comparable / simulations.total;
 function percent(value: number, locale: Locale) {
   return new Intl.NumberFormat(locale === 'pt' ? 'pt-BR' : 'en', {style: 'percent', maximumFractionDigits: 1}).format(value);
 }
-
-const SOURCES = ['DESI DR1', 'Gaia DR4', 'Planck', 'JWST', 'Euclid', 'SDSS', 'Pantheon+', 'CAMB'] as const;
 
 const copy = {
   pt: {
@@ -115,10 +112,10 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
     <div className={styles.home}>
       <ExpansionBookmark locale={locale}/>
       <section className={styles.hero} data-hero>
-        <HeroField />
         <div className={styles.heroShade}>
           <div className={`wrap ${styles.heroInner}`}>
             <div className={styles.heroText}>
+              <div className={styles.edition}>{locale==='pt'?'Cosmologia observacional':'Observational cosmology'}</div>
               <h1>{t.title.split(' ').map((word, index, words) => (
                 <span key={index}><span className="nx-word" style={{'--w': index} as React.CSSProperties}>{word}</span>{index < words.length - 1 ? ' ' : ''}</span>
               ))}</h1>
@@ -127,6 +124,9 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
                 {t.explore} <span aria-hidden="true">→</span>
               </Link>
             </div>
+            <a className={styles.plate} href={href(locale,'/observatorio#estruturas')}>
+              <span>DESI DR1</span> {locale==='pt'?'31.845 galáxias':'31,845 galaxies'} ↗
+            </a>
             <nav className={styles.shortcuts} aria-label={t.shortcutsLabel}>
               {t.shortcuts.map(([kicker, title, path], index) => (
                 <Link key={path} href={href(locale, path)} prefetch={false} className="nx-rise" style={{'--w': 3 + index} as React.CSSProperties}>
@@ -140,15 +140,17 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
       </section>
       <p className={`wrap ${styles.credit}`}>{t.heroCredit}</p>
 
-      <div className={styles.marquee} aria-hidden="true">
-        <div className={`${styles.marqueeTrack} nx-marquee-track`}>
-          {[0, 1].map(copy => (
-            <ul key={copy}>
-              {SOURCES.map(name => <li key={name}>{name}</li>)}
-            </ul>
-          ))}
+      <section className={styles.feature} aria-labelledby="featured-result">
+        <div className={`wrap ${styles.featureInner}`}>
+          <div data-reveal>
+            <p className={styles.kicker}>{t.featured}  /  Pantheon+</p>
+            <h2 id="featured-result"><CountPercent value={share} locale={locale} /> {t.finding}</h2>
+            <p className={styles.method}>{t.method}</p>
+            <a className={styles.source} href={simulations.source}>{t.sourceLabel}</a>
+          </div>
+          <SimulationShare locale={locale} />
         </div>
-      </div>
+      </section>
 
       <section className={`wrap ${styles.about}`}>
         <p data-reveal="left">{t.about}</p>
@@ -164,6 +166,7 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
             <Link key={path} href={href(locale, path)} prefetch={false} className={styles.tile} data-image={image} data-tilt data-reveal style={{'--i': index} as React.CSSProperties}>
               <span className={styles.go} aria-hidden="true">→</span>
               <span className={styles.kicker}>{String(index + 1).padStart(2, '0')}</span>
+              <small>{['DESI DR1 · DESI Collaboration','M31 · unWISE / NASA / JPL-Caltech','Abell 370 · Legacy Surveys DR10','SMICA · ESA / Planck'][index]}</small>
               <strong>{title}</strong>
               <span>{detail}</span>
             </Link>
@@ -183,17 +186,7 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
         <p className={styles.credit}>{pick(IMAGE_CREDITS, locale)}</p>
       </section>
 
-      <section className={styles.feature} aria-labelledby="featured-result">
-        <div className={`wrap ${styles.featureInner}`}>
-          <div data-reveal>
-            <p className={styles.kicker}>{t.featured}</p>
-            <h2 id="featured-result"><CountPercent value={share} locale={locale} /> {t.finding}</h2>
-            <p className={styles.method}>{t.method}</p>
-            <a className={styles.source} href={simulations.source}>{t.sourceLabel}</a>
-          </div>
-          <SimulationShare locale={locale} />
-        </div>
-      </section>
+
     </div>
   );
 }

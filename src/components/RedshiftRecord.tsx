@@ -1,3 +1,4 @@
+import {SchoolLink} from '@/components/SchoolLink';
 import {familyFor, pathSlug} from '@/lib/families';
 import {ModelCurves} from '@/components/experiments/ModelCurves';
 import Link from 'next/link';
@@ -107,6 +108,7 @@ export function RedshiftRecord({item, dossier, locale}: {item: Result; dossier: 
         <ModelCurves locale={locale} />
         {dossier.nonPhantomProfile && <NonPhantomProfile profile={dossier.nonPhantomProfile} locale={locale} />}
       </div>
+      <div className="wrap"><SchoolLink locale={locale} lines={item.lines} title={pick(item.question,locale)} /></div>
     </article>
   );
 }

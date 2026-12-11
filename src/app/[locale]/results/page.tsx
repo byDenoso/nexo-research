@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
-import {CatalogueMap} from '@/components/CatalogueMap';
 import {ResultsBrowser} from '@/components/ResultsBrowser';
 import {getResults, getBuildDate} from '@/lib/data';
 import {byLatest, getFamilies} from '@/lib/families';
@@ -38,7 +37,6 @@ export default async function ResultsPage({params}: {params: Promise<{locale: st
         </dl>
       </header>
       <div className="wrap nx-catalogue-content">
-        <CatalogueMap rows={rows} locale={locale} />
         <ResultsBrowser rows={rows} locale={locale} />
         <section className="catalogue-note" aria-labelledby="reproduce-title">
           <h2 id="reproduce-title">{pt ? 'Reproduza os gráficos' : 'Reproduce the figures'}</h2>

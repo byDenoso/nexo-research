@@ -41,7 +41,7 @@ export function Header({locale}: {locale: Locale}) {
           </ul>
         </nav>
         <div className="header-controls">
-          <Link className="header-living" href={href(locale, '/results')} prefetch={false}>{label('results', locale)}</Link>
+          <Link className="header-living" aria-label={label('results', locale)} href={href(locale, '/results')} prefetch={false}>{pt ? 'Resultados' : 'Results'}</Link>
           <LanguageSwitch locale={locale} />
           <ThemeToggle label={tr(D.theme, locale)} />
           <SiteMenu locale={locale} sections={sections} tools={shortcuts} />

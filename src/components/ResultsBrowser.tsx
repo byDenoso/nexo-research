@@ -7,11 +7,13 @@ import type {Locale} from '@/lib/i18n';
 import type {Line, Status} from '@/lib/schemas';
 import {PAGE_SIZE as PAGE, matches} from '@/lib/search';
 import {href} from '@/lib/seo';
+import {CatalogueMap} from './CatalogueMap';
 import {EmptyState} from './ui';
 
 export type FamilyRow = {
   slug: string;
   title: string;
+  preview?: {label: string; unit: string; values: number[]} | null;
   technicalTitle?: string;
   description: string;
   finding: string;
@@ -32,6 +34,7 @@ const asLine = (value: string | null): Line | 'all' => (lines.some(line => line 
 const asStatus = (value: string | null): Status | 'all' => (statuses.some(status => status === value) ? value as Status : 'all');
 
 export function ResultsBrowser({rows, locale}: {rows: FamilyRow[]; locale: Locale}) {
+  const [advanced, showFilters] = useState(false);
   const [sort,setSort] = useState('editorial');
   const [query, setQuery] = useState('');
   const [line, setLine] = useState<Line | 'all'>('all');
@@ -128,17 +131,14 @@ export function ResultsBrowser({rows, locale}: {rows: FamilyRow[]; locale: Local
 
   return (
     <div>
-      <section className="nx-explore-topics" aria-label={locale==='pt'?'Explorar linhas de investigação':'Explore research areas'}>
-        <p>{locale==='pt'?'Escolha uma linha para explorar as perguntas e as evidências.':'Choose an area to explore its questions and evidence.'}</p>
-        <div className="nx-explore-categories" role="group" aria-label={locale==='pt'?'Áreas de pesquisa':'Research areas'}>
-          <button type="button" aria-pressed={line==='all'} onClick={()=>change(setLine)('all')}>{locale==='pt'?'Todas as áreas':'All areas'}</button>
-          {availableLines.map(code=><button key={code} type="button" aria-pressed={line===code} onClick={()=>change(setLine)(code)}>{tr(D.lines.items[code].n,locale)}</button>)}
-        </div>
-      </section>
-      <form onChangeCapture={event => {if (event.target instanceof HTMLSelectElement) remember();}} role="search" onSubmit={event => event.preventDefault()} className="results-filters nx-filters">
+      <form onChangeCapture={event => {if (event.target instanceof HTMLSelectElement) remember();}} role="search" onSubmit={event => event.preventDefault()} className="results-filters nx-filters" data-open={advanced}>
         <label className="wide-filter">{tr(f.search, locale)}
           <input placeholder={locale === 'pt' ? 'Pergunta, levantamento ou identificador…' : 'Question, survey or identifier…'} type="search" value={query} onChange={event => change(setQuery)(event.target.value)} autoComplete="off" />
         </label>
+        <button type="button" className="journal-toggle" aria-expanded={advanced} onClick={() => showFilters(!advanced)}>
+          {locale === 'pt' ? 'Filtros' : 'Filters'} {advanced ? '−' : '+'}
+        </button>
+        <button className="journal-clear" type="button" onClick={reset}>{locale === 'pt' ? 'Limpar' : 'Reset'}</button>
         {availableLines.length > 1 && (
           <label className="wide-filter">{tr(f.line, locale)}
             <select value={line} onChange={event => change(setLine)(event.target.value as Line | 'all')}>
@@ -180,6 +180,7 @@ export function ResultsBrowser({rows, locale}: {rows: FamilyRow[]; locale: Local
       <p className="filter-precision-note">{locale === 'pt'
         ? 'Levantamentos são identificados pelas menções nos resumos.'
         : 'Surveys are identified from mentions in the summaries.'}</p>
+      {filtered.length > 0 && <CatalogueMap rows={filtered} locale={locale} />}
       <h2 className="nx-index-title">{locale === 'pt' ? 'Perguntas científicas' : 'Research questions'}</h2>
       <p className="results-count" role="status" aria-live="polite" aria-atomic="true">
         <span key={`${shown.length}:${filtered.length}:${executionCount}`}>{shown.length} {tr(f.of, locale)} {filtered.length} {locale === 'pt' ? 'questões exibidas' : 'questions shown'} · {executionCount} {locale === 'pt' ? 'registros de testes' : 'test records'}</span>
@@ -198,6 +199,7 @@ export function ResultsBrowser({rows, locale}: {rows: FamilyRow[]; locale: Local
                   <details className="nx-catalogue-detail"><summary>{locale==='pt'?'Contexto científico':'Scientific context'}</summary>{row.technicalTitle!==row.title && <p>{row.technicalTitle}</p>}<p>{row.description}</p></details>
                 </div>
                 <div className="nx-question-run">
+                  {row.preview && <Preview data={row.preview} locale={locale} />}
                   <p>{row.recordCount} {locale === 'pt' ? (row.recordCount === 1 ? 'execução' : 'execuções') : (row.recordCount === 1 ? 'run' : 'runs')}</p>
                   <Link prefetch={false} className="text-link arrow-link" href={href(locale, '/results/' + row.entrySlug)}
                     aria-label={(locale === 'pt' ? 'Ler uma execução de ' : 'Read a run for ') + row.title}>
@@ -219,4 +221,17 @@ export function ResultsBrowser({rows, locale}: {rows: FamilyRow[]; locale: Local
       )}
     </div>
   );
+}
+
+// Each point is a reported measurement on the same axis. Keep the original units.
+function Preview({data, locale}: {data: NonNullable<FamilyRow['preview']>; locale: Locale}) {
+  const lo = Math.min(...data.values), hi = Math.max(...data.values);
+  const fmt = new Intl.NumberFormat(locale === 'pt' ? 'pt-BR' : 'en', {maximumSignificantDigits: 3});
+  return <figure className="journal-mini">
+    <svg viewBox="0 0 180 26" aria-hidden="true">
+      <path d="M6 13H174" stroke="currentColor" opacity=".3" />
+      {data.values.map((value,index) => <circle key={index} cx={lo===hi ? 90 : 6+168*(value-lo)/(hi-lo)} cy="13" r="3.8" fill="currentColor" opacity=".65" />)}
+    </svg>
+    <figcaption>{data.label} · {fmt.format(lo)} – {fmt.format(hi)} {data.unit}</figcaption>
+  </figure>;
 }

@@ -17,6 +17,8 @@ export function visualText(text: string, locale: Locale): string {
     [/w₀|\bw0\b/gu,'pressão/densidade da energia escura hoje','dark energy pressure/density today'],
     [/wₐ|\bwa\b/gu,'variação da energia escura','dark energy evolution'],
     [/\bfσ₈|\bfsigma8/gu,'crescimento ponderado pela amplitude das estruturas','growth weighted by structure amplitude'],
+    [/\bdo alto\s+ℓ/giu,'das pequenas escalas angulares','of small angular scales'],
+    [/\bdo baixo\s+ℓ/giu,'das grandes escalas angulares','of large angular scales'],
     [/alto\s+ℓ/giu,'pequenas escalas angulares','small angular scales'],
     [/baixo\s+ℓ/giu,'grandes escalas angulares','large angular scales'],
     [/high[–−-]?ℓ/giu,'pequenas escalas angulares','small angular scales'],
