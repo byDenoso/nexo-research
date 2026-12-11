@@ -5,9 +5,8 @@ test('cinematic title, section and menu entrances are bounded and accessible', a
   await page.goto('/pt');
   const title = page.getByRole('heading', {level: 1});
   await expect(title).toHaveAttribute('data-route-enter', '');
-  // The heavy observatory hero deliberately keeps the initial mobile viewport
-  // settled; all other page titles still get a shortened entrance.
-  expect(await title.evaluate(el => getComputedStyle(el).animationName)).toBe(isMobile ? 'none' : 'nx-title-arrive');
+  await expect(title).toHaveCSS('animation-name', 'nx-title-arrive');
+  await expect(title).toHaveCSS('animation-duration', isMobile ? '0.42s' : '0.7s');
   await expect(title).toBeVisible();
   const menu = page.locator('.site-menu');
   await menu.locator('summary').click();
@@ -32,17 +31,17 @@ test('hover responds to a fine pointer without changing document geometry', asyn
   test.skip(isMobile, 'Touch uses press and focus feedback, not hover.');
   await page.emulateMedia({reducedMotion: 'no-preference'});
   await page.goto('/en');
-  const card = page.locator('.home-card').first();
+  const card = page.locator('main a[data-image]').first();
   await card.scrollIntoViewIfNeeded();
   const initial = await card.evaluate(el => ({w: el.clientWidth, h: el.clientHeight}));
   await card.hover();
-  await expect(card).toHaveCSS('translate', '0px -3px');
+  await expect(card.locator('svg')).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 3, 0)');
   expect(await card.evaluate(el => ({w: el.clientWidth, h: el.clientHeight}))).toEqual(initial);
   await page.mouse.move(0, 0);
-  await expect(card).toHaveCSS('translate', 'none');
+  await expect(card.locator('svg')).toHaveCSS('transform','none');
   await page.emulateMedia({reducedMotion: 'reduce'});
   await card.hover();
-  await expect(card).toHaveCSS('translate', 'none');
+  await expect(card.locator('svg')).toHaveCSS('transform','none');
 });
 
 test('navigation preserves route, controls and readable data with either theme', async ({page}) => {
@@ -62,10 +61,14 @@ test('CMB rotation stops offscreen, on pause, and for reduced motion', async ({p
   await page.emulateMedia({reducedMotion: 'no-preference'});
   await page.goto('/pt/observatorio');
   const canvas = page.locator('.cmb-stage canvas');
-  const pause = page.getByRole('button', {name: 'Pausar rotação', exact: true});
-  const resume = page.getByRole('button', {name: 'Retomar rotação', exact: true});
+  const pause = page.locator('.cmb-sphere').getByRole('button', {name: 'Pausar rotação', exact: true});
+  const resume = page.locator('.cmb-sphere').getByRole('button', {name: 'Retomar rotação', exact: true});
   await canvas.scrollIntoViewIfNeeded();
-  await expect(pause).toBeEnabled({timeout: 15000});
+  await expect(resume).toBeEnabled({timeout: 15000});
+  await expect(canvas).toHaveAttribute('data-running','false');
+  await resume.click();
+  await canvas.scrollIntoViewIfNeeded();
+  await expect(pause).toBeEnabled();
   await expect(canvas).toHaveAttribute('data-running', 'true');
   await pause.click();
   await expect(canvas).toHaveAttribute('data-running', 'false');
@@ -84,8 +87,8 @@ test.describe('no JavaScript', () => {
   test('titles, cards, graphs and links are present without waiting for motion', async ({page}) => {
     await page.goto('/pt');
     await expect(page.getByRole('heading', {level: 1})).toBeVisible();
-    await expect(page.locator('.home-card').first()).toBeVisible();
-    await expect(page.locator('.nx-plot-track').first()).toHaveCSS('opacity', '1');
+    await expect(page.locator('main a[data-image]').first()).toBeVisible();
+    await expect(page.locator('section[aria-labelledby="featured-result"] figure svg')).toHaveCSS('opacity', '1');
     await expect(page.locator('html')).not.toHaveAttribute('data-lab-motion', '');
   });
 });

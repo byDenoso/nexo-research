@@ -109,7 +109,8 @@ test('3D expansion exports a frame and recovers after losing the graphics contex
   await forceMainRenderer(page);
   await page.goto('/pt');
   await expect(page.locator('.expansion-story')).toHaveCount(0);
-  await page.getByRole('navigation',{name:'Capítulos'}).getByRole('link',{name:'Experimento de expansão'}).click();
+  await page.locator('.site-menu summary').click();
+  await page.locator('.site-menu').getByRole('link',{name:'Experimento de expansão'}).click();
   await expect(page).toHaveURL(/\/pt\/resultado-vivo#expansao-em-etapas$/);
   const story=page.locator('#expansao-em-etapas'),stage=story.locator('.experiment-viewport');
   const supported=await page.evaluate(()=>{const gl=document.createElement('canvas').getContext('webgl2');gl?.getExtension('WEBGL_lose_context')?.loseContext();return !!gl;});

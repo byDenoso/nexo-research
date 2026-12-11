@@ -9,7 +9,7 @@ const routeTypes = [
   '/results/t-0e94e9e2951b', '/results/page/2',
 ];
 
-function widths(project: string) { return project === 'mobile' ? [295, 375] : [768, 1024, 1440]; }
+function widths(project: string) { return project === 'mobile' ? [295, 320, 375, 390] : [768, 1024, 1440, 1920]; }
 async function resizeSettled(page: Page, width: number) {
   await page.setViewportSize({width, height: 900});
   await page.evaluate(async () => {

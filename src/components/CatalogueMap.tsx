@@ -22,7 +22,7 @@ export function CatalogueMap({rows, locale}: {rows: FamilyRow[]; locale: Locale}
       <h2 id="catalogue-map-title">{pt ? 'Mapa das perguntas' : 'Research map'}</h2>
       <p>{pt ? 'Selecione um ponto para ver a pergunta. O tamanho indica o número de registros. O contorno tracejado indica um resultado negativo.' : 'Select a point to read a question. Size shows the record count. A dashed outline marks a negative result.'}</p>
       <div className={styles.reading} aria-live="polite">
-        <Link href={href(locale, '/results/families/'+active.slug)}>{active.title} →</Link>
+        <Link prefetch={false} href={href(locale, '/results/families/'+active.slug)}>{active.title} →</Link>
         <span>{active.recordCount} {pt ? (active.recordCount===1?'registro':'registros') : (active.recordCount===1?'record':'records')}</span>
       </div>
     </div>

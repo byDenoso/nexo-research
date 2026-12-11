@@ -1,3 +1,5 @@
+import {ErositaPlot} from './ErositaPlot';
+import {FigureExport} from '@/components/FigureExport';
 import {visualText} from '@/lib/visual-language';
 import type {ReactNode} from 'react';
 import {CountUp} from '@/components/Motion';
@@ -26,6 +28,7 @@ export function PairChart({item, locale, compact = false, children}: {item: Resu
   const pair = pairOf(item);
   const figure = item.figure;
   if (!pair || !figure) return null;
+  const interactive = !compact && item.slugs?.pt==='erosita-s8-em-funcao-do-redshift';
   const max = niceMax(Math.max(...pair.values));
   if (!(max > 0)) return null;
   const number = new Intl.NumberFormat(locale === 'pt' ? 'pt-BR' : 'en-GB', {maximumFractionDigits: 3});
@@ -39,7 +42,9 @@ export function PairChart({item, locale, compact = false, children}: {item: Resu
       <figcaption className="viz-head">
         <p className="viz-title">{visualText(pick(figure.y.label, locale),locale)}{unit ? ` (${unit})` : ''}</p>
       </figcaption>
-      <div className="pair-plot" aria-hidden="true">
+      {interactive &&
+        <ErositaPlot locale={locale} rows={pair.values.map((value,i)=>({value,label:labels[i]!,text:number.format(value)+' '+unit}))} />}
+      <div className="pair-plot"  aria-hidden="true">
         <div className="pair-track">
           <span className="pair-link" data-dir={to < from ? 'down' : 'up'} style={{insetInlineStart: `${100 * low / max}%`, inlineSize: `${100 * (high - low) / max}%`}} />
           <span className="pair-dot" data-step="0" style={{insetInlineStart: `${100 * from / max}%`}} />
@@ -47,15 +52,20 @@ export function PairChart({item, locale, compact = false, children}: {item: Resu
         </div>
         <div className="sens-ticks">{ticks.map(tick => <span key={tick} style={{insetInlineStart: `${100 * tick / max}%`}}>{number.format(tick)}{unit}</span>)}</div>
       </div>
-      <dl className="pair-values">
+      {interactive ? <table>
+        <caption>{pick(figure.y.label,locale)} ({unit})</caption>
+        <tbody>{pair.values.map((value,i)=><tr key={i}><th scope="row">{labels[i]}</th><td>{number.format(value)}</td></tr>)}</tbody>
+      </table> : <dl className="pair-values">
         {pair.values.map((value, index) => (
           <div key={index} data-step={index}>
             <dt><span className="pair-key" data-step={index} aria-hidden="true" />{visualText(labels[index]!,locale)}</dt>
             <dd><CountUp value={value} locale={locale === 'pt' ? 'pt-BR' : 'en-GB'} digits={(String(value).split('.')[1] ?? '').length} />{unit ? ` ${unit}` : ''}</dd>
           </div>
         ))}
-      </dl>
+      </dl>}
       <details><summary>{locale==='pt'?'Definição da medida':'Measurement definition'}</summary><p>{pick(figure.y.label,locale)} · {labels.join(' / ')}</p></details>
+      <FigureExport locale={locale} title={pick(figure.y.label,locale)} unit={unit} source={item.publicSource?.source.url ?? 'NEXO · atlas-public.json'}
+        note={pick(figure.caption,locale)} points={pair.values.map((value,i)=>({label:labels[i]!, value, second:i===1}))} />
       {children}
     </figure>
   );

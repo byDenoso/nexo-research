@@ -1,3 +1,5 @@
+import {ReadingMode} from '@/components/ReadingMode';
+import {CatalogueReturn} from '@/components/CatalogueReturn';
 import {SchoolLink} from '@/components/SchoolLink';
 import {toFamilyRows} from '@/lib/rows';
 import {sensitivityPoints} from '@/lib/sensitivity';
@@ -46,10 +48,15 @@ export default async function FamilyPage({params}: {params: Promise<{locale: str
     <article className="journal-family">
       <header className="record-head dark-chapter">
         <div className="wrap record-head-inner">
-          <Link className="text-link record-back" href={href(locale, '/results')}>← {locale === 'pt' ? 'Todas as perguntas' : 'All questions'}</Link>
+          <CatalogueReturn locale={locale} />
           <p className="kicker">{locale === 'pt' ? 'Pergunta científica' : 'Research question'}</p>
           <CatalogueTitle slug={family.slug}><CatalogueHeading title={visualText(familyQuestion(family, locale),locale)} /></CatalogueTitle>
-          <p className="record-status-note">{visualText(pick(family.description, locale),locale)}</p>{pick(family.description,locale)!==visualText(pick(family.description,locale),locale)&&<details><summary>{pt?'Descrição técnica':'Technical description'}</summary><p>{pick(family.description,locale)}</p></details>}
+          <ReadingMode locale={locale} technical={<>
+            <p className="record-status-note">{pick(family.description,locale)}</p>
+            <p>{pick(entry.method,locale)}</p>
+          </>}>
+            <p className="record-status-note">{visualText(pick(family.description,locale),locale)}</p>
+          </ReadingMode>
           <p className="family-subhead">{!group?.related && `${records} · `}{locale === 'pt' ? 'Último registro' : 'Latest record'}: {fmtDate(family.updatedAt, locale)}</p>
           {group?.related && <details className="journal-group">
             <summary>{pt ? `${records} nesta página · ${group.recordCount} no grupo` : `${records} on this page · ${group.recordCount} in this group`}</summary>

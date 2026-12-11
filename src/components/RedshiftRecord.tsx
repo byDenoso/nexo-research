@@ -1,3 +1,5 @@
+import {ReadingMode} from './ReadingMode';
+import {CatalogueReturn} from './CatalogueReturn';
 import {SchoolLink} from '@/components/SchoolLink';
 import {familyFor, pathSlug} from '@/lib/families';
 import {ModelCurves} from '@/components/experiments/ModelCurves';
@@ -24,7 +26,7 @@ export function RedshiftRecord({item, dossier, locale}: {item: Result; dossier: 
     <article className="nexo-editorial nx-record">
       <div className="wrap">
         <nav className="nx-crumbs" aria-label={pt ? 'Localização' : 'Breadcrumb'}>
-          <Link href={href(locale, '/results')}>{tr(D.results.title, locale)}</Link>
+          <CatalogueReturn locale={locale}/>
           <Link href={familyUrl}>{pt ? 'Cortes por redshift' : 'Redshift cuts'}</Link>
         </nav>
         <header className="nx-record-header" id="question">
@@ -33,7 +35,13 @@ export function RedshiftRecord({item, dossier, locale}: {item: Result; dossier: 
         </header>
         <div className="nx-lead nx-record-lead">
           <div className="nx-lead-copy" id="result">
-            <p className="nx-deck"><RedshiftFinding locale={locale} precise /></p>
+            <ReadingMode locale={locale} technical={<>
+              <p className="nx-deck"><RedshiftFinding locale={locale} precise /></p>
+              <p>{pt?'Comparamos ΛCDM e CPL com Ωₘ = 0,30 ± 0,01. A redução é 1 − Δχ² do corte / Δχ² da amostra completa. O intervalo em Ωₘ é uma condição do ajuste.':'We compare ΛCDM and CPL with Ωₘ = 0.30 ± 0.01. The reduction is 1 − Δχ² after exclusion / full-sample Δχ². The interval on Ωₘ is a fit condition.'}</p>
+            </>}>
+              <p className="nx-deck"><RedshiftFinding locale={locale} precise /></p>
+              <p>{pt?'O teste pergunta quanto da preferência pelo modelo variável se concentra nas supernovas próximas. As porcentagens medem a queda no ganho de ajuste.':'This test asks how much of the preference for the evolving model comes from nearby supernovae. The percentages measure the drop in fit improvement.'}</p>
+            </ReadingMode>
             <p className="nx-status">{tr(D.status[item.status].d, locale)}</p>
             <RedshiftLimit locale={locale} />
             <nav className="nx-jumps" aria-label={pt ? 'Seções do teste' : 'Sections of the test'}>
@@ -105,6 +113,11 @@ export function RedshiftRecord({item, dossier, locale}: {item: Result; dossier: 
             <Link className="text-link arrow-link" href={href(locale, '/data')}>{tr(D.data.title, locale)}</Link>
           </aside>
         </div>
+        <section className="run-links">
+          <h2>{pt?'Sensibilidade aos cortes de redshift':'Sensitivity to redshift cuts'}</h2>
+          <p>{pt?'Compare faixas e condições de ajuste. As variantes usam dados em comum.':'Compare ranges and fit conditions. Variants share data.'}</p>
+          <Link href={familyUrl+'#variants-heading'} className="text-link">{pt?'Explorar as execuções relacionadas':'Explore related runs'}</Link>
+        </section>
         <ModelCurves locale={locale} />
         {dossier.nonPhantomProfile && <NonPhantomProfile profile={dossier.nonPhantomProfile} locale={locale} />}
       </div>

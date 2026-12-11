@@ -5,7 +5,9 @@ export type Environment = {
   visible: boolean; hidden: boolean; light: boolean; reduced: boolean;
 };
 
+export type SkyPick = {layer:number; redshift:number; x:number; y:number};
 export type EngineCallbacks = {
+  picked: (value:SkyPick|null) => void;
   counts: (value: Counts) => void;
   running: (value: boolean) => void;
   size: (width: number, height: number) => void;
@@ -15,6 +17,7 @@ export type EngineCallbacks = {
 
 export type EngineCommand =
   | {kind: 'configure'; environment: Environment}
+  | {kind:'pick'; x:number; y:number; nearest:boolean}
   | {kind: 'rotate'; dx: number; dy: number; smooth: boolean}
   | {kind: 'zoom'; factor: number; smooth: boolean}
   | {kind: 'reset'}
@@ -25,6 +28,7 @@ export type EngineCommand =
 
 export type EngineRequest = {kind: 'init'; canvas: OffscreenCanvas; environment: Environment} | EngineCommand;
 export type EngineResponse =
+  | {kind:'picked';value:SkyPick|null}
   | {kind: 'booted'}
   | {kind: 'ready'}
   | {kind: 'counts'; value: Counts}

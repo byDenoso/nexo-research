@@ -1,13 +1,15 @@
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
+import {FigureExport} from '@/components/FigureExport';
 import {CampaignCards} from '@/components/CampaignCards';
-import {CountPercent} from '@/components/CountPercent';
+import {Arrow} from '@/components/Arrow';
 import {ExpansionBookmark} from '@/components/ExpansionBookmark';
 import {IMAGE_CREDITS} from '@/lib/campaigns';
 import {isLocale, pick, type Locale} from '@/lib/i18n';
 import {href, pageMeta} from '@/lib/seo';
 import styles from './home.module.css';
 
+const images=['desi-tile','m31-unwise','abell370-ls','planck-smica'];
 const simulations = {total: 10_000, comparable: 6_480, source: 'https://doi.org/10.5281/zenodo.23934478'} as const;
 const share = simulations.comparable / simulations.total;
 
@@ -39,7 +41,8 @@ const copy = {
     campaigns: 'Campanhas de pesquisa',
     campaignsLead: 'Cada campanha é uma análise com pergunta definida, código publicado e um pacote para download.',
     allCampaigns: 'Todas as campanhas',
-    featured: 'Resultado',
+    featured: 'Resultado em destaque',
+    question: 'O brilho das supernovas muda de forma abrupta?',
     finding: 'das simulações sem degrau igualaram ou superaram o sinal observado nas supernovas',
     method: 'No Pantheon+, procuramos uma mudança abrupta no brilho padronizado em 62 cortes de redshift. Flutuações estatísticas produziram sinais tão fortes quanto o dos dados em 6.480 das 10.000 simulações.',
     sourceLabel: 'Dados e figuras no Zenodo',
@@ -70,7 +73,8 @@ const copy = {
     campaigns: 'Research campaigns',
     campaignsLead: 'Each campaign is an analysis with a stated question, published code and a package to download.',
     allCampaigns: 'All campaigns',
-    featured: 'Result',
+    featured: 'Featured result',
+    question: 'Is there an abrupt change in supernova brightness?',
     finding: 'of simulations without a step matched or exceeded the signal seen in the supernova data',
     method: 'In Pantheon+, we searched for an abrupt change in standardised brightness at 62 redshift cuts. Statistical fluctuations produced a signal at least as strong as the one in the data in 6,480 out of 10,000 simulations.',
     sourceLabel: 'Data and figures on Zenodo',
@@ -83,17 +87,20 @@ const copy = {
 function SimulationShare({locale}: {locale: Locale}) {
   const t = copy[locale];
   return (
-    <figure className={styles.figure} data-reveal style={{'--i': 2} as React.CSSProperties}>
+    <figure className={styles.figure}>
       <figcaption>{t.figure}</figcaption>
-      <div className={styles.dots} data-reveal="fade" aria-hidden="true">
-        {Array.from({length: 100}, (_, index) => (
-          <i key={index} data-on={index < Math.floor(share * 100) ? '' : index === Math.floor(share * 100) ? 'part' : undefined} style={{'--d': index} as React.CSSProperties} />
-        ))}
-      </div>
+      <svg viewBox="0 0 400 40" role="img" aria-label={percent(share,locale)+' '+t.comparable}>
+        <rect width="400" height="40" fill="var(--line)" />
+        <rect width={400 * share} height="40" fill="currentColor" />
+        {Array.from({length: 9}, (_,i) => <path key={i} d={`M${40*(i+1)} 0v40`} stroke="var(--bg)" />)}
+      </svg>
       <ul className={styles.legend}>
-        <li><span aria-hidden="true" /><strong>{percent(share, locale)}</strong> {t.comparable}</li>
-        <li><span aria-hidden="true" /><strong>{percent(1 - share, locale)}</strong> {t.smaller}</li>
+        <li><span /><strong>{percent(share, locale)}</strong> {t.comparable}</li>
+        <li><span /><strong>{percent(1 - share, locale)}</strong> {t.smaller}</li>
       </ul>
+      <FigureExport locale={locale} title={'Pantheon+ · '+t.figure} note={t.method} source={simulations.source}
+        unit={locale==='pt'?'simulações':'simulations'}
+        points={[{label:t.comparable,value:simulations.comparable,selected:true},{label:t.smaller,value:simulations.total-simulations.comparable,second:true}]} />
     </figure>
   );
 }
@@ -112,63 +119,65 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
     <div className={styles.home}>
       <ExpansionBookmark locale={locale}/>
       <section className={styles.hero} data-hero>
-        <div className={styles.heroShade}>
-          <div className={`wrap ${styles.heroInner}`}>
-            <div className={styles.heroText}>
-              <div className={styles.edition}>{locale==='pt'?'Cosmologia observacional':'Observational cosmology'}</div>
-              <h1>{t.title.split(' ').map((word, index, words) => (
-                <span key={index}><span className="nx-word" style={{'--w': index} as React.CSSProperties}>{word}</span>{index < words.length - 1 ? ' ' : ''}</span>
-              ))}</h1>
-              <p className={`${styles.introduction} nx-rise`} style={{'--w': 0} as React.CSSProperties}>{t.introduction}</p>
-              <Link data-results-cta data-magnetic className={`${styles.explore} nx-rise`} style={{'--w': 1} as React.CSSProperties} href={href(locale, '/results')} prefetch={false}>
-                {t.explore} <span aria-hidden="true">→</span>
+        <picture>
+          <source type="image/webp" srcSet="/imagery/responsive/desi-hero-960.webp 960w, /imagery/responsive/desi-hero-1440.webp 1440w, /imagery/responsive/desi-hero-1800.webp 1800w" sizes="100vw" />
+          <img src="/imagery/desi-hero.jpg" alt="" fetchPriority="high" className={styles.sky} />
+        </picture>
+        <div className={`wrap ${styles.heroInner}`}>
+          <div className={styles.heroText}>
+            <p className={styles.edition}>{locale==='pt'?'Cosmologia observacional':'Observational cosmology'}</p>
+            <h1>{t.title}</h1>
+            <p className={styles.introduction}>{t.introduction}</p>
+            <div className={styles.actions}>
+              <Link data-results-cta className={styles.explore} href={href(locale, '/results')} prefetch={false}>
+                {t.explore} <Arrow />
               </Link>
+              <a href="#featured-result">{locale==='pt'?'Ver o destaque':'Featured result'}</a>
             </div>
-            <a className={styles.plate} href={href(locale,'/observatorio#estruturas')}>
-              <span>DESI DR1</span> {locale==='pt'?'31.845 galáxias':'31,845 galaxies'} ↗
-            </a>
-            <nav className={styles.shortcuts} aria-label={t.shortcutsLabel}>
-              {t.shortcuts.map(([kicker, title, path], index) => (
-                <Link key={path} href={href(locale, path)} prefetch={false} className="nx-rise" style={{'--w': 3 + index} as React.CSSProperties}>
-                  <span className={styles.kicker}>{kicker}</span>
-                  <strong>{title} <span aria-hidden="true">→</span></strong>
-                </Link>
-              ))}
-            </nav>
           </div>
+          <Link className={styles.plate} href={href(locale,'/observatorio#estruturas')} prefetch={false}>
+            <span>DESI DR1 <Arrow out /></span>
+            {t.heroCredit}
+          </Link>
         </div>
       </section>
-      <p className={`wrap ${styles.credit}`}>{t.heroCredit}</p>
 
-      <section className={styles.feature} aria-labelledby="featured-result">
-        <div className={`wrap ${styles.featureInner}`}>
-          <div data-reveal>
-            <p className={styles.kicker}>{t.featured}  /  Pantheon+</p>
-            <h2 id="featured-result"><CountPercent value={share} locale={locale} /> {t.finding}</h2>
-            <p className={styles.method}>{t.method}</p>
-            <a className={styles.source} href={simulations.source}>{t.sourceLabel}</a>
-          </div>
+      <section className={`wrap ${styles.feature}`} aria-labelledby="featured-result">
+        <div>
+          <p className={styles.kicker}>{t.featured} &nbsp;/&nbsp; Pantheon+</p>
+          <h2 id="featured-result">{t.question}</h2>
+          <p className={styles.method}>{t.method}</p>
+          <a className={styles.source} href={simulations.source}>{t.sourceLabel} <Arrow out /></a>
+        </div>
+        <div>
+          <p className={styles.stat}><strong>{percent(share, locale)}</strong> {t.finding}.</p>
           <SimulationShare locale={locale} />
         </div>
       </section>
 
-      <section className={`wrap ${styles.about}`}>
-        <p data-reveal="left">{t.about}</p>
-        <dl>
-          {t.facts.map(([term, value], index) => <div key={term} data-reveal style={{'--i': index} as React.CSSProperties}><dt>{term}</dt><dd>{value}</dd></div>)}
-        </dl>
-      </section>
+      <nav className={`wrap ${styles.shortcuts}`} aria-label={t.shortcutsLabel}>
+        {t.shortcuts.map(([kicker, title, path]) => (
+          <Link key={path} href={href(locale, path)} prefetch={false}>
+            <span className={styles.kicker}>{kicker}</span>
+            <strong>{title} <Arrow /></strong>
+          </Link>
+        ))}
+      </nav>
 
       <section className={`wrap ${styles.block}`} aria-labelledby="programmes">
         <h2 id="programmes" data-reveal>{t.programs}</h2>
         <div className={styles.tiles}>
           {t.tiles.map(([title, detail, path, image], index) => (
-            <Link key={path} href={href(locale, path)} prefetch={false} className={styles.tile} data-image={image} data-tilt data-reveal style={{'--i': index} as React.CSSProperties}>
-              <span className={styles.go} aria-hidden="true">→</span>
+            <Link key={path} href={href(locale, path)} prefetch={false} className={styles.tile} data-image={image} data-reveal style={{'--i': index} as React.CSSProperties}>
+              <img src={'/imagery/' + images[index]+'.jpg'} loading="lazy" alt=""
+                srcSet={[400,800].map(w=>'/imagery/responsive/'+images[index]+'-'+w+'.webp '+w+'w').join(', ')}
+                sizes={index===0?'(min-width: 64rem) 44vw, 92vw':'(min-width: 42rem) 16vw, 60vw'} />
+              <div>
+              <span className={styles.go}><Arrow /></span>
               <span className={styles.kicker}>{String(index + 1).padStart(2, '0')}</span>
               <small>{['DESI DR1 · DESI Collaboration','M31 · unWISE / NASA / JPL-Caltech','Abell 370 · Legacy Surveys DR10','SMICA · ESA / Planck'][index]}</small>
               <strong>{title}</strong>
-              <span>{detail}</span>
+              <span>{detail}</span></div>
             </Link>
           ))}
         </div>
@@ -181,11 +190,18 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
         </div>
         <CampaignCards locale={locale}/>
         <p className={styles.more}>
-          <Link href={href(locale, '/campaigns')} prefetch={false}>{t.allCampaigns} <span aria-hidden="true">→</span></Link>
+          <Link href={href(locale, '/campaigns')} prefetch={false}>{t.allCampaigns} <Arrow /></Link>
         </p>
         <p className={styles.credit}>{pick(IMAGE_CREDITS, locale)}</p>
       </section>
 
+
+      <section className={`wrap ${styles.about}`}>
+        <p data-reveal="left">{t.about}</p>
+        <dl>
+          {t.facts.map(([term, value], index) => <div key={term} data-reveal style={{'--i': index} as React.CSSProperties}><dt>{term}</dt><dd>{value}</dd></div>)}
+        </dl>
+      </section>
 
     </div>
   );

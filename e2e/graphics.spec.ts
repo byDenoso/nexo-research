@@ -1,13 +1,15 @@
 import {expect, test} from '@playwright/test';
+import {MAIN_OF} from '../src/lib/main-questions';
 import {getBuildDate, getResults} from '../src/lib/data';
 import {getFamilies} from '../src/lib/families';
 
-const familyCount = String(getFamilies(getResults()).length);
+const familyCount = String(getFamilies(getResults()).filter(f=>!MAIN_OF[f.slugs.en]).length);
 const recordCount = String(getResults().length);
 
 test('figures are complete and sit on the published values', async ({page}) => {
   await page.emulateMedia({reducedMotion: 'no-preference'});
   await page.goto('/pt');
+  await page.goto('/pt/results/t-05ae703af393');
   const track = page.locator('.nx-plot-emphasis .nx-plot-track').first();
   const fraction = await track.evaluate(node => {
     const bar = node.querySelector('.nx-solid')!;
@@ -15,11 +17,13 @@ test('figures are complete and sit on the published values', async ({page}) => {
   });
   expect(fraction).toBeCloseTo(0.3896262521736844 / 10, 2);
 
-  const erosita = page.locator('.journal-erosita');
+  await page.goto('/pt/results/t-0e94e9e2951b');
+  const erosita = page.locator('.record-figure .pair');
   await expect(erosita.locator('tbody td')).toHaveText(['2,18', '0,35']);
   await expect(erosita.locator('output')).toHaveText('2,18 σ');
 
-  const facts = page.locator('.inst-facts dd');
+  await page.goto('/pt/results');
+  const facts = page.locator('.nx-catalogue-head dd');
   await expect(facts.nth(0)).toHaveText(familyCount);
   await expect(facts.nth(1)).toHaveText(recordCount);
 });
@@ -27,19 +31,25 @@ test('figures are complete and sit on the published values', async ({page}) => {
 test('reduced motion shows every figure complete at once', async ({page}) => {
   await page.emulateMedia({reducedMotion: 'reduce'});
   await page.goto('/en');
-  await expect(page.locator('#em-foco .nx-plot')).toBeVisible();
-  await expect(page.locator('.journal-erosita output')).toHaveText('2.18 σ');
+  await expect(page.locator('main figure')).toContainText('64.8%');
+  await page.goto('/en/results/t-0e94e9e2951b');
+  await expect(page.locator('.record-figure .pair output')).toHaveText('2.18 σ');
+  await page.goto('/en/results/t-05ae703af393');
+  await expect(page.locator('.nx-plot')).toBeVisible();
   expect(await page.locator('.nx-plot-track').first().evaluate(node => getComputedStyle(node).opacity)).toBe('1');
-  await expect(page.locator('.inst-facts dd').nth(1)).toHaveText(recordCount);
+  await page.goto('/en/results');
+  await expect(page.locator('.nx-catalogue-head dd').nth(1)).toHaveText(recordCount);
 });
 
 test.describe('without scripts', () => {
   test.use({javaScriptEnabled: false});
   test('figures and numbers are complete in the served page', async ({page}) => {
-    await page.goto('/pt');
+    await page.goto('/pt/results/t-05ae703af393');
     expect(await page.locator('.nx-plot-track').first().evaluate(node => getComputedStyle(node).opacity)).toBe('1');
-    await expect(page.locator('.inst-facts dd').nth(0)).toHaveText(familyCount);
-    await expect(page.locator('.journal-erosita tbody td')).toHaveText(['2,18', '0,35']);
+    await page.goto('/pt/results');
+    await expect(page.locator('.nx-catalogue-head dd').nth(0)).toHaveText(familyCount);
+    await page.goto('/pt/results/t-0e94e9e2951b');
+    await expect(page.locator('.record-figure .pair tbody td')).toHaveText(['2,18', '0,35']);
   });
 });
 
@@ -55,14 +65,13 @@ test('the page never scrolls sideways', async ({page}) => {
 });
 
 test('the eROSITA plot switches with the keyboard and keeps the values and source available', async ({page, isMobile}) => {
-  await page.goto('/pt');
-  const story = page.locator('.journal-erosita');
+  await page.goto('/pt/results/t-0e94e9e2951b');
+  const story = page.locator('.record-figure .pair');
   const all = story.getByRole('radio', {name: 'Todos os intervalos'});
-  const removed = story.getByRole('radio', {name: 'Sem o intervalo mais distante'});
+  const removed = story.getByRole('radio', {name: 'Sem o maior redshift'});
   const output = story.getByRole('status', {name: 'Significância nominal selecionada'});
 
-  await story.getByRole('heading').getByRole('link').focus();
-  await page.keyboard.press('Tab');
+  await all.focus();
   await expect(all).toBeFocused();
   await expect(all).toBeChecked();
   await expect(output).toHaveText('2,18 σ');
@@ -76,11 +85,11 @@ test('the eROSITA plot switches with the keyboard and keeps the values and sourc
   await expect(output).toHaveText('2,18 σ');
 
   if (isMobile) {
-    await story.locator('label').filter({hasText: 'Sem o intervalo mais distante'}).tap();
+    await story.locator('label').filter({hasText: 'Sem o maior redshift'}).tap();
     await expect(output).toHaveText('0,35 σ');
   }
   await expect(story.getByRole('table')).toBeVisible();
-  const source = story.getByRole('link', {name: 'Catálogo (JSON)'});
+  const source = page.locator('main a[href="/atlas-public.json"]').first();
   await expect(source).toHaveAttribute('href', '/atlas-public.json');
   expect((await page.request.get('/atlas-public.json')).ok()).toBeTruthy();
 });

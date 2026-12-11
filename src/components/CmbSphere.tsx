@@ -1,14 +1,16 @@
 'use client';
 import {useEffect, useRef, useState} from 'react';
+import {useFullscreen} from './experiments/useFullscreen';
 import info from '../../data/curated/cmb.json';
 import type {Locale} from '@/lib/i18n';
-import {createCmbEngine, type CmbFrame} from './experiments/cmb-engine';
+import type {CmbFrame} from './experiments/cmb-engine';
 import {openRasterWorker} from './experiments/raster-host';
 
 export function CmbSphere({locale}: {locale: Locale}) {
   const pt = locale === 'pt';
   const canvas = useRef<HTMLCanvasElement>(null);
   const [state, setState] = useState<'idle' | 'loading' | 'live' | 'failed'>('idle');
+  const {frameRef,wide,toggleFull}=useFullscreen<HTMLElement>();
   const [spinning, setSpinning] = useState(false);
   const invalidate = useRef<() => void>(() => {});
   const view = useRef({yaw: 2.6, pitch: 0.35, zoom: 0.92, drag: null as null | {id: number; x: number; y: number; yaw: number; pitch: number; active: boolean}, spin: false});
@@ -84,12 +86,12 @@ export function CmbSphere({locale}: {locale: Locale}) {
           const worker=await openRasterWorker(el!,{kind:'cmb',small:small.matches},fail,abort.signal);
           engine={draw:frame=>worker.draw(frame),dispose:worker.dispose};
           el!.dataset.renderer='worker';
-        }else {engine=await createCmbEngine(el!,small.matches);el!.dataset.renderer='main';}
+        }else {const {createCmbEngine}=await import('./experiments/cmb-engine');engine=await createCmbEngine(el!,small.matches);el!.dataset.renderer='main';}
       }catch {if(stop)return;if(useWorker){mainOnly.current=true;setAttempt(n=>n+1);}else fail();return;}
       if(stop){engine.dispose();return;}
       dispose=engine.dispose;
       let width=1,height=1,lastDpr=-1;
-      view.current.spin=!motion.matches;setSpinning(view.current.spin);setState('live');
+      view.current.spin=false;setSpinning(view.current.spin);setState('live');
       draw=()=>{const v=view.current;const dpr=Math.min(window.devicePixelRatio||1,small.matches?1.25:2);
         if(sizeDirty||lastDpr!==dpr){width=Math.max(1,Math.round(el!.clientWidth*dpr));height=Math.max(1,Math.round(el!.clientHeight*dpr));lastDpr=dpr;sizeDirty=false;}
         engine.draw({width,height,yaw:v.yaw,pitch:v.pitch,zoom:v.zoom});};
@@ -131,9 +133,13 @@ export function CmbSphere({locale}: {locale: Locale}) {
   };
   const key = (e: React.KeyboardEvent) => { const v = view.current; const s = 0.12;
     if (e.key === 'ArrowLeft') v.yaw += s; else if (e.key === 'ArrowRight') v.yaw -= s; else if (e.key === 'ArrowUp') v.pitch = Math.min(1.45, v.pitch + s); else if (e.key === 'ArrowDown') v.pitch = Math.max(-1.45, v.pitch - s); else if (e.key === '+' || e.key === '=') v.zoom = Math.min(1.6, v.zoom * 1.1); else if (e.key === '-') v.zoom = Math.max(0.6, v.zoom / 1.1); else return; spin(false); e.preventDefault(); };
+  function zoom(factor:number) {
+    view.current.zoom=Math.max(.6,Math.min(1.6,view.current.zoom*factor));
+    spin(false);
+  }
   const lim = info.limit_uK;
   return (
-    <figure className="cmb-sphere">
+    <figure ref={frameRef} className="cmb-sphere" data-wide={wide} role={wide?'dialog':undefined} aria-modal={wide||undefined} aria-labelledby="cmb-title">
       <div className="cmb-stage">
         {mounted && <canvas key={attempt} ref={canvas} tabIndex={0} role="img"
           aria-label={pt ? `Mapa de temperatura da radiação cósmica de fundo do Planck numa esfera, em coordenadas galácticas. Arraste ou use as setas para girar.` : `Planck cosmic microwave background temperature map on a sphere, in galactic coordinates. Drag or use the arrow keys to rotate.`}
@@ -144,9 +150,13 @@ export function CmbSphere({locale}: {locale: Locale}) {
           : (pt ? 'Carregando o mapa do Planck…' : 'Loading the Planck map…')}</p>}
       </div>
       <div className="experiment-tools" style={{justifyContent: 'center'}}>
+        <button type="button" disabled={state!=='live'} aria-label={pt?'Reduzir':'Zoom out'} onClick={()=>zoom(1/1.2)}>−</button>
+        <button type="button" disabled={state!=='live'} aria-label={pt?'Ampliar':'Zoom in'} onClick={()=>zoom(1.2)}>+</button>
         <button type="button" disabled={state !== 'live'} onClick={() => spin(!spinning)}>{pt
           ? (spinning ? 'Pausar rotação' : 'Retomar rotação')
           : (spinning ? 'Pause rotation' : 'Resume rotation')}</button>
+        <button type="button" disabled={state!=='live'} onClick={()=>{Object.assign(view.current,{yaw:2.6,pitch:.35,zoom:.92});spin(false);}}>{pt?'Restaurar':'Reset'}</button>
+        <button type="button" onClick={toggleFull}>{wide?(pt?'Sair da tela cheia':'Exit fullscreen'):(pt?'Tela cheia':'Fullscreen')}</button>
       </div>
       <div className="cmb-scale" aria-hidden="true"><span>−{lim} µK</span><i /><span>+{lim} µK</span></div>
       <figcaption>{pt

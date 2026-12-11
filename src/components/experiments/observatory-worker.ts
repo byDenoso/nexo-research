@@ -20,6 +20,7 @@ scope.addEventListener('message', event => {
     // motion; older browsers take the existing main-thread renderer instead.
     if (typeof requestAnimationFrame !== 'function') { fail(); return; }
     void mountEngine(command.canvas, command.environment, {
+      picked: value => send({kind:'picked', value}),
       scale: value => send({kind: 'scale', value}),
       counts: value => send({kind: 'counts', value}),
       running: value => send({kind: 'running', value}),
@@ -35,6 +36,7 @@ scope.addEventListener('message', event => {
   try {
     switch (command.kind) {
       case 'configure': engine.configure(command.environment); break;
+      case 'pick': engine.pick(command.x,command.y,command.nearest); break;
       case 'rotate': engine.rotate(command.dx, command.dy, command.smooth); break;
       case 'zoom': engine.zoomBy(command.factor, command.smooth); break;
       case 'reset': engine.reset(); break;

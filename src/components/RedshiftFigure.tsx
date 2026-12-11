@@ -36,7 +36,7 @@ export function RedshiftFigure({locale}: {locale: Locale}) {
       <figcaption>
         <p className="nx-eyebrow">{pt ? 'Figura · DES-SN5YR × Union3' : 'Figure · DES-SN5YR × Union3'}</p>
         <h2 id="redshift-figure-title">{pt ? 'Ganho de ajuste por corte' : 'Fit improvement by cut'}</h2>
-        <p>{pt ? 'A altura das barras mede quanto a energia escura variável melhora o ajuste em relação ao modelo padrão. Cada faixa é retirada separadamente.' : 'Bar height measures how much evolving dark energy improves the fit over the standard model. Each interval is removed separately.'}</p>
+        <p>{pt ? 'O comprimento das barras mede quanto a energia escura variável melhora o ajuste em relação ao modelo padrão. Cada faixa é retirada separadamente.' : 'Bar length measures how much evolving dark energy improves the fit over the standard model. Each interval is removed separately.'}</p>
       </figcaption>
       <RedshiftPlot locale={locale} rows={rows}/>
       <p className="nx-figure-note">{pt ? 'Barras mais curtas indicam menor ganho de ajuste. Union3 fica com menos de 10 pontos no último corte.' : 'Shorter bars indicate a smaller improvement. Fewer than 10 Union3 points remain after the final cut.'}</p>

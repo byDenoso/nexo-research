@@ -13,7 +13,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "data:build": "node scripts/build-data.mjs && node scripts/pack-observatory.mjs",
+    "data:build": "node scripts/responsive-imagery.mjs && node scripts/build-data.mjs && node scripts/pack-observatory.mjs",
     "data:sync": "node scripts/sync-tower.mjs",
     "scan": "node scripts/scan-private.mjs",
     "check": "npm run typecheck && npm test && npm run data:build && npm run scan"
@@ -52,6 +52,7 @@
     "@types/three": "0.187.0",
     "@webgpu/types": "0.1.74",
     "postcss": "8.5.33",
+    "sharp": "0.35.5",
     "tailwindcss": "4.3.5",
     "typescript": "5.9.3",
     "vitest": "5.1.0"

@@ -1,3 +1,4 @@
+import {pickPoint,tolerance} from './observatory-pick';
 import {pixelsPerMpc} from './observatory-scale';
 import manifest from '../../../public/observatory/provenance.json';
 
@@ -7,11 +8,11 @@ const pitchStart = manifest.initial_pitch_deg * Math.PI / 180;
 const yawStart = manifest.initial_yaw_rad;
 const totals: Counts = [manifest.counts.DESI, manifest.counts.eROSITA];
 const endianness = new Uint8Array(new Uint32Array([1]).buffer)[0] === 1;
-const tolerance = 0.0000001;
+
 // Night theme: light points added over a dark field. Light theme: royal-blue and amber points laid over
 // a transparent canvas, so the glass panel shows through. Same data, same geometry.
 const colors = [[0.66, 0.77, 0.92], [0.88, 0.74, 0.54]] as const;
-const lightColors = [[0.29, 0.63, 0.94], [0.84, 0.59, 0.24]] as const;   // celeste e âmbar
+const lightColors = [[0.04, 0.31, 0.74], [0.73, 0.39, 0.03]] as const;   // celeste e âmbar
 
 const vertex = `#version 300 es
 in vec4 point;
@@ -142,6 +143,11 @@ export async function mountEngine(canvas: HTMLCanvasElement | OffscreenCanvas, i
     };
     applyTheme();
 
+    let hasPick = false;
+    function clearPick() {
+      if (hasPick) callbacks.picked(null);
+      hasPick=false;
+    }
     let lastScale = 0;
     let yaw = yawStart, pitch = pitchStart, zoom = 1;
     let target: {yaw: number; pitch: number; zoom: number} | null = null;
@@ -213,7 +219,7 @@ export async function mountEngine(canvas: HTMLCanvasElement | OffscreenCanvas, i
         gl!.bindVertexArray(vaos[i]!);
         const filter = filterLayer(i, low, high);
         gl!.uniform3fv(uniforms.tint, (light ? lightColors : colors)[i]!);
-        gl!.uniform1f(uniforms.weight, i === 0 ? (light ? 0.24 : 0.48) : 0.95);
+        gl!.uniform1f(uniforms.weight, i === 0 ? (light ? 0.37 : 0.48) : 0.95);
         gl!.uniform1f(uniforms.size, Math.max(1, (i === 0 ? 1.9 : 4.7) * dpr));
         if (!filter) gl!.drawArrays(gl!.POINTS, 0, totals[i]!);
         else if (filter.count > 0) gl!.drawElements(gl!.POINTS, filter.count, gl!.UNSIGNED_INT, 0);
@@ -386,15 +392,24 @@ export async function mountEngine(canvas: HTMLCanvasElement | OffscreenCanvas, i
     resize();
     redraw();
     return {
+      pick(x:number,y:number,nearest=false) {
+        const hit=pickPoint(points,selection,{
+          center:[cx,cy,cz],width:canvas.width,height:canvas.height,
+          cssWidth:environment.width,cssHeight:environment.height,yaw,pitch,zoom
+        },x,y,nearest);
+        hasPick=true;
+        callbacks.picked(hit);
+      },
       configure(next: Environment) {
         const previous = environment;
         environment = next;
-        if (previous.width !== next.width || previous.height !== next.height || previous.dpr !== next.dpr) resize();
+        if (previous.width !== next.width || previous.height !== next.height || previous.dpr !== next.dpr) { clearPick(); resize(); }
         if (previous.visible !== next.visible || previous.hidden !== next.hidden) visibilityChanged();
         if (previous.light !== next.light) requestDraw(false, false);
         if (previous.reduced !== next.reduced && next.reduced) { moveCamera(0); requestDraw(true); }
       },
       rotate(dx: number, dy: number, smooth = false) {
+        clearPick();
         const previous = smooth && target ? target : {yaw, pitch, zoom};
         const next = {yaw: previous.yaw + dx * 0.008, pitch: Math.max(-Math.PI / 2, Math.min(Math.PI / 2, previous.pitch + dy * 0.008)), zoom: previous.zoom};
         if (smooth && !environment.reduced) target = next;
@@ -402,6 +417,7 @@ export async function mountEngine(canvas: HTMLCanvasElement | OffscreenCanvas, i
         requestDraw();
       },
       zoomBy(factor: number, smooth = true) {
+        clearPick();
         const previous = smooth && target ? target : {yaw, pitch, zoom};
         const next = {yaw: previous.yaw, pitch: previous.pitch, zoom: Math.max(0.78, Math.min(8, previous.zoom * factor))};
         if (smooth && !environment.reduced) target = next;
@@ -409,6 +425,7 @@ export async function mountEngine(canvas: HTMLCanvasElement | OffscreenCanvas, i
         requestDraw();
       },
       reset() {
+        clearPick();
         if (!environment.reduced) target = {yaw: yawStart, pitch: pitchStart, zoom: 1};
         else { target = null; yaw = yawStart; pitch = pitchStart; zoom = 1; }
         requestDraw(true);
@@ -420,10 +437,12 @@ export async function mountEngine(canvas: HTMLCanvasElement | OffscreenCanvas, i
       },
       select(next: Selection) {
         if (next.min === selection.min && next.max === selection.max && next.layers[0] === selection.layers[0] && next.layers[1] === selection.layers[1]) return;
+        clearPick();
         selection = next;
         requestDraw(true);
       },
       play(value: boolean) {
+        if(value) clearPick();
         playing = value;
         reconcile();
       },

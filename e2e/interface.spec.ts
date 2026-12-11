@@ -80,7 +80,7 @@ test('route navigation, document outline and the reading indicator follow user n
   await page.emulateMedia({reducedMotion:'reduce'});
   expect(await indicator.evaluate(el=>getComputedStyle(el,'::after').animationName)).toBe('none');
   await page.goto('/pt/resultado-vivo');
-  await expect(page.locator('.header-living')).toHaveAttribute('aria-current','page');
+  await expect(page.locator('.site-menu a[href="/pt/resultado-vivo"]')).toHaveAttribute('aria-current','page');
 });
 
 test.describe('the server document without scripts', () => {

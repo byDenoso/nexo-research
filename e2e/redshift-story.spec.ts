@@ -28,7 +28,7 @@ for (const locale of ['pt', 'en'] as const) {
 test('the chart table is keyboard accessible and compares the public values', async ({page}) => {
   await page.goto('/pt' + records.pt);
   const figure = page.getByRole('figure', {name: 'Ganho de ajuste por corte'});
-  await expect(page.locator('#result, #em-foco').first()).toContainText('94%');
+  await expect(page.locator('#result, #em-foco').first()).toContainText('94,2%');
   await expect(figure.locator('.nx-plot .nx-solid')).toHaveCount(5);
   await expect(figure.locator('.nx-plot .nx-hatched')).toHaveCount(4);
   const control = figure.locator('summary');
@@ -51,7 +51,7 @@ test.describe('without scripts', () => {
   test.use({javaScriptEnabled: false});
 
   test('numerical evidence and scope are in the served HTML', async ({page}) => {
-    await page.goto('/en');
+    await page.goto('/en'+records.en);
     const figure = page.getByRole('figure', {name: 'Fit improvement by cut'});
     await figure.locator('summary').press('Enter');
     await expect(figure.getByRole('row').nth(2).getByRole('cell')).toHaveText(['0.39', '3.62']);

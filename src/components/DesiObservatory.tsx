@@ -6,6 +6,7 @@ import type {Locale} from '@/lib/i18n';
 import styles from './DesiObservatory.module.css';
 import {pixelsPerMpc, radialMpc, scaleBar} from './experiments/observatory-scale';
 import {downloadBlob} from './experiments/download';
+import type {SkyPick} from './experiments/observatory-protocol';
 import type {Observatory, Selection} from './experiments/observatory-renderer';
 
 const defaultSelection: Selection = {min: 0.1, max: 0.4, layers: [true, true]};
@@ -125,6 +126,9 @@ export function DesiObservatory({locale}: {locale: Locale}) {
   const [playing, setPlaying] = useState(false);
   const [selection, setSelection] = useState(defaultSelection);
   const [counts, setCounts] = useState<[number, number]>([143633, 941]);
+  const tap = useRef<{id:number; x:number; y:number}|null>(null);
+  const [hit, setHit] = useState<SkyPick|null>();
+  const [folded, setFolded] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [localFull, setLocalFull] = useState(false);
   const [exportFailed, setExportFailed] = useState(false);
@@ -159,6 +163,7 @@ export function DesiObservatory({locale}: {locale: Locale}) {
       posterScale();
       setCounts([143633, 941]);
       setSelection(defaultSelection);
+      setHit(undefined);
       setMode('fallback');
       setPlaying(false);
     };
@@ -171,6 +176,7 @@ export function DesiObservatory({locale}: {locale: Locale}) {
         const {mountObservatory} = await import('./experiments/observatory-renderer');
         const engine = await mountObservatory(host, {
           counts: setCounts,
+          picked: setHit,
           scale: setScale,
           running: running => { host.dataset.running = String(running); },
           failed: fail,
@@ -180,7 +186,7 @@ export function DesiObservatory({locale}: {locale: Locale}) {
           return;
         }
         observer.current = engine;
-        setPlaying(!motion.matches);
+        setPlaying(false);
         setMode('live');
       } catch {
         if (!abort.signal.aborted) fail();
@@ -254,10 +260,11 @@ export function DesiObservatory({locale}: {locale: Locale}) {
       if (event.key === 'Escape') setLocalFull(false);
       if (event.key !== 'Tab') return;
       const focusables = Array.from(frame.querySelectorAll<HTMLElement>('button:not(:disabled), input:not(:disabled), [tabindex="0"], summary, details[open] a[href]'));
-      const edge = event.shiftKey ? focusables[0] : focusables.at(-1);
+      const visible=focusables.filter(el=>el.getClientRects().length);
+      const edge = event.shiftKey ? visible[0] : visible.at(-1);
       if (document.activeElement === edge || !frame.contains(document.activeElement)) {
         event.preventDefault();
-        (event.shiftKey ? focusables.at(-1) : focusables[0])?.focus();
+        (event.shiftKey ? visible.at(-1) : visible[0])?.focus();
       }
     }
     document.addEventListener('keydown', key);
@@ -277,6 +284,7 @@ export function DesiObservatory({locale}: {locale: Locale}) {
     if (!observer.current || event.button !== 0) return;
     event.currentTarget.setPointerCapture(event.pointerId);
     pointers.current.set(event.pointerId, {x: event.clientX, y: event.clientY});
+    tap.current = pointers.current.size===1 ? {id:event.pointerId,x:event.clientX,y:event.clientY} : null;
     // A single inline touch may be a page scroll. Do not move or pause the
     // camera before a gesture has acquired horizontal intent.
     if (event.pointerType === 'touch' && !expanded && !localFull && pointers.current.size === 1) return;
@@ -288,6 +296,14 @@ export function DesiObservatory({locale}: {locale: Locale}) {
 
   function pointerUp(event: PointerEvent<HTMLDivElement>) {
     pointers.current.delete(event.pointerId);
+    const click=event.type==='pointerup' && tap.current?.id===event.pointerId;
+    tap.current=null;
+    if(click) {
+      interacting.current=false;
+      const box=event.currentTarget.getBoundingClientRect();
+      identify((event.clientX-box.left)/box.width,(event.clientY-box.top)/box.height);
+      return;
+    }
     if (pointers.current.size) return;
     if (!interacting.current) return;
     interacting.current = false;
@@ -298,6 +314,7 @@ export function DesiObservatory({locale}: {locale: Locale}) {
     const old = pointers.current.get(event.pointerId);
     if (!old || !observer.current) return;
     const next = {x: event.clientX, y: event.clientY};
+    if(tap.current && Math.hypot(next.x-tap.current.x,next.y-tap.current.y)>6) tap.current=null;
     if (!interacting.current) {
       const dx = next.x - old.x, dy = next.y - old.y;
       if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return;
@@ -312,10 +329,18 @@ export function DesiObservatory({locale}: {locale: Locale}) {
     else observer.current.rotate(next.x - old.x, next.y - old.y);
   }
 
+  function identify(x:number,y:number,nearest=false) {
+    setPlaying(false);
+    observer.current?.play(false);
+    observer.current?.interruptCamera();
+    observer.current?.pick(x,y,nearest);
+  }
+
   function onMapKey(event: KeyboardEvent<HTMLDivElement>) {
     const orbit = observer.current;
     if (!orbit) return;
     switch (event.key) {
+      case 'Enter': identify(.5,.5,true); break;
       case 'ArrowLeft': orbit.rotate(-10, 0, true); break;
       case 'ArrowRight': orbit.rotate(10, 0, true); break;
       case 'ArrowUp': orbit.rotate(0, -10, true); break;
@@ -345,17 +370,21 @@ export function DesiObservatory({locale}: {locale: Locale}) {
     });
   }
 
-  return <figure ref={figure} className="desi-observatory" data-mode={mode} data-expanded={localFull || undefined}
+  return <figure ref={figure} className="desi-observatory" data-mode={mode} data-folded={folded} data-expanded={localFull || undefined}
     role={localFull ? 'dialog' : undefined} aria-modal={localFull || undefined} aria-labelledby="desi-title">
     <div className="desi-heading">
       <h2 id="desi-title">{t.title}</h2>
       <span translate="no">DESI × eROSITA</span>
+      <button className={styles.fold} type="button" aria-expanded={!folded} onClick={()=>setFolded(!folded)}>
+        {pt?'Controles':'Controls'} {folded?'+':'−'}
+      </button>
     </div>
     <div className={`desi-stage ${styles.stage}`} ref={stage} tabIndex={live ? 0 : undefined} role="group" aria-label={t.viewport}
       aria-describedby={live ? 'desi-instructions' : undefined} data-backend={live ? 'webgl2' : undefined}
       onKeyDown={onMapKey} onPointerDown={onPointerDown} onPointerMove={onPointerMove}
       onPointerUp={pointerUp} onPointerCancel={pointerUp} onLostPointerCapture={pointerUp}>
       <div className={styles.poster} role="img" aria-label={t.preview} aria-hidden={live || undefined} />
+      {live && hit && <i className={styles.marker} aria-hidden="true" style={{left:hit.x*100+'%',top:hit.y*100+'%'}}/>}
       {ruler && <div className={styles.scale} data-mpc={ruler.mpc} title={t.scale}>
         <span aria-hidden="true" style={{width: ruler.width}} />
         <small><span className="sr-only">{t.scale} </span>{ruler.mpc >= 1000 ? `${number.format(ruler.mpc / 1000)} Gpc` : `${number.format(ruler.mpc)} Mpc`}</small>
@@ -369,6 +398,9 @@ export function DesiObservatory({locale}: {locale: Locale}) {
     </div>
     <span id="desi-instructions" className="sr-only">{t.instructions}</span>
     <div className="desi-console">
+      {live && <div className={styles.readout} role="status">{hit
+        ? <>{pt?'Mais próximo na projeção':'Nearest on screen'} · <b>{layerNames[hit.layer]}</b> · z = {hit.redshift.toLocaleString(pt?'pt-BR':'en-US',{maximumFractionDigits:5})} · {pt?'distância comóvel':'comoving distance'} ≈ {number.format(Math.round(radialMpc(hit.redshift)))} Mpc</>
+        : pt?'Toque em um ponto ou pressione Enter no mapa para medir o objeto mais próximo do centro.':'Tap a point or press Enter on the map to inspect the object nearest the centre.'}</div>}
       <div className="desi-layers" role="group" aria-label={t.catalogues}>
         {layerNames.map((name, i) => <label key={name} className="desi-layer" data-catalog={i} data-selected={selection.layers[i]}>
           <input type="checkbox" checked={selection.layers[i]} disabled={!live} onChange={event => {
@@ -395,7 +427,7 @@ export function DesiObservatory({locale}: {locale: Locale}) {
           <Tool icon="download" label={t.export} disabled={!live} onClick={exportPNG} />
         </div>
       </div>
-      <p className={styles.radial}>{t.radial} <b>{number.format(radial[0]!)}–{number.format(radial[1]!)} Mpc</b></p>
+      <p hidden={folded} className={styles.radial}>{t.radial} <b>{number.format(radial[0]!)}–{number.format(radial[1]!)} Mpc</b></p>
       {exportFailed && <p role="status">{t.exportFailed}</p>}
     </div>
     <figcaption>

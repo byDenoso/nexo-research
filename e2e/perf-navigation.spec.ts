@@ -11,8 +11,10 @@ test('scrolling the catalogue does not download unopened analyses', async ({page
   await page.goto('/pt/results');
   await expect(page.locator('html')).toHaveAttribute('data-lab-motion', '');
   const rows = page.locator('.nx-question-index article');
-  await expect(rows).toHaveCount(24);
-  for (const index of [0, 4, 8, 12, 16, 20, 23]) await rows.nth(index).scrollIntoViewIfNeeded();
+  const count=Number(await page.locator('.nx-catalogue-head dd').first().textContent());
+  expect(count).toBeGreaterThan(0);
+  await expect(rows).toHaveCount(Math.min(count,24));
+  for (const row of await rows.all()) await row.scrollIntoViewIfNeeded();
   // Leave time for any viewport-driven Next.js prefetch jobs to run.
   await page.waitForTimeout(750);
   expect(analysisRequests).toEqual([]);

@@ -1,3 +1,5 @@
+import {BaoComparison} from '@/components/experiments/BaoComparison';
+import {SchoolLink} from '@/components/SchoolLink';
 import {notFound} from 'next/navigation';
 import {ExpansionStory} from '@/components/experiments/ExpansionStory';
 import {PageHead} from '@/components/ui';
@@ -30,5 +32,7 @@ export default async function LivingResultPage({params}: {params: Promise<{local
   return <>
     <PageHead kicker={section} title={title} lead={lead} />
     <ExpansionStory locale={locale}/>
+    <div className="wrap"><SchoolLink locale={locale} lines={['expansion']} title="Expansão"/></div>
+    <BaoComparison locale={locale}/>
   </>;
 }

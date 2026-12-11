@@ -130,7 +130,8 @@ test('a highlighted record carries its dossier and its own figure', async ({page
   await page.getByRole('link', {name: 'Condições e método'}).click();
   await expect(page).toHaveURL(/#method$/);
   await page.goto('/en/results/t-0e94e9e2951b');
-  await expect(page.locator('.pair-values dd')).toHaveText(['2.18\u2009σ', '0.35\u2009σ']);
+  await expect(page.locator('.record-figure .pair tbody td')).toHaveText(['2.18', '0.35']);
+  await expect(page.locator('.record-figure .pair output')).toHaveText('2.18 σ');
 });
 
 test('the catalogue opens a family or the selected run directly', async ({page}) => {
@@ -330,7 +331,10 @@ test('the homepage is responsive and shows a sourced result with the original DE
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
     await expect(page.locator('main figure')).toBeVisible();
     await expect(page.locator('main canvas')).toHaveCount(0);
-    expect(await page.locator('[data-hero]').evaluate(el => getComputedStyle(el, '::before').backgroundImage)).toContain('desi-hero.jpg');
+    const sky=page.locator('[data-hero] picture img');
+    await expect(sky).toHaveAttribute('src','/imagery/desi-hero.jpg');
+    await expect.poll(()=>sky.evaluate((img:HTMLImageElement)=>img.naturalWidth)).toBeGreaterThan(0);
+    expect(await sky.evaluate((img:HTMLImageElement)=>img.currentSrc)).toMatch(/desi-hero-(960|1440|1800)\.webp$/);
     await expect(page.getByRole('link', {name: 'Dados e figuras no Zenodo'})).toBeVisible();
     await expect(page.getByRole('heading',{level:1})).toHaveCount(1);
   }
@@ -356,7 +360,7 @@ test('public editorial summaries remain distinct from the Tower snapshot', async
   await expect(page.locator('#snap').locator('..')).toContainText(`${catalogue.tests - catalogue.supplements} no catálogo de testes`);
   await page.goto('/pt/results/t-f468ceab845d');
   const source = page.getByRole('complementary', {name: 'Dados e proveniência'});
-  await expect(source).toContainText('Resumo editorial baseado em fonte pública');
+  await expect(source).toContainText('Análise do NEXO sobre dados públicos');
   await expect(source.getByRole('link', {name: /Zenodo/}).first()).toHaveAttribute('href', 'https://doi.org/10.5281/zenodo.24455170');
   await expect(source).not.toContainText('atlas-public.json');
   await expect(page.locator('.evidence-explained')).toContainText('Registro de análise com seus dados e condições de teste.');

@@ -8,8 +8,8 @@ export function CampaignCards({locale, heading = 'h3'}: {locale: Locale; heading
   return (
     <ul role="list" className={styles.grid}>
       {CAMPAIGNS.map((campaign, index) => (
-        <li key={campaign.id} id={campaign.id} className={styles.card} data-glow data-reveal style={{'--i': index} as React.CSSProperties}>
-          <div className={styles.image} style={{backgroundImage: `url(${campaign.image})`}} role="presentation" />
+        <li key={campaign.id} id={campaign.id} className={styles.card} data-reveal style={{'--i': index} as React.CSSProperties}>
+          <img className={styles.image} src={campaign.image} loading="lazy" width="240" height="155" alt="" />
           <div className={styles.body}>
             <p className={styles.meta}>
               <span>{pick(campaign.area, locale)}</span>
@@ -19,6 +19,9 @@ export function CampaignCards({locale, heading = 'h3'}: {locale: Locale; heading
             <p className={styles.summary}>{pick(campaign.summary, locale)}</p>
             <p className={styles.links}>
               {campaign.code && <a href={campaign.code}>{pt ? 'Código e pacote' : 'Code and package'} · {campaign.id === 'camb-next' ? 'CAMB Next' : campaign.id === 'cmb-hawking' ? 'CMB Hawking' : pick(campaign.area, locale)}</a>}
+              {campaign.id==='lenses' && <a href="https://cosmos-do-zero.vercel.app/laboratorios/lentes/">
+                {pt?'Cosmos do Zero · Simule como uma lente separa as imagens de uma fonte':'Cosmos do Zero · Simulate how a lens splits a source into multiple images (in Portuguese)'}
+              </a>}
               {campaign.plan && <a href={campaign.plan}>{pt ? 'Pré-registro' : 'Analysis plan'}</a>}
               {campaign.doi && <a href={'https://doi.org/' + campaign.doi}>DOI {campaign.doi}</a>}
               {!campaign.code && !campaign.doi && <span>{pt ? 'Pacote em preparação' : 'Package in preparation'}</span>}

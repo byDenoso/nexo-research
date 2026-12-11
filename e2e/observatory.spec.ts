@@ -13,10 +13,10 @@ for (const locale of ['pt', 'en'] as const) {
       await page.setViewportSize({width: isMobile ? 390 : 1440, height: isMobile ? 844 : 1000});
       await page.goto('/' + locale + route);
       await page.evaluate(() => document.fonts.ready);
-      // The institute opens in the light glass theme whatever the system scheme; dark is a persisted choice.
+      // The institute opens in the light theme whatever the system scheme; dark is a persisted choice.
       await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
       await expect(page.getByRole('heading', {level: 1})).toHaveCount(1);
-      if (label === 'home') await expect(page.getByRole('heading', {level: 1})).toHaveText(locale === 'pt' ? 'Expansão cósmica e formação de estruturas' : 'Cosmic expansion and structure formation');
+      if (label === 'home') await expect(page.getByRole('heading', {level: 1})).toHaveText(locale === 'pt' ? 'Instituto de Pesquisa NEXO' : 'NEXO Research Institute');
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
       const filename = `${locale}-${label}-${isMobile ? 390 : 1440}.png`;
       const path = info.outputPath(filename);

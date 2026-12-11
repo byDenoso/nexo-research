@@ -1,4 +1,5 @@
 'use client';
+import {FigureExport} from '@/components/FigureExport';
 
 import Link from 'next/link';
 import {useState} from 'react';
@@ -153,6 +154,9 @@ export function SensitivityChart({rows, series, locale, highlight, title, lead}:
           : `${all.length} public runs. Each dot is the key figure published for one run: the cut that most reduced the fit improvement in that configuration of data and priors. Runs share data; the percentage represents how much of the fit improvement is lost after the cut. `}
         <Link className="text-link" href={href(locale, '/data')} prefetch={false}>{pt ? 'Fonte: catálogo público' : 'Source: public catalogue'}</Link>
       </p>
+      <FigureExport locale={locale} title={pt?'Redução do ganho de ajuste':'Reduction in fit improvement'} unit="%"
+        note={pt?'Uma execução por linha. A seleção aparece em azul claro. Os testes podem compartilhar dados.':'One run per row. The selection is shaded light blue. Tests can share data.'}
+        source="NEXO · atlas-public.json" points={all.map(p=>({label:p.row.compilation+' · '+removed(p.row),value:p.value,run:p.slug,selected:p.id===selected.id}))} />
     </figure>
   );
 }

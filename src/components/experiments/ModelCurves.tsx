@@ -67,6 +67,13 @@ export function ModelCurves({locale,desi=false}:{locale:Locale;desi?:boolean}) {
       ...data.map(p=>[p.z,p.alt.a,model.omegaM,model.h0,model.w0,model.wa,p.ref.h,p.alt.h,p.ref.distance,p.alt.distance,p.ref.lookback,p.alt.lookback,p.residual]),
     ]);
   }
+  function exportModels(png:boolean) {
+    if (!svg.current) return;
+    setCaptureError(false);
+    const note = pt ? 'Simulação · ΛCDM contínua / CPL tracejada' : 'Simulation · solid ΛCDM / dashed CPL';
+    const caption=note+' · H₀ = '+f(model.h0)+' km/s/Mpc · Ωₘ = '+f(model.omegaM,4)+' · w₀ = '+f(model.w0,4)+' · wₐ = '+f(model.wa,4)+' · z = '+f(point.z);
+    captureSvg(svg.current,'nexo-expansion',{png,caption}).catch(()=>setCaptureError(true));
+  }
   return <section id="expansion-models" className="model-lab" aria-labelledby={title}>
     <header><p className="nx-eyebrow">{pt?'Simulação ilustrativa':'Illustrative simulation'}</p>
       <h2 id={title}>{pt?'Como a energia escura muda a curva de expansão?':'How does dark energy change the expansion curve?'}</h2>
@@ -96,7 +103,8 @@ export function ModelCurves({locale,desi=false}:{locale:Locale;desi?:boolean}) {
       <details><summary>{pt?'Modelo físico e parâmetros':'Physical model and parameters'}</summary><p>{pt?'Geometria plana, matéria e energia escura. CPL usa w(a) = w₀ + wₐ(1 − a). A diferença percentual usa ΛCDM como referência.':'Flat geometry, matter and dark energy. CPL uses w(a) = w₀ + wₐ(1 − a). The percentage difference is relative to ΛCDM.'}</p></details>
       <p className="lab-sources"><a href="https://arxiv.org/abs/astro-ph/9905116">{pt?'Distâncias · Hogg':'Distances · Hogg'}</a> · <a href="https://arxiv.org/abs/astro-ph/0208512">CPL · Linder</a></p>
       <div className="experiment-tools"><button type="button" onClick={saveCsv}>{pt?'Exportar dados (CSV)':'Export data (CSV)'}</button>
-      <button type="button" onClick={()=>{if(svg.current)captureSvg(svg.current,'nexo-expansion').catch(()=>setCaptureError(true));}}>{pt?'Capturar figura':'Save figure'}</button></div>
+      <button type="button" onClick={()=>exportModels(false)}>{pt?'Capturar figura':'Save figure'} · SVG</button>
+      <button type="button" onClick={()=>exportModels(true)}>PNG</button></div>
       {captureError && <span role="status">{pt?'Falha na captura.':'Capture failed.'}</span>}</aside></div>
     {desi && <details className="residual-disclosure" onToggle={e=>setShowResiduals(e.currentTarget.open)}>
       <summary>{pt?'Resíduos das 13 medidas BAO do DESI':'Residuals of the 13 DESI BAO measurements'}</summary>

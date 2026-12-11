@@ -149,6 +149,6 @@ body .site-header .header-living { padding-inline: .65rem; font-size: .81rem; }
 
 .nx-plot-legend button,.model-legend button {display:inline-flex;align-items:center;gap:.4rem;min-height:2.4rem;padding:.2rem .55rem;border:1px solid var(--line);cursor:pointer}
 .nx-plot-legend button[aria-pressed=true],.model-legend button[aria-pressed=true] {border-color:currentColor}
-.nx-plot[data-emphasis="0"] .nx-plot-track[data-series="1"]>span,.nx-plot[data-emphasis="1"] .nx-plot-track[data-series="0"]>span {opacity:.3}
+.nx-plot[data-emphasis="0"] .nx-plot-track[data-series="1"]>span:not(.nx-plot-missing),.nx-plot[data-emphasis="1"] .nx-plot-track[data-series="0"]>span:not(.nx-plot-missing) {opacity:.58}
 .model-legend {display:flex;gap:.5rem}.atlas-line,.nx-plot-track>span {transition:opacity .16s ease}
 @media(prefers-reduced-motion:reduce){.atlas-line,.nx-plot-track>span {transition:none}}

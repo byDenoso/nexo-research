@@ -1,3 +1,6 @@
+import {ReadingMode} from '@/components/ReadingMode';
+import {CatalogueReturn} from '@/components/CatalogueReturn';
+import {FigureExport} from '@/components/FigureExport';
 import {SchoolLink} from '@/components/SchoolLink';
 import {ResultPointExplorer} from '@/components/ResultPointExplorer';
 import {visualText} from '@/lib/visual-language';
@@ -44,7 +47,7 @@ function Figure({item, locale}: {item: Result; locale: Locale}) {
   if (!figure) return null;
   const series = figure.series.flatMap(entry => entry.points.map(point => ({label: pick(entry.label, locale), ...point})));
   if (!series.length) return null;
-  const fmt = new Intl.NumberFormat(locale === 'pt' ? 'pt-BR' : 'en-GB', {maximumFractionDigits: 3});
+  const fmt = new Intl.NumberFormat(locale === 'pt' ? 'pt-BR' : 'en-GB', {maximumSignificantDigits: 9});
   const unit = figure.y.unit ? ` ${figure.y.unit}` : '';
   return (
     <figure className="record-figure">
@@ -65,6 +68,9 @@ function Figure({item, locale}: {item: Result; locale: Locale}) {
       )}
       {!sameText(pick(figure.caption, locale), pick(item.result, locale)) && <p className="record-figure-caption">{visualText(scientificText(pick(figure.caption, locale), locale),locale)}</p>}
       <details><summary>{locale==='pt'?'Definição original da medida':'Original measurement definition'}</summary><p>{pick(figure.y.label,locale)} · {pick(figure.caption,locale)}</p></details>
+      {!pairOf(item) && <FigureExport locale={locale} title={pick(figure.y.label,locale)} unit={figure.y.unit}
+        note={pick(figure.caption,locale)} source={item.publicSource?.source.url ?? 'NEXO · atlas-public.json'}
+        points={series.map(p=>({label:p.label, value:p.y, low:p.low, high:p.high}))} />}
       <p className="record-source">{tr(D.results.figureSource, locale)}: <Link className="text-link" href={href(locale, '/data')}>{locale === 'pt' ? 'Catálogo público de resultados' : 'Public results catalogue'}</Link></p>
     </figure>
   );
@@ -107,10 +113,18 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
     <article>
       <header className="record-head dark-chapter">
         <div className="wrap record-head-inner">
-          <Link href={href(locale, family ? '/results/families/' + pathSlug(family, locale) : '/results')} prefetch={false} className="text-link record-back">← {locale === 'pt' ? 'Voltar à pergunta científica' : 'Back to research question'}</Link>
+          <div className="record-links">
+          <CatalogueReturn locale={locale}/>
+          {family && <Link href={href(locale, '/results/families/' + pathSlug(family, locale))} prefetch={false} className="text-link record-back">← {locale === 'pt' ? 'Voltar à pergunta científica' : 'Back to research question'}</Link>}
+          </div>
           <div className="record-meta"><span>{pt ? 'Resultado da análise' : 'Analysis result'} · <time dateTime={item.updatedAt}>{fmtDate(item.updatedAt, locale)}</time></span></div>
           <h1>{visualText(reading.question,locale)}</h1>
-          <p className="record-deck">{visualText(reading.finding,locale)}</p>
+          <ReadingMode locale={locale} technical={<>
+            <p className="record-deck">{scientificText(pick(item.result,locale),locale)}</p>
+            <p>{scientificText(pick(dossier?.method ?? item.method,locale),locale)}</p>
+          </>}>
+            <p className="record-deck">{visualText(reading.finding,locale)}</p>
+          </ReadingMode>
           {family && family.records.length > 1 && <p className="family-subhead">{locale === 'pt' ? 'Execução individual' : 'Individual run'}</p>}
           {item.statusSource !== 'default' && <p className="record-status-note">{approval?.statusNote ? pick(approval.statusNote, locale) : tr(D.status[item.status].d, locale)}</p>}
         </div>
@@ -238,6 +252,14 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
           {dossier?.nonPhantomProfile && <NonPhantomProfile profile={dossier.nonPhantomProfile} locale={locale} />}
         </div>
       )}
+      {family && family.records.length>1 && <section className="wrap run-links">
+        <h2>{pt?'Outras execuções da mesma pergunta':'Other runs for this question'}</h2>
+        <p>{pt?'Compare as condições de cada teste. As execuções podem compartilhar observações.':'Compare the conditions of each test. Runs can share observations.'}</p>
+        <ul>{family.records.filter(r=>r.id!==item.id).slice(0,3).map(r=><li key={r.slug}>
+          <Link prefetch={false} href={href(locale,'/results/'+pathSlug(r,locale))}>{pick(r.question,locale)}</Link>
+        </li>)}</ul>
+        <Link className="text-link" prefetch={false} href={href(locale,'/results/families/'+pathSlug(family,locale))+'#variants-heading'}>{pt?'Ver todas as execuções':'See all runs'}</Link>
+      </section>}
       <div className="wrap"><SchoolLink locale={locale} lines={item.lines} title={pick(item.question,locale)} /></div>
     </article>
   );

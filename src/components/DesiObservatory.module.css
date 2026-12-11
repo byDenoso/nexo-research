@@ -69,3 +69,7 @@
 
 .radial { margin: .1rem 0; color: var(--desi-muted); font-size: .76rem; }
 .radial b { color: var(--desi-ink); font-weight: 550; font-variant-numeric: tabular-nums; }
+
+.fold {color:var(--desi-cyan);background:transparent;border:0;padding:0 .35rem;min-height:44px;font-weight:600;cursor:pointer}
+.marker {position:absolute;z-index:2;transform:translate(-50%,-50%);width:24px;height:24px;border-radius:50%;border:2px solid var(--desi-cyan);box-shadow:0 0 0 1px var(--surface);pointer-events:none}
+.readout {font:400 .84rem/1.5 var(--font-sans);color:var(--desi-ink);min-height:2.6em}

@@ -7,15 +7,15 @@ main:not(:has(> .nx-home)) {
   --page-accent: #82acff;
   --page-ink: #f4f6fa;
   --page-muted: #adbcd0;
-  --page-serif: var(--editorial-serif, Georgia, serif);
+  --page-serif: var(--nx-display);
   background: var(--page-paper);
 }
 :root[data-theme="light"] main:not(:has(> .nx-home)) {
-  --page-paper: #ffffff;
+  --page-paper: #f9fafb;
   --page-panel: #f8fafc;
   --page-subtle: #edf3fb;
   --page-rule: #dbe2ed;
-  --page-accent: #003087;
+  --page-accent: #0033a0;
   --page-ink: #142035;
   --page-muted: #4f6076;
 }
@@ -47,7 +47,7 @@ main:not(:has(> .nx-home)) > .record-head .record-head-inner {
 }
 main:not(:has(> .nx-home)) :is(.section-intro,.record-head) h1,
 main:not(:has(> .nx-home)) :is(.nx-catalogue .nx-catalogue-head h1,.nx-record .nx-record-header h1) {
-  font: 400 clamp(2.6rem,5.6vw,5.35rem)/1.04 var(--page-serif);
+  font: 590 clamp(2rem,4.6vw,4.25rem)/1.04 var(--page-serif);
   letter-spacing: -.034em;
   text-wrap: balance;
   overflow-wrap: anywhere;
@@ -97,7 +97,7 @@ main:not(:has(> .nx-home)) :is(.section-intro,.record-head) .page-lead {
   background: var(--page-panel);
   border-inline-start-color: var(--page-accent);
 }
-.nx-catalogue .nx-question-index h3 {font: 400 clamp(1.4rem,2.7vw,2.2rem)/1.16 var(--page-serif); letter-spacing: -.022em;}
+.nx-catalogue .nx-question-index h3 {font: 570 clamp(1.3rem,2.1vw,1.8rem)/1.16 var(--page-serif); letter-spacing: -.022em;}
 .nx-catalogue .nx-question-index h3 + p {font-size: 1rem; line-height: 1.6;}
 .nx-catalogue .nx-question-run {align-self: start;}
 .nx-catalogue .catalogue-note {padding: 1rem 1.25rem; background: var(--page-panel); border-inline-start: 2px solid var(--page-accent);}

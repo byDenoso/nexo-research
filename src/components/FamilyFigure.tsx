@@ -1,3 +1,4 @@
+import {FigureExport} from '@/components/FigureExport';
 import {visualText} from '@/lib/visual-language';
 import Link from 'next/link';
 import type {ReactNode} from 'react';
@@ -109,6 +110,8 @@ function ChiSquareFigure({family, locale}: {family: Family; locale: Locale}): Re
         ? 'Cada barra compara dois ajustes do mesmo teste. Valores positivos favorecem o ajuste da alternativa; negativos favorecem o ajuste de referência. Cada registro detalha as condições.'
         : 'Each bar compares two fits within the same test. Positive values favour the alternative fit; negative values favour the reference fit. Each record details the conditions.'}</p>
       <details><summary>{pt?'Definição da medida':'Measurement definition'}</summary><p>Δχ² = {pt?'χ² da referência − χ² da alternativa':'reference χ² − alternative χ²'}</p></details>
+      <FigureExport locale={locale} title={pt?'χ² da referência − χ² da alternativa':'Reference χ² − alternative χ²'}
+        source="NEXO · atlas-public.json" points={points.map(p=>({label:p.context+' · '+p.model,value:p.value,run:pathSlug(p.item,locale)}))} />
     </figure>
   );
 }

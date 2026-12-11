@@ -22,7 +22,7 @@
 .story-figure,.model-lab>.lab-columns {padding:clamp(.7rem,2.1vw,1.4rem);border:1px solid var(--line);border-radius:var(--lab-radius);background:var(--surface);box-shadow:0 8px 26px #0818290c}
 .story-figure figcaption {display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin-bottom:.5rem}
 :is(.story-figure,.model-lab,.sky-volume,.bao-lab,.tracer-selector) :is(label,button,select) {font-size:.85rem}
-:is(.experiment-tools,.experiment-camera,.experiment-sliders,.story-figure,.sky-volume,.model-lab,.tracer-selector,.bao-lab) :is(button,select) {border:1px solid var(--control-line);border-radius:.4rem;color:var(--ink);background:var(--surface);padding:.35rem .58rem;min-height:40px;max-width:100%;cursor:pointer}
+:is(.experiment-tools,.experiment-camera,.experiment-sliders,.story-figure,.sky-volume,.model-lab,.tracer-selector,.bao-lab) :is(button,select) {border:1px solid var(--control-line);border-radius:.4rem;color:var(--ink);background:var(--surface);padding:.35rem .58rem;min-height:44px;max-width:100%;cursor:pointer}
 :is(.experiment-frame,.sky-volume,.model-lab,.story-figure,.bao-lab) svg {display:block;width:100%;height:auto;color:var(--ink)}
 .experiment-viewport {position:relative;isolation:isolate;width:100%;min-width:0;border-radius:.55rem;overflow:hidden;background:var(--raised)}
 .experiment-static {width:100%;display:grid;align-items:center;min-height:inherit}
@@ -104,3 +104,19 @@ html[data-lab-motion] .primary-nav a[aria-current] {text-decoration:underline;te
 .residual-disclosure>summary {padding:.45rem .1rem;min-height:42px;font-weight:600;cursor:pointer}
 .bao-residuals {padding-block:.75rem}.bao-residuals>p {max-width:78ch;color:var(--muted);font-size:.91rem}
 .bao-residuals .lab-select {max-width:18rem}
+
+.experiment-frame[data-wide=true] {display:flex;flex-direction:column;align-items:center}
+.experiment-frame[data-wide=true] .experiment-viewport {flex:1;min-height:11rem;display:grid;align-items:center}
+.experiment-frame[data-wide=true] .experiment-canvas {touch-action:none}
+.experiment-frame[data-wide=true] .experiment-static {position:absolute;inset:0}
+.experiment-frame[data-wide=true] .experiment-static svg {max-height:100%;height:100%}
+.experiment-frame[data-wide=true] :is(.experiment-tools,.experiment-camera) {flex-shrink:0;justify-content:center}
+
+.bao-comparison {margin-block:var(--section-space);padding-block-start:2rem;border-top:2px solid var(--accent)}
+.bao-comparison h2 {margin-block:.45rem 1rem;font:600 var(--nx-title)/1.14 var(--font-sans);letter-spacing:-.03em}
+.bao-comparison>p {max-width:72ch;line-height:1.6}
+.bao-comparison>.experiment-tools {margin-block:1.3rem;gap:1rem}
+.bao-comparison label {flex-wrap:wrap;min-width:0}
+.bao-comparison :is(button,select) {min-height:44px;font-size:1rem}
+.bao-comparison button[aria-expanded=true] {background:var(--brand);color:white}
+.bao-comparison .experiment-viewport {max-width:54rem;margin:auto}

@@ -2,7 +2,7 @@
  * Observational layer colours belong to the data, not to the brand.
  */
 :root[data-theme="light"] body {
-  --premium-brand: #003087;
+  --premium-brand: #0033a0;
   --premium-hover: #00276e;
   --premium-on-brand: #fff;
   --premium-shell: #fff;

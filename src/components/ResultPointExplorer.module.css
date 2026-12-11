@@ -1,5 +1,5 @@
 .explorer { display: grid; gap: .75rem; min-inline-size: 0; }
 .explorer label { display: grid; gap: .35rem; }
 .explorer select { width: 100%; max-width: 100%; }
-.explorer svg { width: 100%; height: auto; overflow: visible; }
+.explorer svg { width: 100%; max-width: 36rem; margin-inline:auto; height: auto; overflow: visible; }
 .explorer p { margin-block: .25rem; overflow-wrap: anywhere; }

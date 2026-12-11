@@ -166,6 +166,8 @@ test('automatic 3D starts after paint, rotates only while visible and preserves 
   await expect(stage).toHaveAttribute('data-backend', 'webgl2', {timeout: 30_000});
   await expect(stage).toHaveAttribute('data-renderer', 'worker');
   expect(requests).toHaveLength(5);
+  await expect(stage).not.toHaveAttribute('data-running','true');
+  await page.locator('.desi-observatory').getByRole('button',{name:'Retomar rotação'}).click();
   await stage.scrollIntoViewIfNeeded();
   await expect(stage).toHaveAttribute('data-running', 'true');
   await page.locator('footer').scrollIntoViewIfNeeded();

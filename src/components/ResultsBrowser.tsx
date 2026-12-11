@@ -5,7 +5,7 @@ import {useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {D, tr} from '@/lib/dict';
 import type {Locale} from '@/lib/i18n';
 import type {Line, Status} from '@/lib/schemas';
-import {PAGE_SIZE as PAGE, matches} from '@/lib/search';
+import {PAGE_SIZE as PAGE, fold, matches} from '@/lib/search';
 import {href} from '@/lib/seo';
 import {CatalogueMap} from './CatalogueMap';
 import {EmptyState} from './ui';
@@ -26,7 +26,7 @@ export type FamilyRow = {
   statuses: Status[];
   surveys: string[];
   haystack: string;
-  related?: {slug: string; title: string; recordCount: number}[];
+  related?: {slug: string; title: string; recordCount: number; keywords: string}[];
 };
 const lines = Object.keys(D.lines.items) as Line[];
 const statuses = Object.keys(D.status) as Status[];
@@ -73,6 +73,7 @@ export function ResultsBrowser({rows, locale}: {rows: FamilyRow[]; locale: Local
     if (year !== 'all') params.set('year', year);
     if (page > 1) params.set('page', String(page));
     const search = params.toString();
+    try { sessionStorage.setItem('nexo:results', search); } catch { /* URL remains canonical. */ }
     const next = window.location.pathname + (search ? '?' + search : '') + window.location.hash;
     if (next !== window.location.pathname + window.location.search + window.location.hash) {
       window.history.replaceState(window.history.state, '', next);
@@ -93,11 +94,30 @@ export function ResultsBrowser({rows, locale}: {rows: FamilyRow[]; locale: Local
       (outcome === 'all' || row.negative) &&
       (!query.trim() || matches(row.haystack, query))
     );
+    if (sort === 'editorial' && query.trim()) {
+      const score = (row: FamilyRow) => Number(matches(fold(row.title), query))*2 + Number(matches(fold(row.surveys.join(' ')), query));
+      result.sort((a,b) => score(b)-score(a));
+    }
     if(sort==="latest") result.sort((a,b)=>b.updated.localeCompare(a.updated));
     if(sort==="title") result.sort((a,b)=>a.title.localeCompare(b.title,locale));
     if(sort==="runs") result.sort((a,b)=>b.recordCount-a.recordCount);
     return result;
   }, [sort, locale, rows, query, line, status, survey, year, outcome]);
+  const filterCount = [line,status,survey,year,outcome].filter(v => v !== 'all').length;
+  const searching = !!query.trim() || filterCount > 0;
+  const [mapChoice, chooseMap] = useState<boolean>();
+  const [mobile, setMobile] = useState(false);
+  const [shareState, share] = useState<'copied'|'manual'>();
+  useEffect(() => {
+    const media = matchMedia('(max-width: 50rem)');
+    const update = () => setMobile(media.matches);
+    update();
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
+  useEffect(() => { chooseMap(undefined); share(undefined); }, [filtered]);
+  const mapOpen = mapChoice ?? (!mobile && !searching);
+  const maxRuns = Math.max(...rows.map(r=>r.recordCount));
   const shown = filtered.slice(0, page * PAGE);
   const indexRef = useRef<HTMLUListElement>(null);
   const before = useRef(new Map<string, DOMRect>());
@@ -131,12 +151,17 @@ export function ResultsBrowser({rows, locale}: {rows: FamilyRow[]; locale: Local
 
   return (
     <div>
-      <form onChangeCapture={event => {if (event.target instanceof HTMLSelectElement) remember();}} role="search" onSubmit={event => event.preventDefault()} className="results-filters nx-filters" data-open={advanced}>
+      <form onChangeCapture={event => {if (event.target instanceof HTMLSelectElement) remember();}} role="search" onSubmit={event => {
+        event.preventDefault();
+        showFilters(false);
+        indexRef.current?.focus({preventScroll:true});
+        document.getElementById('catalogue-count')?.scrollIntoView({block:'start'});
+      }} className="results-filters nx-filters" data-open={advanced}>
         <label className="wide-filter">{tr(f.search, locale)}
-          <input placeholder={locale === 'pt' ? 'Pergunta, levantamento ou identificador…' : 'Question, survey or identifier…'} type="search" value={query} onChange={event => change(setQuery)(event.target.value)} autoComplete="off" />
+          <input placeholder={locale === 'pt' ? 'Pesquisar no catálogo…' : 'Search the catalogue…'} type="search" value={query} onChange={event => change(setQuery)(event.target.value)} autoComplete="off" enterKeyHint="search" />
         </label>
         <button type="button" className="journal-toggle" aria-expanded={advanced} onClick={() => showFilters(!advanced)}>
-          {locale === 'pt' ? 'Filtros' : 'Filters'} {advanced ? '−' : '+'}
+          {locale === 'pt' ? 'Filtros' : 'Filters'} {filterCount ? '('+filterCount+')' : ''} {advanced ? '−' : '+'}
         </button>
         <button className="journal-clear" type="button" onClick={reset}>{locale === 'pt' ? 'Limpar' : 'Reset'}</button>
         {availableLines.length > 1 && (
@@ -177,29 +202,55 @@ export function ResultsBrowser({rows, locale}: {rows: FamilyRow[]; locale: Local
         <label>{locale==='pt'?'Ordenar por':'Sort by'}<select value={sort} onChange={e=>change(setSort)(e.target.value)}>
           <option value="editorial">{locale==='pt'?'Ordem editorial':'Editorial order'}</option><option value="latest">{locale==='pt'?'Mais recentes':'Most recent'}</option><option value="title">A–Z</option><option value="runs">{locale==='pt'?'Mais execuções':'Most runs'}</option></select></label>
       </form>
-      <p className="filter-precision-note">{locale === 'pt'
-        ? 'Levantamentos são identificados pelas menções nos resumos.'
-        : 'Surveys are identified from mentions in the summaries.'}</p>
-      {filtered.length > 0 && <CatalogueMap rows={filtered} locale={locale} />}
+      <div className="catalogue-tools">
+        <p className="results-count" id="catalogue-count" role="status" aria-live="polite" aria-atomic="true">
+          <span key={filtered.length+'-'+executionCount}>{shown.length} {tr(f.of, locale)} {filtered.length} {locale === 'pt' ? 'perguntas exibidas' : 'questions shown'} · {executionCount} {locale === 'pt' ? 'registros de testes nos grupos' : 'records in these groups'}</span>
+        </p>
+        <div>
+          {filtered.length>0 && <button type="button" aria-expanded={mapOpen} aria-controls="question-map" onClick={()=>chooseMap(!mapOpen)}>
+            {locale==='pt'?'Mapa das perguntas':'Research map'} {mapOpen?'−':'+'}
+          </button>}
+          <button type="button" onClick={async()=>{
+            try {await navigator.clipboard.writeText(location.href); share('copied');}
+            catch {share('manual');}
+          }}>{shareState==='copied'?(locale==='pt'?'Link copiado':'Link copied'):(locale==='pt'?'Copiar link':'Copy link')}</button>
+        </div>
+      </div>
+      {shareState==='manual' && <input readOnly aria-label="URL" value={location.href} onFocus={e=>e.target.select()} className="catalogue-url" />}
+      <div id="question-map" data-auto={mapChoice===undefined || undefined} hidden={!mapOpen}>
+        {filtered.length>0 && mapOpen && <CatalogueMap rows={filtered} locale={locale} />}
+      </div>
       <h2 className="nx-index-title">{locale === 'pt' ? 'Perguntas científicas' : 'Research questions'}</h2>
-      <p className="results-count" role="status" aria-live="polite" aria-atomic="true">
-        <span key={`${shown.length}:${filtered.length}:${executionCount}`}>{shown.length} {tr(f.of, locale)} {filtered.length} {locale === 'pt' ? 'questões exibidas' : 'questions shown'} · {executionCount} {locale === 'pt' ? 'registros de testes' : 'test records'}</span>
-      </p>
+      <p className="filter-precision-note">{locale === 'pt'
+        ? 'Cada grupo reúne uma pergunta principal e suas variações. Os levantamentos vêm das menções nos resumos.'
+        : 'Groups collect a main question and its variants. Surveys are identified from mentions in the summaries.'}</p>
       {filtered.length === 0 ? (
-        <EmptyState message={tr(f.none, locale)} action={<button type="button" onClick={reset} className="btn">{tr(f.reset, locale)}</button>} />
+        <EmptyState message={tr(f.none,locale)+' '+(locale==='pt'?'Tente DESI, Gaia ou H₀, ou remova um dos filtros.':'Try DESI, Gaia or H₀, or remove a filter.')} action={<button type="button" onClick={reset} className="btn">{tr(f.reset, locale)}</button>} />
       ) : (
-        <ul ref={indexRef} className="nx-question-index" role="list">
-          {shown.map(row => (
+        <ul tabIndex={-1} ref={indexRef} className="nx-question-index" role="list">
+          {shown.map(row => {
+            const related = query.trim() ? row.related?.filter(r => matches(r.keywords,query)) : [];
+            return (
             <li data-family={row.slug} key={row.slug}>
               <article>
                 <div>
                   <h3><Link prefetch={false} href={href(locale, '/results/families/' + row.slug)}>{row.title}</Link></h3>
-                  <p>{row.surveys.length ? (locale==='pt'?'Observações mencionadas: ':'Observations mentioned: ')+row.surveys.join(' · ') : locale==='pt'?'Explore os testes e as condições da análise.':'Explore the tests and analysis conditions.'}</p>
-                  {row.related?.length ? <details className="nx-catalogue-detail"><summary>{locale==='pt'?`Reúne ${row.related.length} ${row.related.length===1?'pergunta relacionada':'perguntas relacionadas'}`:`Groups ${row.related.length} related ${row.related.length===1?'question':'questions'}`}</summary><ul role="list">{row.related.map(item=><li key={item.slug}><Link prefetch={false} className="text-link" href={href(locale, '/results/families/' + item.slug)}>{item.title}</Link> · {item.recordCount} {locale==='pt'?(item.recordCount===1?'execução':'execuções'):(item.recordCount===1?'run':'runs')}</li>)}</ul></details> : null}
+                  <p>{row.surveys.length ? (locale==='pt'?'Observações mencionadas: ':'Observations mentioned: ')+row.surveys.filter(s=>s!=='DESI'||!row.surveys.some(v=>v.startsWith('DESI DR'))).join(' · ') : locale==='pt'?'Explore os testes e as condições da análise.':'Explore the tests and analysis conditions.'}</p>
+                  {related?.length ? <p className="catalogue-match">
+                    {locale==='pt'?'Pergunta relacionada':'Related question'} · <Link prefetch={false} href={href(locale,'/results/families/'+related[0]!.slug)}>{related[0]!.title}</Link>
+                  </p> : null}
+                  {row.related?.length ? <details className="nx-catalogue-detail"><summary>{locale==='pt'?`Reúne ${row.related.length} ${row.related.length===1?'pergunta relacionada':'perguntas relacionadas'}`:`Groups ${row.related.length} related ${row.related.length===1?'question':'questions'}`}</summary><ul role="list">{row.related.map(item=><li key={item.slug} data-match={related?.includes(item)||undefined}><Link prefetch={false} className="text-link" href={href(locale, '/results/families/' + item.slug)}>{item.title}</Link> · {item.recordCount} {locale==='pt'?(item.recordCount===1?'execução':'execuções'):(item.recordCount===1?'run':'runs')}</li>)}</ul></details> : null}
                   <details className="nx-catalogue-detail"><summary>{locale==='pt'?'Contexto científico':'Scientific context'}</summary>{row.technicalTitle!==row.title && <p>{row.technicalTitle}</p>}<p>{row.description}</p></details>
                 </div>
                 <div className="nx-question-run">
-                  {row.preview && <Preview data={row.preview} locale={locale} />}
+                  {row.preview ? <Preview data={row.preview} locale={locale} /> : (
+                    <figure className="journal-mini">
+                      <svg viewBox="0 0 180 24" aria-hidden="true">
+                        <rect x="0" y="7" width="180" height="10" fill="var(--line)" />
+                        <rect x="0" y="7" width={180*row.recordCount/maxRuns} height="10" fill="currentColor" />
+                      </svg>
+                      <figcaption>{locale==='pt'?'Execuções por grupo':'Runs per group'} · 0–{maxRuns}</figcaption>
+                    </figure>)}
                   <p>{row.recordCount} {locale === 'pt' ? (row.recordCount === 1 ? 'execução' : 'execuções') : (row.recordCount === 1 ? 'run' : 'runs')}</p>
                   <Link prefetch={false} className="text-link arrow-link" href={href(locale, '/results/' + row.entrySlug)}
                     aria-label={(locale === 'pt' ? 'Ler uma execução de ' : 'Read a run for ') + row.title}>
@@ -208,7 +259,7 @@ export function ResultsBrowser({rows, locale}: {rows: FamilyRow[]; locale: Local
                 </div>
               </article>
             </li>
-          ))}
+          );})}
         </ul>
       )}
       {shown.length < filtered.length && (
@@ -232,6 +283,6 @@ function Preview({data, locale}: {data: NonNullable<FamilyRow['preview']>; local
       <path d="M6 13H174" stroke="currentColor" opacity=".3" />
       {data.values.map((value,index) => <circle key={index} cx={lo===hi ? 90 : 6+168*(value-lo)/(hi-lo)} cy="13" r="3.8" fill="currentColor" opacity=".65" />)}
     </svg>
-    <figcaption>{data.label} · {fmt.format(lo)} – {fmt.format(hi)} {data.unit}</figcaption>
+    <figcaption>{data.label} · {fmt.format(lo)}{lo!==hi && ` – ${fmt.format(hi)}`} {data.unit}</figcaption>
   </figure>;
 }

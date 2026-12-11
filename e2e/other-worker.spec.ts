@@ -23,14 +23,14 @@ async function backingPixels(canvas:ReturnType<Page['locator']>){
 test('CMB renders on worker and preserves the paused visible map',async({page,context,isMobile},testInfo)=>{
   test.setTimeout(80000);await page.emulateMedia({reducedMotion:'reduce'});
   const size={width:isMobile?390:1280,height:isMobile?844:900};await page.setViewportSize(size);
-  await page.goto('/pt/observatorio');const canvas=page.locator('.cmb-stage canvas');await canvas.scrollIntoViewIfNeeded();await expect(canvas).toHaveAttribute('data-renderer','worker',{timeout:25000});await expect(page.getByRole('button',{name:'Retomar rotação',exact:true})).toBeEnabled();
+  await page.goto('/pt/observatorio');const canvas=page.locator('.cmb-stage canvas');await canvas.scrollIntoViewIfNeeded();await expect(canvas).toHaveAttribute('data-renderer','worker',{timeout:25000});await expect(page.locator('.cmb-sphere').getByRole('button',{name:'Retomar rotação',exact:true})).toBeEnabled();
   let image:Buffer;await expect.poll(async()=>{image=await backingPixels(canvas);return (await diff(page,image,image)).colors;},{timeout:15000}).toBeGreaterThan(30);
   await testInfo.attach('worker-composited',{body:await canvas.screenshot(),contentType:'image/png'});
   const fallback=await context.newPage();try{
     await fallback.emulateMedia({reducedMotion:'reduce'});await fallback.setViewportSize(size);await forceMainRenderer(fallback);
     // Preserve the fallback frame for native readback only in this test. Its shader and resolution are unchanged.
     await fallback.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext as (type:string,options?:WebGLContextAttributes)=>RenderingContext|null;Object.defineProperty(HTMLCanvasElement.prototype,'getContext',{value:function(type:string,options?:WebGLContextAttributes){return original.call(this,type,type==='webgl2'?{...options,preserveDrawingBuffer:true}:options);}});});
-    await fallback.goto('/pt/observatorio');const main=fallback.locator('.cmb-stage canvas');await main.scrollIntoViewIfNeeded();await expect(main).toHaveAttribute('data-renderer','main',{timeout:25000});await expect(fallback.getByRole('button',{name:'Retomar rotação',exact:true})).toBeEnabled();
+    await fallback.goto('/pt/observatorio');const main=fallback.locator('.cmb-stage canvas');await main.scrollIntoViewIfNeeded();await expect(main).toHaveAttribute('data-renderer','main',{timeout:25000});await expect(fallback.locator('.cmb-sphere').getByRole('button',{name:'Retomar rotação',exact:true})).toBeEnabled();
     let parity:Awaited<ReturnType<typeof diff>>;await expect.poll(async()=>{parity=await diff(page,image!,await backingPixels(main));return parity.overOne/(parity.width*parity.height);},{timeout:15000}).toBeLessThan(.001);expect(parity!.colors).toBeGreaterThan(30);console.log('CMB native worker parity',JSON.stringify(parity!));
     await testInfo.attach('main-composited',{body:await main.screenshot(),contentType:'image/png'});
   }finally{await fallback.close();}

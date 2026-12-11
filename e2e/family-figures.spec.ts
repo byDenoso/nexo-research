@@ -39,6 +39,6 @@ test('the eROSITA family compares the two values published in its one record', a
   await page.goto('/pt/results/families/erosita-s8-em-funcao-do-redshift');
   const figure = page.locator('.family-layout figure');
   await expect(figure).toHaveCount(1);
-  await expect(figure.locator('.pair-values dd')).toHaveText(['2,18 σ', '0,35 σ']);
-  await expect(figure.getByText(/significância nominal da inclinação/)).toBeVisible();
+  await expect(figure.locator('tbody td')).toHaveText(['2,18', '0,35']);
+  await expect(figure.getByRole('table',{name:/significância nominal da inclinação .*σ/i})).toBeVisible();
 });

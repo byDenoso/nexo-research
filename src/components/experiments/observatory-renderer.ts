@@ -58,6 +58,7 @@ function mountWorker(canvas: HTMLCanvasElement, environment: Environment, callba
     }
     const engine: Engine = {
       configure: environment => send({kind: 'configure', environment}),
+      pick: (x,y,nearest=false) => send({kind:'pick',x,y,nearest}),
       rotate: (dx, dy, smooth = false) => send({kind: 'rotate', dx, dy, smooth}),
       zoomBy: (factor, smooth = true) => send({kind: 'zoom', factor, smooth}),
       reset: () => send({kind: 'reset'}),
@@ -84,6 +85,7 @@ function mountWorker(canvas: HTMLCanvasElement, environment: Environment, callba
           resolve(engine);
           break;
         case 'scale': callbacks.scale(message.value); break;
+        case 'picked': callbacks.picked(message.value); break;
         case 'counts': callbacks.counts(message.value); break;
         case 'running': callbacks.running(message.value); break;
         case 'size': callbacks.size(message.width, message.height); break;
@@ -119,7 +121,8 @@ function sameEnvironment(a: Environment, b: Environment) {
 export async function mountObservatory(host: HTMLElement, callbacks: Callbacks, signal: AbortSignal): Promise<Observatory> {
   signal.throwIfAborted();
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let visible = false;
+  const bounds=host.getBoundingClientRect();
+  let visible=bounds.bottom>0 && bounds.top<innerHeight && bounds.right>0 && bounds.left<innerWidth;
   const readEnvironment = (): Environment => ({
     width: host.clientWidth, height: host.clientHeight, dpr: window.devicePixelRatio || 1,
     visible, hidden: document.hidden, light: document.documentElement.dataset.theme === 'light', reduced: motion.matches,
@@ -206,7 +209,7 @@ export async function mountObservatory(host: HTMLElement, callbacks: Callbacks, 
     motion.addEventListener('change', sync);
     signal.addEventListener('abort', dispose, {once: true});
     sync();
-    return {rotate: engine.rotate, zoomBy: engine.zoomBy, reset: engine.reset, interruptCamera: engine.interruptCamera,
+    return {pick: engine.pick, rotate: engine.rotate, zoomBy: engine.zoomBy, reset: engine.reset, interruptCamera: engine.interruptCamera,
       select: engine.select, play: engine.play, exportPNG: engine.exportPNG, dispose};
   } catch (error) {
     dispose();

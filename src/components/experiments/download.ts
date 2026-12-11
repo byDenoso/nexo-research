@@ -12,7 +12,23 @@ export function csvDownload(name: string, rows: (string | number)[][]) {
   downloadBlob(new Blob([rows.map(row => row.map(cell).join(',')).join('\n') + '\n'], {type:'text/csv;charset=utf-8'}), name + '.csv');
 }
 
-export async function captureSvg(svg: SVGSVGElement, name: string) {
+export async function savePlate(xml:string, name:string, png:boolean) {
+  if (!png) return downloadBlob(new Blob([xml], {type:'image/svg+xml;charset=utf-8'}),name+'.svg');
+  // Data URLs work with the portal's img-src policy, including WebKit.
+  const image=new Image();
+  image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);
+  await image.decode();
+  const canvas=document.createElement('canvas');
+  const ratio=Math.min(3,8192/image.height,Math.sqrt(15_900_000/(image.width*image.height)));
+  canvas.width=Math.round(image.width*ratio);
+  canvas.height=Math.round(image.height*ratio);
+  canvas.getContext('2d')!.drawImage(image,0,0,canvas.width,canvas.height);
+  const blob=await new Promise<Blob|null>(resolve=>canvas.toBlob(resolve,'image/png'));
+  if(!blob) throw Error('PNG');
+  downloadBlob(blob,name+'.png');
+}
+
+export async function captureSvg(svg: SVGSVGElement, name: string, plate:{png:boolean; caption:string; source?:string}) {
   const copy = svg.cloneNode(true) as SVGSVGElement;
   const nodes = [svg, ...svg.querySelectorAll('*')];
   const clones = [copy, ...copy.querySelectorAll('*')];
@@ -29,5 +45,30 @@ export async function captureSvg(svg: SVGSVGElement, name: string) {
     img.setAttribute('href', 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(await response.text()));
   }
   copy.setAttribute('xmlns','http://www.w3.org/2000/svg');
-  downloadBlob(new Blob([new XMLSerializer().serializeToString(copy)], {type:'image/svg+xml'}), name + '.svg');
+  const serialize=(node:SVGSVGElement)=>new XMLSerializer().serializeToString(node);
+  const frame=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  frame.setAttribute('width','1120');
+  frame.setAttribute('height','680');
+  frame.setAttribute('viewBox','0 0 1120 680');
+  const style=getComputedStyle(svg);
+  const bg=document.createElementNS(frame.namespaceURI,'rect');
+  bg.setAttribute('width','100%');bg.setAttribute('height','100%');
+  bg.setAttribute('fill',style.getPropertyValue('--surface').trim());
+  frame.append(bg);
+  const label=(text:string,y:number,size:number)=>{
+    const el=document.createElementNS(frame.namespaceURI,'text');
+    el.setAttribute('x','55');el.setAttribute('y',String(y));el.setAttribute('font-family','Figtree,Arial,sans-serif');
+    el.setAttribute('font-size',String(size));el.setAttribute('fill',style.color);
+    el.textContent=text;
+    frame.append(el);
+  };
+  const title=svg.getAttribute('aria-label')||name;
+  label('NEXO Research Institute',34,22);
+  label(title,67,Math.min(23,1700/title.length));
+  copy.setAttribute('x','55');copy.setAttribute('y','82');copy.setAttribute('width','1010');copy.setAttribute('height','464');
+  frame.append(copy);
+  label(plate.caption,592,Math.min(18,1670/plate.caption.length));
+  const source='nexoresearch.org'+location.pathname+(plate.source?' · '+plate.source:'#expansion-models   ·   Hogg (1999), Linder (2003)');
+  label(source,633,Math.min(16,1640/source.length));
+  return savePlate(serialize(frame),name,plate.png);
 }

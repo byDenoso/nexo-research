@@ -23,7 +23,7 @@ function baseRow(family: Family, locale: Locale): FamilyRow {
   const values = figures.filter(f => f.y.label.en === axis?.label.en && f.y.unit === axis.unit)
     .flatMap(f => f.series.flatMap(s => s.points.map(p => p.y))).filter(Number.isFinite);
   return ({
-    preview: axis && values.length > 1 ? {label: pick(axis.label, locale), unit: axis.unit, values} : null,
+    preview: axis && values.length > 0 ? {label: pick(axis.label, locale), unit: axis.unit, values} : null,
     slug: pathSlug(family, locale),
     title: visualText(familyQuestion(family, locale),locale),
     technicalTitle: familyQuestion(family, locale),
@@ -32,7 +32,7 @@ function baseRow(family: Family, locale: Locale): FamilyRow {
     negative: family.records.some(r => isNegative(r.id)),
     description: family.records.length === 1 ? readResult(familyEntry(family), locale).why : pick(family.description, locale),
     recordCount: family.records.length,
-    updated: fmtDate(family.updatedAt, locale),
+    updated: family.updatedAt,
     year: family.updatedAt.slice(0, 4),
     lines: family.lines,
     statuses: family.statuses,
@@ -40,10 +40,11 @@ function baseRow(family: Family, locale: Locale): FamilyRow {
     // Editorial title and description first, then every record in both languages; folded so the
     // query ignores case and accents.
     haystack: fold([
+      family.slugs.pt, family.slugs.en,
       familyQuestion(family, 'pt'), familyQuestion(family, 'en'),
       readResult(familyEntry(family), 'pt').finding, readResult(familyEntry(family), 'en').finding,
       pick(family.title, 'pt'), pick(family.title, 'en'), pick(family.description, 'pt'), pick(family.description, 'en'), family.slug,
-      ...family.records.flatMap(item => [pick(item.question, 'pt'), pick(item.question, 'en'), pick(item.result, 'pt'), pick(item.result, 'en')])
+      ...family.records.flatMap(item => [item.slugs?.en, item.slugs?.pt, pick(item.question, 'pt'), pick(item.question, 'en'), pick(item.result, 'pt'), pick(item.result, 'en')])
     ].join(' '))
   });
 }
@@ -59,15 +60,17 @@ export function toFamilyRows(families: Family[], locale: Locale): FamilyRow[] {
     const row = baseRow(family, locale), extra = merged.get(family.slugs.en) ?? [];
     if (!extra.length) return row;
     const rest = extra.map(item => baseRow(item, locale));
+    const updated = [row, ...rest].map(r => r.updated).sort().at(-1)!;
     return {
       ...row,
+      updated, year: updated.slice(0, 4),
       recordCount: row.recordCount + rest.reduce((n, r) => n + r.recordCount, 0),
       lines: [...new Set([...row.lines, ...rest.flatMap(r => r.lines)])],
       statuses: [...new Set([...row.statuses, ...rest.flatMap(r => r.statuses)])],
       surveys: [...new Set([...row.surveys, ...rest.flatMap(r => r.surveys)])],
       negative: row.negative || rest.some(r => r.negative),
       haystack: [row.haystack, ...rest.map(r => r.haystack)].join(' '),
-      related: rest.map(r => ({slug: r.slug, title: r.title, recordCount: r.recordCount}))
+      related: rest.map(r => ({slug: r.slug, title: r.title, recordCount: r.recordCount, keywords: fold([r.title, r.technicalTitle, r.slug, r.description, ...r.surveys].join(" "))}))
     };
   });
 }

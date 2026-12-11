@@ -1,3 +1,4 @@
+import {FigureExport} from '@/components/FigureExport';
 import {fmtDate, pick, type Locale} from '@/lib/i18n';
 import type {Dossier} from '@/lib/schemas';
 import {TracerSelector} from './experiments/TracerSelector';
@@ -69,6 +70,10 @@ export function DesiTracerComparison({locale}: {locale: Locale}) {
             <p className="nx-fit-sources">{pt ? 'Fonte' : 'Source'} · <a className="text-link" href="/desi-dr2-tracer-diagnostic.json">{pt ? 'Resultados (JSON)' : 'Results (JSON)'}</a> · <a className="text-link" href={diagnostic.recipe}>{pt ? 'Receita de ajuste' : 'Fitting recipe'}</a> · <time dateTime={diagnostic.run_date}>{fmtDate(diagnostic.run_date, locale)}</time></p>
           </div>
         </div>
+        <FigureExport locale={locale} title={pt?'Variação do ganho de ajuste do CPL · Δχ²':'Change in CPL fit improvement · Δχ²'}
+          note={pt?'Após a retirada menos a amostra completa. Ωₘ = 0,30 ± 0,01.':'After omission minus full sample. Ωₘ = 0.30 ± 0.01.'}
+          source="DESI DR2 BAO · nexoresearch.org/desi-dr2-tracer-diagnostic.json"
+          points={rows.flatMap(r=>r.fits.map((fit,i)=>({label:r.label+' · '+diagnostic.compilations[i]!.compilation,value:fit.shift,second:i===1})))} />
       </figure>
     </section>
   );

@@ -17,7 +17,7 @@ import {getProfile} from '@/lib/data';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => LOCALES.map(locale => ({locale}));
-export const viewport: Viewport = {themeColor: [{media: '(prefers-color-scheme: dark)', color: '#05070d'}, {media: '(prefers-color-scheme: light)', color: '#eef2fa'}]};
+export const viewport: Viewport = {viewportFit: 'cover', themeColor: [{media: '(prefers-color-scheme: dark)', color: '#090f1d'}, {media: '(prefers-color-scheme: light)', color: '#f9fafb'}]};
 
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}): Promise<Metadata> {
   const {locale} = await params;

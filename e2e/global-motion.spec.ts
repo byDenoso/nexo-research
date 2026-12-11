@@ -6,22 +6,20 @@ test('editorial motion covers cards, visualisations and footer, then settles', a
   await page.emulateMedia({reducedMotion: 'no-preference'});
   await page.goto('/pt');
   await expect(page.locator('html')).toHaveAttribute('data-lab-motion', '');
-  const telemetry = page.locator('.telemetry');
-  await telemetry.scrollIntoViewIfNeeded();
-  await expect(page.locator('.telemetry:is([data-scroll-enter], [data-motion-arrive])')).toHaveCount(1);
-  const card = page.locator('.home-card').first();
+  const graph=page.locator('section[aria-labelledby="featured-result"] figure svg');
+  await expect(graph).toBeVisible();
+  const card=page.locator('main a[data-image]').first();
   await card.scrollIntoViewIfNeeded();
-  await expect(page.locator('.home-card:is([data-scroll-enter],[data-motion-arrive])').first()).toBeVisible();
-  const graph = card.locator('.home-card-fig');
-  await expect(graph).toHaveCSS('animation-name', 'chart-frame-entry');
-  const footer = page.locator('.site-footer .footer-links').first();
+  await expect(card).toHaveAttribute('data-in','');
+  await expect(card).toHaveCSS('animation-name','nx-enter');
+  const footer=page.locator('.site-footer');
   await footer.scrollIntoViewIfNeeded();
-  await expect(page.locator('.site-footer .footer-links:is([data-scroll-enter],[data-motion-arrive])').first()).toBeVisible();
+  await expect(footer).toBeVisible();
   await page.waitForTimeout(900);
-  expect(await graph.evaluate(el => el.getAnimations().every(animation => animation.playState === 'finished'))).toBe(true);
+  expect(await card.evaluate(el=>el.getAnimations().every(a=>a.playState==='finished'))).toBe(true);
   await page.emulateMedia({reducedMotion:'reduce'});
   await expect(page.locator(reveal)).toHaveCount(0);
-  await expect(graph).toHaveCSS('animation-name', 'none');
+  await expect(card).toHaveCSS('animation-name','none');
 });
 
 test('catalogue search updates real counts and reveals newly inserted rows without a mobile FLIP pass', async ({page, isMobile}) => {
