@@ -19,3 +19,173 @@
   }
 }
 @media print {.nx-progress {display:none}}
+
+/* Interaction layer shared by the editorial pages and the instruments.
+   A route can enter once. Only handles and labels move on interaction. */
+:root {
+  --nx-response: var(--nx-interaction) var(--nx-cinematic-ease);
+  --nx-follow: 320ms var(--nx-cinematic-ease);
+  --nx-photo: 650ms var(--nx-cinematic-ease);
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Lines leave through the end opposite the one they entered from. */
+  .site-header .primary-nav a::after,
+  .site-header .language-switch::after,
+  .site-footer .footer-links a::after {
+    transform-origin: right;
+    transition: transform var(--nx-follow);
+  }
+  .site-header .language-switch,
+  .site-footer .footer-links a {
+    position: relative;
+  }
+  .site-header .language-switch::after,
+  .site-footer .footer-links a::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 .45rem;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    pointer-events: none;
+  }
+  .site-header .language-switch::after { inset-inline: 25%; }
+  .site-header :is(.primary-nav a,.language-switch):is(:focus-visible,[aria-current])::after,
+  .site-footer .footer-links a:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  .site-header .wordmark::before, .site-footer .wordmark::before,
+  .site-header .theme-toggle > svg { transition: rotate var(--nx-follow); }
+  .institutional-wordmark:focus-visible::before { rotate: 15deg; }
+  .site-header .theme-toggle:focus-visible > svg { rotate: -22deg; }
+  .site-header .site-menu:not([open]) .menu-stroke.middle {
+    transition: opacity var(--nx-response), translate var(--nx-response);
+  }
+  .site-header .menu-groups a, .site-footer .footer-links a {
+    transition: color var(--nx-response), background-color var(--nx-response),
+      translate var(--nx-response), transform var(--nx-response);
+  }
+  .site-header .menu-groups a:focus-visible { translate: 4px 0; }
+
+  /* Navigation arrows follow the direction of the destination. */
+  :is(a,button) .nx-arrow {
+    --dx: 3px;
+    --dy: 0px;
+    transition: transform var(--nx-follow);
+  }
+  :is(a,button) .nx-arrow[data-out] { --dy: -3px; }
+  :is(a,button):focus-visible .nx-arrow { transform: translate(var(--dx),var(--dy)); }
+  main :is(.text-link,.journal-group a,.run-links a,.record-back,.nx-crumbs a,
+      .reading-jumps a,.journal-school a,.dossier-index a,.prose-nx a,.lab-sources a,
+      .research-question h2 a,.nx-question-index h3 a) {
+    transition: color var(--nx-response), text-decoration-color var(--nx-response),
+      text-underline-offset var(--nx-response);
+    @media (hover:hover) and (pointer:fine) {
+      &:hover {
+        color: var(--accent);
+        text-decoration-color: currentColor;
+        text-underline-offset: .33em;
+      }
+    }
+  }
+
+  /* Controls retain their own contrast in both themes. Chart hit targets
+     and positioned points deliberately stay out of the transform list. */
+  body :is(.site-header .header-control,.header-living,[data-results-cta],
+      .journal-button,.journal-toggle,.journal-clear,.catalogue-tools button,
+      .reading-mode button,.figure-tools button,.results-more button,.sky-actions button,
+      .experiment-tools button,.experiment-mode,.living-tabs a,.plate-modes button,
+      .nx-explore-categories button,.nx-plot-legend button,.model-legend button,
+      .desi-tool,.desi-layer,.desi-activate,.desi-observatory button[aria-expanded],
+      .hl-buttons button,.btn:not(.sens-dot),.icon-btn) {
+    transition: scale var(--nx-response), translate var(--nx-response),
+      color var(--nx-response), border-color var(--nx-response), background-color var(--nx-response);
+    &:not(:disabled):active {
+      scale: .965;
+      translate: 0 1px;
+      transition-duration: 75ms;
+    }
+  }
+  main :is(.nx-filters,.area-filters,.experiment-sliders,.lab-select) :is(select,input:not([type=range])),
+  .site-menu .menu-search {
+    transition: border-color var(--nx-response), background-color var(--nx-response),
+      box-shadow var(--nx-response);
+  }
+  main :is(.nx-filters,.area-filters,.experiment-sliders,.lab-select) :is(select,input:not([type=range])):focus,
+  .site-menu .menu-search:focus-within {
+    border-color: var(--accent);
+    box-shadow: inset 0 -2px var(--accent);
+  }
+  html main details > summary {
+    transition: color var(--nx-response), background-color var(--nx-response),
+      text-underline-offset var(--nx-response);
+    /* Several interactive figures keep a dark surface in both page themes. */
+    &:focus-visible { text-decoration: underline; text-underline-offset: .32em; }
+  }
+  @keyframes nx-switch-in {
+    from { opacity: .72; translate: 0 5px; }
+    to { opacity: 1; translate: none; }
+  }
+  html[data-lab-motion] :is(.reading-text,#question-map:not([hidden]),
+      .nx-catalogue-detail[open] > ul, .record-block[open] > div) {
+    animation: nx-switch-in 240ms var(--nx-cinematic-ease) backwards !important;
+  }
+  @media (max-width:70rem) {
+    html[data-lab-motion] .nx-filters[data-open=true] label:not(:first-child) {
+      animation: nx-switch-in 210ms var(--nx-cinematic-ease) backwards !important;
+    }
+  }
+  html[data-lab-motion] .desi-observatory[data-folded=false] :is(.desi-layers,.desi-toolbar) {
+    animation: nx-switch-in 220ms var(--nx-cinematic-ease) backwards !important;
+  }
+
+  /* The rule moves independently of the text and data marks. */
+  main :is(.nx-question-index article,.family-entry,.research-question,.project-row,
+      .inst-projects > li,.inst-repos > li,.inst-log > li,.source-access-section,.bibliography > li) {
+    position: relative;
+    &::before {
+      content: '';
+      position: absolute;
+      inset: .85rem auto .85rem -3px;
+      width: 3px;
+      background: var(--accent);
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform var(--nx-follow);
+      pointer-events: none;
+    }
+    &:focus-within::before { transform: scaleY(1); }
+    @media (hover:hover) and (pointer:fine) {
+      &:hover::before { transform: scaleY(1); }
+    }
+  }
+  main .journal-school { transition: background-color var(--nx-follow); }
+  main .journal-school:focus-within { background: color-mix(in srgb,var(--accent) 10%,var(--bg)); }
+  main .nx-plot .nx-plot-track, main .record-figure tbody tr,
+  main .record-rerun tbody tr { transition: background-color var(--nx-response); }
+
+  @media (hover: hover) and (pointer: fine) {
+    .site-header :is(.primary-nav a,.language-switch):hover::after,
+    .site-footer .footer-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+    .site-footer .footer-links a:is(:focus-visible,:hover) { text-decoration: none; }
+    .site-header .menu-groups a:hover { translate: 4px 0; }
+    .site-header .site-menu:not([open]) summary:hover .menu-stroke.middle { translate: 3px 0; }
+    .site-header .theme-toggle:hover > svg { rotate: -22deg; }
+    .institutional-wordmark:hover::before { rotate: 15deg; }
+    :is(a,button):hover .nx-arrow { transform: translate(var(--dx),var(--dy)); }
+    main :is(.reading-mode button,.figure-tools button,.journal-button,.btn,.sky-actions button,
+        .experiment-tools button,.desi-tool,.desi-activate,.results-more button):not(:disabled,:active,[aria-pressed=true]):hover {
+      translate: 0 -2px;
+      border-color: var(--accent);
+    }
+    main :is(.catalogue-tools button,.journal-toggle,.journal-clear,.nx-plot-legend button,
+        .desi-observatory button[aria-expanded],.reading-mode button:not([aria-pressed=true])):enabled:hover,
+    main .record-figure tbody tr:hover, main .record-rerun tbody tr:hover {
+      background-color: color-mix(in srgb,var(--accent) 8%,transparent);
+    }
+    main :is(.nx-filters,.area-filters) :is(input,select):hover { border-color: var(--accent); }
+    main details > summary:hover { text-decoration: underline; text-underline-offset: .32em; }
+    main .journal-school:hover { background: color-mix(in srgb,var(--accent) 10%,var(--bg)); }
+  }
+}

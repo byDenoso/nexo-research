@@ -9,7 +9,7 @@ export function CampaignCards({locale, heading = 'h3'}: {locale: Locale; heading
     <ul role="list" className={styles.grid}>
       {CAMPAIGNS.map((campaign, index) => (
         <li key={campaign.id} id={campaign.id} className={styles.card} data-reveal style={{'--i': index} as React.CSSProperties}>
-          <img className={styles.image} src={campaign.image} loading="lazy" width="240" height="155" alt="" />
+          <span className={styles.frame}><img className={styles.image} src={campaign.image} loading="lazy" width="240" height="155" alt="" /></span>
           <div className={styles.body}>
             <p className={styles.meta}>
               <span>{pick(campaign.area, locale)}</span>

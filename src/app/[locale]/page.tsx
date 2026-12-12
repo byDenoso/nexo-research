@@ -169,9 +169,9 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
         <div className={styles.tiles}>
           {t.tiles.map(([title, detail, path, image], index) => (
             <Link key={path} href={href(locale, path)} prefetch={false} className={styles.tile} data-image={image} data-reveal style={{'--i': index} as React.CSSProperties}>
-              <img src={'/imagery/' + images[index]+'.jpg'} loading="lazy" alt=""
+              <span className={styles.frame}><img src={'/imagery/' + images[index]+'.jpg'} loading="lazy" alt=""
                 srcSet={[400,800].map(w=>'/imagery/responsive/'+images[index]+'-'+w+'.webp '+w+'w').join(', ')}
-                sizes={index===0?'(min-width: 64rem) 44vw, 92vw':'(min-width: 42rem) 16vw, 60vw'} />
+                sizes={index===0?'(min-width: 64rem) 44vw, 92vw':'(min-width: 42rem) 16vw, 60vw'} /></span>
               <div>
               <span className={styles.go}><Arrow /></span>
               <span className={styles.kicker}>{String(index + 1).padStart(2, '0')}</span>

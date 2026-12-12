@@ -1,8 +1,6 @@
 .home {padding-bottom:var(--section-space)}
 .home h2 {margin:0;font-size:var(--nx-title);font-weight:610;line-height:1.08;letter-spacing:-.04em;text-wrap:balance}
 .home :is(p,figure,ul,dl) {margin:0}
-.home :is(a,svg) {transition:color var(--motion),background-color var(--motion),transform var(--motion)}
-.home a:hover svg {transform:translateX(3px)}
 .kicker,.edition,.plate span,.about dt {font:500 var(--label-size)/1.5 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 .hero {isolation:isolate;position:relative;background:#05070c;color:#fff;overflow:hidden}
 .sky {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 52%;z-index:-2}
@@ -17,9 +15,9 @@
 .actions a,.source,.more a {display:inline-flex;align-items:center;min-height:var(--control-size);gap:1rem;font-weight:600;text-underline-offset:.28em}
 .actions a {color:white}
 .actions .explore {background:white;color:#091d3a;text-decoration:none;padding:.85rem 1.25rem;border-radius:var(--control-radius)}
-.actions .explore:hover {background:#dceaff}
+.actions .explore:is(:focus-visible,:active) {background:#dceaff}
 .plate {padding:1rem 1.15rem;border-left:2px solid #aaceff;background:#030918e6;color:#eaf1ff;max-width:17rem;font-size:.91rem;line-height:1.5;text-decoration:none}
-.plate:hover {background:var(--brand)}
+.plate:is(:focus-visible,:active) {background:var(--brand)}
 .plate span {display:flex;justify-content:space-between;color:white;margin-bottom:.4rem}
 .feature,.about {display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(1.8rem,7vw,7rem);padding-block:clamp(2.25rem,4vw,4.5rem)}
 .feature h2 {margin:1rem 0;max-width:24ch;font-size:clamp(1.95rem,3.2vw,3.1rem)}
@@ -40,12 +38,13 @@
 .shortcuts a+a {padding-left:1.6rem;border-left:1px solid var(--line)}
 .shortcuts strong {display:flex;align-items:center;gap:.75rem;font-size:1.14rem;font-weight:590}
 .shortcuts svg {flex-shrink:0;color:var(--accent)}
-.shortcuts a:hover,.tile:hover strong {color:var(--accent)}
+.shortcuts a:focus-visible,.tile:focus-visible strong {color:var(--accent)}
 .block {padding-top:var(--section-space)}
 .block .lead {margin-top:.75rem}
 .tiles {display:grid;grid-template-columns:1.15fr 1fr;gap:0 var(--col-gap);margin-top:var(--section-head-space)}
 .tile {display:grid;grid-template-columns:30% 1fr;gap:1.35rem;align-items:center;min-width:0;border-top:1px solid var(--line);color:var(--muted);line-height:1.5;text-decoration:none;padding:1.35rem 0}
 .tile:last-child {border-bottom:1px solid var(--line)}
+.frame {display:grid;overflow:clip;min-width:0;min-height:0}
 .tile img {width:100%;aspect-ratio:1.27;object-fit:cover;background:#070b14}
 .tile strong {display:block;color:var(--ink);font-weight:590;letter-spacing:-.03em;font-size:clamp(1.4rem,2vw,2rem);margin:.35rem 0 .2rem}
 .tile small {display:block;margin-top:.3rem;font-size:.72rem}
@@ -82,7 +81,45 @@
   .tile:first-child img {aspect-ratio:2;min-height:0}
 }
 @media(max-width:25rem) {.tile {grid-template-columns:1fr}.tile img {aspect-ratio:2.3}.actions .explore {padding-inline:.85rem}}
-@media(prefers-reduced-motion:reduce) {
-  .home a:hover svg {transform:none}
-  .home :is(a,svg) {transition:none}
+
+@media (hover:hover) and (pointer:fine) {
+  .actions .explore:hover {background:#dceaff}
+  .plate:hover {background:var(--brand)}
+  .shortcuts a:hover,.tile:hover strong {color:var(--accent)}
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  /* The field is a fixed observation. Only the label and its fine rule enter. */
+  @keyframes ink {from {transform:scaleX(0)} to {transform:scaleX(1)}}
+  @keyframes settle {from {opacity:.78;translate:0 8px} to {opacity:1;translate:none}}
+  .hero .edition::before {
+    transform-origin:left;
+    animation:ink 560ms var(--nx-cinematic-ease) backwards !important;
+  }
+  .hero .introduction {animation:settle 450ms var(--nx-cinematic-ease) 55ms backwards !important}
+  .hero .actions {animation:settle 460ms var(--nx-cinematic-ease) 105ms backwards !important}
+  .hero .plate {animation:settle 510ms var(--nx-cinematic-ease) 145ms backwards !important}
+  .home .plate,.shortcuts a,.tile strong,.actions a[href^="#"],.source,.more a {
+    transition:color var(--nx-response),background-color var(--nx-response),translate var(--nx-follow),text-underline-offset var(--nx-response)
+  }
+  .plate,.shortcuts a {position:relative}
+  .plate::after,.shortcuts a::after {
+    content:'';position:absolute;inset:auto 0 0;height:2px;background:var(--accent);
+    transform:scaleX(0);transform-origin:left;transition:transform var(--nx-follow);pointer-events:none
+  }
+  .plate::after {background:#aaceff}
+  .tile img {transition:scale var(--nx-photo)}
+  .shortcuts a:focus-visible::after,.plate:focus-visible::after {transform:scaleX(1)}
+  .tile:focus-visible img {scale:1.045}
+  .tile:active img {scale:1.02;transition-duration:110ms}
+  .shortcuts a:active::after,.plate:active::after {transform:scaleX(1);transition-duration:100ms}
+  @media (hover:hover) and (pointer:fine) {
+    .shortcuts a:hover::after,.plate:hover::after {transform:scaleX(1)}
+    .actions .explore:hover:not(:active) {translate:0 -3px}
+    .tile:hover:not(:active) img {scale:1.045}
+    .actions a[href^="#"]:hover {text-underline-offset:.45em}
+    .source:hover,.more a:hover {text-underline-offset:.4em}
+  }
+  @media (pointer:coarse) {
+    .hero :is(.introduction,.actions,.plate) {animation-duration:300ms !important;animation-delay:0ms !important}
+  }
 }

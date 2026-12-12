@@ -4,6 +4,7 @@ import type {ReactNode} from 'react';
 import '../site.css';
 import '../explore-collection.css';
 import '../journal.css';
+import '../nexo-motion.css';
 import {Footer} from '@/components/Footer';
 import {Header} from '@/components/Header';
 import {MotionObserver} from '@/components/Motion';

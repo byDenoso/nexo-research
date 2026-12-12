@@ -1,5 +1,6 @@
 .grid {list-style:none;padding:0;margin:var(--section-head-space) 0 0;border-bottom:1px solid var(--line)}
 .card {scroll-margin-top:6rem;display:grid;grid-template-columns:minmax(9rem,18%) 1fr;align-items:start;gap:var(--col-gap);padding-block:1.6rem;border-top:1px solid var(--line)}
+.frame {display:grid;overflow:clip}
 .image {width:100%;height:auto;aspect-ratio:1.55;object-fit:cover;background:#05070b}
 .body {display:grid;gap:.6rem;min-width:0}
 .body p,.body .title {margin:0}
@@ -9,8 +10,20 @@
 .summary {color:var(--muted);max-width:75ch;line-height:1.55}
 .links {display:flex;gap:0 1.4rem;align-items:center;flex-wrap:wrap;font-size:.94rem;overflow-wrap:anywhere}
 .links a {display:inline-flex;align-items:center;min-height:2.75rem;color:var(--accent);text-decoration:underline;text-underline-offset:.2em;font-weight:550}
-.links a:hover {text-decoration-thickness:2px}
+.links a:is(:hover,:focus-visible) {text-decoration-thickness:2px;text-underline-offset:.34em}
 @media(max-width:42rem){
   .card {grid-template-columns:1fr;gap:1rem}
   .image {aspect-ratio:3}
+}
+
+@media screen and (prefers-reduced-motion:no-preference) {
+  .card {transition:border-color var(--nx-follow)}
+  .card .image {transition:scale var(--nx-photo)}
+  .card .links a {transition:text-underline-offset var(--nx-response),color var(--nx-response)}
+  .card:focus-within {border-color:var(--accent)}
+  .card:focus-within .image {scale:1.04}
+  @media (hover:hover) and (pointer:fine) {
+    .card:has(a):hover {border-color:var(--accent)}
+    .card:has(a):hover .image {scale:1.04}
+  }
 }

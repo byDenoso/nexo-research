@@ -134,7 +134,7 @@
     translate: 0 1px;
   }
   @media (hover: hover) and (pointer: fine) {
-    :is(.resource-routes a, .inst-repos > li, .nx-question-index article, .family-entry):hover { translate: 2px 0; }
+    .resource-routes a:hover { translate: 2px 0; }
   }
   /* Native details closes immediately so Escape and Ctrl+K always transfer
      focus synchronously. The menu icon still transitions between its states. */
