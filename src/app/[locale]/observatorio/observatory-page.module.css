@@ -22,3 +22,7 @@
 .structures {
   scroll-margin-block-start: calc(var(--header-size) + 1rem);
 }
+.index {display:flex;flex-wrap:wrap;align-items:center;gap:0 1.4rem;margin-top:1.1rem;border-top:1px solid var(--line)}
+.index a {display:inline-flex;align-items:center;min-height:46px;font-weight:560;color:var(--accent);text-underline-offset:.28em}
+.index a:hover,.index a:focus-visible {text-decoration:underline}
+.atlas {padding-bottom:var(--section-space)}

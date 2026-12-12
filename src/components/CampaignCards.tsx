@@ -9,7 +9,9 @@ export function CampaignCards({locale, heading = 'h3'}: {locale: Locale; heading
     <ul role="list" className={styles.grid}>
       {CAMPAIGNS.map((campaign, index) => (
         <li key={campaign.id} id={campaign.id} className={styles.card} data-reveal style={{'--i': index} as React.CSSProperties}>
-          <span className={styles.frame}><img className={styles.image} src={campaign.image} loading="lazy" width="240" height="155" alt="" /></span>
+          <span className={styles.frame}><img className={styles.image} src={campaign.image} loading="lazy" width="240" height="155" alt="" />
+            {campaign.id==='camb-next' && <small>{pt?'TT observado · NASA LAMBDA':'Observed TT · NASA LAMBDA'}</small>}
+          </span>
           <div className={styles.body}>
             <p className={styles.meta}>
               <span>{pick(campaign.area, locale)}</span>
@@ -18,6 +20,8 @@ export function CampaignCards({locale, heading = 'h3'}: {locale: Locale; heading
             <Title className={styles.title}>{pick(campaign.title, locale)}</Title>
             <p className={styles.summary}>{pick(campaign.summary, locale)}</p>
             <p className={styles.links}>
+              {campaign.id==='camb-next' && <a href={'/'+locale+'/observatorio#espectros'}>{pt?'Explorar espectros observados':'Explore observed spectra'}</a>}
+              {campaign.id==='m31' && <a href={'/'+locale+'/research/local-group#grupo-local'}>{pt?'Explorar o Grupo Local em 3D':'Explore the Local Group in 3D'}</a>}
               {campaign.code && <a href={campaign.code}>{pt ? 'Código e pacote' : 'Code and package'} · {campaign.id === 'camb-next' ? 'CAMB Next' : campaign.id === 'cmb-hawking' ? 'CMB Hawking' : pick(campaign.area, locale)}</a>}
               {campaign.id==='lenses' && <a href="https://cosmos-do-zero.vercel.app/laboratorios/lentes/">
                 {pt?'Cosmos do Zero · Simule como uma lente separa as imagens de uma fonte':'Cosmos do Zero · Simulate how a lens splits a source into multiple images (in Portuguese)'}

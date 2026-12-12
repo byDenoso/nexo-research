@@ -41,7 +41,7 @@ export const CAMPAIGNS: readonly Campaign[] = [
       'Busca por uma mudança abrupta no brilho padronizado em 62 cortes de redshift, comparada com 10 mil simulações.',
       'A search for an abrupt change in standardised brightness at 62 redshift cuts, compared with 10,000 simulations.'
     ),
-    image: '/imagery/desi-tile.jpg',
+    image: '/images/pantheon-volume.jpg',
     doi: '10.5281/zenodo.23934478',
   },
   {
@@ -53,7 +53,7 @@ export const CAMPAIGNS: readonly Campaign[] = [
       'Pacote em Python que registra versão, parâmetros e resultado de cada cálculo do CAMB 1.6.6. Os espectros foram comparados com o CLASS 3.4.5 em cinco cosmologias, com TT dentro de 0,18 %, EE de 0,37 % e TE de 0,24 % entre l = 30 e 2500.',
       'A Python package that records version, parameters and result of each CAMB 1.6.6 calculation. The spectra were compared with CLASS 3.4.5 in five cosmologies, with TT within 0.18 per cent, EE within 0.37 per cent and TE within 0.24 per cent for l = 30 to 2500.'
     ),
-    image: '/imagery/planck-smica.jpg',
+    image: '/observatory/sky/tt.svg',
     code: `${REPO}/tree/main/campaigns/camb-next`,
     doi: '10.5281/zenodo.24914948',
   },
@@ -89,6 +89,6 @@ export const CAMPAIGN_STATE: Record<CampaignState, Localized> = {
 };
 
 export const IMAGE_CREDITS = t(
-  'Imagens: galáxias do DESI DR1 (DESI Collaboration, CC BY 4.0); mapa SMICA do Planck (ESA e Planck Collaboration); Andrômeda no infravermelho, unWISE (NASA/JPL-Caltech); aglomerado Abell 370, DESI Legacy Imaging Surveys DR10.',
-  'Images: DESI DR1 galaxies (DESI Collaboration, CC BY 4.0); Planck SMICA map (ESA and the Planck Collaboration); Andromeda in the infrared, unWISE (NASA/JPL-Caltech); galaxy cluster Abell 370, DESI Legacy Imaging Surveys DR10.'
+  'Créditos de imagem · Planck SMICA (ESA e Planck Collaboration), supernovas Pantheon+ (Scolnic et al.), espectro TT observado de Planck, ACT e SPT (NASA LAMBDA), Andrômeda no infravermelho (unWISE, NASA/JPL-Caltech) e Abell 370 (DESI Legacy Imaging Surveys DR10).',
+  'Image credits · Planck SMICA (ESA and the Planck Collaboration), Pantheon+ supernovae (Scolnic et al.), observed TT spectrum from Planck, ACT and SPT (NASA LAMBDA), Andromeda in the infrared (unWISE, NASA/JPL-Caltech) and Abell 370 (DESI Legacy Imaging Surveys DR10).'
 );

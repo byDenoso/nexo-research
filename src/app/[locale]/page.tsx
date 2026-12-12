@@ -11,7 +11,7 @@ import {isLocale, pick, type Locale} from '@/lib/i18n';
 import {href, pageMeta} from '@/lib/seo';
 import styles from './home.module.css';
 
-const images=['desi-tile','m31-unwise','abell370-ls','planck-smica'];
+const images=['desi-tile','/observatory/sky/milky-way.svg','abell370-ls','/observatory/sky/act.png'] as const;
 const simulations = {total: 10_000, comparable: 6_480, source: 'https://doi.org/10.5281/zenodo.23934478'} as const;
 const share = simulations.comparable / simulations.total;
 
@@ -30,13 +30,13 @@ const copy = {
     shortcutsLabel: 'Explore o NEXO',
     shortcuts: [
       ['Pesquisa', 'Campanhas em andamento', '/campaigns'],
-      ['Observatórios', 'Mapa 3D de galáxias e aglomerados', '/observatorio#estruturas'],
+      ['Observatórios', 'Galáxias em 3D e mapas da CMB', '/observatorio#estruturas'],
       ['Instituto', 'Como trabalhamos', '/methods'],
     ],
     programs: 'Programas de pesquisa',
     tiles: [
       ['Expansão', 'Energia escura, supernovas e as medidas do DESI.', '/research/expansion', 'desi'],
-      ['Grupo Local', 'O movimento de Andrômeda medido com o Gaia DR4.', '/research/local-group', 'm31'],
+      ['Grupo Local', 'A Via Láctea, Andrômeda e suas vizinhas em 3D.', '/research/local-group', 'm31'],
       ['Galáxias', 'Lentes gravitacionais e galáxias distantes do JWST.', '/research/galaxies', 'lens'],
       ['Ferramentas', 'CAMB Next e pacotes de análise disponíveis.', '/code', 'cmb'],
     ],
@@ -62,13 +62,13 @@ const copy = {
     shortcutsLabel: 'Explore NEXO',
     shortcuts: [
       ['Research', 'Campaigns in progress', '/campaigns'],
-      ['Observatories', '3D map of galaxies and clusters', '/observatorio#estruturas'],
+      ['Observatories', '3D galaxies and CMB maps', '/observatorio#estruturas'],
       ['Institute', 'How we work', '/methods'],
     ],
     programs: 'Research programmes',
     tiles: [
       ['Expansion', 'Dark energy, supernovae and the DESI measurements.', '/research/expansion', 'desi'],
-      ['Local Group', 'The motion of Andromeda measured with Gaia DR4.', '/research/local-group', 'm31'],
+      ['Local Group', 'The Milky Way, Andromeda and their neighbours in 3D.', '/research/local-group', 'm31'],
       ['Galaxies', 'Gravitational lenses and distant JWST galaxies.', '/research/galaxies', 'lens'],
       ['Tools', 'CAMB Next and available analysis packages.', '/code', 'cmb'],
     ],
@@ -179,13 +179,13 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
         <div className={styles.tiles}>
           {t.tiles.map(([title, detail, path, image], index) => (
             <Link key={path} href={href(locale, path)} prefetch={false} className={styles.tile} data-image={image} data-reveal style={{'--i': index} as React.CSSProperties}>
-              <span className={styles.frame}><img src={'/imagery/' + images[index]+'.jpg'} loading="lazy" alt=""
-                srcSet={[400,800].map(w=>'/imagery/responsive/'+images[index]+'-'+w+'.webp '+w+'w').join(', ')}
+              <span className={styles.frame}><img src={images[index]!.startsWith('/')?images[index]:'/imagery/' + images[index]+'.jpg'} loading="lazy" alt=""
+                srcSet={images[index]!.startsWith('/')?undefined:[400,800].map(w=>'/imagery/responsive/'+images[index]+'-'+w+'.webp '+w+'w').join(', ')}
                 sizes={index===0?'(min-width: 64rem) 44vw, 92vw':'(min-width: 42rem) 16vw, 60vw'} /></span>
               <div>
               <span className={styles.go}><Arrow /></span>
               <span className={styles.kicker}>{String(index + 1).padStart(2, '0')}</span>
-              <small>{['DESI DR1 · DESI Collaboration','M31 · unWISE / NASA / JPL-Caltech','Abell 370 · Legacy Surveys DR10','SMICA · ESA / Planck'][index]}</small>
+              <small>{['DESI DR1 · DESI Collaboration','Pace · LVDB v1.1.3','Abell 370 · Legacy Surveys DR10','ACT DR6.02 · PA5 · 150 GHz'][index]}</small>
               <strong>{title}</strong>
               <span>{detail}</span></div>
             </Link>

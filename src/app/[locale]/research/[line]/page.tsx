@@ -1,3 +1,4 @@
+import {LocalUniverse} from '@/components/LocalUniverse';
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {getProjects, getResults} from '@/lib/data';
@@ -30,6 +31,7 @@ export default async function AreaPage(props: Props) {
   const projects = getProjects().filter(p => p.line === line);
   const records = getResults().filter(r => r.lines.includes(line)).sort((a,b) => b.updatedAt.localeCompare(a.updatedAt)).slice(0, 4);
   const chapters = [
+    {id:'grupo-local',label:pt?'Atlas 3D':'3D atlas',show:line==='local-group'},
     {id:'questions', label:pt ? 'Perguntas' : 'Questions', show:projects.length > 0},
     {id:'analyses', label:pt ? 'Análises' : 'Analyses', show:records.length > 0}
   ].filter(chapter => chapter.show);
@@ -39,6 +41,10 @@ export default async function AreaPage(props: Props) {
     {chapters.length > 1 && <nav className="research-story-index" aria-label={pt ? 'Nesta linha de pesquisa' : 'In this research area'}>
       {chapters.map(chapter => <a href={'#' + chapter.id} key={chapter.id}>{chapter.label}</a>)}
     </nav>}
+    {line==='local-group' && <LocalUniverse locale={locale}/>}
+    {line==='probes' && <p><Link className="text-link" href={href(locale,'/observatorio#campo-cmb')}>
+      {pt?'Comparar os mapas e espectros de Planck, ACT e SPT':'Compare Planck, ACT and SPT maps and spectra'}
+    </Link></p>}
     {projects.length > 0 && <section id="questions"><h2>{pt ? 'Perguntas em estudo' : 'Questions under study'}</h2>
       {projects.map(project => <div className="institute-entry" key={project.id}><h3>{pick(project.title, locale)}</h3><p>{pick(project.summary, locale)}</p></div>)}</section>}
     {records.length > 0 && <section id="analyses"><h2>{pt ? 'Análises recentes' : 'Recent analyses'}</h2><ul>{records.map(r => <li key={r.slug}><Link href={href(locale, '/results/' + pathSlug(r, locale))}>{pick(r.question, locale)}</Link></li>)}</ul></section>}

@@ -17,7 +17,15 @@ export function ObservationIndex({locale}:{locale:Locale}) {
     {id:'cmb',name:'Planck',src:'/imagery/responsive/planck-preview.webp',
       title:pt?'O que varia no céu de micro-ondas?':'What varies across the microwave sky?',
       description:pt?'Compare as pequenas diferenças de temperatura da radiação cósmica de fundo. No observatório, gire a esfera e examine os resíduos de emissão da Via Láctea.':'Compare small variations in the temperature of the cosmic microwave background. Rotate the sphere to inspect residual emission from the Milky Way.',
-      credit:'ESA / Planck · SMICA 2015'}
+      credit:'ESA / Planck · SMICA 2015'},
+    {id:'campo-cmb',name:'ACT × SPT',src:'/observatory/sky/spt-fine.png',
+      title:pt?'Os telescópios veem as mesmas manchas?':'Do the telescopes see the same patches?',
+      description:pt?'Marque uma região do céu e compare os mapas de Planck, ACT e SPT. Explore depois os espectros de temperatura e polarização.':'Mark a patch of sky to compare the Planck, ACT and SPT maps. Then explore temperature and polarisation spectra.',
+      credit:pt?'SPT-SZ · 150 GHz · detalhes finos':'SPT-SZ · 150 GHz · fine structure'},
+    {id:'grupo-local',name:pt?'Grupo Local':'Local Group',src:'/observatory/sky/laniakea.svg',
+      title:pt?'Onde ficam as vizinhas da Via Láctea?':'Where are the Milky Way’s neighbours?',
+      description:pt?'Gire o mapa das galáxias próximas, selecione uma satélite e veja a posição da Via Láctea em Laniakea.':'Rotate the map of nearby galaxies, select a satellite and locate the Milky Way within Laniakea.',
+      credit:'Laniakea · Cosmicflows-4 · Giani et al.'}
   ];
   const item=entries[map]!;
   return <section className={styles.band} aria-labelledby="observing-title">

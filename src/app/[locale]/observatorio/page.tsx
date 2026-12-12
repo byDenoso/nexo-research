@@ -1,5 +1,8 @@
 import {SchoolLink} from '@/components/SchoolLink';
 import {notFound} from 'next/navigation';
+import {LocalUniverse} from '@/components/LocalUniverse';
+import {MicrowaveField} from '@/components/MicrowaveField';
+import {MicrowaveSpectra} from '@/components/MicrowaveSpectra';
 import {CmbSphere} from '@/components/CmbSphere';
 import {DesiObservatory} from '@/components/DesiObservatory';
 import {isLocale} from '@/lib/i18n';
@@ -9,8 +12,8 @@ import styles from './observatory-page.module.css';
 const head = {
   title: {pt: 'Observatórios', en: 'Observatories'},
   lead: {
-    pt: 'Explore a distribuição de galáxias e aglomerados e o céu de micro-ondas observado pelo Planck.',
-    en: 'Explore the distribution of galaxies and clusters and the microwave sky observed by Planck.',
+    pt: 'Explore galáxias e aglomerados em 3D. Compare mapas e espectros do céu de micro-ondas com Planck, ACT e SPT.',
+    en: 'Explore galaxies and clusters in 3D. Compare microwave sky maps and spectra from Planck, ACT and SPT.',
   },
 };
 
@@ -24,10 +27,19 @@ export default async function ObservatoryPage({params}: {params: Promise<{locale
   if (!isLocale(locale)) notFound();
   const pt = locale === 'pt';
   return <>
+    <link rel="preload" as="image" href="/imagery/responsive/frame-light-512.webp"
+      media="(max-width: 32rem) and (prefers-color-scheme: light)" fetchPriority="high"/>
     <header className={styles.intro}>
       <div className="wrap">
         <h1>{head.title[locale]}</h1>
         <p>{head.lead[locale]}</p>
+        <nav className={styles.index} aria-label={pt?'Escolher observação':'Choose observation'}>
+          <a href="#estruturas">DESI × eROSITA</a>
+          <a href="#cmb">{pt?'Esfera Planck':'Planck sphere'}</a>
+          <a href="#campo-cmb">{pt?'Mapas da CMB':'CMB maps'}</a>
+          <a href="#espectros">{pt?'Espectros':'Spectra'} TT · TE · EE</a>
+          <a href="#grupo-local">{pt?'Grupo Local':'Local Group'} · Laniakea</a>
+        </nav>
       </div>
     </header>
     <div className="nexo-editorial nx-home observatory-room">
@@ -43,10 +55,16 @@ export default async function ObservatoryPage({params}: {params: Promise<{locale
             ? 'Cada mancha é uma região do plasma primordial um pouco mais quente ou mais fria que a média, por algumas partes em cem mil. O tamanho típico dessas manchas, cerca de um grau, é a mesma régua acústica que o DESI mede nas galáxias bilhões de anos depois.'
             : 'Each patch is a region of the primordial plasma slightly warmer or colder than average, by a few parts in a hundred thousand. Their typical size, about one degree, is the same acoustic ruler that DESI measures in galaxies billions of years later.'}</p>
           <p className="cmb-hint">{pt ? 'Arraste para girar; setas e +/− pelo teclado.' : 'Drag to rotate; arrows and +/− on the keyboard.'}</p>
+          <a className="text-link" href="#campo-cmb">{pt?'Comparar Planck, ACT e SPT':'Compare Planck, ACT and SPT'} ↓</a>
           <SchoolLink locale={locale} lab="cmb" />
         </div>
         <CmbSphere locale={locale} />
       </section>
+      <div className={'wrap '+styles.atlas}>
+        <MicrowaveField locale={locale}/>
+        <MicrowaveSpectra locale={locale}/>
+        <LocalUniverse locale={locale}/>
+      </div>
 
     </div>
   </>;

@@ -21,3 +21,5 @@
  .notes a:is(:hover,:focus-visible) svg{translate:4px 0}
 }
 @keyframes resolve{from{opacity:.55;translate:0 7px}to{opacity:1;translate:none}}
+.tabs {gap:.2rem 1rem}
+@media(max-width:25rem){.tabs{display:grid;grid-template-columns:1fr 1fr}.tabs button{text-align:left}}

@@ -143,7 +143,7 @@ export function CmbSphere({locale}: {locale: Locale}) {
       <div className="cmb-sheet">
         <picture>
           <source media="print" srcSet="/imagery/responsive/planck-print.png" />
-          <img width="2048" height="1024" fetchPriority="low" src="/imagery/responsive/planck-preview.webp" alt={pt?'Céu completo em coordenadas galácticas':'Full sky in Galactic coordinates'}/>
+          <img width="2048" height="1024" loading="lazy" fetchPriority="low" src="/imagery/responsive/planck-preview.webp" alt={pt?'Céu completo em coordenadas galácticas':'Full sky in Galactic coordinates'}/>
         </picture>
         <p>{pt?'Projeção equirretangular · longitude galáctica de 180° a −180°':'Equirectangular projection · Galactic longitude from 180° to −180°'}</p>
       </div>

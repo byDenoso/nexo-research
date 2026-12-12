@@ -27,3 +27,5 @@
     .card:has(a):hover .image {scale:1.04}
   }
 }
+.frame small {color:var(--muted);font:500 .76rem/1.5 var(--font-mono);margin-top:.55rem}
+.card[id="camb-next"] .image {object-fit:contain;background:#071528}

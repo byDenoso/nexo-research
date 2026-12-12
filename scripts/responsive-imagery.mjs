@@ -11,6 +11,13 @@ for (const name of ['desi-hero','desi-tile','m31-unwise','abell370-ls','planck-s
   }
 }
 
+// Same DESI field, lightweight poster while the interactive view is loading on phones.
+for (const theme of ['light','dark']) {
+  await sharp('public/observatory/frame-'+theme+'-640.webp')
+    .resize({width:512}).webp({quality:79,alphaQuality:65,effort:6})
+    .toFile(dir+'/frame-'+theme+'-512.webp');
+}
+
 // The print plate maps each byte of the source texture through the same five
 // colour stops as cmb-engine.ts. No interpolation between positions on the sky.
 const texture=await sharp('public/observatory/cmb-smica-2048.png').extractChannel(0).raw().toBuffer({resolveWithObject:true});

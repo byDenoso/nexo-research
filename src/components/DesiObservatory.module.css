@@ -9,6 +9,10 @@
   .stage .poster { background-image: url('/observatory/frame-dark-640.webp'); }
   :global(html[data-theme="light"]) .stage .poster { background-image: url('/observatory/frame-light-640.webp'); }
 }
+@media (max-width: 32rem) {
+  .stage .poster { background-image: url('/imagery/responsive/frame-dark-512.webp'); }
+  :global(html[data-theme="light"]) .stage .poster { background-image: url('/imagery/responsive/frame-light-512.webp'); }
+}
 .stage .poster[aria-hidden="true"], .stage:not([data-backend]) canvas { visibility: hidden; }
 .stage[data-backend] canvas { animation: none; }
 .scale {
