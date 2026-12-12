@@ -4,9 +4,8 @@ import type {FamilyRow} from '../components/ResultsBrowser.tsx';
 import {pathSlug, type Family} from './families.ts';
 import {DATASETS} from './data.ts';
 import type {ResultCardData} from '../components/ui.tsx';
-import {familyQuestion, familyEntry, readResult, isNegative} from './editorial.ts';
+import {familyHeading, familyQuestion, familyEntry, readResult, isNegative} from './editorial.ts';
 import {fold} from './search.ts';
-import {visualText} from './visual-language.ts';
 import {MAIN_OF} from './main-questions.ts';
 
 export function toResultCard(item: Result, locale: Locale): ResultCardData {
@@ -22,10 +21,12 @@ function baseRow(family: Family, locale: Locale): FamilyRow {
   const axis = figures[0]?.y;
   const values = figures.filter(f => f.y.label.en === axis?.label.en && f.y.unit === axis.unit)
     .flatMap(f => f.series.flatMap(s => s.points.map(p => p.y))).filter(Number.isFinite);
+  const surveys = DATASETS.filter(([, pattern]) => family.records.some(item => pattern.test(item.question.en+' '+item.method.en+' '+item.result.en))).map(([name]) => name);
   return ({
     preview: axis && values.length > 0 ? {label: pick(axis.label, locale), unit: axis.unit, values} : null,
     slug: pathSlug(family, locale),
-    title: visualText(familyQuestion(family, locale),locale),
+    familyKey: family.slugs.en,
+    title: familyHeading(family, locale),
     technicalTitle: familyQuestion(family, locale),
     entrySlug: pathSlug(familyEntry(family), locale),
     finding: readResult(familyEntry(family), locale).finding,
@@ -36,11 +37,12 @@ function baseRow(family: Family, locale: Locale): FamilyRow {
     year: family.updatedAt.slice(0, 4),
     lines: family.lines,
     statuses: family.statuses,
-    surveys: DATASETS.filter(([, pattern]) => family.records.some(item => pattern.test(item.question.en+' '+item.method.en+' '+item.result.en))).map(([name]) => name),
+    surveys,
     // Editorial title and description first, then every record in both languages; folded so the
     // query ignores case and accents.
     haystack: fold([
-      family.slugs.pt, family.slugs.en,
+      family.slugs.pt, family.slugs.en, ...surveys,
+      familyHeading(family, 'pt'), familyHeading(family, 'en'),
       familyQuestion(family, 'pt'), familyQuestion(family, 'en'),
       readResult(familyEntry(family), 'pt').finding, readResult(familyEntry(family), 'en').finding,
       pick(family.title, 'pt'), pick(family.title, 'en'), pick(family.description, 'pt'), pick(family.description, 'en'), family.slug,

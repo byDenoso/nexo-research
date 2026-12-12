@@ -24,7 +24,8 @@ test('search, map, sorting, persistent URL and return from a question', async({p
   await expect(box).toHaveValue('Planck');
   await expect(sort).toHaveValue('runs');
   await box.fill('xyz987novalues');
-  await expect(page.locator('#catalogue-count')).toContainText('0 de 0');
+  const total = await page.locator('.nx-catalogue-head dd').first().innerText();
+  await expect(page.locator('#catalogue-count')).toContainText(`0 de ${total} perguntas exibidas`);
   await page.locator('.journal-clear').click();
   await expect(box).toHaveValue('');
 });

@@ -114,3 +114,18 @@ describe('public reading layer', () => {
     expect(readResult(negative[0]!, 'pt').limit).toContain('calibrações');
   });
 });
+
+describe('catalogue labels and discovery', () => {
+  it('can find every displayed question and survey in either language', () => {
+    for (const locale of ['pt', 'en'] as const) {
+      const groups = toFamilyRows(getFamilies(manifest.results), locale);
+      const titles = groups.flatMap(row => [row.title, ...row.related?.map(item => item.title) ?? []]);
+      expect(new Set(titles).size).toBe(titles.length);
+      for (const row of groups) {
+        for (const term of [row.title, ...row.surveys, ...row.related?.map(item => item.title) ?? []]) {
+          expect(matches(row.haystack, term), term).toBe(true);
+        }
+      }
+    }
+  });
+});

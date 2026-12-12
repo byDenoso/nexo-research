@@ -6,8 +6,8 @@ import {isLocale, pick} from '@/lib/i18n';
 import {pageMeta} from '@/lib/seo';
 
 const copy = {
-  pt: {title: 'Campanhas de pesquisa', lead: 'Cada campanha é uma análise com pergunta definida, código publicado e um pacote para download.'},
-  en: {title: 'Research campaigns', lead: 'Each campaign is an analysis with a stated question, published code and a package to download.'},
+  pt: {title: 'Campanhas de pesquisa', lead: 'Conheça a pergunta e o resultado de cada campanha. Os links levam ao código e aos arquivos disponíveis.'},
+  en: {title: 'Research campaigns', lead: 'Explore the question and findings of each campaign. Follow the links to available code and files.'},
 };
 
 type Props = {params: Promise<{locale: string}>};

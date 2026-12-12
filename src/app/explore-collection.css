@@ -1,11 +1,14 @@
-.nx-explore-tools{display:grid;gap:.75rem;margin-block:0 1.25rem;padding:clamp(.8rem,2vw,1.3rem);border:1px solid var(--line);border-radius:.75rem;background:var(--surface)}
+.nx-explore-tools{display:grid;gap:.75rem;margin-block:0 1.25rem;padding:1rem 0;border-top:2px solid var(--accent);border-bottom:1px solid var(--line)}
 .nx-explore-tools label{display:grid;gap:.4rem;font-weight:600;min-width:0}
-.nx-explore-tools input{min-width:0;width:100%;min-height:44px;padding:.65rem .8rem;border:1px solid var(--line);border-radius:.45rem;background:var(--surface);color:var(--ink);font:inherit}
+.nx-explore-tools input{min-width:0;width:100%;min-height:44px;padding:.65rem .8rem;border:1px solid var(--control-line);border-radius:var(--control-radius);background:var(--surface);color:var(--ink);font:inherit;font-size:1rem}
+.nx-explore-tools input::placeholder{color:var(--muted);opacity:1;font-weight:450}
 .nx-explore-categories{display:flex;flex-wrap:wrap;gap:.4rem}
-.nx-explore-categories button{min-height:44px;min-width:44px;padding:.5rem .8rem;border:1px solid var(--line);border-radius:100px;background:var(--surface);color:var(--ink);font-size:.9rem;text-align:start;transition:border-color .18s,background-color .18s,transform .18s}
+.nx-explore-categories button{min-height:44px;min-width:44px;padding:.5rem .8rem;border:1px solid var(--line);border-radius:var(--control-radius);background:var(--surface);color:var(--ink);font-size:.9rem;text-align:start;cursor:pointer}
+@media(prefers-reduced-motion:no-preference){.nx-explore-categories button{transition:border-color var(--nx-response),background-color var(--nx-response),transform var(--nx-response)}}
+.nx-explore-categories button:is(:hover,:focus-visible){border-color:var(--accent)}
 .nx-explore-categories button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .nx-explore-categories button:active{transform:scale(.98)}
-.nx-explore-feedback{display:flex;align-items:center;justify-content:space-between;gap:1rem;font-size:.85rem;color:var(--muted)}
+.nx-explore-feedback{display:flex;min-height:44px;align-items:center;justify-content:space-between;gap:1rem;font-size:.85rem;color:var(--muted)}
 .nx-explore-feedback button{min-height:44px}
 .nx-explore-collection [data-explore-item][hidden]{display:none!important}
 .nx-explore-empty{padding:1rem;border:1px dashed var(--line);border-radius:.5rem;color:var(--muted)}

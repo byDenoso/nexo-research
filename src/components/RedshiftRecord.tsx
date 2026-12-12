@@ -26,7 +26,7 @@ export function RedshiftRecord({item, dossier, locale}: {item: Result; dossier: 
     <article className="nexo-editorial nx-record">
       <div className="wrap">
         <nav className="nx-crumbs" aria-label={pt ? 'Localização' : 'Breadcrumb'}>
-          <CatalogueReturn locale={locale}/>
+          <CatalogueReturn familyKey={family?.slugs.en} locale={locale}/>
           <Link href={familyUrl}>{pt ? 'Cortes por redshift' : 'Redshift cuts'}</Link>
         </nav>
         <header className="nx-record-header" id="question">

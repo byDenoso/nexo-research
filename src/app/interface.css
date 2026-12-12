@@ -29,11 +29,12 @@ html[data-lab-motion] .primary-nav a[aria-current] {text-decoration: none}
 .site-header .site-menu[open] summary {border-color: #879bb7}
 .site-header .site-menu-panel {
   z-index: 2; width: min(35rem, calc(100vw - 2 * var(--gutter))); max-height: min(75dvh, 37rem);
-  overflow-y: auto; overscroll-behavior: contain; padding: .9rem; border: 1px solid #41516a;
+  overflow-y: auto; overscroll-behavior: contain; scroll-padding-block-start: 4.5rem; padding: .9rem; border: 1px solid #41516a;
   border-radius: .65rem; background: #0c1523; color: #ecf1fa; box-shadow: 0 16px 45px #02050b36;
 }
 .menu-search {display: none}
 html[data-js] .menu-search {
+  position: sticky; top: 0; z-index: 1; box-shadow: 0 0 0 .85rem var(--premium-shell);
   display: flex; align-items: center; gap: .65rem; background: #162438; border: 1px solid #435775;
   padding: .42rem .65rem; border-radius: .35rem;
 }
@@ -45,13 +46,16 @@ html[data-js] .menu-search {
 .menu-groups {display: grid; grid-template-columns: 1fr 1.1fr; gap: 1.25rem; padding-top: .45rem}
 .menu-groups > div > p {font: 500 .72rem/1.5 var(--font-mono); color: #9cb7da; margin: .6rem .4rem .25rem}
 .site-menu-panel .menu-groups ul {display: grid; grid-template-columns: 1fr; gap: 0}
-.site-menu-panel .menu-groups a {display: flex; min-block-size: 2.55rem; padding: .45rem; border-block-end: 1px solid #2c384a; border-radius: 0; color: #edf3ff}
+.site-menu-panel .menu-groups a {display: flex; min-block-size: 2.75rem; padding: .45rem; border-block-end: 1px solid #2c384a; border-radius: 0; color: #edf3ff}
 .site-menu-panel .menu-groups a:is(:hover,:focus-visible,[aria-current]) {background: #1b304d; text-decoration: none}
 .menu-empty {margin: 1rem .45rem; color: #cbd6e6}
+.site-header .site-menu-panel .menu-groups a[aria-current]{border-inline-start:3px solid var(--accent);font-weight:650}
+.site-header .site-menu-panel .menu-catalogue{display:flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600;overflow-wrap:anywhere}
 @media (min-width: 70rem) {.site-header .site-menu-label {display: inline}}
 @media (max-width: 34rem) {
   .site-header .site-menu-panel {position: fixed; inset: calc(var(--header-size) + .2rem) var(--gutter) auto; width: auto; max-height: calc(100dvh - var(--header-size) - 1rem)}
   .menu-groups {grid-template-columns: 1fr; gap: .45rem}
+  .site-header .site-menu-panel {padding-bottom:max(.9rem,env(safe-area-inset-bottom))}
   .menu-search kbd {display: none}
 }
 @media (max-width: 416px) {
@@ -60,7 +64,7 @@ html[data-js] .menu-search {
   .site-header .wordmark::before {inline-size: 1.05rem; block-size: 1.05rem}
   .site-header .wordmark .wordmark-rest {display: none}
   .site-header .header-controls {gap: .12rem}
-  .site-header .header-controls .header-control {min-inline-size: 34px; min-height: 44px; padding-inline: .2rem}
+  .site-header .header-controls .header-control {min-inline-size: clamp(34px, 11.8vw, 44px); min-height: 44px; padding-inline: .2rem}
   body .site-header .header-living, body:has(.nexo-editorial) .site-header .header-living {gap: .12rem; padding-inline: .35rem; font-size: .75rem}
   .header-living span {display: none}
 }

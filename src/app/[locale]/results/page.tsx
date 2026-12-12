@@ -27,8 +27,8 @@ export default async function ResultsPage({params}: {params: Promise<{locale: st
       <header className="wrap nx-catalogue-head">
         <div>
           <p className="nx-eyebrow">{pt ? 'Testes e análises' : 'Tests and analyses'}</p>
-          <h1>{pt ? 'Catálogo de resultados' : 'Results catalogue'}</h1>
-          <p>{pt ? 'Os resultados estão agrupados por pergunta científica, com os dados, as condições de cada análise e o estado da evidência.' : 'Results are grouped by research question, with the data, analysis conditions and evidence status.'}</p>
+          <h1>{tr(D.results.title, locale)}</h1>
+          <p>{tr(D.results.lead, locale)}</p>
         </div>
         <dl>
           <div><dt>{pt ? 'Perguntas científicas' : 'Research questions'}</dt><dd>{rows.length}</dd></div>

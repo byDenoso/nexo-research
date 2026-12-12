@@ -15,7 +15,9 @@ export const getResults = (): Result[] => getManifest().results;
 export const getBuildDate = (): string => z.object({date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/)}).parse(json('generated/site-build.json')).date;
 export const getResult = (slug: string): Result | undefined => getResults().find(item => item.slugs.pt === slug || item.slugs.en === slug);
 export const getProjects = (): Project[] => projectsSchema.parse(json('curated/projects.json'));
-export const getPublications = (): Publication[] => publicationsSchema.parse(json('curated/publications.json')).sort((a, b) => b.date.localeCompare(a.date));
+export const getPublications = (): Publication[] => publicationsSchema.parse(json('curated/publications.json'))
+  .filter(paper => paper.doi && (paper.state === 'PREPRINT' || paper.state === 'PUBLISHED'))
+  .sort((a, b) => b.date.localeCompare(a.date));
 
 let dossierCache: Map<string, Dossier> | undefined;
 export function getDossier(id: string): Dossier | undefined {

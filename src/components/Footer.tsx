@@ -16,10 +16,10 @@ export function Footer({locale}: {locale: Locale}) {
         <nav aria-label={tr(D.footer.navigation, locale)}>
           <h2>{pt ? 'Pesquisa' : 'Research'}</h2>
           <ul className="footer-links" role="list">
-            {(['research', 'results', 'campaigns', 'methods', 'projects'] as const).map(route => (
+            {(['research', 'results', 'campaigns', 'methods', 'projects', 'publications'] as const).map(route => (
               <li key={route}><Link href={href(locale, '/' + route)} prefetch={false}>{tr(D.nav[route], locale)}</Link></li>
             ))}
-            <li><Link prefetch={false} href={href(locale, '/resultado-vivo')}>{pt ? 'Resultado vivo' : 'Living result'}</Link></li>
+            <li><Link prefetch={false} href={href(locale, '/resultado-vivo')}>{pt ? 'Resultado Vivo' : 'Living result'}</Link></li>
           </ul>
         </nav>
         <nav aria-label={pt ? 'Instituto e recursos' : 'Institute and resources'}>
@@ -28,6 +28,7 @@ export function Footer({locale}: {locale: Locale}) {
             {(['about', 'data', 'code', 'updates', 'contact'] as const).map(route => (
               <li key={route}><Link href={href(locale, '/' + route)} prefetch={false}>{tr(D.nav[route], locale)}</Link></li>
             ))}
+            <li><Link prefetch={false} href={href(locale, '/conhecimento')}>{pt ? 'Atlas de conhecimento' : 'Knowledge atlas'}</Link></li>
             <li><Link href={href(locale, '/autor')}>Dener Pereira</Link></li>
             <li><a href="https://cosmos.denerpereira.com.br/">Cosmos do Zero <span aria-hidden="true">→</span></a></li>
           </ul>

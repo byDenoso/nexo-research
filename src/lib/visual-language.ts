@@ -21,6 +21,8 @@ export function visualText(text: string, locale: Locale): string {
     [/\bdo baixo\s+ℓ/giu,'das grandes escalas angulares','of large angular scales'],
     [/alto\s+ℓ/giu,'pequenas escalas angulares','small angular scales'],
     [/baixo\s+ℓ/giu,'grandes escalas angulares','large angular scales'],
+    [/high[–−-]?ℓ Planck(?![a-z])/giu,'pequenas escalas angulares do Planck','small angular scales measured by Planck'],
+    [/low[–−-]?ℓ Planck(?![a-z])/giu,'grandes escalas angulares do Planck','large angular scales measured by Planck'],
     [/high[–−-]?ℓ/giu,'pequenas escalas angulares','small angular scales'],
     [/low[–−-]?ℓ/giu,'grandes escalas angulares','large angular scales'],
     [/r_d|rdrag/gu,'régua acústica','acoustic ruler'],

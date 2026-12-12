@@ -1,5 +1,6 @@
 'use client';
 
+import {Arrow} from '@/components/Arrow';
 import Link from 'next/link';
 import {useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {D, tr} from '@/lib/dict';
@@ -12,6 +13,7 @@ import {EmptyState} from './ui';
 
 export type FamilyRow = {
   slug: string;
+  familyKey: string;
   title: string;
   preview?: {label: string; unit: string; values: number[]} | null;
   technicalTitle?: string;
@@ -35,7 +37,7 @@ const asStatus = (value: string | null): Status | 'all' => (statuses.some(status
 
 export function ResultsBrowser({rows, locale}: {rows: FamilyRow[]; locale: Locale}) {
   const [advanced, showFilters] = useState(false);
-  const [sort,setSort] = useState('editorial');
+  const [sort,setSort] = useState<'editorial' | 'latest' | 'runs' | 'title'>('editorial');
   const [query, setQuery] = useState('');
   const [line, setLine] = useState<Line | 'all'>('all');
   const [status, setStatus] = useState<Status | 'all'>('all');
@@ -45,21 +47,42 @@ export function ResultsBrowser({rows, locale}: {rows: FamilyRow[]; locale: Local
   const [page, setPage] = useState(1);
   const [hydrated, setHydrated] = useState(false);
 
+  const pt = locale === 'pt';
+  const searchInput = useRef<HTMLInputElement>(null);
+  const sortOptions = {
+    editorial: pt ? 'Relevância' : 'Relevance',
+    latest: pt ? 'Mais recentes' : 'Most recent',
+    title: 'A–Z',
+    runs: pt ? 'Mais execuções' : 'Most runs'
+  };
+  const f = D.filters;
+  const availableLines = lines; // Keep a zero-count research area selectable when linked from /research.
+  const availableStatuses = useMemo(() => statuses.filter(code => rows.some(row => row.statuses.includes(code))), [rows]);
+  const availableSurveys = useMemo(() => [...new Set(rows.flatMap(row=>row.surveys))].sort(),[rows]);
+  const years = useMemo(() => [...new Set(rows.map(row => row.year))].sort().reverse(), [rows]);
+
   useEffect(() => {
-    const read = () => {
-    const params = new URLSearchParams(window.location.search);
-    const order=params.get("sort") ?? "";
-    setSort(["latest","title","runs"].includes(order) ? order : "editorial");
-    setQuery(params.get('q') ?? '');
-    setLine(asLine(params.get('line')));
-    setStatus(asStatus(params.get('status')));
-    setSurvey(params.get('survey') ?? 'all');
-    setOutcome(params.get('outcome') === 'negative' ? 'negative' : 'all');
-    setYear(params.get('year') ?? 'all');
-    setPage(Math.max(1, Math.min(100, Number(params.get('page')) || 1)));
-    setHydrated(true);
-    }; read(); window.addEventListener("popstate",read); return ()=>window.removeEventListener("popstate",read);
-  }, []);
+    function read() {
+      const params = new URLSearchParams(window.location.search);
+      const order = params.get('sort') ?? '';
+      const status = asStatus(params.get('status'));
+      const survey = params.get('survey') ?? '';
+      const year = params.get('year') ?? '';
+      setSort(order === 'latest' || order === 'title' || order === 'runs' ? order : 'editorial');
+      setQuery(params.get('q') ?? '');
+      setLine(asLine(params.get('line')));
+      setStatus(status !== 'all' && availableStatuses.includes(status) ? status : 'all');
+      setSurvey(availableSurveys.includes(survey) ? survey : 'all');
+      setOutcome(params.get('outcome') === 'negative' ? 'negative' : 'all');
+      setYear(years.includes(year) ? year : 'all');
+      const page = Math.floor(Number(params.get('page')) || 1);
+      setPage(Math.max(1, Math.min(Math.ceil(rows.length / PAGE), page)));
+      setHydrated(true);
+    }
+    read();
+    window.addEventListener('popstate', read);
+    return () => window.removeEventListener('popstate', read);
+  }, [availableStatuses, availableSurveys, years, rows.length]);
 
   useEffect(() => {
     if (!hydrated) return;
@@ -80,11 +103,6 @@ export function ResultsBrowser({rows, locale}: {rows: FamilyRow[]; locale: Local
     }
   }, [query, line, status, survey, year, outcome, page, hydrated, sort]);
 
-  const f = D.filters;
-  const availableLines = lines; // Keep a zero-count research area selectable when linked from /research.
-  const availableStatuses = useMemo(() => statuses.filter(code => rows.some(row => row.statuses.includes(code))), [rows]);
-  const availableSurveys = useMemo(() => [...new Set(rows.flatMap(row=>row.surveys))].sort(),[rows]);
-  const years = useMemo(() => [...new Set(rows.map(row => row.year))].sort().reverse(), [rows]);
   const filtered = useMemo(() => {
     const result=rows.filter(row =>
       (line === 'all' || row.lines.includes(line)) &&
@@ -116,10 +134,29 @@ export function ResultsBrowser({rows, locale}: {rows: FamilyRow[]; locale: Local
     return () => media.removeEventListener('change', update);
   }, []);
   useEffect(() => { chooseMap(undefined); share(undefined); }, [filtered]);
-  const mapOpen = mapChoice ?? (!mobile && !searching);
+  const mapOpen = filtered.length > 0 && (mapChoice ?? (!mobile && !searching));
   const maxRuns = Math.max(...rows.map(r=>r.recordCount));
   const shown = filtered.slice(0, page * PAGE);
   const indexRef = useRef<HTMLUListElement>(null);
+  // Only the explicit return link requests focus. Reloads, shared links and Back
+  // retain the browser's normal scroll behaviour.
+  useLayoutEffect(() => {
+    if (!hydrated) return;
+    let key: string | null;
+    try {
+      key = sessionStorage.getItem('nexo:return-family');
+      sessionStorage.removeItem('nexo:return-family');
+    } catch { return; }
+    if (!key || location.hash) return;
+    const row = document.getElementById('question-' + key);
+    const link = row?.querySelector('h3 a');
+    if (!(link instanceof HTMLAnchorElement)) return;
+    const frame = requestAnimationFrame(() => {
+      link.focus({preventScroll: true});
+      link.scrollIntoView({block:'center', behavior:'instant'});
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [hydrated]);
   const before = useRef(new Map<string, DOMRect>());
   // Capture before React commits the new order; use layout coordinates independent of page scroll.
   const remember = () => {
@@ -146,24 +183,62 @@ export function ResultsBrowser({rows, locale}: {rows: FamilyRow[]; locale: Local
     before.current.clear();
   }, [filtered, page]);
   const executionCount = filtered.reduce((total, item) => total + item.recordCount, 0);
-  const reset = () => {setSort('editorial');setQuery(''); setLine('all'); setStatus('all'); setSurvey('all'); setYear('all'); setOutcome('all'); setPage(1);};
+  // Expanding a sticky toolbar puts it back in normal flow. Keep it near
+  // the top when filtering from deep in the list, without moving the focus.
+  const start = useRef<HTMLDivElement>(null);
+  const revealFilters = () => {
+    const panel = start.current;
+    if (panel && panel.getBoundingClientRect().top < 0) {
+      requestAnimationFrame(() => panel.scrollIntoView({block:'start', behavior:'instant'}));
+    }
+  };
+  const reset = () => {
+    revealFilters();
+    setSort('editorial'); setQuery(''); setLine('all'); setStatus('all'); setSurvey('all');
+    setYear('all'); setOutcome('all'); setPage(1); showFilters(false);
+    searchInput.current?.focus();
+  };
   const change = <T,>(setter: (value: T) => void) => (value: T) => {setter(value); setPage(1);};
-
+  const active = [
+    {id: 'line', label: line !== 'all' && tr(D.lines.items[line].n, locale), remove: () => setLine('all')},
+    {id: 'survey', label: survey !== 'all' && survey, remove: () => setSurvey('all')},
+    {id: 'status', label: status !== 'all' && tr(D.status[status].n, locale), remove: () => setStatus('all')},
+    {id: 'outcome', label: outcome !== 'all' && (pt ? 'Resultado negativo' : 'Negative result'), remove: () => setOutcome('all')},
+    {id: 'year', label: year !== 'all' && year, remove: () => setYear('all')},
+    {id: 'sort', label: sort !== 'editorial' && sortOptions[sort], remove: () => setSort('editorial')}
+  ].filter(item => item.label);
+  const all = pt ? 'Todos' : 'All';
+  const count = filtered.length + ' ' + tr(f.of, locale) + ' ' + rows.length;
+  const countLabel = pt ? 'perguntas exibidas' : 'questions shown';
+  const runLabel = pt
+    ? (executionCount === 1 ? 'registro no grupo' : filtered.length === 1 ? 'registros no grupo' : 'registros nos grupos')
+    : (executionCount === 1 ? 'record in group' : filtered.length === 1 ? 'records in group' : 'records in groups');
   return (
-    <div>
-      <form onChangeCapture={event => {if (event.target instanceof HTMLSelectElement) remember();}} role="search" onSubmit={event => {
+    <div ref={start}>
+      <form onChangeCapture={event => {
+        if (event.target instanceof HTMLSelectElement) remember();
+        if (!advanced) revealFilters();
+      }} role="search" onSubmit={event => {
         event.preventDefault();
         showFilters(false);
-        indexRef.current?.focus({preventScroll:true});
-        document.getElementById('catalogue-count')?.scrollIntoView({block:'start'});
+        chooseMap(false);
+        const counter = document.getElementById('catalogue-count');
+        counter?.focus({preventScroll: true});
+        requestAnimationFrame(() => counter?.scrollIntoView({block:'start'}));
       }} className="results-filters nx-filters" data-open={advanced}>
-        <label className="wide-filter">{tr(f.search, locale)}
-          <input placeholder={locale === 'pt' ? 'Pesquisar no catálogo…' : 'Search the catalogue…'} type="search" value={query} onChange={event => change(setQuery)(event.target.value)} autoComplete="off" enterKeyHint="search" />
+        <label className="wide-filter nx-search">
+          <span>{tr(f.search, locale)}</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.7"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
+          <input ref={searchInput} placeholder={pt ? 'Buscar no catálogo' : 'Search catalogue'} type="search" value={query}
+            onChange={event => change(setQuery)(event.target.value)} autoComplete="off" enterKeyHint="search" />
         </label>
-        <button type="button" className="journal-toggle" aria-expanded={advanced} onClick={() => showFilters(!advanced)}>
-          {locale === 'pt' ? 'Filtros' : 'Filters'} {filterCount ? '('+filterCount+')' : ''} {advanced ? '−' : '+'}
+        <button type="button" className="journal-toggle" aria-expanded={advanced} onClick={() => {
+          if (!advanced) revealFilters();
+          showFilters(!advanced);
+        }}>
+          {pt ? 'Filtros' : 'Filters'} {filterCount ? '('+filterCount+')' : ''} {advanced ? '−' : '+'}
         </button>
-        <button className="journal-clear" type="button" onClick={reset}>{locale === 'pt' ? 'Limpar' : 'Reset'}</button>
+        <button className="journal-clear" type="button" disabled={!searching && sort === 'editorial' && page === 1} onClick={reset}>{pt ? 'Limpar' : 'Reset'}</button>
         {availableLines.length > 1 && (
           <label className="wide-filter">{tr(f.line, locale)}
             <select value={line} onChange={event => change(setLine)(event.target.value as Line | 'all')}>
@@ -175,42 +250,58 @@ export function ResultsBrowser({rows, locale}: {rows: FamilyRow[]; locale: Local
           </label>
         )}
         {availableSurveys.length > 0 && (
-          <label>{locale === 'pt' ? 'Levantamento mencionado' : 'Mentioned survey'}
-            <select value={survey} onChange={event => change(setSurvey)(event.target.value)}>
-              <option value="all">{tr(f.all, locale)}</option>
+          <label>{pt ? 'Levantamento' : 'Survey'}
+            <select aria-label={pt ? 'Levantamento mencionado' : 'Survey mentioned'} value={survey} onChange={event => change(setSurvey)(event.target.value)}>
+              <option value="all">{all}</option>
               {availableSurveys.map(code => <option key={code} value={code}>{code} ({rows.filter(row => row.surveys.includes(code)).length})</option>)}
             </select>
           </label>
         )}
-        {availableStatuses.length > 0 && (
+        {(availableStatuses.length > 1 || status !== 'all') && (
           <label>{tr(f.status, locale)}
             <select value={status} onChange={event => change(setStatus)(event.target.value as Status | 'all')}>
-              <option value="all">{tr(f.all, locale)}</option>
+              <option value="all">{all}</option>
               {availableStatuses.map(code => <option key={code} value={code}>{tr(D.status[code].n, locale)} ({rows.filter(row => row.statuses.includes(code)).length})</option>)}
             </select>
           </label>
         )}
-        <label>{locale === 'pt' ? 'Desfecho' : 'Outcome'}<select value={outcome} onChange={event => change(setOutcome)(event.target.value)}><option value="all">{locale === 'pt' ? 'Todos os resultados' : 'All results'}</option><option value="negative">{locale === 'pt' ? 'Resultado negativo em destaque' : 'Featured negative result'}</option></select></label>
+        <label>{locale === 'pt' ? 'Desfecho' : 'Outcome'}<select value={outcome} onChange={event => change(setOutcome)(event.target.value)}><option value="all">{all}</option><option value="negative">{pt ? 'Negativo' : 'Negative'}</option></select></label>
         {years.length > 1 && (
           <label>{tr(f.year, locale)}
             <select value={year} onChange={event => change(setYear)(event.target.value)}>
-              <option value="all">{tr(f.all, locale)}</option>
+              <option value="all">{all}</option>
               {years.map(value => <option key={value} value={value}>{value}</option>)}
             </select>
           </label>
         )}
-        <label>{locale==='pt'?'Ordenar por':'Sort by'}<select value={sort} onChange={e=>change(setSort)(e.target.value)}>
-          <option value="editorial">{locale==='pt'?'Ordem editorial':'Editorial order'}</option><option value="latest">{locale==='pt'?'Mais recentes':'Most recent'}</option><option value="title">A–Z</option><option value="runs">{locale==='pt'?'Mais execuções':'Most runs'}</option></select></label>
+        <label>{locale==='pt'?'Ordenar por':'Sort by'}<select value={sort} onChange={e=>change(setSort)(e.target.value as typeof sort)}>
+          {Object.entries(sortOptions).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+        </select></label>
+        {advanced && <button className="journal-apply btn" type="submit">
+          {pt ? 'Ver resultados' : 'Show results'} ({filtered.length})
+        </button>}
       </form>
+      {active.length > 0 && <div className="active-filters" role="group" aria-label={pt ? 'Filtros e ordenação' : 'Filters and order'}>
+        {active.map(item => <button key={item.id} type="button"
+          aria-label={(pt ? 'Remover ' : 'Remove ') + item.label}
+          onClick={() => {
+            item.remove(); setPage(1);
+            const toggle = start.current?.querySelector<HTMLButtonElement>('.journal-toggle');
+            (toggle?.offsetWidth ? toggle : searchInput.current)?.focus({preventScroll:true});
+          }}>{item.label}<span aria-hidden="true">×</span></button>)}
+      </div>}
       <div className="catalogue-tools">
-        <p className="results-count" id="catalogue-count" role="status" aria-live="polite" aria-atomic="true">
-          <span key={filtered.length+'-'+executionCount}>{shown.length} {tr(f.of, locale)} {filtered.length} {locale === 'pt' ? 'perguntas exibidas' : 'questions shown'} · {executionCount} {locale === 'pt' ? 'registros de testes nos grupos' : 'records in these groups'}</span>
+        <p tabIndex={-1} className="results-count" id="catalogue-count" role="status" aria-live="polite" aria-atomic="true">
+          <span key={filtered.length+'-'+executionCount}>
+            <strong>{count}</strong> {countLabel} · {executionCount} {runLabel}
+            {shown.length < filtered.length && (pt ? ` · primeiras ${shown.length}` : ` · first ${shown.length}`)}
+          </span>
         </p>
         <div>
           {filtered.length>0 && <button type="button" aria-expanded={mapOpen} aria-controls="question-map" onClick={()=>chooseMap(!mapOpen)}>
             {locale==='pt'?'Mapa das perguntas':'Research map'} {mapOpen?'−':'+'}
           </button>}
-          <button type="button" onClick={async()=>{
+          <button type="button" aria-live="polite" onClick={async()=>{
             try {await navigator.clipboard.writeText(location.href); share('copied');}
             catch {share('manual');}
           }}>{shareState==='copied'?(locale==='pt'?'Link copiado':'Link copied'):(locale==='pt'?'Copiar link':'Copy link')}</button>
@@ -220,26 +311,36 @@ export function ResultsBrowser({rows, locale}: {rows: FamilyRow[]; locale: Local
       <div id="question-map" data-auto={mapChoice===undefined || undefined} hidden={!mapOpen}>
         {filtered.length>0 && mapOpen && <CatalogueMap rows={filtered} locale={locale} />}
       </div>
-      <h2 className="nx-index-title">{locale === 'pt' ? 'Perguntas científicas' : 'Research questions'}</h2>
-      <p className="filter-precision-note">{locale === 'pt'
-        ? 'Cada grupo reúne uma pergunta principal e suas variações. Os levantamentos vêm das menções nos resumos.'
-        : 'Groups collect a main question and its variants. Surveys are identified from mentions in the summaries.'}</p>
+      <h2 className={searching ? "sr-only" : "nx-index-title"}>{locale === 'pt' ? 'Perguntas científicas' : 'Research questions'}</h2>
+      {!searching && <p className="filter-precision-note">{locale === 'pt'
+        ? 'Os registros incluem as investigações relacionadas. Os levantamentos são identificados nas perguntas, nos métodos e nos resultados.'
+        : 'Records include related investigations. Surveys are identified in the questions, methods and results.'}</p>}
       {filtered.length === 0 ? (
         <EmptyState message={tr(f.none,locale)+' '+(locale==='pt'?'Tente DESI, Gaia ou H₀, ou remova um dos filtros.':'Try DESI, Gaia or H₀, or remove a filter.')} action={<button type="button" onClick={reset} className="btn">{tr(f.reset, locale)}</button>} />
       ) : (
         <ul tabIndex={-1} ref={indexRef} className="nx-question-index" role="list">
           {shown.map(row => {
-            const related = query.trim() ? row.related?.filter(r => matches(r.keywords,query)) : [];
+            const match = query.trim() ? row.related?.find(r => matches(r.keywords,query)) : undefined;
+            const others = row.related?.filter(item => item !== match);
             return (
-            <li data-family={row.slug} key={row.slug}>
+            <li id={'question-'+row.familyKey} data-family={row.slug} key={row.slug}>
               <article>
                 <div>
                   <h3><Link prefetch={false} href={href(locale, '/results/families/' + row.slug)}>{row.title}</Link></h3>
                   <p>{row.surveys.length ? (locale==='pt'?'Observações mencionadas: ':'Observations mentioned: ')+row.surveys.filter(s=>s!=='DESI'||!row.surveys.some(v=>v.startsWith('DESI DR'))).join(' · ') : locale==='pt'?'Explore os testes e as condições da análise.':'Explore the tests and analysis conditions.'}</p>
-                  {related?.length ? <p className="catalogue-match">
-                    {locale==='pt'?'Pergunta relacionada':'Related question'} · <Link prefetch={false} href={href(locale,'/results/families/'+related[0]!.slug)}>{related[0]!.title}</Link>
-                  </p> : null}
-                  {row.related?.length ? <details className="nx-catalogue-detail"><summary>{locale==='pt'?`Reúne ${row.related.length} ${row.related.length===1?'pergunta relacionada':'perguntas relacionadas'}`:`Groups ${row.related.length} related ${row.related.length===1?'question':'questions'}`}</summary><ul role="list">{row.related.map(item=><li key={item.slug} data-match={related?.includes(item)||undefined}><Link prefetch={false} className="text-link" href={href(locale, '/results/families/' + item.slug)}>{item.title}</Link> · {item.recordCount} {locale==='pt'?(item.recordCount===1?'execução':'execuções'):(item.recordCount===1?'run':'runs')}</li>)}</ul></details> : null}
+                  {match && <p className="catalogue-match">
+                    {locale==='pt'?'Pergunta relacionada':'Related question'} · <Link prefetch={false} href={href(locale,'/results/families/'+match.slug)}>{match.title}</Link>
+                    {' · '}{match.recordCount} {pt ? (match.recordCount===1?'execução':'execuções') : (match.recordCount===1?'run':'runs')}
+                  </p>}
+                  {!!others?.length && <details className="nx-catalogue-detail">
+                    <summary>{pt
+                      ? `${others.length} ${others.length === 1 ? 'investigação relacionada' : 'investigações relacionadas'}`
+                      : `${others.length} related ${others.length === 1 ? 'investigation' : 'investigations'}`}</summary>
+                    <ul role="list">{others.map(item => <li key={item.slug}>
+                      <Link prefetch={false} className="text-link" href={href(locale, '/results/families/' + item.slug)}>{item.title}</Link>
+                      {' · '}{item.recordCount} {pt ? (item.recordCount===1?'execução':'execuções') : (item.recordCount===1?'run':'runs')}
+                    </li>)}</ul>
+                  </details>}
                   <details className="nx-catalogue-detail"><summary>{locale==='pt'?'Contexto científico':'Scientific context'}</summary>{row.technicalTitle!==row.title && <p>{row.technicalTitle}</p>}<p>{row.description}</p></details>
                 </div>
                 <div className="nx-question-run">
@@ -252,9 +353,9 @@ export function ResultsBrowser({rows, locale}: {rows: FamilyRow[]; locale: Local
                       <figcaption>{locale==='pt'?'Execuções por grupo':'Runs per group'} · 0–{maxRuns}</figcaption>
                     </figure>)}
                   <p>{row.recordCount} {locale === 'pt' ? (row.recordCount === 1 ? 'execução' : 'execuções') : (row.recordCount === 1 ? 'run' : 'runs')}</p>
-                  <Link prefetch={false} className="text-link arrow-link" href={href(locale, '/results/' + row.entrySlug)}
+                  <Link prefetch={false} className="text-link" href={href(locale, '/results/' + row.entrySlug)}
                     aria-label={(locale === 'pt' ? 'Ler uma execução de ' : 'Read a run for ') + row.title}>
-                    {locale === 'pt' ? 'Ler uma execução' : 'Read a run'}
+                    {locale === 'pt' ? 'Ler uma execução' : 'Read a run'} <Arrow />
                   </Link>
                 </div>
               </article>

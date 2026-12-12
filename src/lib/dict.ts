@@ -79,8 +79,8 @@ export const D = {
     projects: t('projetos', 'projects')
   },
   results: {
-    title: t('Resultados científicos', 'Scientific results'),
-    lead: t('Os resultados são agrupados por hipótese e método, com as condições de cada teste e o respectivo estado científico.', 'Results are grouped by hypothesis and method, with the conditions of each test and its scientific status.'),
+    title: t('Catálogo de resultados', 'Results catalogue'),
+    lead: t('Explore as perguntas científicas e compare as execuções de cada análise.', 'Explore the research questions and compare individual runs of each analysis.'),
     selected: t('Perguntas em investigação', 'Questions under investigation'),
     question: t('Pergunta investigada', 'Question investigated'), answer: t('Interpretação física', 'Physical interpretation'),
     method: t('Condições do teste', 'Test conditions'), result: t('Resultado', 'Result'), limits: t('Condições específicas', 'Specific conditions'),

@@ -16,18 +16,20 @@ function label(route: typeof NAV_ROUTES[number], locale: Locale) {
 }
 
 export function Header({locale}: {locale: Locale}) {
-  const living = locale === 'pt' ? 'Resultado vivo' : 'Living result';
+  const living = locale === 'pt' ? 'Resultado Vivo' : 'Living result';
   const pt = locale === 'pt';
   const sections = [
     {href: href(locale), label: pt ? 'Início' : 'Home'},
     {href: href(locale, '/resultado-vivo'), label: living},
     {href: href(locale, '/autor'), label: 'Dener Pereira'},
-    ...NAV_ROUTES.map(route => ({href: href(locale, '/' + route), label: label(route, locale)})),
+    ...NAV_ROUTES.filter(route => route !== 'results').map(route => ({href: href(locale, '/' + route), label: label(route, locale)})),
   ];
   const shortcuts = [
+    {href: href(locale, '/results'), label: label('results',locale)},
     {href: href(locale, '/observatorio'), label: pt ? 'Observatórios' : 'Observatories'},
     {href: href(locale, '/resultado-vivo#expansao-em-etapas'), label: pt ? 'Experimento de expansão' : 'Expansion experiment'},
     {href: href(locale, '/data#atlas'), label: pt ? 'Atlas de supernovas' : 'Supernova atlas'},
+    {href: href(locale, '/publications'), label: tr(D.nav.publications, locale)},
     {href: 'https://cosmos.denerpereira.com.br/', label: 'Cosmos do Zero'},
   ];
   return (

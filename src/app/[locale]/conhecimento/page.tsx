@@ -1,3 +1,4 @@
+import {Arrow} from '@/components/Arrow';
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {isLocale} from '@/lib/i18n';
@@ -9,7 +10,7 @@ import styles from './page.module.css';
 const texts = {
   pt: {
     title: 'Atlas de conhecimento', lead: 'Resultados da literatura de cosmologia e astrofísica, com suas fontes e condições de validade.',
-    contents: 'Perguntas', catalogue: 'Catálogo público do NEXO', atlas: 'Abrir o quadro de investigação', access: 'Acesso da equipe',
+    contents: 'Ir direto ao estudo', catalogue: 'Catálogo público do NEXO', atlas: 'Abrir o quadro de investigação', access: 'Acesso da equipe',
     studies: [
       {id: 'expansao', area: 'Expansão', title: 'A energia escura varia com o tempo?',
         result: 'Na análise do DESI DR2, a preferência pelo modelo de energia escura variável alcançou de 2,8 a 4,2 σ ao combinar BAO, fundo cósmico de micro-ondas e supernovas. A compilação de supernovas escolhida determina a posição nesse intervalo.'},
@@ -25,7 +26,7 @@ const texts = {
   },
   en: {
     title: 'Knowledge atlas', lead: 'Results from the cosmology and astrophysics literature, with sources and the assumptions underlying each finding.',
-    contents: 'Questions', catalogue: 'NEXO public catalogue', atlas: 'Open the research board', access: 'Team access',
+    contents: 'Jump to a study', catalogue: 'NEXO public catalogue', atlas: 'Open the research board', access: 'Team access',
     studies: [
       {id: 'expansao', area: 'Expansion', title: 'Does dark energy change with time?',
         result: 'In the DESI DR2 analysis, the preference for time-dependent dark energy ranged from 2.8 to 4.2 σ when baryon acoustic oscillations, the cosmic microwave background and supernovae were combined. The result depends on the supernova compilation.'},
@@ -79,10 +80,6 @@ export default async function KnowledgePage({params}: Props) {
           <h1>{content.title}</h1>
           <p>{content.lead}</p>
         </div>
-        <div className={styles.access}>
-          <small>{content.access}</small>
-          <a className="text-link" href="https://nexo-atlas-investigacao.bydenoso.chatgpt.site/conhecimento.html">{content.atlas} ↗</a>
-        </div>
       </header>
       <div className={styles.body}>
         <nav aria-label={content.contents} className={styles.index}>
@@ -90,7 +87,7 @@ export default async function KnowledgePage({params}: Props) {
           {content.studies.map(study => <a key={study.id} href={`#${study.id}`}>{study.area}</a>)}
           <Link className="text-link" href={href(locale, '/results')}>{content.catalogue} →</Link>
         </nav>
-        <ExploreCollection locale={locale} label={locale==='pt'?'Explorar perguntas do Universo':'Explore questions about the universe'} categories={content.studies.map(study=>({id:study.id,label:study.area}))}>
+        <ExploreCollection locale={locale} label={locale==='pt'?'Filtrar estudos por tema':'Filter studies by topic'} categories={content.studies.map(study=>({id:study.id,label:study.area}))}>
           {content.studies.map(study => (
             <article key={study.id} id={study.id} className={styles.study} data-explore-item data-explore-category={study.id}>
               <p className="kicker">{study.area}</p>
@@ -99,12 +96,16 @@ export default async function KnowledgePage({params}: Props) {
               <KnowledgeComparison topic={study.id} locale={locale}/>
               <details><summary>{locale==='pt'?'Ver medida e contexto do estudo':'View measurement and study context'}</summary><p>{study.result}</p></details>
               <div className={styles.sources}>
-                {sources[study.id].map(([label, url]) => <a key={url} href={url} className="text-link">{label} ↗</a>)}
+                {sources[study.id].map(([label, url]) => <a key={url} href={url} className="text-link">{label} <Arrow out /></a>)}
               </div>
             </article>
           ))}
         </ExploreCollection>
       </div>
+        <div className={styles.access}>
+          <small>{content.access}</small>
+          <a className="text-link" href="https://nexo-atlas-investigacao.bydenoso.chatgpt.site/conhecimento.html">{content.atlas} <Arrow out /></a>
+        </div>
     </div>
   );
 }

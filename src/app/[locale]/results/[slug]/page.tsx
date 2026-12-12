@@ -1,3 +1,4 @@
+import {Arrow} from '@/components/Arrow';
 import {ReadingMode} from '@/components/ReadingMode';
 import {CatalogueReturn} from '@/components/CatalogueReturn';
 import {FigureExport} from '@/components/FigureExport';
@@ -19,7 +20,7 @@ import {scientificText, sameText, releaseLabel} from '@/lib/format';
 import {D, tr} from '@/lib/dict';
 import {href, pageMeta} from '@/lib/seo';
 import {compilations, sensitivityPoints, sensitivityRows} from '@/lib/sensitivity';
-import {readResult, redshiftQuestion} from '@/lib/editorial';
+import {readResult} from '@/lib/editorial';
 import type {Result} from '@/lib/schemas';
 
 export const dynamicParams = false;
@@ -30,7 +31,7 @@ export async function generateMetadata({params}: {params: Promise<{locale: strin
   const item = getResult(slug);
   if (!isLocale(locale) || !item) return {};
   const paths = item.slugs ? {pt: `/results/${item.slugs.pt}`, en: `/results/${item.slugs.en}`} : undefined;
-  return pageMeta(locale, `/results/${slug}`, pick(item.id === redshiftId ? redshiftQuestion : item.title, locale), pick(item.result, locale).slice(0, 200), paths);
+  return pageMeta(locale, `/results/${slug}`, visualText(readResult(item, locale).question, locale), pick(item.result, locale).slice(0, 200), paths);
 }
 
 function Block({id, title, children, className = ''}: {id?: string; title: string; children: React.ReactNode; className?: string}) {
@@ -114,18 +115,18 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
       <header className="record-head dark-chapter">
         <div className="wrap record-head-inner">
           <div className="record-links">
-          <CatalogueReturn locale={locale}/>
+          <CatalogueReturn familyKey={family?.slugs.en} locale={locale}/>
           {family && <Link href={href(locale, '/results/families/' + pathSlug(family, locale))} prefetch={false} className="text-link record-back">← {locale === 'pt' ? 'Voltar à pergunta científica' : 'Back to research question'}</Link>}
           </div>
-          <div className="record-meta"><span>{pt ? 'Resultado da análise' : 'Analysis result'} · <time dateTime={item.updatedAt}>{fmtDate(item.updatedAt, locale)}</time></span></div>
+          <div className="record-meta"><span>{pt ? 'Execução individual' : 'Individual run'} · <time dateTime={item.updatedAt}>{fmtDate(item.updatedAt, locale)}</time></span></div>
           <h1>{visualText(reading.question,locale)}</h1>
           <ReadingMode locale={locale} technical={<>
-            <p className="record-deck">{scientificText(pick(item.result,locale),locale)}</p>
+            <p className="record-deck">{scientificText(pick(item.question,locale),locale)}</p>
+            <p>{scientificText(pick(item.result,locale),locale)}</p>
             <p>{scientificText(pick(dossier?.method ?? item.method,locale),locale)}</p>
           </>}>
             <p className="record-deck">{visualText(reading.finding,locale)}</p>
           </ReadingMode>
-          {family && family.records.length > 1 && <p className="family-subhead">{locale === 'pt' ? 'Execução individual' : 'Individual run'}</p>}
           {item.statusSource !== 'default' && <p className="record-status-note">{approval?.statusNote ? pick(approval.statusNote, locale) : tr(D.status[item.status].d, locale)}</p>}
         </div>
       </header>
@@ -197,7 +198,7 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
                         <span>Release: {entry.release ? releaseLabel(entry.release) : missing}</span>
                         {entry.table && <span>{pt ? 'Tabela' : 'Table'}: {entry.table}</span>}
                         {entry.reference && (entry.reference.url
-                          ? <a className="text-link" href={entry.reference.url} target="_blank" rel="noopener noreferrer">{entry.reference.label} ↗</a>
+                          ? <a className="text-link" href={entry.reference.url} target="_blank" rel="noopener noreferrer">{entry.reference.label} <Arrow out /></a>
                           : <span>{entry.reference.label}</span>)}
                       </li>
                     ))}
@@ -220,9 +221,9 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
             <div>
               <dt>{tr(R.code, locale)}</dt>
               <dd>
-                {item.publicSource && !dossier?.code?.length && !dossier?.artefacts?.length ? <a className="text-link" href={item.publicSource.source.url} target="_blank" rel="noopener noreferrer">{pick(item.publicSource.source.label, locale)} ↗</a> : dossier?.code?.length || dossier?.artefacts?.length ? (
+                {item.publicSource && !dossier?.code?.length && !dossier?.artefacts?.length ? <a className="text-link" href={item.publicSource.source.url} target="_blank" rel="noopener noreferrer">{pick(item.publicSource.source.label, locale)} <Arrow out /></a> : dossier?.code?.length || dossier?.artefacts?.length ? (
                   <ul role="list" className="dossier-data">
-                    {[...(dossier.code ?? []), ...(dossier.artefacts ?? [])].map(entry => <li key={entry.url}><a className="text-link" href={entry.url} target="_blank" rel="noopener noreferrer">{entry.label} ↗</a></li>)}
+                    {[...(dossier.code ?? []), ...(dossier.artefacts ?? [])].map(entry => <li key={entry.url}><a className="text-link" href={entry.url} target="_blank" rel="noopener noreferrer">{entry.label} <Arrow out /></a></li>)}
                   </ul>
                 ) : '—'}
               </dd>

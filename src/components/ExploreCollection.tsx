@@ -11,6 +11,7 @@ export function ExploreCollection({locale, label, categories = [], children}: {
   locale: Locale; label: string; categories?: Category[]; children: ReactNode;
 }) {
   const pt = locale === 'pt';
+  const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('all');
@@ -43,12 +44,12 @@ export function ExploreCollection({locale, label, categories = [], children}: {
   }, []);
   return <div className="nx-explore-collection">
     <div className="nx-explore-tools">
-      <label><span>{label}</span><input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder={pt ? 'Buscar por palavra ou tema…' : 'Search by word or topic…'} /></label>
+      <label><span>{label}</span><input ref={input} type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder={pt ? 'Buscar por palavra ou tema…' : 'Search by word or topic…'} /></label>
       {categories.length > 1 && <div className="nx-explore-categories" role="group" aria-label={pt ? 'Filtrar por tema' : 'Filter by topic'}>
         {[{id:'all',label:pt?'Todos':'All'}, ...categories].map(item => <button key={item.id} type="button" aria-pressed={category===item.id} onClick={() => setCategory(item.id)}>{item.label}</button>)}
       </div>}
       <div className="nx-explore-feedback"><span role="status" aria-live="polite">{count === null ? '' : pt ? `${count} de ${total} itens` : `${count} of ${total} items`}</span>
-        {(query || category !== 'all') && <button type="button" className="text-link" onClick={() => {setQuery('');setCategory('all');}}>{pt ? 'Limpar filtros' : 'Clear filters'}</button>}
+        {(query || category !== 'all') && <button type="button" className="text-link" onClick={() => {setQuery('');setCategory('all');input.current?.focus();}}>{pt ? 'Limpar filtros' : 'Clear filters'}</button>}
       </div>
     </div>
     {count === 0 && <p className="nx-explore-empty">{pt ? 'Nenhum item corresponde à busca.' : 'No items match your search.'}</p>}

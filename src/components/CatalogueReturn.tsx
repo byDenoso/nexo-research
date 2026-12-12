@@ -2,9 +2,10 @@
 
 import Link from 'next/link';
 import {useEffect, useState} from 'react';
+import {MAIN_OF} from '@/lib/main-questions';
 import type {Locale} from '@/lib/i18n';
 
-export function CatalogueReturn({locale}: {locale: Locale}) {
+export function CatalogueReturn({locale, familyKey}: {locale: Locale; familyKey?: string}) {
   const [search, setSearch] = useState('');
   useEffect(() => {
     try {
@@ -12,7 +13,12 @@ export function CatalogueReturn({locale}: {locale: Locale}) {
       if (stored) setSearch('?' + new URLSearchParams(stored).toString());
     } catch { /* The catalogue still works without session storage. */ }
   }, []);
-  return <Link className="text-link record-back" href={'/'+locale+'/results'+search} prefetch={false}>
+  return <Link className="text-link record-back" href={'/'+locale+'/results'+search} prefetch={false}
+    onNavigate={() => {
+      if (!familyKey) return;
+      try { sessionStorage.setItem('nexo:return-family', MAIN_OF[familyKey] ?? familyKey); }
+      catch { /* The URL still restores the query. */ }
+    }}>
     ← {search ? (locale==='pt'?'Voltar à busca':'Back to search') : (locale==='pt'?'Todas as perguntas':'All questions')}
   </Link>;
 }

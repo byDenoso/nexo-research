@@ -3,6 +3,7 @@
 .panel p{font-size:.92rem;line-height:1.55;color:var(--muted);max-width:50ch;margin:.5rem 0 1.25rem}
 .reading{display:grid;gap:.55rem;padding-left:1rem;border-left:3px solid var(--accent)}
 .reading a{font-size:1.2rem;line-height:1.22;font-weight:600;color:var(--accent);text-decoration:none}
+.release{justify-self:start;text-decoration:underline;text-underline-offset:.2em;color:var(--accent);font-size:.93rem;min-height:44px;cursor:pointer}
 .reading a:hover{text-decoration:underline}
 .reading>span{font: .82rem var(--font-mono);color:var(--muted)}
 .line{display:grid;grid-template-columns:9rem 1fr;align-items:center;padding:.2rem 0}
@@ -13,7 +14,7 @@
 .line i{display:block;aspect-ratio:1;border-radius:50%;background:var(--accent);opacity:.63}
 .line i[data-negative=true]{outline:1.5px dashed var(--ink);outline-offset:2px}
 .line button:is(:hover,:focus-visible,[aria-pressed=true]) i{opacity:1;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 20%,transparent)}
-@media(max-width:800px){.map{grid-template-columns:minmax(0,1fr)}.line{grid-template-columns:7rem minmax(0,1fr)}.line button{width:40px}}
+@media(max-width:800px){.map{grid-template-columns:minmax(0,1fr)}.line{grid-template-columns:7rem minmax(0,1fr)}.line button{width:44px}}
 
 @media screen and (prefers-reduced-motion:no-preference) {
   /* The ring carries focus while the diameter encodes record count. */

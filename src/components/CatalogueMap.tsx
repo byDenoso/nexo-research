@@ -1,5 +1,6 @@
 'use client';
 
+import {Arrow} from '@/components/Arrow';
 import Link from 'next/link';
 import {useState} from 'react';
 import {D, tr} from '@/lib/dict';
@@ -15,15 +16,19 @@ const SHORT: Record<Line, [string, string]> = {expansion: ['Energia escura', 'Da
 export function CatalogueMap({rows, locale}: {rows: FamilyRow[]; locale: Locale}) {
   const pt = locale === 'pt';
   const [slug, select] = useState('');
+  const [pinned, pin] = useState(false);
   const active = rows.find(row => row.slug === slug) ?? rows[0]!;
   const max = Math.max(1,...rows.map(row => row.recordCount));
   return <section className={styles.map} aria-labelledby="catalogue-map-title">
     <div className={styles.panel}>
       <h2 id="catalogue-map-title">{pt ? 'Mapa das perguntas' : 'Research map'}</h2>
-      <p>{pt ? 'Selecione um ponto para ver a pergunta. O tamanho indica o número de registros. O contorno tracejado indica um resultado negativo.' : 'Select a point to read a question. Size shows the record count. A dashed outline marks a negative result.'}</p>
-      <div className={styles.reading} aria-live="polite">
-        <Link prefetch={false} href={href(locale, '/results/families/'+active.slug)}><span key={active.slug}>{active.title} →</span></Link>
+      <p>{pt ? 'Selecione um ponto para fixar a pergunta. O tamanho indica a quantidade de registros. O tracejado indica um resultado negativo no grupo.' : 'Select a point to pin a question. Size shows the record count. A dashed outline marks a negative result in the group.'}</p>
+      <div id="map-reading" className={styles.reading} aria-live="polite" aria-atomic="true">
+        <Link prefetch={false} href={href(locale, '/results/families/'+active.slug)}><span key={active.slug}>{active.title} <Arrow /></span></Link>
         <span>{active.recordCount} {pt ? (active.recordCount===1?'registro':'registros') : (active.recordCount===1?'record':'records')}</span>
+        {pinned && <button className={styles.release} type="button" onClick={()=>pin(false)}>
+          {pt ? 'Desafixar pergunta' : 'Unpin question'}
+        </button>}
       </div>
     </div>
     <div className={styles.lines}>
@@ -32,8 +37,10 @@ export function CatalogueMap({rows, locale}: {rows: FamilyRow[]; locale: Locale}
         return group.length ? <div className={styles.line} key={line}>
           <span>{SHORT[line][pt?0:1]}</span>
           <div>{group.map(row => <button key={row.slug} type="button" aria-label={row.title+' · '+row.recordCount}
-            aria-pressed={active.slug===row.slug} onFocus={()=>select(row.slug)} onClick={()=>select(row.slug)}
-            onPointerEnter={e=>{if(e.pointerType==='mouse')select(row.slug)}}>
+            aria-pressed={active.slug===row.slug} aria-controls="map-reading"
+            onFocus={event=>{if(event.currentTarget.matches(':focus-visible')) select(row.slug);}}
+            onClick={()=>{select(row.slug); pin(true);}}
+            onPointerEnter={e=>{if(!pinned && e.pointerType==='mouse')select(row.slug)}}>
             <i data-negative={row.negative} style={{width:12+23*Math.sqrt(row.recordCount/max)}} />
           </button>)}</div>
         </div> : null;

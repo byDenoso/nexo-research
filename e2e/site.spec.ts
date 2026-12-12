@@ -56,7 +56,7 @@ test('results page filters, paginates and links to a detail page', async ({page}
   await expect(page.getByRole('status').filter({hasText: 'exibidas'})).toContainText(allFamilies);
   await page.getByLabel('Buscar').fill('DESI');
   const shown = page.getByRole('status').filter({hasText: 'exibidas'});
-  await expect(shown).toContainText('registros de testes');
+  await expect(shown).toContainText('registros nos grupos');
   await page.getByLabel('Buscar').fill('zzzz-no-match');
   await expect(page.getByText('Nenhum registro encontrado.')).toBeVisible();
   await page.getByRole('button', {name: 'Limpar filtros'}).click();
@@ -209,7 +209,7 @@ test('result filters are labelled and operable from the keyboard', async ({page}
 
 test('line filter from the research page is honoured', async ({page}) => {
   await page.goto('/en/results?line=local-group');
-  await expect(page.getByRole('status').filter({hasText: 'shown'})).toContainText('1 of 1');
+  await expect(page.getByRole('status').filter({hasText: 'shown'})).toContainText(`1 of ${families} questions shown`);
   await expect(page.getByRole('heading', {name: /Milky Way–Andromeda/})).toBeVisible();
 });
 

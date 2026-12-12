@@ -1,3 +1,4 @@
+import {Arrow} from '@/components/Arrow';
 import {ReadingMode} from '@/components/ReadingMode';
 import {CatalogueReturn} from '@/components/CatalogueReturn';
 import {SchoolLink} from '@/components/SchoolLink';
@@ -11,7 +12,7 @@ import {CatalogueTitle} from '@/components/CatalogueTitle';
 import {desiTracerAnchor, desiTracerSlug} from '@/components/DossierFitComparisons';
 import {FamilyFigure} from '@/components/FamilyFigure';
 import {D, tr} from '@/lib/dict';
-import {familyQuestion, familyEntry, readResult} from '@/lib/editorial';
+import {familyHeading, familyQuestion, familyEntry, readResult} from '@/lib/editorial';
 import {getResults} from '@/lib/data';
 import {getFamilies, getFamily, pathSlug} from '@/lib/families';
 import {LOCALES, fmtDate, isLocale, pick} from '@/lib/i18n';
@@ -27,7 +28,7 @@ export async function generateMetadata({params}: {params: Promise<{locale: strin
   if (!isLocale(locale)) return {};
   const family = getFamily(getResults(), slug);
   const paths = family?.slugs ? {pt: '/results/families/' + family.slugs.pt, en: '/results/families/' + family.slugs.en} : undefined;
-  return family ? pageMeta(locale, '/results/families/' + slug, pick(family.title, locale), pick(family.description, locale), paths) : {};
+  return family ? pageMeta(locale, '/results/families/' + slug, familyHeading(family, locale), pick(family.description, locale), paths) : {};
 }
 
 export default async function FamilyPage({params}: {params: Promise<{locale: string; family: string}>}) {
@@ -48,16 +49,19 @@ export default async function FamilyPage({params}: {params: Promise<{locale: str
     <article className="journal-family">
       <header className="record-head dark-chapter">
         <div className="wrap record-head-inner">
-          <CatalogueReturn locale={locale} />
-          <p className="kicker">{locale === 'pt' ? 'Pergunta científica' : 'Research question'}</p>
-          <CatalogueTitle slug={family.slug}><CatalogueHeading title={visualText(familyQuestion(family, locale),locale)} /></CatalogueTitle>
+          <CatalogueReturn familyKey={family?.slugs.en} locale={locale} />
+          <p className="kicker">{group && group.slug !== slug
+            ? (pt ? 'Investigação relacionada' : 'Related investigation')
+            : (pt ? 'Pergunta científica' : 'Research question')}</p>
+          <CatalogueTitle slug={family.slug}><CatalogueHeading title={familyHeading(family, locale)} /></CatalogueTitle>
           <ReadingMode locale={locale} technical={<>
-            <p className="record-status-note">{pick(family.description,locale)}</p>
+            <p className="record-status-note">{pick(family.title, locale)}</p>
+            <p>{pick(family.description,locale)}</p>
             <p>{pick(entry.method,locale)}</p>
           </>}>
             <p className="record-status-note">{visualText(pick(family.description,locale),locale)}</p>
           </ReadingMode>
-          <p className="family-subhead">{!group?.related && `${records} · `}{locale === 'pt' ? 'Último registro' : 'Latest record'}: {fmtDate(family.updatedAt, locale)}</p>
+          <p className="family-subhead">{!group?.related && `${records} · `}{pt ? 'Último registro' : 'Latest record'} <time dateTime={family.updatedAt}>{fmtDate(family.updatedAt, locale)}</time></p>
           {group?.related && <details className="journal-group">
             <summary>{pt ? `${records} nesta página · ${group.recordCount} no grupo` : `${records} on this page · ${group.recordCount} in this group`}</summary>
             <ul>{[{slug:group.slug,title:group.title,recordCount:group.recordCount-group.related.reduce((sum,r)=>sum+r.recordCount,0)}, ...group.related].map(r =>
@@ -70,7 +74,7 @@ export default async function FamilyPage({params}: {params: Promise<{locale: str
             <strong>{Math.round(point.value)}%</strong>
             <span>{pt ? 'Redução da melhora do ajuste' : 'Reduction in fit improvement'} · {point.compilation}</span>
           </div>}
-          <h2>{visualText(reading.finding,locale)}</h2><p>{visualText(reading.why,locale)}</p>{[reading.finding,reading.why,reading.limit].some(value=>visualText(value,locale)!==value)&&<details><summary>{pt?'Definições e leitura original':'Definitions and original interpretation'}</summary><p>{reading.finding}</p><p>{reading.why}</p><p>{reading.limit}</p></details>}<Link className="journal-button" href={href(locale, '/results/'+pathSlug(entry, locale))}>{pt ? 'Consultar análise' : 'Read the analysis'} →</Link></div><div className="visible-limit"><strong>{pt ? 'Leitura desta execução' : 'Interpretation of this run'}</strong><p>{visualText(reading.limit,locale)}</p><p className="evidence-explained">{tr(D.status[entry.status].d, locale)}</p></div></section>
+          <h2>{visualText(reading.finding,locale)}</h2><p>{visualText(reading.why,locale)}</p>{[reading.finding,reading.why,reading.limit].some(value=>visualText(value,locale)!==value)&&<details><summary>{pt?'Definições e leitura original':'Definitions and original interpretation'}</summary><p>{reading.finding}</p><p>{reading.why}</p><p>{reading.limit}</p></details>}<Link className="journal-button" href={href(locale, '/results/'+pathSlug(entry, locale))}>{pt ? 'Consultar análise' : 'Read the analysis'} <Arrow /></Link></div><div className="visible-limit"><strong>{pt ? 'Leitura desta execução' : 'Interpretation of this run'}</strong><p>{visualText(reading.limit,locale)}</p><p className="evidence-explained">{tr(D.status[entry.status].d, locale)}</p></div></section>
         <nav className="reading-jumps" aria-label={pt ? 'Nesta família' : 'In this family'}>{figure && <a href="#family-figure">{pt ? 'Compare os valores' : 'Compare the values'} ↓</a>}<a href="#variants-heading">{pt ? 'Todas as execuções' : 'All runs'} ↓</a></nav>
         {tracer && (
           <p><Link className="text-link arrow-link" href={href(locale, '/results/' + pathSlug(tracer, locale)) + '#' + desiTracerAnchor}>{pt ? 'Comparar os ajustes após retirar cada traçador do DESI DR2' : 'Compare fits after removing each DESI DR2 tracer'}</Link></p>

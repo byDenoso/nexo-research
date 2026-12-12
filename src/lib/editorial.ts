@@ -2,6 +2,7 @@ import type {Locale} from './i18n.ts';
 import type {Result} from './schemas.ts';
 import {getFamilies, type Family} from './families.ts';
 import {pick} from './i18n.ts';
+import {visualText} from './visual-language.ts';
 
 export const redshiftQuestion = {'pt-BR': 'Quanto muda o ajuste ao retirar supernovas próximas?', en: 'How much does the fit change when nearby supernovae are removed?'};
 
@@ -106,7 +107,12 @@ export function readResult(item: Result, locale: Locale): Reading {
 }
 
 export function familyQuestion(family: Family, locale: Locale) {
+  // Individual BAO variants have the same introductory question, but different data and priors.
+  if (family.records.length === 1 && individualBao.has(family.records[0]!.id)) return pick(family.title, locale);
   return questions[family.slug]?.[locale === 'pt' ? 0 : 1] ?? readResult(family.records[0]!, locale).question;
+}
+export function familyHeading(family: Family, locale: Locale) {
+  return visualText(familyQuestion(family, locale), locale);
 }
 export function familyEntry(family: Family) {
   return family.records.find(r => selectedIds.includes(r.id)) ?? family.records[0]!;
