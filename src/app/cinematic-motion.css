@@ -75,8 +75,8 @@
     to { opacity: 1; }
   }
   @keyframes nx-menu-arrive {
-    from { translate: 0 -5px; opacity: .78; }
-    to { translate: none; opacity: 1; }
+    from { translate: 0 -5px; }
+    to { translate: none; }
   }
   html[data-lab-motion] :is(main, .site-footer) [data-scroll-enter] {
     animation: nx-section-entry var(--nx-cinematic) var(--nx-cinematic-ease) backwards !important;

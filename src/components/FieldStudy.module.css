@@ -1,0 +1,28 @@
+.open,.dialog button{background:transparent;color:#fff;border:none;display:inline-flex;align-items:center;justify-content:center;gap:.65rem;cursor:pointer;min-height:44px;min-width:44px;font-size:.94rem;font-weight:570}
+.open{justify-self:end;padding-inline:.65rem;position:relative;text-shadow:0 1px 4px #000;background:#050b19c9}
+.dialog{position:fixed;inset:0;margin:auto;border:0;padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));width:100%;height:100dvh;max-width:none;max-height:none;background:#050812;color:white}
+.dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:.7rem}
+:global(body):has(.dialog[open]){overflow:hidden}
+.window{container-type:size;display:flex;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;position:relative;background:#03050a;cursor:grab;touch-action:pan-x pan-y pinch-zoom}
+.window:active{cursor:grabbing}
+.viewport{width:calc(var(--magnification) * 100%);flex:none;display:grid;place-items:center;margin:auto;aspect-ratio:9/5}
+@supports(width:1cqw){.viewport{width:calc(var(--magnification) * min(100cqw,180cqh))}}
+.viewport img{width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;user-select:none}
+.top,.tools{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+.top strong{font:500 1rem var(--font-mono);letter-spacing:.08em}
+.top button span{font-size:1.7rem}
+.tools>div{display:flex;gap:.35rem}
+.dialog button{padding:.4rem .75rem;border:1px solid #63738e;border-radius:3px}
+.dialog button:is([aria-pressed=true],:focus-visible){background:#e8efff;color:#05132d}
+@media(hover:hover) and (pointer:fine){.dialog button:hover{background:#e8efff;color:#05132d}}
+.tools p{font-size:.93rem;color:#cfdcf8}
+.open:is(:focus-visible,:hover){background:#fff;color:#0b2250;text-shadow:none}
+.open:focus-visible,.dialog :focus-visible{outline:3px solid #bed4ff;outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){
+  .dialog[open]{animation:appear .36s var(--nx-cinematic-ease) both}
+  .open svg,.dialog button,.open{transition:transform var(--nx-follow),background-color var(--nx-response),color var(--nx-response)}
+  .open:is(:hover,:focus-visible) svg{transform:scale(1.14)}
+  .dialog button:active{transform:scale(.96)}
+}
+@keyframes appear{from{opacity:.55;translate:0 9px}to{opacity:1;translate:none}}
+@media print{.dialog,.open{display:none!important}}

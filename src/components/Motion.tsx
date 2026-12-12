@@ -47,7 +47,7 @@ export function MotionObserver() {
       if (!section) return;
       const top = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
       const margin = parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
-      const line = Math.min(innerHeight-2, Math.round(top+margin+8));
+      const line = Math.max(0,Math.min(innerHeight-2, Math.round(top+margin+8)));
       storyObserver = new IntersectionObserver(markSection, {
         rootMargin: '-' + line + 'px 0px -' + Math.max(0, innerHeight-line-2) + 'px 0px'
       });

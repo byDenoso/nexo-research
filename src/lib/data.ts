@@ -77,6 +77,7 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://nexoresearc
 
 export const DATASETS: ReadonlyArray<[string, RegExp]> = [
   ['DESI', /DESI/i], ['DESI DR2 BAO', /DESI[ -]?DR2/i], ['DESI DR1', /DESI[ -]?DR1/i], ['DES-SN5YR', /DES-SN5YR/i], ['Union3', /Union3/i], ['Pantheon+', /Pantheon/i],
+  ['eROSITA', /\b(?:eROSITA|eRASS1)\b/i], ['ACT', /\bACT\b/i], ['SPT', /\bSPT\b/i],
   ['Planck', /Planck/i], ['SH0ES', /SH0ES/i], ['TRGB', /TRGB/i], ['JWST', /JWST/i], ['Euclid', /Euclid/i], ['Gaia', /Gaia/i]
 ];
 export function datasetMentions(results: Result[]): Array<{name: string; count: number}> {

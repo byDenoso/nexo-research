@@ -22,13 +22,14 @@ export type FamilyRow = {
   entrySlug: string;
   negative: boolean;
   recordCount: number;
+  runs: {id:string;slug:string}[];
   updated: string;
   year: string;
   lines: Line[];
   statuses: Status[];
   surveys: string[];
   haystack: string;
-  related?: {slug: string; title: string; recordCount: number; keywords: string}[];
+  related?: {slug: string; entrySlug: string; title: string; recordCount: number; keywords: string}[];
 };
 const lines = Object.keys(D.lines.items) as Line[];
 const statuses = Object.keys(D.status) as Status[];
@@ -103,6 +104,16 @@ export function ResultsBrowser({rows, locale}: {rows: FamilyRow[]; locale: Local
     }
   }, [query, line, status, survey, year, outcome, page, hydrated, sort]);
 
+  // Exact public test keys only. Do not put identifiers in the free-text index.
+  const key = query.trim().toLowerCase();
+  const byId = /^t-[a-f0-9]{12}$/.test(key);
+  const run = byId ? rows.flatMap(row=>row.runs).find(item=>item.id.toLowerCase()===key) : undefined;
+  const [suggesting, suggest] = useState(false);
+  const term = fold(query);
+  const suggestions = suggesting && term.length >= 2 && !byId
+    ? [...availableSurveys,'H₀','S₈','Ωm','w₀wₐ','Δχ²','Lyα','CMB','BAO',pt?'Energia escura':'Dark energy']
+        .filter(label=>fold(label).startsWith(term) && term!==fold(label) && rows.some(row=>matches(row.haystack,label))).slice(0,4)
+    : [];
   const filtered = useMemo(() => {
     const result=rows.filter(row =>
       (line === 'all' || row.lines.includes(line)) &&
@@ -110,7 +121,7 @@ export function ResultsBrowser({rows, locale}: {rows: FamilyRow[]; locale: Local
       (survey === 'all' || row.surveys.includes(survey)) &&
       (year === 'all' || row.year === year) &&
       (outcome === 'all' || row.negative) &&
-      (!query.trim() || matches(row.haystack, query))
+      (byId ? !!run && row.runs.includes(run) : !query.trim() || matches(row.haystack, query))
     );
     if (sort === 'editorial' && query.trim()) {
       const score = (row: FamilyRow) => Number(matches(fold(row.title), query))*2 + Number(matches(fold(row.surveys.join(' ')), query));
@@ -120,7 +131,12 @@ export function ResultsBrowser({rows, locale}: {rows: FamilyRow[]; locale: Local
     if(sort==="title") result.sort((a,b)=>a.title.localeCompare(b.title,locale));
     if(sort==="runs") result.sort((a,b)=>b.recordCount-a.recordCount);
     return result;
-  }, [sort, locale, rows, query, line, status, survey, year, outcome]);
+  }, [byId,run,sort, locale, rows, query, line, status, survey, year, outcome]);
+  useEffect(() => {
+    if (!hydrated) return;
+    try { sessionStorage.setItem('nexo:result-groups',JSON.stringify(filtered.map(row=>row.familyKey))); }
+    catch { /* The URL is sufficient for sharing. */ }
+  }, [hydrated,filtered]);
   const filterCount = [line,status,survey,year,outcome].filter(v => v !== 'all').length;
   const searching = !!query.trim() || filterCount > 0;
   const [mapChoice, chooseMap] = useState<boolean>();
@@ -220,18 +236,28 @@ export function ResultsBrowser({rows, locale}: {rows: FamilyRow[]; locale: Local
         if (!advanced) revealFilters();
       }} role="search" onSubmit={event => {
         event.preventDefault();
+        suggest(false);
         showFilters(false);
         chooseMap(false);
         const counter = document.getElementById('catalogue-count');
         counter?.focus({preventScroll: true});
         requestAnimationFrame(() => counter?.scrollIntoView({block:'start'}));
-      }} className="results-filters nx-filters" data-open={advanced}>
+      }} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))suggest(false);}}
+        onKeyDown={e=>{if(e.key==='Escape' && suggestions.length){e.preventDefault();suggest(false);searchInput.current?.focus();}}}
+        className="results-filters nx-filters" data-open={advanced}>
         <label className="wide-filter nx-search">
           <span>{tr(f.search, locale)}</span>
           <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.7"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
           <input ref={searchInput} placeholder={pt ? 'Buscar no catálogo' : 'Search catalogue'} type="search" value={query}
-            onChange={event => change(setQuery)(event.target.value)} autoComplete="off" enterKeyHint="search" />
+            onChange={event => {suggest(true);change(setQuery)(event.target.value);}}
+            onKeyDown={event=>{if(event.key==='ArrowDown' && suggestions.length){event.preventDefault();document.querySelector<HTMLButtonElement>('.search-options button')?.focus()}}}
+            autoComplete="off" enterKeyHint="search" />
         </label>
+        {suggestions.length>0 && <div className="search-options" role="group" aria-label={pt?'Sugestões de busca':'Suggested searches'}>
+          {suggestions.map(label=><button key={label} type="button" onMouseDown={e=>e.preventDefault()} onClick={()=>{
+            change(setQuery)(label);suggest(false);searchInput.current?.focus();
+          }}>{label}</button>)}
+        </div>}
         <button type="button" className="journal-toggle" aria-expanded={advanced} onClick={() => {
           if (!advanced) revealFilters();
           showFilters(!advanced);
@@ -316,7 +342,11 @@ export function ResultsBrowser({rows, locale}: {rows: FamilyRow[]; locale: Local
         ? 'Os registros incluem as investigações relacionadas. Os levantamentos são identificados nas perguntas, nos métodos e nos resultados.'
         : 'Records include related investigations. Surveys are identified in the questions, methods and results.'}</p>}
       {filtered.length === 0 ? (
-        <EmptyState message={tr(f.none,locale)+' '+(locale==='pt'?'Tente DESI, Gaia ou H₀, ou remova um dos filtros.':'Try DESI, Gaia or H₀, or remove a filter.')} action={<button type="button" onClick={reset} className="btn">{tr(f.reset, locale)}</button>} />
+        <EmptyState message={term.includes('gaia')
+          ? pt?'O estudo de Andrômeda com Gaia está nas campanhas. Nenhuma execução corresponde a esta busca.':'The Andromeda study with Gaia is in Campaigns. No run matches this search.'
+          : tr(f.none,locale)+' '+(pt?'Tente DESI, Planck ou H₀, ou remova um dos filtros.':'Try DESI, Planck or H₀, or remove a filter.')}
+          action={<div className="search-recovery">{term.includes('gaia') && <Link className="text-link" href={href(locale,'/campaigns')}>{pt?'Ver campanhas de pesquisa':'View research campaigns'} <Arrow /></Link>}
+            <button type="button" onClick={reset} className="btn">{tr(f.reset, locale)}</button></div>} />
       ) : (
         <ul tabIndex={-1} ref={indexRef} className="nx-question-index" role="list">
           {shown.map(row => {
@@ -326,6 +356,9 @@ export function ResultsBrowser({rows, locale}: {rows: FamilyRow[]; locale: Local
             <li id={'question-'+row.familyKey} data-family={row.slug} key={row.slug}>
               <article>
                 <div>
+                  {run && <Link className="exact-run" href={href(locale,'/results/'+run.slug)} prefetch={false}>
+                    <code>{run.id}</code> {pt?'Abrir execução':'Open run'} <Arrow/>
+                  </Link>}
                   <h3><Link prefetch={false} href={href(locale, '/results/families/' + row.slug)}>{row.title}</Link></h3>
                   <p>{row.surveys.length ? (locale==='pt'?'Observações mencionadas: ':'Observations mentioned: ')+row.surveys.filter(s=>s!=='DESI'||!row.surveys.some(v=>v.startsWith('DESI DR'))).join(' · ') : locale==='pt'?'Explore os testes e as condições da análise.':'Explore the tests and analysis conditions.'}</p>
                   {match && <p className="catalogue-match">
@@ -341,7 +374,7 @@ export function ResultsBrowser({rows, locale}: {rows: FamilyRow[]; locale: Local
                       {' · '}{item.recordCount} {pt ? (item.recordCount===1?'execução':'execuções') : (item.recordCount===1?'run':'runs')}
                     </li>)}</ul>
                   </details>}
-                  <details className="nx-catalogue-detail"><summary>{locale==='pt'?'Contexto científico':'Scientific context'}</summary>{row.technicalTitle!==row.title && <p>{row.technicalTitle}</p>}<p>{row.description}</p></details>
+                  <details className="nx-catalogue-detail"><summary>{locale==='pt'?'Contexto científico':'Scientific context'}</summary>{row.technicalTitle!==row.title && <p>{row.technicalTitle}</p>}<p>{row.description}</p>{row.finding && row.finding!==row.description && <p className="group-finding"><strong>{pt?'Achado da investigação principal':'Main investigation finding'}</strong> {row.finding}</p>}</details>
                 </div>
                 <div className="nx-question-run">
                   {row.preview ? <Preview data={row.preview} locale={locale} /> : (
@@ -353,8 +386,8 @@ export function ResultsBrowser({rows, locale}: {rows: FamilyRow[]; locale: Local
                       <figcaption>{locale==='pt'?'Execuções por grupo':'Runs per group'} · 0–{maxRuns}</figcaption>
                     </figure>)}
                   <p>{row.recordCount} {locale === 'pt' ? (row.recordCount === 1 ? 'execução' : 'execuções') : (row.recordCount === 1 ? 'run' : 'runs')}</p>
-                  <Link prefetch={false} className="text-link" href={href(locale, '/results/' + row.entrySlug)}
-                    aria-label={(locale === 'pt' ? 'Ler uma execução de ' : 'Read a run for ') + row.title}>
+                  <Link prefetch={false} className="text-link" href={href(locale, '/results/' + (run?.slug ?? match?.entrySlug ?? row.entrySlug))}
+                    aria-label={(locale === 'pt' ? 'Ler uma execução de ' : 'Read a run for ') + (match?.title ?? row.title)}>
                     {locale === 'pt' ? 'Ler uma execução' : 'Read a run'} <Arrow />
                   </Link>
                 </div>

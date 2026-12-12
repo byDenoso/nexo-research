@@ -1,7 +1,7 @@
 import type {Locale} from './i18n';
 
 export type Measure = {label:string; value?:number; low?:number; high?:number; selected?:boolean; second?:boolean; run?:string};
-export type Plate = {locale:Locale; title:string; unit?:string; source:string; points:Measure[]; note?:string};
+export type Plate = {analysis?:string; figureId?:string; locale:Locale; title:string; unit?:string; source:string; points:Measure[]; note?:string};
 
 const esc = (s:string) => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const lines = (s:string, size:number) => {
@@ -23,7 +23,8 @@ export function plateSvg(plate: Plate, url: string) {
   const min=Math.min(...values,0), max=Math.max(...values,0);
   const x=(v:number)=>448 + (v-min)/(max-min || 1)*454;
   const format=new Intl.NumberFormat(pt?'pt-BR':'en-GB',{maximumSignificantDigits:8,useGrouping:false});
-  const fmt=(v:number)=>format.format(v).replace(/^-/,'−');
+  const tiny=new Intl.NumberFormat(pt?'pt-BR':'en-GB',{notation:'scientific',maximumSignificantDigits:8});
+  const fmt=(v:number)=>(v!==0 && Math.abs(v)<1e-6 ? tiny : format).format(v).replace(/^-/,'−');
   const ink='#0a1937', blue='#0033a0', mute='#41536a';
   const text=(s:string,x:number,y:number,size=17,color=ink,weight=400,anchor='start')=>
     `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}">${esc(s)}</text>`;
@@ -68,6 +69,7 @@ export function plateSvg(plate: Plate, url: string) {
   body+=`<path d="M28 ${y}h1064" stroke="${blue}" stroke-width="2"/>`;
   y+=32;
   body+=drawLines((pt?'Fonte · ':'Source · ')+source,96,16,mute);
+  if (plate.analysis || plate.figureId) body+=drawLines([plate.analysis,plate.figureId].filter(Boolean).join(' · '),100,15,mute);
   body+=drawLines(url,106,14,blue);
   const height=Math.ceil(y+18);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="${height}" viewBox="0 0 1120 ${height}" font-family="Figtree,Arial,sans-serif"><title>${esc(title)}</title><metadata>${esc(JSON.stringify({url,...plate}))}</metadata><rect width="1120" height="${height}" fill="#fff"/>${body}</svg>`;

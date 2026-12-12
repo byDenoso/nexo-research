@@ -1,3 +1,4 @@
+import {familyLab} from '@/lib/laboratories';
 import {Arrow} from '@/components/Arrow';
 import {ReadingMode} from '@/components/ReadingMode';
 import {CatalogueReturn} from '@/components/CatalogueReturn';
@@ -12,7 +13,7 @@ import {CatalogueTitle} from '@/components/CatalogueTitle';
 import {desiTracerAnchor, desiTracerSlug} from '@/components/DossierFitComparisons';
 import {FamilyFigure} from '@/components/FamilyFigure';
 import {D, tr} from '@/lib/dict';
-import {familyHeading, familyQuestion, familyEntry, readResult} from '@/lib/editorial';
+import {familyHeading, familyEntry, readResult} from '@/lib/editorial';
 import {getResults} from '@/lib/data';
 import {getFamilies, getFamily, pathSlug} from '@/lib/families';
 import {LOCALES, fmtDate, isLocale, pick} from '@/lib/i18n';
@@ -80,7 +81,7 @@ export default async function FamilyPage({params}: {params: Promise<{locale: str
           <p><Link className="text-link arrow-link" href={href(locale, '/results/' + pathSlug(tracer, locale)) + '#' + desiTracerAnchor}>{pt ? 'Comparar os ajustes após retirar cada traçador do DESI DR2' : 'Compare fits after removing each DESI DR2 tracer'}</Link></p>
         )}
         {figure && <div id="family-figure">{figure}</div>}
-        <SchoolLink locale={locale} lines={family.lines} title={familyQuestion(family,locale)} />
+        <SchoolLink locale={locale} lab={familyLab(family)} />
         <p className="card family-method-note">{locale === 'pt' ?
           'Os testes respondem à mesma pergunta e são apresentados individualmente, com seus dados, priors, métodos e estado científico. As medidas e a significância correspondem à configuração de cada execução.' :
           'Tests address the same question and are presented individually with their data, priors, methods and scientific status. Measurements and significance correspond to the configuration of each run.'}</p>
@@ -92,7 +93,7 @@ export default async function FamilyPage({params}: {params: Promise<{locale: str
                 <h3>{visualText(pick(item.question, locale),locale)}</h3>
                 <p className="family-record-result">{visualText(pick(item.result, locale),locale)}</p>{(visualText(pick(item.question,locale),locale)!==pick(item.question,locale)||visualText(pick(item.result,locale),locale)!==pick(item.result,locale))&&<details><summary>{pt?'Texto da medida original':'Original measurement wording'}</summary><p>{pick(item.question,locale)}</p><p>{pick(item.result,locale)}</p></details>}
                 <div className="family-record-foot">
-                  <time dateTime={item.updatedAt}>{fmtDate(item.updatedAt, locale)}</time>
+                  <span className="analysis-code">{item.id}</span><time dateTime={item.updatedAt}>{fmtDate(item.updatedAt, locale)}</time>
                   <Link prefetch={false} className="text-link" href={href(locale, '/results/' + pathSlug(item, locale))}>{locale === 'pt' ? 'Detalhes da análise' : 'Analysis details'}</Link>
                 </div>
               </li>

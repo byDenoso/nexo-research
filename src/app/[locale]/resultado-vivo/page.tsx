@@ -32,7 +32,7 @@ export default async function LivingResultPage({params}: {params: Promise<{local
   return <>
     <PageHead kicker={section} title={title} lead={lead} />
     <ExpansionStory locale={locale}/>
-    <div className="wrap"><SchoolLink locale={locale} lines={['expansion']} title="Expansão"/></div>
+    <div className="wrap"><SchoolLink locale={locale} lab="expansao"/></div>
     <BaoComparison locale={locale}/>
   </>;
 }

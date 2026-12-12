@@ -1,3 +1,5 @@
+import {runLabel} from '@/lib/run-label';
+import {familyLab} from '@/lib/laboratories';
 import {ReadingMode} from './ReadingMode';
 import {CatalogueReturn} from './CatalogueReturn';
 import {SchoolLink} from '@/components/SchoolLink';
@@ -15,7 +17,9 @@ import type {Dossier, Result} from '@/lib/schemas';
 import {NonPhantomProfile} from './DossierFitComparisons';
 import {RedshiftFigure, RedshiftFinding, RedshiftLimit} from './RedshiftFigure';
 
-export function RedshiftRecord({item, dossier, locale}: {item: Result; dossier: Dossier; locale: Locale}) {
+export function RedshiftRecord({item, dossier, locale, archivedFigures}: {
+  item: Result; dossier: Dossier; locale: Locale; archivedFigures: React.ReactNode;
+}) {
   const pt = locale === 'pt';
   const family = familyFor(getManifest().results, item)!;
   const familyUrl = href(locale, '/results/families/' + pathSlug(family, locale));
@@ -32,6 +36,7 @@ export function RedshiftRecord({item, dossier, locale}: {item: Result; dossier: 
         <header className="nx-record-header" id="question">
           <p className="nx-eyebrow">{pt ? 'Exclusão por redshift / Supernovas Ia' : 'Redshift exclusion / Type Ia supernovae'}</p>
           <h1>{pick(redshiftQuestion, locale)}</h1>
+          <div className="analysis-context"><span>{runLabel(item,locale)}</span><code>{item.id}</code></div>
         </header>
         <div className="nx-lead nx-record-lead">
           <div className="nx-lead-copy" id="result">
@@ -80,6 +85,10 @@ export function RedshiftRecord({item, dossier, locale}: {item: Result; dossier: 
               <summary>{pt ? 'Ler a pergunta e as condições do registro original' : 'Read the original question and conditions'}</summary>
               <p>{pick(item.question, locale)}</p>
               <p>{pick(item.result, locale)}</p>
+              <p>{pt
+                ? 'O registro original arredonda a redução ao inteiro mais próximo. A comparação acima usa as frações de cada corte disponíveis no arquivo de reprodução.'
+                : 'The original record rounds the reduction to the nearest whole percent. The comparison above uses the fractions for each cut in the reproduction file.'}</p>
+              {archivedFigures}
               {item.figure && <ul>{item.figure.limitations.map(entry => <li key={entry.en}>{pick(entry, locale)}</li>)}</ul>}
               <Link className="text-link" href={href(locale, '/data')}>{pt ? 'Consultar o catálogo público' : 'View the public catalogue'}</Link>
             </details>
@@ -121,7 +130,7 @@ export function RedshiftRecord({item, dossier, locale}: {item: Result; dossier: 
         <ModelCurves locale={locale} />
         {dossier.nonPhantomProfile && <NonPhantomProfile profile={dossier.nonPhantomProfile} locale={locale} />}
       </div>
-      <div className="wrap"><SchoolLink locale={locale} lines={item.lines} title={pick(item.question,locale)} /></div>
+      <div className="wrap"><SchoolLink locale={locale} lab={family && familyLab(family)} /></div>
     </article>
   );
 }

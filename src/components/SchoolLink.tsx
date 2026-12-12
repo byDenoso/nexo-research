@@ -1,5 +1,5 @@
 import type {Locale} from '@/lib/i18n';
-import type {Line} from '@/lib/schemas';
+import type {Laboratory} from '@/lib/laboratories';
 import {Arrow} from './Arrow';
 
 const labs = {
@@ -11,15 +11,8 @@ const labs = {
   cmb:['Radiação primordial','Primordial radiation','Compare o espectro da radiação de fundo em diferentes temperaturas.','Compare the background radiation spectrum at different temperatures.'],
   rotacao:['Matéria escura','Dark matter','Compare a contribuição das estrelas e a de um halo para a rotação da galáxia.','Compare how stars and a halo contribute to the rotation of a galaxy.']
 } as const;
-const byLine:Partial<Record<Line,keyof typeof labs>>={expansion:'expansao',models:'energia-escura',probes:'estruturas',galaxies:'estruturas','local-group':'orbitas'};
-
-export function SchoolLink({locale,lines,title}: {locale:Locale;lines:Line[];title:string}) {
+export function SchoolLink({locale,lab}: {locale:Locale;lab:Laboratory|undefined}) {
   const pt=locale==='pt';
-  const lab=/lentes? gravitacio|gravitational lens/i.test(title)?'lentes'
-    : /CMB|Planck|microwave|micro-ondas/i.test(title)?'cmb'
-    : /dark matter|matéria escura/i.test(title)?'rotacao'
-    : /energia escura|dark energy|w₀|\bCPL\b/i.test(title)?'energia-escura'
-    : byLine[lines[0]!];
   const copy=lab && labs[lab];
   return <aside className="journal-school">
     <span>Cosmos do Zero · {pt?'Simulação didática':'Educational simulation in Portuguese'}</span>

@@ -64,7 +64,7 @@ export function PairChart({item, locale, compact = false, children}: {item: Resu
         ))}
       </dl>}
       <details><summary>{locale==='pt'?'Definição da medida':'Measurement definition'}</summary><p>{pick(figure.y.label,locale)} · {labels.join(' / ')}</p></details>
-      <FigureExport locale={locale} title={pick(figure.y.label,locale)} unit={unit} source={item.publicSource?.source.url ?? 'NEXO · atlas-public.json'}
+      <FigureExport analysis={item.id} figureId={figure.id} locale={locale} title={pick(figure.y.label,locale)} unit={unit} source={item.publicSource?.source.url ?? 'NEXO · atlas-public.json'}
         note={pick(figure.caption,locale)} points={pair.values.map((value,i)=>({label:labels[i]!, value, second:i===1}))} />
       {children}
     </figure>

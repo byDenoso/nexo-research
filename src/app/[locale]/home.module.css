@@ -123,3 +123,62 @@
     .hero :is(.introduction,.actions,.plate) {animation-duration:300ms !important;animation-delay:0ms !important}
   }
 }
+
+/* DESI is a single observed image. Only its framing moves. */
+.inset{align-self:stretch;display:grid;align-content:end;justify-items:end;gap:.6rem}
+.inset .plate{display:block;width:100%;text-decoration:none;color:#f3f7ff}
+.plate:hover span,.plate:focus-visible span{text-decoration:underline;text-underline-offset:4px}
+.hero .edition{font-weight:500;letter-spacing:.17em}
+.hero .heroInner{padding-block:clamp(4.75rem,8vw,9.5rem) clamp(3.2rem,5vw,6.5rem)}
+.hero .inset{position:relative}
+.hero .inset::before{content:'';position:absolute;inset:-12px 0 auto auto;height:26px;width:26px;border-top:1px solid #bbd8fc;border-right:1px solid #bbd8fc;opacity:.85}
+.feature .interpret{border-top:1px solid var(--line);margin-top:1.4rem;font-size:.98rem}
+.interpret summary{display:flex;align-items:center;gap:.75rem;justify-content:space-between;min-height:52px;cursor:pointer;color:var(--accent);font-weight:600;list-style:none}
+.interpret summary::-webkit-details-marker{display:none}
+.interpret summary::after{content:'+';font:500 1.2rem var(--font-mono)}
+.interpret[open] summary::after{transform:rotate(45deg)}
+.interpret p{color:var(--muted);max-width:57ch;line-height:1.6}
+.library{display:grid;grid-template-columns:1fr 1.2fr;gap:2rem var(--col-gap);margin-top:var(--section-space)}
+.library h2{margin-top:1rem;max-width:16ch}
+.library a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.28rem 1rem;color:var(--ink);text-decoration:none;padding-block:1.1rem;border-top:1px solid var(--line)}
+.library a:last-child{border-bottom:1px solid var(--line)}
+.library strong{font-size:clamp(1.25rem,1.7vw,1.7rem);font-weight:590;letter-spacing:-.025em}
+.library a span{font-size:1rem;color:var(--muted)}
+.library a svg{grid-column:2;grid-row:1/3;color:var(--accent)}
+.library a:is(:hover,:focus-visible){color:var(--accent)}
+@media(min-width:65rem) and (min-height:42rem){
+ .feature>div:first-child,.library>div:first-child{position:sticky;top:calc(var(--header-height,5rem) + 2rem);align-self:start}
+}
+@media(max-width:50rem){
+ .hero .heroInner{padding-block:2.8rem 1rem;gap:1.35rem}
+ .hero .inset{justify-items:start;gap:0}
+ .inset .plate{padding:.45rem 0 .5rem .85rem;background:transparent;max-width:29rem}
+ .inset .plate span{justify-content:flex-start;gap:1rem}
+ .inset>button{order:2;padding-inline:0;background:transparent}
+ .inset>button:is(:hover,:focus-visible){color:white;text-decoration:underline;text-underline-offset:4px}
+ .hero .inset::before{display:none}
+ .library{grid-template-columns:1fr}
+}
+@media(min-width:75rem){
+ .hero .sky{object-position:67% center}
+ .hero .heroText{gap:1.65rem}
+ .hero .inset .plate{padding:1.12rem 1.3rem;background:#040a17d6}
+ .hero .inset .plate:is(:focus-visible,:hover){background:#0033a0}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+ .inset::before{animation:register .65s var(--nx-cinematic-ease) .12s backwards!important}
+ .hero .sky{animation:field 1.12s var(--nx-cinematic-ease) backwards!important}
+ .library a,.library a svg,.interpret summary::after{transition:transform var(--nx-follow),color var(--nx-response),translate var(--nx-follow)}
+ .library a:is(:hover,:focus-visible) svg{translate:5px 0}
+ .interpret[open] p{animation:settle .28s var(--nx-cinematic-ease)!important}
+ @supports(animation-timeline:view()){
+   @media(pointer:fine) and (min-width:64rem){
+    .hero{view-timeline-name:--field}
+    .hero .sky{height:108%;top:-4%;animation:field 1.12s var(--nx-cinematic-ease) backwards,drift linear both!important;animation-timeline:auto,--field!important;animation-range:normal,exit 0% exit 100%!important}
+   }
+ }
+}
+@keyframes register{from{clip-path:inset(0 0 100% 100%)}to{clip-path:inset(0)}}
+@keyframes field{from{opacity:.76;scale:1.022}to{opacity:1;scale:1}}
+@keyframes drift{from{translate:0 0}to{translate:0 3.5%}}
+@media print{.hero .sky{height:100%;translate:none}.library a{break-inside:avoid}}

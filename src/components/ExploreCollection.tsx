@@ -6,8 +6,9 @@ import {fold, matches} from '@/lib/search';
 
 type Category = {id: string; label: string};
 
+const noCategories: Category[] = [];
 /** Filter real server-rendered records without duplicating them in a client dataset. */
-export function ExploreCollection({locale, label, categories = [], children}: {
+export function ExploreCollection({locale, label, categories = noCategories, children}: {
   locale: Locale; label: string; categories?: Category[]; children: ReactNode;
 }) {
   const pt = locale === 'pt';
@@ -17,12 +18,32 @@ export function ExploreCollection({locale, label, categories = [], children}: {
   const [category, setCategory] = useState('all');
   const [count, setCount] = useState<number | null>(null);
   const [total, setTotal] = useState(0);
+  const [restored,restore]=useState(false);
+  useEffect(()=>{
+    const read=()=>{
+      const params=new URLSearchParams(location.search);
+      const topic=params.get('topic');
+      setQuery(params.get('q')??'');
+      setCategory(categories.find(c=>c.id===topic)?.id??'all');
+      restore(true);
+    };
+    read();
+    window.addEventListener('popstate',read);
+    return ()=>window.removeEventListener('popstate',read);
+  },[categories]);
+  useEffect(()=>{
+    if(!restored)return;
+    const url=new URL(location.href);
+    if(query.trim())url.searchParams.set('q',query.trim());else url.searchParams.delete('q');
+    if(category!=='all')url.searchParams.set('topic',category);else url.searchParams.delete('topic');
+    if(location.href!==url.href)history.replaceState(history.state,'',url);
+  },[query,category,restored]);
   useEffect(() => {
     const elements = Array.from(list.current?.querySelectorAll<HTMLElement>('[data-explore-item]') ?? []);
     let visible = 0;
     for (const el of elements) {
       const tags = (el.dataset.exploreCategory ?? '').split(' ');
-      const show = (category === 'all' || tags.includes(category)) && matches(fold(el.textContent ?? ''), query);
+      const show = (category === 'all' || tags.includes(category)) && matches(fold(el.dataset.exploreIndex ?? el.textContent ?? ''), query);
       el.hidden = !show;
       if (show) visible++;
     }

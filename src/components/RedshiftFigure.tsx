@@ -22,10 +22,14 @@ export function RedshiftFigure({locale}: {locale: Locale}) {
   const redshift = new Intl.NumberFormat(pt ? 'pt-BR' : 'en-GB', {maximumFractionDigits: 2});
   const rows = [
     {label: pt ? 'Amostra completa' : 'Full sample', values: [des.full.delta_chi2, union.full.delta_chi2]},
-    ...des.holds.map(cut => ({
-      label: 'z = ' + cut.band.map(value => redshift.format(value)).join('–'),
-      values: [cut.delta_chi2, union.holds.find(other => other.band[0] === cut.band[0] && other.band[1] === cut.band[1])?.delta_chi2],
-    })),
+    ...des.holds.map(cut => {
+      const other = union.holds.find(row => row.band[0] === cut.band[0] && row.band[1] === cut.band[1]);
+      return {
+        label: 'z = ' + cut.band.map(value => redshift.format(value)).join('–'),
+        values: [cut.delta_chi2, other?.delta_chi2],
+        removed: [cut.fraction_removed, other?.fraction_removed],
+      };
+    }),
   ];
   const missing = pt ? 'Sem ajuste' : 'No fit';
   const dossier = getDossier(redshiftId);

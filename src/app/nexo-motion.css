@@ -189,3 +189,59 @@
     main .journal-school:hover { background: color-mix(in srgb,var(--accent) 10%,var(--bg)); }
   }
 }
+
+/* One-shot brand introduction, followed by state-driven interactions. */
+:root{--nx-press:105ms;--nx-entrance:460ms;--nx-stagger:45ms}
+@media screen and (prefers-reduced-motion:no-preference){
+ @keyframes nx-orbit-mark {from{clip-path:circle(0%);rotate:-30deg}to{clip-path:circle(76%);rotate:0deg}}
+ @keyframes nx-line-in {from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+ /* Keep foreground contrast constant when a filtered group enters an opening menu. */
+ @keyframes nx-layer-in {from{translate:0 6px}to{translate:none}}
+ @keyframes nx-route-line {from{transform:scaleX(0)}to{transform:scaleX(1)}}
+ @keyframes nx-measure {from{opacity:.5}to{opacity:1}}
+ .site-header .institutional-wordmark::before{animation:nx-orbit-mark .52s var(--nx-cinematic-ease) backwards !important}
+ .site-header .brand-signature {animation:nx-line-in .62s var(--nx-cinematic-ease) 85ms backwards !important}
+ .site-menu[open] .menu-groups>div,.site-menu[open] .menu-groups>section {animation:nx-layer-in 300ms var(--nx-cinematic-ease) backwards!important}
+ .site-menu[open] .menu-groups>:nth-child(2){animation-delay:var(--nx-stagger)!important}
+ .site-menu[open] .menu-groups>:nth-child(3){animation-delay:90ms!important}
+ .not-found-copy .kicker,.exact-run,.search-options,.search-recovery,.analysis-context,
+ .nx-catalogue details[open]>:not(summary),.record-figure details[open]>:not(summary),
+ .family-chart-model[open]>p,.nx-explore-empty,.site-menu[open] .menu-catalogue {
+  animation:nx-layer-in .28s var(--nx-cinematic-ease) backwards!important
+ }
+ .journal-main-figure [role=status],.nx-plot .plot-reading,.reading-text,.figure-tools[aria-busy=true]{
+  animation:nx-measure .26s ease-out backwards!important
+ }
+ .figure-tools[aria-busy=true]{cursor:progress}
+ .family-chart-model summary::before{transition:transform var(--nx-follow)}
+ .journal-school,.journal-school a,.family-chart-model summary,.family-chart-label,
+ .exact-run,.search-options button,.nx-explore-categories button,.record-figure select,
+ .site-footer a,.record-reading a,.source-access-section a,.site-menu button {
+  transition:background-color var(--nx-response),color var(--nx-response),border-color var(--nx-response),text-underline-offset var(--nx-follow),translate var(--nx-follow)
+ }
+ .journal-school:focus-within{border-inline-start-color:var(--ink)}
+ .journal-school a svg,.exact-run svg{transition:translate var(--nx-follow)}
+ .journal-school a:is(:hover,:focus-visible) svg{translate:3px -3px}
+ .exact-run:is(:hover,:focus-visible) svg{translate:4px 0}
+ .family-chart-model summary:is(:focus-visible,:hover){color:var(--accent)}
+ .family-chart-model[open] summary::before{transform:rotate(45deg)}
+ .nx-catalogue .search-options button:active,.exact-run:active,.figure-tools button:active{translate:0 1px;transition-duration:var(--nx-press)}
+ @media(hover:hover) and (pointer:fine){
+  .site-footer a:hover,.record-reading a:hover,.source-access-section a:hover{ text-underline-offset:.34em }
+  .journal-school:hover{border-inline-start-color:var(--ink)}
+  .family-chart-label:hover{translate:3px 0}
+ }
+ html[data-motion-hidden] main *,html[data-motion-hidden] main *::before{animation-play-state:paused!important}
+ html:root[data-theme-fade]:active-view-transition{view-transition-name:root}
+ ::view-transition-old(root),::view-transition-new(root){animation-duration:210ms;animation-timing-function:ease-out;mix-blend-mode:normal}
+ ::view-transition-old(root){animation:none}
+}
+@media (prefers-reduced-motion:reduce){
+ ::view-transition-group(*),::view-transition-new(*),::view-transition-old(*){animation:none!important}
+}
+@media (prefers-reduced-motion:no-preference){
+  #cut-comparison>div{animation:nx-layer-in .27s var(--nx-cinematic-ease) backwards!important}
+  .cut-guide button,.nx-paper-figure .nx-plot-row{
+    transition:color var(--nx-response),background-color var(--nx-response),border-color var(--nx-response),box-shadow var(--nx-follow)
+  }
+}

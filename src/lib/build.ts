@@ -33,7 +33,16 @@ export function buildManifest(tower: Tower, approvals: Approval[], snapshotBytes
   };
   const byId = new Map(approvals.map(entry => [entry.id, entry]));
   if (byId.size !== approvals.length) throw new Error('duplicate approval id');
-  const figures = new Map(tower.visuals.map(visual => [visual.subject.question.en, visual]));
+  // A single public test can have several independent measurements. Retain the
+  // established primary figure for consumers of the original manifest contract.
+  const figures = new Map<string, Tower['visuals']>();
+  const figureIds = new Set<string>();
+  for (const visual of tower.visuals) {
+    if (figureIds.has(visual.id)) throw new Error('duplicate visual ' + visual.id);
+    figureIds.add(visual.id);
+    const key = visual.subject.question.en;
+    figures.set(key, [...(figures.get(key) ?? []), visual]);
+  }
   const seen = new Set<string>();
 
   const results: Manifest['results'] = tower.tests.map(test => {
@@ -41,7 +50,13 @@ export function buildManifest(tower: Tower, approvals: Approval[], snapshotBytes
     if (seen.has(id)) throw new Error(`duplicate test id ${id}`);
     seen.add(id);
     const found = byId.get(id);
-    const visual = figures.get(test.question.en);
+    const charts = (figures.get(test.question.en) ?? []).map(visual => ({
+      id: visual.id, caption: visual.caption, limitations: visual.limitations,
+      x: visual.plot.x, y: visual.plot.y, series: visual.plot.series,
+      source: visual.sources[0] ?? {label: {'pt-BR': 'Fonte pública', en: 'Public source'}, url:'https://nexoresearch.org/'}
+    }));
+    figures.delete(test.question.en);
+    const primary = charts.pop();
     const {id: _id, status, lines, ...rest} = found ?? ({} as Partial<Approval>);
     return {
       id, ...pathOf(id, test.question),
@@ -51,9 +66,11 @@ export function buildManifest(tower: Tower, approvals: Approval[], snapshotBytes
       status: status ?? 'CANDIDATE', statusSource: found ? 'approval' : 'default',
       lines: lines ?? classify(`${test.question.en} ${test.method.en} ${test.result.en}`),
       ...(found ? {approval: rest} : {}),
-      ...(visual ? {figure: {id: visual.id, caption: visual.caption, limitations: visual.limitations, x: visual.plot.x, y: visual.plot.y, series: visual.plot.series, source: visual.sources[0] ?? {label: {'pt-BR': 'Fonte pública', en: 'Public source'}, url: 'https://nexoresearch.org/'}}} : {})
+      ...(primary ? {figure: primary} : {}),
+      ...(charts.length ? {additionalFigures: charts} : {})
     };
   });
+  if (figures.size) throw new Error('unmatched visual ' + figures.values().next().value?.[0]?.id);
   const latestTower = results.reduce((max, item) => (item.updatedAt > max ? item.updatedAt : max), '');
   // Supplements remain CANDIDATE; an approval targeting one cannot alter that contractual boundary.
   for (const entry of approvals) if (!seen.has(entry.id)) throw new Error(`approval ${entry.id} matches no Tower test`);

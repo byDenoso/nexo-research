@@ -12,7 +12,11 @@ export function FigureExport(props: Plate) {
     try {
       const {plateSvg}=await import('@/lib/figure-plate');
       const url='https://nexoresearch.org'+location.pathname;
-      await savePlate(plateSvg(props,url),'NEXO-'+location.pathname.split('/').at(-1),png);
+      const slug = location.pathname.split('/').filter(Boolean).at(-1)!;
+      const analysis = props.analysis ?? slug;
+      const figureId = props.figureId ?? 'figure';
+      const scope = location.pathname.includes('/families/') ? 'family-' : '';
+      await savePlate(plateSvg({...props,analysis,figureId},url),'NEXO-'+scope+analysis+'-'+figureId,png);
       setState('idle');
     } catch { setState('failed'); }
   }

@@ -1,3 +1,5 @@
+import {FieldStudy} from '@/components/FieldStudy';
+import {ObservationIndex} from '@/components/ObservationIndex';
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {FigureExport} from '@/components/FigureExport';
@@ -98,7 +100,7 @@ function SimulationShare({locale}: {locale: Locale}) {
         <li><span /><strong>{percent(share, locale)}</strong> {t.comparable}</li>
         <li><span /><strong>{percent(1 - share, locale)}</strong> {t.smaller}</li>
       </ul>
-      <FigureExport locale={locale} title={'Pantheon+ · '+t.figure} note={t.method} source={simulations.source}
+      <FigureExport analysis="PantheonPlus" figureId="zenodo-23934478" locale={locale} title={'Pantheon+ · '+t.figure} note={t.method} source={simulations.source}
         unit={locale==='pt'?'simulações':'simulations'}
         points={[{label:t.comparable,value:simulations.comparable,selected:true},{label:t.smaller,value:simulations.total-simulations.comparable,second:true}]} />
     </figure>
@@ -114,6 +116,7 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
   const {locale} = await params;
   if (!isLocale(locale)) notFound();
   const t = copy[locale];
+  const pt=locale==="pt";
 
   return (
     <div className={styles.home}>
@@ -135,14 +138,17 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
               <a href="#featured-result">{locale==='pt'?'Ver o destaque':'Featured result'}</a>
             </div>
           </div>
-          <Link className={styles.plate} href={href(locale,'/observatorio#estruturas')} prefetch={false}>
-            <span>DESI DR1 <Arrow out /></span>
-            {t.heroCredit}
-          </Link>
+          <div className={styles.inset}>
+            <FieldStudy locale={locale}/>
+            <Link className={styles.plate} href={href(locale,'/observatorio#estruturas')} prefetch={false}>
+              <span>DESI DR1 <Arrow out /></span>
+              {t.heroCredit}
+            </Link>
+          </div>
         </div>
       </section>
 
-      <section className={`wrap ${styles.feature}`} aria-labelledby="featured-result">
+      <section data-feature-study className={`wrap ${styles.feature}`} aria-labelledby="featured-result">
         <div>
           <p className={styles.kicker}>{t.featured} &nbsp;/&nbsp; Pantheon+</p>
           <h2 id="featured-result">{t.question}</h2>
@@ -152,6 +158,10 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
         <div>
           <p className={styles.stat}><strong>{percent(share, locale)}</strong> {t.finding}.</p>
           <SimulationShare locale={locale} />
+          <details className={styles.interpret}>
+            <summary>{pt?'Como interpretar os 64,8%?':'What does 64.8% mean?'}</summary>
+            <p>{pt?'Em 6.480 das 10.000 simulações sem mudança abrupta, a busca pelos mesmos 62 cortes encontrou um sinal pelo menos tão forte quanto o observado. O percentual descreve a frequência desse resultado nas simulações. A probabilidade de existir um degrau físico exigiria outra análise.':'In 6,480 of 10,000 simulations without a step, searching the same 62 cuts found a signal at least as strong as the observed one. This percentage describes the frequency of such outcomes in simulations. Estimating the probability of a physical step would require a different analysis.'}</p>
+          </details>
         </div>
       </section>
 
@@ -196,6 +206,22 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
       </section>
 
 
+      <ObservationIndex locale={locale}/>
+      <section className={`wrap ${styles.library}`} aria-labelledby="library-heading">
+        <div data-reveal>
+          <p className={styles.kicker}>{pt?'Ciência aberta':'Open science'}</p>
+          <h2 id="library-heading">{pt?'Do resultado à reprodução':'From findings to reproduction'}</h2>
+        </div>
+        <div>
+          {([
+            ['/publications',pt?'Publicações':'Publications',pt?'Consulte artigos, DOI e fontes.':'Read papers and check their sources.'],
+            ['/data',pt?'Dados e métodos':'Data and methods',pt?'Baixe o catálogo e confira sua origem.':'Download the catalogue and check its provenance.'],
+            ['/contact',pt?'Colabore com o NEXO':'Work with NEXO',pt?'Proponha uma verificação independente.':'Propose an independent check.']
+          ] as const).map(([path,title,detail],i)=><Link key={path} href={href(locale,path)} prefetch={false} data-reveal style={{'--i':i} as React.CSSProperties}>
+            <strong>{title}</strong><span>{detail}</span><Arrow />
+          </Link>)}
+        </div>
+      </section>
       <section className={`wrap ${styles.about}`}>
         <p data-reveal="left">{t.about}</p>
         <dl>

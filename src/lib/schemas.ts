@@ -158,6 +158,13 @@ export const projects = z.array(project);
 export type Project = z.infer<typeof project>;
 
 // ---- Built, public manifest consumed by the UI ----
+const recordFigure = z.object({
+    id: z.string(), caption: localized, limitations: z.array(localized),
+    x: z.object({label: localized, unit: z.string()}), y: z.object({label: localized, unit: z.string()}),
+    series: z.array(z.object({id: z.string(), label: localized, points: z.array(z.object({x: z.number(), y: z.number(), low: z.number().optional(), high: z.number().optional()}))})),
+    source: z.object({label: localized, url: z.string()})
+  });
+export type RecordFigure = z.infer<typeof recordFigure>;
 export const result = z.object({
   id: z.string().regex(/^T-[0-9a-f]{12}$/),
   slug: z.string(),
@@ -174,12 +181,8 @@ export const result = z.object({
   lines: z.array(line).min(1),
   publicSource: publicTestProvenance.optional(),
   approval: approval.omit({id: true, status: true, lines: true}).optional(),
-  figure: z.object({
-    id: z.string(), caption: localized, limitations: z.array(localized),
-    x: z.object({label: localized, unit: z.string()}), y: z.object({label: localized, unit: z.string()}),
-    series: z.array(z.object({id: z.string(), label: localized, points: z.array(z.object({x: z.number(), y: z.number(), low: z.number().optional(), high: z.number().optional()}))})),
-    source: z.object({label: localized, url: z.string()})
-  }).optional()
+  figure: recordFigure.optional(),
+  additionalFigures: z.array(recordFigure).optional()
 });
 export type Result = z.infer<typeof result>;
 export const manifest = z.object({

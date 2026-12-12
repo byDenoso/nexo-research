@@ -140,6 +140,13 @@ export function CmbSphere({locale}: {locale: Locale}) {
   const lim = info.limit_uK;
   return (
     <figure ref={frameRef} className="cmb-sphere" data-wide={wide} role={wide?'dialog':undefined} aria-modal={wide||undefined} aria-labelledby="cmb-title">
+      <div className="cmb-sheet">
+        <picture>
+          <source media="print" srcSet="/imagery/responsive/planck-print.png" />
+          <img width="2048" height="1024" fetchPriority="low" src="/imagery/responsive/planck-preview.webp" alt={pt?'Céu completo em coordenadas galácticas':'Full sky in Galactic coordinates'}/>
+        </picture>
+        <p>{pt?'Projeção equirretangular · longitude galáctica de 180° a −180°':'Equirectangular projection · Galactic longitude from 180° to −180°'}</p>
+      </div>
       <div className="cmb-stage">
         {mounted && <canvas key={attempt} ref={canvas} tabIndex={0} role="img"
           aria-label={pt ? `Mapa de temperatura da radiação cósmica de fundo do Planck numa esfera, em coordenadas galácticas. Arraste ou use as setas para girar.` : `Planck cosmic microwave background temperature map on a sphere, in galactic coordinates. Drag or use the arrow keys to rotate.`}

@@ -10,9 +10,11 @@ export function CatalogueReturn({locale, familyKey}: {locale: Locale; familyKey?
   useEffect(() => {
     try {
       const stored = sessionStorage.getItem('nexo:results');
-      if (stored) setSearch('?' + new URLSearchParams(stored).toString());
+      const groups = sessionStorage.getItem('nexo:result-groups');
+      const belongs = !familyKey || !groups || JSON.parse(groups).includes(MAIN_OF[familyKey] ?? familyKey);
+      setSearch(stored && belongs ? '?' + new URLSearchParams(stored).toString() : '');
     } catch { /* The catalogue still works without session storage. */ }
-  }, []);
+  }, [familyKey]);
   return <Link className="text-link record-back" href={'/'+locale+'/results'+search} prefetch={false}
     onNavigate={() => {
       if (!familyKey) return;

@@ -89,7 +89,9 @@ export default async function KnowledgePage({params}: Props) {
         </nav>
         <ExploreCollection locale={locale} label={locale==='pt'?'Filtrar estudos por tema':'Filter studies by topic'} categories={content.studies.map(study=>({id:study.id,label:study.area}))}>
           {content.studies.map(study => (
-            <article key={study.id} id={study.id} className={styles.study} data-explore-item data-explore-category={study.id}>
+            <article key={study.id} id={study.id} className={styles.study} data-explore-item data-explore-category={study.id}
+              data-explore-index={[...Object.values(texts).flatMap(t=>t.studies.filter(s=>s.id===study.id)
+                .flatMap(s=>[s.area,s.title,s.result])),...Object.values(accessibleFindings[study.id]),...sources[study.id].map(([name])=>name)].join(' ')}>
               <p className="kicker">{study.area}</p>
               <h2>{study.title}</h2>
               <p>{accessibleFindings[study.id][locale]}</p>

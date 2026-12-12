@@ -10,3 +10,17 @@ for (const name of ['desi-hero','desi-tile','m31-unwise','abell370-ls','planck-s
       .webp({quality: hero && width > 960 ? 86 : 77, effort:5}).toFile(dir+'/'+name+'-'+width+'.webp');
   }
 }
+
+// The print plate maps each byte of the source texture through the same five
+// colour stops as cmb-engine.ts. No interpolation between positions on the sky.
+const texture=await sharp('public/observatory/cmb-smica-2048.png').extractChannel(0).raw().toBuffer({resolveWithObject:true});
+const stops=[[.09,.16,.52],[.25,.45,1],[.95,.96,.98],[.96,.62,.27],[.70,.16,.12]];
+const lut=Array.from({length:256},(_,byte)=>{
+  const level=byte*4/255, n=Math.min(3,Math.floor(level));
+  return stops[n].map((v,k)=>Math.round(255*(v+(stops[n+1][k]-v)*(level-n))));
+});
+const rgb=Buffer.alloc(texture.data.length*3);
+texture.data.forEach((v,i)=>rgb.set(lut[v],i*3));
+await sharp(rgb,{raw:{width:texture.info.width,height:texture.info.height,channels:3}})
+  .png({palette:true,colours:256,dither:0}).toFile(dir+'/planck-print.png');
+await sharp(dir+'/planck-print.png').resize(960).webp({quality:85}).toFile(dir+'/planck-preview.webp');

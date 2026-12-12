@@ -33,6 +33,7 @@ function baseRow(family: Family, locale: Locale): FamilyRow {
     negative: family.records.some(r => isNegative(r.id)),
     description: family.records.length === 1 ? readResult(familyEntry(family), locale).why : pick(family.description, locale),
     recordCount: family.records.length,
+    runs: family.records.map(r=>({id:r.id,slug:pathSlug(r,locale)})),
     updated: family.updatedAt,
     year: family.updatedAt.slice(0, 4),
     lines: family.lines,
@@ -67,12 +68,13 @@ export function toFamilyRows(families: Family[], locale: Locale): FamilyRow[] {
       ...row,
       updated, year: updated.slice(0, 4),
       recordCount: row.recordCount + rest.reduce((n, r) => n + r.recordCount, 0),
+      runs: [row,...rest].flatMap(r=>r.runs),
       lines: [...new Set([...row.lines, ...rest.flatMap(r => r.lines)])],
       statuses: [...new Set([...row.statuses, ...rest.flatMap(r => r.statuses)])],
       surveys: [...new Set([...row.surveys, ...rest.flatMap(r => r.surveys)])],
       negative: row.negative || rest.some(r => r.negative),
       haystack: [row.haystack, ...rest.map(r => r.haystack)].join(' '),
-      related: rest.map(r => ({slug: r.slug, title: r.title, recordCount: r.recordCount, keywords: fold([r.title, r.technicalTitle, r.slug, r.description, ...r.surveys].join(" "))}))
+      related: rest.map(r => ({slug:r.slug, entrySlug:r.entrySlug, title:r.title, recordCount:r.recordCount, keywords:r.haystack}))
     };
   });
 }

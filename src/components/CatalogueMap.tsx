@@ -17,6 +17,18 @@ export function CatalogueMap({rows, locale}: {rows: FamilyRow[]; locale: Locale}
   const pt = locale === 'pt';
   const [slug, select] = useState('');
   const [pinned, pin] = useState(false);
+  function pick(slug:string) {
+    select(slug); pin(true);
+    if(!matchMedia('(max-width: 50rem)').matches)return;
+    requestAnimationFrame(()=>{
+      const reading=document.getElementById('map-reading');
+      const filters=document.querySelector('.results-filters');
+      if(!reading || !filters)return;
+      const top=Math.max(filters.getBoundingClientRect().bottom,document.querySelector('.site-header')?.getBoundingClientRect().bottom??0)+14;
+      const delta=reading.getBoundingClientRect().top-top;
+      if(delta<0)window.scrollBy({top:delta,behavior:'instant'});
+    });
+  }
   const active = rows.find(row => row.slug === slug) ?? rows[0]!;
   const max = Math.max(1,...rows.map(row => row.recordCount));
   return <section className={styles.map} aria-labelledby="catalogue-map-title">
@@ -38,8 +50,8 @@ export function CatalogueMap({rows, locale}: {rows: FamilyRow[]; locale: Locale}
           <span>{SHORT[line][pt?0:1]}</span>
           <div>{group.map(row => <button key={row.slug} type="button" aria-label={row.title+' · '+row.recordCount}
             aria-pressed={active.slug===row.slug} aria-controls="map-reading"
-            onFocus={event=>{if(event.currentTarget.matches(':focus-visible')) select(row.slug);}}
-            onClick={()=>{select(row.slug); pin(true);}}
+            onFocus={event=>{if(!pinned && event.currentTarget.matches(':focus-visible')) select(row.slug);}}
+            onClick={()=>pick(row.slug)}
             onPointerEnter={e=>{if(!pinned && e.pointerType==='mouse')select(row.slug)}}>
             <i data-negative={row.negative} style={{width:12+23*Math.sqrt(row.recordCount/max)}} />
           </button>)}</div>

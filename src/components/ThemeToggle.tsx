@@ -6,11 +6,18 @@ export function ThemeToggle({label}: {label: string}) {
     const next = root.dataset.theme === 'light' ? 'dark' : 'light';
     // Switch foreground/background together; interpolating only one of them
     // briefly makes text illegible. Restore hover motion after the new theme paints.
-    root.dataset.themeChanging = '';
-    root.dataset.theme = next;
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      if (root.dataset.theme === next) delete root.dataset.themeChanging;
-    }));
+    function apply() {
+      root.dataset.themeChanging = '';
+      root.dataset.theme = next;
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (root.dataset.theme === next) delete root.dataset.themeChanging;
+      }));
+    }
+    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches && !root.dataset.themeFade) {
+      root.dataset.themeFade = 'active';
+      const transition = document.startViewTransition(apply);
+      void transition.finished.finally(() => {delete root.dataset.themeFade;});
+    } else apply();
     try {
       localStorage.setItem('nexo-theme', next);
     } catch {

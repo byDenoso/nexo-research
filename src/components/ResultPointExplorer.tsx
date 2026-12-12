@@ -12,7 +12,7 @@ export function ResultPointExplorer({points,locale,unit}:{points:Point[];locale:
   const pt=locale==='pt', [index,setIndex]=useState(0), point=points[index]!;
   const max=Math.max(1e-20,...points.flatMap(p=>[Math.abs(p.y),Math.abs(p.low??p.y),Math.abs(p.high??p.y)]));
   const position=(v:number)=>200+174*v/max;
-  const f=new Intl.NumberFormat(pt?'pt-BR':'en-GB',{maximumSignificantDigits:9});
+  const f=new Intl.NumberFormat(pt?'pt-BR':'en-GB',{maximumSignificantDigits:9, notation:max<1e-6 ? 'scientific' : 'standard'});
   const interval=point.low!=null&&point.high!=null ? ` [${f.format(point.low)}, ${f.format(point.high)}]` : '';
   const label=visualText(point.label,locale);
   return <div className={styles.explorer}>

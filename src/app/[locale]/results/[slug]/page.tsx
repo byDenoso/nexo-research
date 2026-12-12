@@ -1,3 +1,5 @@
+import {runLabel} from '@/lib/run-label';
+import {familyLab} from '@/lib/laboratories';
 import {Arrow} from '@/components/Arrow';
 import {ReadingMode} from '@/components/ReadingMode';
 import {CatalogueReturn} from '@/components/CatalogueReturn';
@@ -31,7 +33,10 @@ export async function generateMetadata({params}: {params: Promise<{locale: strin
   const item = getResult(slug);
   if (!isLocale(locale) || !item) return {};
   const paths = item.slugs ? {pt: `/results/${item.slugs.pt}`, en: `/results/${item.slugs.en}`} : undefined;
-  return pageMeta(locale, `/results/${slug}`, visualText(readResult(item, locale).question, locale), pick(item.result, locale).slice(0, 200), paths);
+  const question=visualText(readResult(item,locale).question,locale);
+  const context=runLabel(item,locale);
+  return pageMeta(locale, `/results/${slug}`, [question,context,item.id].filter(Boolean).join(' · '),
+    [context,pick(item.result,locale).slice(0,180),item.id].filter(Boolean).join(' · '),paths);
 }
 
 function Block({id, title, children, className = ''}: {id?: string; title: string; children: React.ReactNode; className?: string}) {
@@ -43,20 +48,20 @@ function Block({id, title, children, className = ''}: {id?: string; title: strin
   );
 }
 
-function Figure({item, locale}: {item: Result; locale: Locale}) {
-  const figure = item.figure;
+function Figure({item, locale, figure}: {item: Result; locale: Locale; figure: Result['figure']}) {
   if (!figure) return null;
+  const pair = figure === item.figure && pairOf(item);
   const series = figure.series.flatMap(entry => entry.points.map(point => ({label: pick(entry.label, locale), ...point})));
   if (!series.length) return null;
-  const fmt = new Intl.NumberFormat(locale === 'pt' ? 'pt-BR' : 'en-GB', {maximumSignificantDigits: 9});
+  const fmt = new Intl.NumberFormat(locale === 'pt' ? 'pt-BR' : 'en-GB', {maximumSignificantDigits: 9, notation:series.every(p=>Math.abs(p.y)<1e-6) ? 'scientific' : 'standard'});
   const unit = figure.y.unit ? ` ${figure.y.unit}` : '';
   return (
-    <figure className="record-figure">
+    <figure className="record-figure" data-figure-id={figure.id}>
       <figcaption>
         <p className="kicker">{tr(D.results.figure, locale)}</p>
-        {!pairOf(item) && <p className="record-figure-label">{visualText(pick(figure.y.label, locale),locale)}</p>}
+        {!pair && <p className="record-figure-label">{visualText(pick(figure.y.label, locale),locale)}</p>}
       </figcaption>
-      {pairOf(item) ? <PairChart item={item} locale={locale} /> : (
+      {pair ? <PairChart item={item} locale={locale} /> : (
         <><ResultPointExplorer points={series} locale={locale} unit={unit}/><details><summary>{locale==='pt'?'Todas as medidas':'All measurements'}</summary><ul className="record-values" role="list">
           {series.map((point, index) => (
             <li key={index}>
@@ -69,7 +74,7 @@ function Figure({item, locale}: {item: Result; locale: Locale}) {
       )}
       {!sameText(pick(figure.caption, locale), pick(item.result, locale)) && <p className="record-figure-caption">{visualText(scientificText(pick(figure.caption, locale), locale),locale)}</p>}
       <details><summary>{locale==='pt'?'Definição original da medida':'Original measurement definition'}</summary><p>{pick(figure.y.label,locale)} · {pick(figure.caption,locale)}</p></details>
-      {!pairOf(item) && <FigureExport locale={locale} title={pick(figure.y.label,locale)} unit={figure.y.unit}
+      {!pair && <FigureExport analysis={item.id} figureId={figure.id} locale={locale} title={pick(figure.y.label,locale)} unit={figure.y.unit}
         note={pick(figure.caption,locale)} source={item.publicSource?.source.url ?? 'NEXO · atlas-public.json'}
         points={series.map(p=>({label:p.label, value:p.y, low:p.low, high:p.high}))} />}
       <p className="record-source">{tr(D.results.figureSource, locale)}: <Link className="text-link" href={href(locale, '/data')}>{locale === 'pt' ? 'Catálogo público de resultados' : 'Public results catalogue'}</Link></p>
@@ -82,14 +87,19 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
   const item = getResult(slug);
   if (!isLocale(locale) || !item) notFound();
   const dossier = getDossier(item.id);
-  if (item.id === redshiftId && dossier) return <RedshiftRecord item={item} dossier={dossier} locale={locale} />;
+  const figures = [...(item.additionalFigures ?? []), ...(item.figure ? [item.figure] : [])];
+  const panels = figures.map(figure => <Figure key={figure.id} figure={figure} item={item} locale={locale}/>);
+  if (item.id === redshiftId && dossier) return (
+    <RedshiftRecord item={item} dossier={dossier} locale={locale} archivedFigures={panels} />
+  );
   const reading = readResult(item, locale);
   const R = D.results;
   const approval = item.approval;
   const family = familyFor(getResults(), item);
+  const limitations = figures.flatMap(figure => figure.limitations);
   const interpretation = pick(item.answer, locale);
   const duplicated = sameText(interpretation, pick(item.result, locale)) ||
-    (item.figure?.limitations ?? []).some(limit => sameText(interpretation, pick(limit, locale)));
+    limitations.some(limit => sameText(interpretation, pick(limit, locale)));
   const pt = locale === 'pt';
   const strip = sensitivityPoints(getResults(), locale);
   const inStrip = strip.some(point => point.id === item.slug);
@@ -97,11 +107,11 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
   const correction = lastDossierCorrection(dossier);
   const mentioned = DATASETS.filter(([, pattern]) => pattern.test(`${item.question.en} ${item.method.en} ${item.result.en}`)).map(([name]) => name);
   const missing = '—';
-  const conditions = (item.figure?.limitations ?? []).map(entry => scientificText(pick(entry, locale), locale))
+  const conditions = limitations.map(entry => scientificText(pick(entry, locale), locale))
     .filter((entry, index, entries) => !sameText(entry, scientificText(reading.limit, locale)) &&
       !entries.slice(0, index).some(previous => sameText(entry, previous)));
   const limitCount = conditions.length;
-  const hasConditions = Boolean(item.figure?.limitations.length);
+  const hasConditions = limitations.length > 0;
   const rows: Array<[string, React.ReactNode]> = [
     ...(approval?.dataset ? [[tr(R.dataset, locale), approval.dataset] as [string, React.ReactNode]] : []),
     ...(approval?.dataVersion ? [[tr(R.dataVersion, locale), approval.dataVersion] as [string, React.ReactNode]] : []),
@@ -120,6 +130,7 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
           </div>
           <div className="record-meta"><span>{pt ? 'Execução individual' : 'Individual run'} · <time dateTime={item.updatedAt}>{fmtDate(item.updatedAt, locale)}</time></span></div>
           <h1>{visualText(reading.question,locale)}</h1>
+          <div className="analysis-context"><span>{runLabel(item,locale)}</span><code>{item.id}</code></div>
           <ReadingMode locale={locale} technical={<>
             <p className="record-deck">{scientificText(pick(item.question,locale),locale)}</p>
             <p>{scientificText(pick(item.result,locale),locale)}</p>
@@ -130,7 +141,9 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
           {item.statusSource !== 'default' && <p className="record-status-note">{approval?.statusNote ? pick(approval.statusNote, locale) : tr(D.status[item.status].d, locale)}</p>}
         </div>
       </header>
-      {item.figure && <div className="wrap journal-main-figure"><Figure item={item} locale={locale} /></div>}
+      {figures.length > 0 && <div className="wrap journal-main-figure">
+        {panels}
+      </div>}
       <section className="wrap brief-reading" aria-label={pt ? 'Contexto da análise' : 'Analysis context'}>
         <div><h2>{pt ? 'Contexto científico' : 'Scientific context'}</h2><p>{visualText(reading.why,locale)}</p></div>
         <div className="visible-limit" id={hasConditions && !limitCount ? "limits" : undefined}><strong>{pt ? 'Leitura do resultado' : 'Result interpretation'}</strong><p>{visualText(reading.limit,locale)}</p><p className="evidence-explained">{tr(D.status[item.status].d, locale)}</p></div>
@@ -261,7 +274,7 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
         </li>)}</ul>
         <Link className="text-link" prefetch={false} href={href(locale,'/results/families/'+pathSlug(family,locale))+'#variants-heading'}>{pt?'Ver todas as execuções':'See all runs'}</Link>
       </section>}
-      <div className="wrap"><SchoolLink locale={locale} lines={item.lines} title={pick(item.question,locale)} /></div>
+      <div className="wrap"><SchoolLink locale={locale} lab={family && familyLab(family)} /></div>
     </article>
   );
 }

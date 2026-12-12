@@ -33,7 +33,7 @@ export default async function ObservatoryPage({params}: {params: Promise<{locale
     <div className="nexo-editorial nx-home observatory-room">
       <section id="estruturas" className={`wrap ${styles.structures}`} data-observatory aria-label={pt ? 'Mapa de galáxias e aglomerados' : 'Galaxy and cluster map'}>
         <DesiObservatory locale={locale} />
-        <SchoolLink locale={locale} lines={['galaxies']} title="DESI" />
+        <SchoolLink locale={locale} lab="estruturas" />
       </section>
       <section id="cmb" className="wrap cmb-section" aria-labelledby="cmb-title">
         <div className="cmb-copy">
@@ -43,7 +43,7 @@ export default async function ObservatoryPage({params}: {params: Promise<{locale
             ? 'Cada mancha é uma região do plasma primordial um pouco mais quente ou mais fria que a média, por algumas partes em cem mil. O tamanho típico dessas manchas, cerca de um grau, é a mesma régua acústica que o DESI mede nas galáxias bilhões de anos depois.'
             : 'Each patch is a region of the primordial plasma slightly warmer or colder than average, by a few parts in a hundred thousand. Their typical size, about one degree, is the same acoustic ruler that DESI measures in galaxies billions of years later.'}</p>
           <p className="cmb-hint">{pt ? 'Arraste para girar; setas e +/− pelo teclado.' : 'Drag to rotate; arrows and +/− on the keyboard.'}</p>
-          <SchoolLink locale={locale} lines={['probes']} title="CMB" />
+          <SchoolLink locale={locale} lab="cmb" />
         </div>
         <CmbSphere locale={locale} />
       </section>
