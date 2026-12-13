@@ -1,3 +1,5 @@
+import {LENS_MARK} from '@/lib/brand';
+
 export function downloadBlob(blob: Blob, filename: string) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
@@ -55,15 +57,20 @@ export async function captureSvg(svg: SVGSVGElement, name: string, plate:{png:bo
   bg.setAttribute('width','100%');bg.setAttribute('height','100%');
   bg.setAttribute('fill',style.getPropertyValue('--surface').trim());
   frame.append(bg);
-  const label=(text:string,y:number,size:number)=>{
+  const label=(text:string,y:number,size:number,x=55)=>{
     const el=document.createElementNS(frame.namespaceURI,'text');
-    el.setAttribute('x','55');el.setAttribute('y',String(y));el.setAttribute('font-family','Figtree,Arial,sans-serif');
+    el.setAttribute('x',String(x));el.setAttribute('y',String(y));el.setAttribute('font-family','Figtree,Arial,sans-serif');
     el.setAttribute('font-size',String(size));el.setAttribute('fill',style.color);
     el.textContent=text;
     frame.append(el);
   };
   const title=svg.getAttribute('aria-label')||name;
-  label('NEXO Research Institute',34,22);
+  const mark = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  mark.setAttribute('fill', style.color);
+  mark.setAttribute('transform', 'translate(54 9) scale(.29)');
+  mark.innerHTML = LENS_MARK;
+  frame.append(mark);
+  label('NEXO Research Institute',34,22,94);
   label(title,67,Math.min(23,1700/title.length));
   copy.setAttribute('x','55');copy.setAttribute('y','82');copy.setAttribute('width','1010');copy.setAttribute('height','464');
   frame.append(copy);

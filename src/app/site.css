@@ -19,3 +19,23 @@
 @import './layout-audit.css';
 @import './institute-portal.css';
 @import './figtree.css';
+
+/* Lente N */
+.wordmark.institutional-wordmark::before { content: none; }
+.institutional-wordmark .lente-n {
+  inline-size: 8.6rem;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+[data-theme="dark"] .lente-n { filter: brightness(0) invert(1); }
+.site-footer .lente-n { inline-size: 11rem; }
+.site-header .institutional-wordmark .brand-lockup { gap: .1rem; grid-template-columns: minmax(0, 1fr); }
+.institute-film { margin: 2rem 0; }
+.institute-film video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; }
+.institute-film figcaption { margin-top: .7rem; font-size: .95rem; color: var(--muted); }
+.publication-imprint { display: none; }
+@media print {
+  .publication-imprint { display: block; width: 45mm; height: auto; margin: 0 0 8mm; }
+  .publication-catalogue li { break-inside: avoid; }
+  .institute-film { display: none; }
+}
