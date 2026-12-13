@@ -46,6 +46,10 @@ for (const locale of ['pt', 'en'] as const) {
     await expect(film).toHaveAttribute('preload', 'none');
     await expect(film).toHaveJSProperty('autoplay', false);
     await expect(film).toHaveJSProperty('controls', true);
+    await expect(film).toHaveAttribute('aria-describedby', 'film-description');
+    const description = page.locator('.institute-film #film-description');
+    await expect(description).toContainText('Lente N');
+    await expect(description).toHaveCSS('clip-path', 'inset(50%)');
     await expect(page.locator('.site-footer .brand-signature')).toHaveText(signature);
     await expect(page.locator('.inst-prose')).toContainText(signature);
     await expect(page.locator('.inst-prose strong').filter({hasText: signature})).toHaveCount(1);
