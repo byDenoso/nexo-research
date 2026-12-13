@@ -1,3 +1,4 @@
+import {LENS_MARK} from './brand';
 import type {Locale} from './i18n';
 
 export type Measure = {label:string; value?:number; low?:number; high?:number; selected?:boolean; second?:boolean; run?:string};
@@ -34,7 +35,7 @@ export function plateSvg(plate: Plate, url: string) {
     y+=size*1.36;
     return value;
   }).join('');
-  let body='<g fill="none" stroke="#0033a0" stroke-width="2.4"><circle cx="57" cy="45" r="14"/><path d="M47 55 67 35"/><circle cx="57" cy="45" r="2" fill="#0033a0"/></g>';
+  let body=`<g fill="${blue}" transform="translate(40 27) scale(.34)">${LENS_MARK}</g>`;
   body+=text('NEXO Research Institute',84,52,22,blue,650)+text('nexoresearch.org',1078,51,17,mute,400,'end');
   body+=drawLines(title+(unit?' ('+unit+')':''),52,29,ink,650);
   if (note) body+=drawLines(note,90,17,mute);

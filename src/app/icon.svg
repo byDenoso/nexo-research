@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" color="#0033a0">
-  <title>NEXO Research</title>
-  <style>@media (prefers-color-scheme:dark){svg{color:#f7f6f2}}</style>
-  <circle cx="32" cy="32" r="25" fill="none" stroke="currentColor" stroke-width="4"/>
-  <path d="M14.3 49.7 49.7 14.3" stroke="currentColor" stroke-width="4"/>
-  <circle cx="32" cy="32" r="5" fill="currentColor"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 104" fill="#0033A0"><style>@media(prefers-color-scheme:dark){svg{fill:white}}</style><title>NEXO Research Institute</title><g transform="translate(2 2) scale(1.0)"><path d="M2 50 A48 48 0 0 1 56 2.38 C37 6 24 16 19 31 L19 86.65 A48 48 0 0 1 2 50Z"/><g transform="rotate(180 50 50)"><path d="M2 50 A48 48 0 0 1 56 2.38 C37 6 24 16 19 31 L19 86.65 A48 48 0 0 1 2 50Z"/></g><path d="M26 91.56V34Q26 21 40 15C43 31 52 46 60 52V5L74 8.44V67Q74 80 60 85C57 69 48 54 40 48V95Z"/></g></svg>

@@ -38,8 +38,9 @@ export default async function PublicationsPage({params}: Props) {
   const t = copy[locale];
   const papers = getPublications().sort((a, b) => Number(b.topic === 'expansion') - Number(a.topic === 'expansion'));
   return <>
+    <img className="publication-imprint" src="/brand/lente-n.svg" alt="NEXO Research Institute" width="350" height="110"/>
     <PageHead title={t.title} lead={t.lead}/>
-    <div className="wrap page-body">
+    <div className="wrap page-body publication-catalogue">
       <section className="mb-12" aria-labelledby="published">
         <h2 id="published" className="mb-4 text-2xl font-semibold">{t.published}</h2>
         <ul role="list" className="bibliography">{papers.map(paper => <Entry key={paper.id} paper={paper} locale={locale}/>)}</ul>

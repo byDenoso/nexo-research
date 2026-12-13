@@ -1,6 +1,6 @@
 import {expect, test} from '@playwright/test';
 
-test('the orbital mark is shared by the home links and browser icon', async ({page, request}) => {
+test('the Lente N identity is shared by the home links and browser icon', async ({page, request}) => {
   await page.goto('/pt/research');
   const icon = page.locator('link[rel="icon"][type="image/svg+xml"]');
   const iconPath = await icon.getAttribute('href');
@@ -10,8 +10,8 @@ test('the orbital mark is shared by the home links and browser icon', async ({pa
   for (const region of ['banner', 'contentinfo'] as const) {
     const home = page.getByRole(region).getByRole('link', {name: 'NEXO Research'});
     await expect(home).toHaveAttribute('href', '/pt');
-    const mask = await home.evaluate(node => getComputedStyle(node, '::before').maskImage);
-    expect(mask).toContain('/icon.svg');
+    await expect(home.locator('img')).toHaveAttribute('src', '/brand/lente-n.svg');
+    await expect(home.locator('img')).toHaveAttribute('alt', 'NEXO Research Institute');
   }
 
   const social = await request.get('/opengraph-image');
@@ -35,13 +35,17 @@ for (const locale of ['pt', 'en'] as const) {
       await expect(lockup).toBeVisible();
       await expect(lockup).toHaveText(signature);
       expect(await header.locator('.institutional-wordmark span').evaluateAll(nodes => nodes.map(node => getComputedStyle(node).opacity))).not.toContain('0.45');
-      expect(await header.locator('.institutional-wordmark .brand-nexo').evaluate(node => getComputedStyle(node).fontWeight)).toBe('600');
+      await expect(header.locator('.lente-n')).toBeVisible();
       expect(await header.evaluate(node => node.getBoundingClientRect().height)).toBeLessThanOrEqual(80);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-      const mark = await lockup.boundingBox();
+      const mark = await header.locator('.brand-lockup').boundingBox();
       const controls = await header.locator('.header-controls').boundingBox();
       expect(mark!.x + mark!.width).toBeLessThanOrEqual(controls!.x + 1);
     }
+    const film = page.locator('.institute-film video');
+    await expect(film).toHaveAttribute('preload', 'none');
+    await expect(film).toHaveJSProperty('autoplay', false);
+    await expect(film).toHaveJSProperty('controls', true);
     await expect(page.locator('.site-footer .brand-signature')).toHaveText(signature);
     await expect(page.locator('.inst-prose')).toContainText(signature);
     await expect(page.locator('.inst-prose strong').filter({hasText: signature})).toHaveCount(1);

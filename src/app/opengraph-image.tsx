@@ -11,10 +11,10 @@ export const contentType = 'image/png';
 export default async function Image() {
   const [field, icon] = await Promise.all([
     readFile(join(process.cwd(), 'public/images/jades-gs-z14-0-field.jpg')),
-    readFile(join(process.cwd(), 'src/app/icon.svg'), 'utf8')
+    readFile(join(process.cwd(), 'public/brand/lente-n.svg'), 'utf8')
   ]);
   const background = `data:image/jpeg;base64,${field.toString('base64')}`;
-  const mark = `data:image/svg+xml;base64,${Buffer.from(icon.replace('color="#0033a0"', 'color="#f7f6f2"')).toString('base64')}`;
+  const mark = `data:image/svg+xml;base64,${Buffer.from(icon.replaceAll('#0033A0', '#ffffff')).toString('base64')}`;
   return new ImageResponse(
     <div style={{position: 'relative', width: '100%', height: '100%', display: 'flex', background: '#05070d', color: '#eaf1f8', fontFamily: 'sans-serif'}}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -23,8 +23,7 @@ export default async function Image() {
       <div style={{position: 'relative', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: '100%', padding: '64px 72px 44px'}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 16, fontSize: 24, fontWeight: 600, letterSpacing: 7}}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={mark} alt="" width={44} height={44} />
-          NEXO <span style={{opacity: 0.5, fontWeight: 400}}>/</span> RESEARCH
+          <img src={mark} alt="" width={266} height={84} />
         </div>
         <div style={{display: 'flex', flexDirection: 'column', gap: 22}}>
           <div style={{fontSize: 18, letterSpacing: 5, color: '#cfdcff'}}>INDEPENDENT COSMOLOGY RESEARCH</div>
