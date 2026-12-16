@@ -1,5 +1,6 @@
 import type {Metadata, Viewport} from 'next';
 import {notFound} from 'next/navigation';
+import localFont from 'next/font/local';
 import type {ReactNode} from 'react';
 import '../site.css';
 import '../explore-collection.css';
@@ -15,6 +16,16 @@ import {SITE_URL, pageMeta} from '@/lib/seo';
 import {BRAND_NAME, BRAND_SIGNATURE, BRAND_FULL_NAME} from '@/lib/brand';
 import {getProfile} from '@/lib/data';
 
+
+// Preload exactly the Latin variable face already used by the website.
+const figtree = localFont({
+  src: '../../../node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2',
+  weight: '300 900',
+  display: 'optional',
+  preload: true,
+  adjustFontFallback: false,
+  variable: '--font-figtree',
+});
 
 export const dynamicParams = false;
 export const generateStaticParams = () => LOCALES.map(locale => ({locale}));
@@ -40,7 +51,7 @@ export default async function LocaleLayout({children, params}: {children: ReactN
     ]
   };
   return (
-    <html lang={HTML_LANG[locale]} suppressHydrationWarning data-theme="light">
+    <html className={figtree.variable} lang={HTML_LANG[locale]} suppressHydrationWarning data-theme="light">
       <head>
         <script dangerouslySetInnerHTML={{__html: themeScript}} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(jsonLd)}} />

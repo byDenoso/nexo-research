@@ -18,7 +18,16 @@
     animation-delay:calc(var(--i,0) * 30ms) !important;
   }
 }
-@media print {.nx-progress {display:none}}
+@media screen and (prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline:scroll(root block)) {
+    .nx-progress {
+      animation:nx-reading-progress auto linear both !important;
+      animation-timeline:scroll(root block) !important;
+    }
+    @keyframes nx-reading-progress {from {transform:scaleX(0)} to {transform:scaleX(1)}}
+  }
+}
+@media print,(prefers-reduced-motion:reduce) {.nx-progress {display:none}}
 
 /* Interaction layer shared by the editorial pages and the instruments.
    A route can enter once. Only handles and labels move on interaction. */
@@ -128,8 +137,12 @@
     to { opacity: 1; translate: none; }
   }
   html[data-lab-motion] :is(.reading-text,#question-map:not([hidden]),
-      .nx-catalogue-detail[open] > ul, .record-block[open] > div) {
+      .record-block[open] > div) {
     animation: nx-switch-in 240ms var(--nx-cinematic-ease) backwards !important;
+  }
+  /* Lists remain readable during the opening transition. */
+  html[data-lab-motion] details.nx-catalogue-detail:not(.site-menu)[open] > ul {
+    animation: nx-layer-in 240ms var(--nx-cinematic-ease) backwards !important;
   }
   @media (max-width:70rem) {
     html[data-lab-motion] .nx-filters[data-open=true] label:not(:first-child) {

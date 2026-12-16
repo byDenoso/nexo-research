@@ -8,7 +8,11 @@ import styles from './ObservationIndex.module.css';
 
 export function ObservationIndex({locale}:{locale:Locale}) {
   const pt=locale==='pt';
-  const [map,select]=useState(0);
+  const [selection, select] = useState({map:0, switched:false, backward:false});
+  const {map, switched, backward} = selection;
+  function choose(next: number) {
+    select(current => next === current.map ? current : {map:next, switched:true, backward:next < current.map});
+  }
   const entries=[
     {id:'estruturas',name:'DESI × eROSITA',src:'/observatory/frame-dark-1200.webp',
       title:pt?'Como as galáxias se distribuem no espaço?':'How are galaxies distributed in space?',
@@ -31,16 +35,28 @@ export function ObservationIndex({locale}:{locale:Locale}) {
   return <section className={styles.band} aria-labelledby="observing-title">
     <div className={'wrap '+styles.inner}>
       <div className={styles.lead}>
-        <h2 id="observing-title">{pt?'Observatórios':'Observatories'}</h2>
+        <div className={styles.heading}>
+          <h2 id="observing-title">{pt?'Observatórios':'Observatories'}</h2>
+          <span aria-hidden="true" className={styles.counter}>
+            <span key={item.id} data-observing-number data-changed={switched ? '' : undefined}
+              data-direction={backward ? 'back' : 'ahead'}>{String(map + 1).padStart(2, '0')}</span>
+            {' / '}{String(entries.length).padStart(2, '0')}
+          </span>
+        </div>
         <div className={styles.tabs} role="group" aria-label={pt?'Escolha o mapa':'Choose a map'}>
-          {entries.map((e,i)=><button type="button" key={e.id} aria-pressed={i===map} onClick={()=>select(i)}>{e.name}</button>)}
+          {entries.map((e,i) => <button type="button" key={e.id} aria-pressed={i === map}
+            aria-controls="observing-plate observing-notes" onClick={() => choose(i)}>{e.name}</button>)}
         </div>
       </div>
-      <div className={styles.frame}>
-        <img key={item.id} src={item.src} loading="lazy" alt={item.name} width="1200" height="600"/>
-        <small>{item.credit}</small>
+      <div className={styles.frame} id="observing-plate">
+        <div key={item.id} className={styles.mount} data-observing-frame data-changed={switched ? '' : undefined}
+          data-direction={backward ? 'back' : 'ahead'}>
+          <img src={item.src} loading="lazy" alt={item.name} width="1200" height="600" decoding="async"/>
+          <span className={styles.collimator} aria-hidden="true" />
+        </div>
+        <small key={item.credit}>{item.credit}</small>
       </div>
-      <div className={styles.notes}>
+      <div className={styles.notes} id="observing-notes">
         <div aria-live="polite" aria-atomic="true"><div key={item.id}><h3>{item.title}</h3><p>{item.description}</p></div></div>
         <Link prefetch={false} href={'/'+locale+'/observatorio#'+item.id}>{pt?'Explorar o mapa':'Explore the map'} <Arrow/></Link>
       </div>

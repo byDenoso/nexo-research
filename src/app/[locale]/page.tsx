@@ -88,17 +88,35 @@ const copy = {
 
 function SimulationShare({locale}: {locale: Locale}) {
   const t = copy[locale];
+  // The 50 × 20 matrix shows frequencies, not positions of supernovae.
+  // Draw the 1,000 marks as two SVG patterns instead of 1,000 DOM elements.
+  const columns = 50, rows = 20, cell = 8;
+  const perDot = simulations.total / (columns * rows);
+  const dots = simulations.comparable / perDot;
+  const splitX = Math.floor(dots / rows) * cell;
+  const splitY = dots % rows * cell;
+  const width = columns * cell, height = rows * cell;
+  const note = locale === 'pt' ? `Cada ponto representa ${perDot} simulações.` : `Each dot represents ${perDot} simulations.`;
+  const counts = new Intl.NumberFormat(locale === 'pt' ? 'pt-BR' : 'en');
+  const smaller = simulations.total - simulations.comparable;
   return (
     <figure className={styles.figure}>
-      <figcaption>{t.figure}</figcaption>
-      <svg viewBox="0 0 400 40" role="img" aria-label={percent(share,locale)+' '+t.comparable}>
-        <rect width="400" height="40" fill="var(--line)" />
-        <rect width={400 * share} height="40" fill="currentColor" />
-        {Array.from({length: 9}, (_,i) => <path key={i} d={`M${40*(i+1)} 0v40`} stroke="var(--bg)" />)}
+      <figcaption><strong>{t.figure}</strong> <span>{note}</span></figcaption>
+      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${percent(share,locale)}: ${t.comparable}. ${percent(1 - share,locale)}: ${t.smaller}.`}>
+        <defs>
+          <pattern id="sim-match" width={cell} height={cell} patternUnits="userSpaceOnUse">
+            <circle cx="4" cy="4" r="3" fill="currentColor" />
+          </pattern>
+          <pattern id="sim-other" width={cell} height={cell} patternUnits="userSpaceOnUse">
+            <circle cx="4" cy="4" r="2.35" fill="none" stroke="var(--muted)" strokeWidth="1.3" />
+          </pattern>
+        </defs>
+        <path fill="url(#sim-match)" d={`M0 0H${splitX + cell}V${splitY}H${splitX}V${height}H0Z`} />
+        <path fill="url(#sim-other)" d={`M${splitX + cell} 0H${width}V${height}H${splitX}V${splitY}h${cell}Z`} />
       </svg>
       <ul className={styles.legend}>
-        <li><span /><strong>{percent(share, locale)}</strong> {t.comparable}</li>
-        <li><span /><strong>{percent(1 - share, locale)}</strong> {t.smaller}</li>
+        <li><span /><strong>{percent(share, locale)}</strong> {t.comparable} <b>{counts.format(simulations.comparable)}</b></li>
+        <li><span /><strong>{percent(1 - share, locale)}</strong> {t.smaller} <b>{counts.format(smaller)}</b></li>
       </ul>
       <FigureExport analysis="PantheonPlus" figureId="zenodo-23934478" locale={locale} title={'Pantheon+ · '+t.figure} note={t.method} source={simulations.source}
         unit={locale==='pt'?'simulações':'simulations'}
@@ -116,52 +134,55 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
   const {locale} = await params;
   if (!isLocale(locale)) notFound();
   const t = copy[locale];
-  const pt=locale==="pt";
+  const pt = locale === 'pt';
+  const [before, after] = t.title.split('NEXO');
 
   return (
     <div className={styles.home}>
       <ExpansionBookmark locale={locale}/>
       <section className={styles.hero} data-hero>
-        <picture>
-          <source type="image/webp" srcSet="/imagery/responsive/desi-hero-960.webp 960w, /imagery/responsive/desi-hero-1440.webp 1440w, /imagery/responsive/desi-hero-1800.webp 1800w" sizes="100vw" />
-          <img src="/imagery/desi-hero.jpg" alt="" fetchPriority="high" className={styles.sky} />
-        </picture>
         <div className={`wrap ${styles.heroInner}`}>
           <div className={styles.heroText}>
             <p className={styles.edition}>{locale==='pt'?'Cosmologia observacional':'Observational cosmology'}</p>
-            <h1>{t.title}</h1>
+            <h1>{before}<span>NEXO</span>{after}</h1>
             <p className={styles.introduction}>{t.introduction}</p>
             <div className={styles.actions}>
               <Link data-results-cta className={styles.explore} href={href(locale, '/results')} prefetch={false}>
                 {t.explore} <Arrow />
               </Link>
-              <a href="#featured-result">{locale==='pt'?'Ver o destaque':'Featured result'}</a>
+              <a href="#featured-result">{pt?'Ver o destaque':'Featured result'} <span aria-hidden="true">↓</span></a>
             </div>
           </div>
           <div className={styles.inset}>
-            <FieldStudy locale={locale}/>
-            <Link className={styles.plate} href={href(locale,'/observatorio#estruturas')} prefetch={false}>
-              <span>DESI DR1 <Arrow out /></span>
-              {t.heroCredit}
+            <FieldStudy locale={locale}>
+              <picture>
+                <source type="image/webp" srcSet="/imagery/responsive/desi-hero-960.webp 960w, /imagery/responsive/desi-hero-1440.webp 1440w, /imagery/responsive/desi-hero-1800.webp 1800w"
+                  sizes="(min-width: 86rem) 42rem, (min-width: 53rem) 49vw, 92vw" />
+                <img src="/imagery/desi-hero.jpg" width="1800" height="1000" alt="" fetchPriority="high" className={styles.sky} />
+              </picture>
+            </FieldStudy>
+            <noscript><a className={styles.source} href="/imagery/desi-hero.jpg">{pt?'Ampliar campo':'Enlarge field'}</a></noscript>
+            <Link id="desi-caption" className={styles.plate} href={href(locale,'/observatorio#estruturas')} prefetch={false}>
+              <span>{t.heroCredit}</span> <Arrow />
             </Link>
           </div>
         </div>
       </section>
 
-      <section data-feature-study className={`wrap ${styles.feature}`} aria-labelledby="featured-result">
+      <section data-atlas-chapter data-feature-study className={`wrap ${styles.feature}`} aria-labelledby="featured-result">
         <div>
-          <p className={styles.kicker}>{t.featured} &nbsp;/&nbsp; Pantheon+</p>
+          <p className={styles.kicker}>{t.featured} <span aria-hidden="true">/</span> Pantheon+</p>
           <h2 id="featured-result">{t.question}</h2>
           <p className={styles.method}>{t.method}</p>
+          <details className={styles.interpret}>
+            <summary>{pt?'Como interpretar os 64,8%?':'What does 64.8% mean?'}</summary>
+            <p>{pt?'Em 6.480 das 10.000 simulações sem mudança abrupta, a busca pelos mesmos 62 cortes encontrou um sinal pelo menos tão forte quanto o observado. O percentual descreve a frequência desse resultado nas simulações. A probabilidade de existir um degrau físico exigiria outra análise.':'In 6,480 of 10,000 simulations without a step, searching the same 62 cuts found a signal at least as strong as the observed one. This percentage describes the frequency of such outcomes in simulations. Estimating the probability of a physical step would require a different analysis.'}</p>
+          </details>
           <a className={styles.source} href={simulations.source}>{t.sourceLabel} <Arrow out /></a>
         </div>
         <div>
           <p className={styles.stat}><strong>{percent(share, locale)}</strong> {t.finding}.</p>
           <SimulationShare locale={locale} />
-          <details className={styles.interpret}>
-            <summary>{pt?'Como interpretar os 64,8%?':'What does 64.8% mean?'}</summary>
-            <p>{pt?'Em 6.480 das 10.000 simulações sem mudança abrupta, a busca pelos mesmos 62 cortes encontrou um sinal pelo menos tão forte quanto o observado. O percentual descreve a frequência desse resultado nas simulações. A probabilidade de existir um degrau físico exigiria outra análise.':'In 6,480 of 10,000 simulations without a step, searching the same 62 cuts found a signal at least as strong as the observed one. This percentage describes the frequency of such outcomes in simulations. Estimating the probability of a physical step would require a different analysis.'}</p>
-          </details>
         </div>
       </section>
 
@@ -174,27 +195,27 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
         ))}
       </nav>
 
-      <section className={`wrap ${styles.block}`} aria-labelledby="programmes">
+      <section className={`wrap ${styles.block}`} data-atlas-chapter aria-labelledby="programmes">
         <h2 id="programmes" data-reveal>{t.programs}</h2>
         <div className={styles.tiles}>
           {t.tiles.map(([title, detail, path, image], index) => (
             <Link key={path} href={href(locale, path)} prefetch={false} className={styles.tile} data-image={image} data-reveal style={{'--i': index} as React.CSSProperties}>
               <span className={styles.frame}><img src={images[index]!.startsWith('/')?images[index]:'/imagery/' + images[index]+'.jpg'} loading="lazy" alt=""
                 srcSet={images[index]!.startsWith('/')?undefined:[400,800].map(w=>'/imagery/responsive/'+images[index]+'-'+w+'.webp '+w+'w').join(', ')}
-                sizes={index===0?'(min-width: 64rem) 44vw, 92vw':'(min-width: 42rem) 16vw, 60vw'} /></span>
+                sizes="(min-width: 86rem) 19rem, (min-width: 62rem) 23vw, (min-width: 38rem) 45vw, 92vw" /></span>
               <div>
               <span className={styles.go}><Arrow /></span>
-              <span className={styles.kicker}>{String(index + 1).padStart(2, '0')}</span>
+              <strong><span className={styles.kicker} aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>{title}</strong>
+              <span>{detail}</span>
               <small>{['DESI DR1 · DESI Collaboration','Pace · LVDB v1.1.3','Abell 370 · Legacy Surveys DR10','ACT DR6.02 · PA5 · 150 GHz'][index]}</small>
-              <strong>{title}</strong>
-              <span>{detail}</span></div>
+              </div>
             </Link>
           ))}
         </div>
       </section>
 
-      <section className={`wrap ${styles.block}`} aria-labelledby="campaigns">
-        <div data-reveal>
+      <section className={`wrap ${styles.block}`} data-atlas-chapter aria-labelledby="campaigns">
+        <div className={styles.blockIntro} data-reveal>
           <h2 id="campaigns">{t.campaigns}</h2>
           <p className={styles.lead}>{t.campaignsLead}</p>
         </div>
@@ -207,7 +228,7 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
 
 
       <ObservationIndex locale={locale}/>
-      <section className={`wrap ${styles.library}`} aria-labelledby="library-heading">
+      <section className={`wrap ${styles.library}`} data-atlas-chapter aria-labelledby="library-heading">
         <div data-reveal>
           <p className={styles.kicker}>{pt?'Ciência aberta':'Open science'}</p>
           <h2 id="library-heading">{pt?'Do resultado à reprodução':'From findings to reproduction'}</h2>
