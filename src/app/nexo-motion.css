@@ -137,8 +137,12 @@
     to { opacity: 1; translate: none; }
   }
   html[data-lab-motion] :is(.reading-text,#question-map:not([hidden]),
-      .nx-catalogue-detail[open] > ul, .record-block[open] > div) {
+      .record-block[open] > div) {
     animation: nx-switch-in 240ms var(--nx-cinematic-ease) backwards !important;
+  }
+  /* Lists remain readable during the opening transition. */
+  html[data-lab-motion] details.nx-catalogue-detail:not(.site-menu)[open] > ul {
+    animation: nx-layer-in 240ms var(--nx-cinematic-ease) backwards !important;
   }
   @media (max-width:70rem) {
     html[data-lab-motion] .nx-filters[data-open=true] label:not(:first-child) {
