@@ -7,37 +7,50 @@ export function SiteFX() {
   const pathname = usePathname();
   const bar = useRef<HTMLDivElement>(null);
 
-  // Keep reads independent of the content below the header.
+  // Browsers with a native scroll timeline need no layout reads on scroll.
+  // The fallback follows both document height and the live motion preference.
   useEffect(() => {
-    const root = document.documentElement;
+    const track = bar.current;
+    if (!track || CSS.supports('animation-timeline', 'scroll(root block)')) return;
+    const motion = matchMedia('(prefers-reduced-motion: no-preference)');
     let frame = 0;
     const update = () => {
       frame = 0;
-      const max = root.scrollHeight - innerHeight;
-      const y = scrollY;
-      if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
-
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const fraction = max > 0 ? Math.max(0, Math.min(1, scrollY / max)) : 0;
+      track.style.transform = `scaleX(${fraction})`;
     };
-    const onScroll = () => {if (!frame) frame = requestAnimationFrame(update);};
-    update();
-    addEventListener('scroll', onScroll, {passive: true});
-    addEventListener('resize', onScroll);
-    return () => {
-      removeEventListener('scroll', onScroll);
-      removeEventListener('resize', onScroll);
+    const queue = () => {if (!frame) frame = requestAnimationFrame(update);};
+    const size = typeof ResizeObserver === 'function' ? new ResizeObserver(queue) : null;
+    const stop = () => {
+      size?.disconnect();
+      removeEventListener('scroll', queue);
+      removeEventListener('resize', queue);
       cancelAnimationFrame(frame);
-
+      frame = 0;
+    };
+    const start = () => {
+      stop();
+      if (!motion.matches) return;
+      size?.observe(document.body);
+      addEventListener('scroll', queue, {passive: true});
+      addEventListener('resize', queue);
+      queue();
+    };
+    start();
+    motion.addEventListener('change', start);
+    return () => {
+      motion.removeEventListener('change', start);
+      stop();
     };
   }, [pathname]);
 
-  // Reveal on scroll.
+  // No initial hidden state: the content is readable before hydration and
+  // the observer is discarded on reduced motion, including mid-session changes.
   useEffect(() => {
-    const items = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
-    if (!items.length) return;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
-      for (const item of items) item.dataset.in = '';
-      return;
-    }
+    const items = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal], [data-atlas-chapter]'));
+    if (!items.length || !('IntersectionObserver' in window)) return;
+    const motion = matchMedia('(prefers-reduced-motion: no-preference)');
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
@@ -45,11 +58,19 @@ export function SiteFX() {
         observer.unobserve(entry.target);
       }
     }, {threshold: 0.12, rootMargin: '0px 0px -6% 0px'});
-    for (const item of items) {
-      delete item.dataset.in;
-      observer.observe(item);
-    }
-    return () => observer.disconnect();
+    const start = () => {
+      observer.disconnect();
+      for (const item of items) {
+        delete item.dataset.in;
+        if (motion.matches) observer.observe(item);
+      }
+    };
+    start();
+    motion.addEventListener('change', start);
+    return () => {
+      observer.disconnect();
+      motion.removeEventListener('change', start);
+    };
   }, [pathname]);
 
   return <div ref={bar} className="nx-progress" aria-hidden="true" />;

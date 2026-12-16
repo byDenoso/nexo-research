@@ -18,7 +18,16 @@
     animation-delay:calc(var(--i,0) * 30ms) !important;
   }
 }
-@media print {.nx-progress {display:none}}
+@media screen and (prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline:scroll(root block)) {
+    .nx-progress {
+      animation:nx-reading-progress auto linear both !important;
+      animation-timeline:scroll(root block) !important;
+    }
+    @keyframes nx-reading-progress {from {transform:scaleX(0)} to {transform:scaleX(1)}}
+  }
+}
+@media print,(prefers-reduced-motion:reduce) {.nx-progress {display:none}}
 
 /* Interaction layer shared by the editorial pages and the instruments.
    A route can enter once. Only handles and labels move on interaction. */

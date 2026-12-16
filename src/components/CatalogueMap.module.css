@@ -22,3 +22,28 @@
   @keyframes label-in {from {opacity:.68} to {opacity:1}}
   .reading a span {display:block;animation:label-in 190ms ease-out backwards !important}
 }
+
+/* The selected family can be followed horizontally even on dense rows.
+   The mark diameter, dashed negative-result outline and 44px target stay fixed. */
+.panel h2 {font-weight:590;letter-spacing:-.033em}
+.panel p {font-size:.99rem;text-wrap:pretty}
+.panel .reading {padding:.9rem 1rem;background:var(--paper-blue)}
+.lines {min-width:0}
+.line {position:relative;isolation:isolate}
+.line::before {
+  content:"";position:absolute;inset:2px -.38rem;z-index:-1;
+  background:var(--paper-blue);opacity:0;pointer-events:none;
+}
+.line:has([aria-pressed=true])::before {opacity:1}
+.line:has([aria-pressed=true]) > span {color:var(--accent);font-weight:620}
+.line i {position:relative}
+.line i::after {
+  content:"";position:absolute;inset:-5px;border:1px solid var(--accent);
+  border-radius:50%;opacity:0;pointer-events:none;
+}
+.line button:is(:focus-visible,[aria-pressed=true]) i::after {opacity:1}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .line::before {transition:opacity var(--nx-response)}
+  .line i::after {transform:scale(.76);transition:transform var(--nx-follow),opacity var(--nx-response)}
+  .line button:is(:focus-visible,[aria-pressed=true]) i::after {transform:scale(1)}
+}

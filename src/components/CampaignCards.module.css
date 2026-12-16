@@ -9,22 +9,25 @@
 .title {font-size:clamp(1.35rem,2.1vw,1.9rem);font-weight:590;line-height:1.17;letter-spacing:-.025em}
 .summary {color:var(--muted);max-width:75ch;line-height:1.55}
 .links {display:flex;gap:0 1.4rem;align-items:center;flex-wrap:wrap;font-size:.94rem;overflow-wrap:anywhere}
-.links a {display:inline-flex;align-items:center;min-height:2.75rem;color:var(--accent);text-decoration:underline;text-underline-offset:.2em;font-weight:550}
+.links a {max-width:100%; overflow-wrap:anywhere; display:inline-flex;align-items:center;min-height:2.75rem;color:var(--accent);text-decoration:underline;text-underline-offset:.2em;font-weight:550}
 .links a:is(:hover,:focus-visible) {text-decoration-thickness:2px;text-underline-offset:.34em}
 @media(max-width:42rem){
   .card {grid-template-columns:1fr;gap:1rem}
-  .image {aspect-ratio:3}
+  .image {aspect-ratio:2.35}
+  .card[id="camb-next"] .image {aspect-ratio:1.65}
+  .meta {gap:.25rem .7rem}
+  .state {padding-left:.7rem}
 }
 
 @media screen and (prefers-reduced-motion:no-preference) {
   .card {transition:border-color var(--nx-follow)}
-  .card .image {transition:scale var(--nx-photo)}
+  .card:not([id="camb-next"]) .image {transition:scale var(--nx-photo)}
   .card .links a {transition:text-underline-offset var(--nx-response),color var(--nx-response)}
   .card:focus-within {border-color:var(--accent)}
-  .card:focus-within .image {scale:1.04}
+  .card:not([id="camb-next"]):focus-within .image {scale:1.04}
   @media (hover:hover) and (pointer:fine) {
     .card:has(a):hover {border-color:var(--accent)}
-    .card:has(a):hover .image {scale:1.04}
+    .card:not([id="camb-next"]):has(a):hover .image {scale:1.04}
   }
 }
 .frame small {color:var(--muted);font:500 .76rem/1.5 var(--font-mono);margin-top:.55rem}
