@@ -3,6 +3,7 @@ import {ObservationIndex} from '@/components/ObservationIndex';
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {FigureExport} from '@/components/FigureExport';
+import {SimulationGuide} from '@/components/SimulationGuide';
 import {CampaignCards} from '@/components/CampaignCards';
 import {Arrow} from '@/components/Arrow';
 import {ExpansionBookmark} from '@/components/ExpansionBookmark';
@@ -100,7 +101,7 @@ function SimulationShare({locale}: {locale: Locale}) {
   const counts = new Intl.NumberFormat(locale === 'pt' ? 'pt-BR' : 'en');
   const smaller = simulations.total - simulations.comparable;
   return (
-    <figure className={styles.figure}>
+    <SimulationGuide className={styles.figure}>
       <figcaption><strong>{t.figure}</strong> <span>{note}</span></figcaption>
       <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${percent(share,locale)}: ${t.comparable}. ${percent(1 - share,locale)}: ${t.smaller}.`}>
         <defs>
@@ -121,7 +122,7 @@ function SimulationShare({locale}: {locale: Locale}) {
       <FigureExport analysis="PantheonPlus" figureId="zenodo-23934478" locale={locale} title={'Pantheon+ · '+t.figure} note={t.method} source={simulations.source}
         unit={locale==='pt'?'simulações':'simulations'}
         points={[{label:t.comparable,value:simulations.comparable,selected:true},{label:t.smaller,value:simulations.total-simulations.comparable,second:true}]} />
-    </figure>
+    </SimulationGuide>
   );
 }
 
