@@ -1,11 +1,11 @@
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {ResultsBrowser} from '@/components/ResultsBrowser';
-import {getResults, getBuildDate} from '@/lib/data';
+import {getResults, getManifest, getUpdates, getBuildDate, getPublications} from '@/lib/data';
 import {byLatest, getFamilies} from '@/lib/families';
 import {D, tr} from '@/lib/dict';
 import {fmtDate, isLocale} from '@/lib/i18n';
-import {toFamilyRows} from '@/lib/rows';
+import {toFamilyRows, resources} from '@/lib/rows';
 import {href, pageMeta} from '@/lib/seo';
 
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}) {
@@ -20,6 +20,8 @@ export default async function ResultsPage({params}: {params: Promise<{locale: st
   const pt = locale === 'pt';
   const results = getResults();
   const rows = toFamilyRows(byLatest(getFamilies(results)), locale);
+  const {generatedFrom, catalogue} = getManifest();
+  const news = getUpdates()[0];
   const buildDate = getBuildDate();
 
   return (
@@ -33,13 +35,17 @@ export default async function ResultsPage({params}: {params: Promise<{locale: st
         <dl>
           <div><dt>{pt ? 'Perguntas científicas' : 'Research questions'}</dt><dd>{rows.length}</dd></div>
           <div><dt>{pt ? 'Registros públicos' : 'Public records'}</dt><dd>{results.length}</dd></div>
-          <div><dt>{pt ? 'Atualizado em:' : 'Updated:'}</dt><dd><time dateTime={buildDate}>{fmtDate(buildDate, locale)}</time></dd></div>
+          <div><dt>{pt ? 'Versão do site' : 'Site build'}</dt><dd><time dateTime={buildDate}>{fmtDate(buildDate, locale)}</time></dd></div>
         </dl>
       </header>
       <div className="wrap nx-catalogue-content">
-        <ResultsBrowser rows={rows} locale={locale} />
+        <ResultsBrowser resources={resources(getPublications())} rows={rows} locale={locale} />
         <section className="catalogue-note" aria-labelledby="reproduce-title">
+          <p>{pt ? 'Último registro científico' : 'Latest scientific record'} · {fmtDate(catalogue.latestUpdate,locale)}</p>
+          <p>{pt ? 'Versão da base original' : 'Original data release'} · <time dateTime={generatedFrom.latestUpdate}>{fmtDate(generatedFrom.latestUpdate,locale)}</time>
+            {news && <> · <Link href={href(locale,'/updates')} className="text-link">{pt ? 'Última notícia' : 'Latest news'} · {fmtDate(news.date, locale)}</Link></>}</p>
           <h2 id="reproduce-title">{pt ? 'Reproduza os gráficos' : 'Reproduce the figures'}</h2>
+          <p><Link href={href(locale,'/data')+'#snap'} className="text-link">{pt?'Fichas, código e índice de reprodução':'Records, code and reproducibility index'}</Link></p>
           <p>{pt ? 'Dois scripts públicos refazem gráficos deste catálogo a partir dos arquivos de dados do próprio site, com saída idêntica a cada execução.' : 'Two public scripts redraw figures of this catalogue from the site’s own data files, with identical output on every run.'}</p>
           <ul>
             <li><a className="text-link" href="https://github.com/byDenoso/nexo-research/blob/main/reproduce/bao_tracer_holdout.py">bao_tracer_holdout.py</a> · {pt ? 'energia escura ao retirar cada família de traçadores BAO' : 'dark energy when each BAO tracer family is removed'}</li>

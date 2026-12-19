@@ -6,7 +6,7 @@ import type {Locale} from '@/lib/i18n';
 import styles from './DesiObservatory.module.css';
 import {pixelsPerMpc, radialMpc, scaleBar} from './experiments/observatory-scale';
 import {downloadBlob} from './experiments/download';
-import type {SkyPick} from './experiments/observatory-protocol';
+import type {SkyPick, EngineCallbacks} from './experiments/observatory-protocol';
 import type {Observatory, Selection} from './experiments/observatory-renderer';
 
 const defaultSelection: Selection = {min: 0.1, max: 0.4, layers: [true, true]};
@@ -118,10 +118,11 @@ export function DesiObservatory({locale}: {locale: Locale}) {
   const figure = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const observer = useRef<Observatory>(null);
-  const start = useRef<() => void>(() => {});
+  const start = useRef<(planar?:boolean) => void>(() => {});
   const pointers = useRef(new Map<number, {x: number; y: number}>());
   const interacting = useRef(false);
-  const [mode, setMode] = useState<'preview' | 'loading' | 'live' | 'fallback'>('preview');
+  const [mode, setMode] = useState<'preview' | 'loading' | 'live' | 'plane' | 'failed2d' | 'fallback'>('preview');
+  const [unavailable3D, setUnavailable3D] = useState(false);
   const [scale, setScale] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [selection, setSelection] = useState(defaultSelection);
@@ -133,7 +134,8 @@ export function DesiObservatory({locale}: {locale: Locale}) {
   const [localFull, setLocalFull] = useState(false);
   const [exportFailed, setExportFailed] = useState(false);
   const radial = useMemo(() => [Math.round(radialMpc(selection.min)), Math.round(radialMpc(selection.max))], [selection.min, selection.max]);
-  const live = mode === 'live';
+  const plane = mode === 'plane';
+  const live = mode === 'live' || plane;
   const ruler = scale > 0 ? scaleBar(scale) : null;
 
   useEffect(() => {
@@ -156,7 +158,7 @@ export function DesiObservatory({locale}: {locale: Locale}) {
     let idleTimer = 0;
     let nearViewport = false;
 
-    const fail = () => {
+    const fail = (planar=false) => {
       started = false;
       autoFailed = true;
       observer.current = null;
@@ -164,36 +166,51 @@ export function DesiObservatory({locale}: {locale: Locale}) {
       setCounts([143633, 941]);
       setSelection(defaultSelection);
       setHit(undefined);
-      setMode('fallback');
+      setMode(planar ? 'failed2d' : 'fallback');
       setPlaying(false);
     };
 
-    const begin = async () => {
-      if (started || abort.signal.aborted) return;
+    const begin = async (planar=false, manual=false) => {
+      if ((started && (!manual || !observer.current)) || abort.signal.aborted) return;
+      // Keep a working projection and its camera when the device cannot initialise WebGL.
+      const previousPlane = !planar && host.dataset.backend==='canvas2d' ? observer.current : null;
+      if (!previousPlane) observer.current?.dispose();
+      observer.current=null;
+      setHit(undefined);
       started = true;
       setMode('loading');
       try {
-        const {mountObservatory} = await import('./experiments/observatory-renderer');
-        const engine = await mountObservatory(host, {
+        const callbacks: Omit<EngineCallbacks,'size'> = {
           counts: setCounts,
           picked: setHit,
           scale: setScale,
           running: running => { host.dataset.running = String(running); },
-          failed: fail,
-        }, abort.signal);
+          failed: () => fail(planar),
+        };
+        const mount = planar ? (await import('./experiments/observatory-plane')).mountPlane
+          : (await import('./experiments/observatory-renderer')).mountObservatory;
+        abort.signal.throwIfAborted();
+        const engine = await mount(host,callbacks,abort.signal);
         if (abort.signal.aborted) {
           engine.dispose();
           return;
         }
+        previousPlane?.dispose();
         observer.current = engine;
+        if (!planar) setUnavailable3D(false);
         setPlaying(false);
-        setMode('live');
+        setMode(planar?'plane':'live');
       } catch {
-        if (!abort.signal.aborted) fail();
+        if (abort.signal.aborted) return;
+        if (previousPlane) {
+          observer.current=previousPlane;
+          setUnavailable3D(true);
+          setMode('plane');
+        } else fail(planar);
       }
     };
 
-    start.current = begin;
+    start.current = planar => begin(planar,true);
     const schedule = () => {
       if (!nearViewport || autoFailed || constrained() || motion.matches || started || document.hidden || paintFrame || loadFrame || idleTimer || document.readyState !== 'complete') return;
       paintFrame = requestAnimationFrame(() => {
@@ -365,7 +382,7 @@ export function DesiObservatory({locale}: {locale: Locale}) {
   function exportPNG() {
     setExportFailed(false);
     observer.current?.exportPNG(blob => {
-      if (blob?.size) downloadBlob(blob, 'NEXO-DESI-eROSITA-3D.png');
+      if (blob?.size) downloadBlob(blob, plane?'NEXO-DESI-eROSITA-2D.png':'NEXO-DESI-eROSITA-3D.png');
       else setExportFailed(true);
     });
   }
@@ -379,8 +396,8 @@ export function DesiObservatory({locale}: {locale: Locale}) {
         {pt?'Controles':'Controls'} {folded?'+':'−'}
       </button>
     </div>
-    <div className={`desi-stage ${styles.stage}`} ref={stage} tabIndex={live ? 0 : undefined} role="group" aria-label={t.viewport}
-      aria-describedby={live ? 'desi-instructions' : undefined} data-backend={live ? 'webgl2' : undefined}
+    <div className={`desi-stage ${styles.stage}`} ref={stage} tabIndex={live ? 0 : undefined} role="group" aria-label={plane ? (pt?'Mapa 2D DESI e eROSITA':'2D DESI and eROSITA map') : live ? t.viewport : t.title}
+      aria-describedby={live ? 'desi-instructions' : undefined} data-backend={plane?'canvas2d':live?'webgl2':undefined}
       onKeyDown={onMapKey} onPointerDown={onPointerDown} onPointerMove={onPointerMove}
       onPointerUp={pointerUp} onPointerCancel={pointerUp} onLostPointerCapture={pointerUp}>
       <div className={styles.poster} role="img" aria-label={t.preview} aria-hidden={live || undefined} />
@@ -389,15 +406,24 @@ export function DesiObservatory({locale}: {locale: Locale}) {
         <span aria-hidden="true" style={{width: ruler.width}} />
         <small><span className="sr-only">{t.scale} </span>{ruler.mpc >= 1000 ? `${number.format(ruler.mpc / 1000)} Gpc` : `${number.format(ruler.mpc)} Mpc`}</small>
       </div>}
-      {!live && <div className="desi-stage-status" role="status">
-        {mode === 'preview' && <button type="button" className="desi-activate" onClick={() => start.current()}><span aria-hidden="true">◇</span> {t.activate}</button>}
-        {mode === 'loading' && <span className="desi-loading"><span aria-hidden="true" />{t.loading}</span>}
-        {mode === 'fallback' && <div className={styles.retry}><p>{t.fallback}</p>
-          <button type="button" className="desi-activate" onClick={() => start.current()}>{t.retry}</button></div>}
-      </div>}
     </div>
-    <span id="desi-instructions" className="sr-only">{t.instructions}</span>
+    {live && <span id="desi-instructions" className="sr-only">{plane
+      ? (pt?'Arraste ou use as setas para deslocar a projeção. Use + e − para ajustar a escala.':'Drag or use arrow keys to pan. Use + and − to zoom.')
+      : t.instructions}</span>}
     <div className="desi-console">
+      <div className={styles.modes}>
+        <div role="status">
+          {mode==='loading' ? t.loading : mode==='failed2d' ? (pt?'Falha ao carregar os dados 2D.':'Unable to load the 2D data.') :
+            mode==='fallback' ? t.fallback : plane && unavailable3D
+              ? (pt?'3D indisponível. Mantivemos a projeção 2D e seus filtros.':'3D unavailable. Your 2D view and filters are preserved.')
+              : plane ? (pt?'Projeção 2D · arraste para deslocar':'2D projection · drag to pan') :
+            live ? (pt?'Vista 3D':'3D view') : (pt?'Mapa observado':'Observed map')}
+        </div>
+        {mode!=='loading' && <div>
+          {!plane && <button type="button" onClick={()=>start.current(true)}>{pt?'Explorar em 2D':'Explore in 2D'}</button>}
+          {mode!=='live' && <button type="button" className="desi-activate" onClick={()=>start.current()}>{mode==='fallback'||unavailable3D?t.retry:t.activate}</button>}
+        </div>}
+      </div>
       {live && <div className={styles.readout} role="status">{hit
         ? <>{pt?'Mais próximo na projeção':'Nearest on screen'} · <b>{layerNames[hit.layer]}</b> · z = {hit.redshift.toLocaleString(pt?'pt-BR':'en-US',{maximumFractionDigits:5})} · {pt?'distância comóvel':'comoving distance'} ≈ {number.format(Math.round(radialMpc(hit.redshift)))} Mpc</>
         : pt?'Toque em um ponto ou pressione Enter no mapa para medir o objeto mais próximo do centro.':'Tap a point or press Enter on the map to inspect the object nearest the centre.'}</div>}
@@ -421,7 +447,7 @@ export function DesiObservatory({locale}: {locale: Locale}) {
         <div className="desi-tools">
           <Tool icon="minus" label={t.zoomOut} disabled={!live} onClick={() => observer.current?.zoomBy(1 / 1.22)} />
           <Tool icon="plus" label={t.zoomIn} disabled={!live} onClick={() => observer.current?.zoomBy(1.22)} />
-          <Tool icon={playing ? 'pause' : 'play'} label={playing ? t.pause : t.play} disabled={!live} onClick={() => setPlaying(v => !v)} />
+          {!plane && <Tool icon={playing ? 'pause' : 'play'} label={playing ? t.pause : t.play} disabled={!live} onClick={() => setPlaying(v => !v)} />}
           <Tool icon="reset" label={t.reset} disabled={!live} onClick={() => observer.current?.reset()} />
           <Tool icon={expanded || localFull ? 'shrink' : 'expand'} label={expanded || localFull ? t.close : t.full} onClick={toggleFull} />
           <Tool icon="download" label={t.export} disabled={!live} onClick={exportPNG} />

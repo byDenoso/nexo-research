@@ -6,7 +6,7 @@ import {useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {D, tr} from '@/lib/dict';
 import type {Locale} from '@/lib/i18n';
 import type {Line, Status} from '@/lib/schemas';
-import {PAGE_SIZE as PAGE, fold, matches} from '@/lib/search';
+import {PAGE_SIZE as PAGE, fold, matches, type Resource, findResources} from '@/lib/search';
 import {href} from '@/lib/seo';
 import {CatalogueMap} from './CatalogueMap';
 import {EmptyState} from './ui';
@@ -36,7 +36,7 @@ const statuses = Object.keys(D.status) as Status[];
 const asLine = (value: string | null): Line | 'all' => (lines.some(line => line === value) ? value as Line : 'all');
 const asStatus = (value: string | null): Status | 'all' => (statuses.some(status => status === value) ? value as Status : 'all');
 
-export function ResultsBrowser({rows, locale}: {rows: FamilyRow[]; locale: Locale}) {
+export function ResultsBrowser({rows, locale, resources = []}: {rows: FamilyRow[]; locale: Locale; resources?: Resource[]}) {
   const [advanced, showFilters] = useState(false);
   const [sort,setSort] = useState<'editorial' | 'latest' | 'runs' | 'title'>('editorial');
   const [query, setQuery] = useState('');
@@ -110,6 +110,7 @@ export function ResultsBrowser({rows, locale}: {rows: FamilyRow[]; locale: Local
   const run = byId ? rows.flatMap(row=>row.runs).find(item=>item.id.toLowerCase()===key) : undefined;
   const [suggesting, suggest] = useState(false);
   const term = fold(query);
+  const links = findResources(resources, term);
   const suggestions = suggesting && term.length >= 2 && !byId
     ? [...availableSurveys,'H₀','S₈','Ωm','w₀wₐ','Δχ²','Lyα','CMB','BAO',pt?'Energia escura':'Dark energy']
         .filter(label=>fold(label).startsWith(term) && term!==fold(label) && rows.some(row=>matches(row.haystack,label))).slice(0,4)
@@ -248,7 +249,7 @@ export function ResultsBrowser({rows, locale}: {rows: FamilyRow[]; locale: Local
         <label className="wide-filter nx-search">
           <span>{tr(f.search, locale)}</span>
           <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.7"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
-          <input ref={searchInput} placeholder={pt ? 'Buscar no catálogo' : 'Search catalogue'} type="search" value={query}
+          <input ref={searchInput} placeholder={pt ? 'Buscar' : 'Search'} type="search" value={query}
             onChange={event => {suggest(true);change(setQuery)(event.target.value);}}
             onKeyDown={event=>{if(event.key==='ArrowDown' && suggestions.length){event.preventDefault();document.querySelector<HTMLButtonElement>('.search-options button')?.focus()}}}
             autoComplete="off" enterKeyHint="search" />
@@ -319,7 +320,13 @@ export function ResultsBrowser({rows, locale}: {rows: FamilyRow[]; locale: Local
       <div className="catalogue-tools">
         <p tabIndex={-1} className="results-count" id="catalogue-count" role="status" aria-live="polite" aria-atomic="true">
           <span key={filtered.length+'-'+executionCount}>
-            <strong>{count}</strong> {countLabel} · {executionCount} {runLabel}
+            {links.length > 0 && <>
+              <strong>{links.length}</strong> {links.length === 1
+                ? (links[0]!.path.startsWith('/campaigns/') ? (pt?'campanha':'campaign') : (pt?'publicação':'publication'))
+                : (pt?'campanhas ou publicações':'campaigns or publications')}
+              {filtered.length > 0 && ' · '}
+            </>}
+            {(filtered.length > 0 || !links.length) && <><strong>{count}</strong> {countLabel} · {executionCount} {runLabel}</>}
             {shown.length < filtered.length && (pt ? ` · primeiras ${shown.length}` : ` · first ${shown.length}`)}
           </span>
         </p>
@@ -334,6 +341,16 @@ export function ResultsBrowser({rows, locale}: {rows: FamilyRow[]; locale: Local
         </div>
       </div>
       {shareState==='manual' && <input readOnly aria-label="URL" value={location.href} onFocus={e=>e.target.select()} className="catalogue-url" />}
+      {links.length > 0 && <section className="site-matches" aria-labelledby="site-results">
+        <h2 id="site-results">{pt ? 'Campanhas e publicações' : 'Campaigns and publications'}</h2>
+        <ul role="list">{links.map(link => <li key={link.path}>
+          <Link href={href(locale,link.path)} prefetch={false}>
+            <span>{link.path.startsWith('/campaigns/') ? (pt ? 'Campanha' : 'Campaign') : (pt ? 'Publicação' : 'Publication')}</span>
+            <strong>{link[locale]}</strong><Arrow />
+          </Link>
+        </li>)}</ul>
+        {filterCount > 0 && <p>{pt ? 'Os filtros se aplicam apenas às perguntas científicas.' : 'Filters apply to research questions only.'}</p>}
+      </section>}
       <div id="question-map" data-auto={mapChoice===undefined || undefined} hidden={!mapOpen}>
         {filtered.length>0 && mapOpen && <CatalogueMap rows={filtered} locale={locale} />}
       </div>
@@ -341,7 +358,7 @@ export function ResultsBrowser({rows, locale}: {rows: FamilyRow[]; locale: Local
       {!searching && <p className="filter-precision-note">{locale === 'pt'
         ? 'Os registros incluem as investigações relacionadas. Os levantamentos são identificados nas perguntas, nos métodos e nos resultados.'
         : 'Records include related investigations. Surveys are identified in the questions, methods and results.'}</p>}
-      {filtered.length === 0 ? (
+      {filtered.length === 0 ? links.length ? null : (
         <EmptyState message={term.includes('gaia')
           ? pt?'O estudo de Andrômeda com Gaia está nas campanhas. Nenhuma execução corresponde a esta busca.':'The Andromeda study with Gaia is in Campaigns. No run matches this search.'
           : tr(f.none,locale)+' '+(pt?'Tente DESI, Planck ou H₀, ou remova um dos filtros.':'Try DESI, Planck or H₀, or remove a filter.')}

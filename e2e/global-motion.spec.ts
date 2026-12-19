@@ -6,7 +6,7 @@ test('editorial motion covers cards, visualisations and footer, then settles', a
   await page.emulateMedia({reducedMotion: 'no-preference'});
   await page.goto('/pt');
   await expect(page.locator('html')).toHaveAttribute('data-lab-motion', '');
-  const graph=page.locator('section[aria-labelledby="featured-result"] figure svg');
+  const graph=page.locator('section#featured-result figure svg');
   await expect(graph).toBeVisible();
   const card=page.locator('main a[data-image]').first();
   await card.scrollIntoViewIfNeeded();

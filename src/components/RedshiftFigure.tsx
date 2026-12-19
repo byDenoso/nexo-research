@@ -9,7 +9,7 @@ export const redshiftSlug = redshiftId.toLowerCase();
 // expected.json as published by byDenoso/nexo-analyses at 95bd99da855f.
 const des = expected.compilations.find(entry => entry.compilation === 'DES-SN5YR')!;
 const union = expected.compilations.find(entry => entry.compilation === 'Union3')!;
-const firstCut = [des.holds[0]!.fraction_removed!, union.holds[0]!.fraction_removed!] as const;
+export const firstCut = [des.holds[0]!.fraction_removed!, union.holds[0]!.fraction_removed!] as const;
 
 export const redshiftLimit = {
   'pt-BR': 'A queda do ganho de ajuste quantifica a contribuição do recorte. O baixo redshift concentra a preferência, sobretudo no DES-SN5YR.',

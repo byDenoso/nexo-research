@@ -122,7 +122,7 @@ test('the DESI dossier exposes all seven omissions and signed changes with their
 test('the site update day does not replace scientific provenance dates', async ({page}) => {
   await page.goto('/pt/results');
   const catalogue = page.locator('.nx-catalogue-head');
-  await expect(catalogue.getByText('Atualizado em:', {exact: true})).toBeVisible();
+  await expect(catalogue.getByText('Versão do site', {exact: true})).toBeVisible();
   await expect(catalogue.getByText('Última entrada no catálogo', {exact: true})).toHaveCount(0);
   await expect(catalogue.getByText('Última revisão editorial', {exact: true})).toHaveCount(0);
   const dates = await catalogue.locator('time').evaluateAll(nodes => nodes.map(node => node.getAttribute('datetime')));

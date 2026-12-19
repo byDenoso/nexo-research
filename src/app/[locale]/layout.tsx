@@ -6,6 +6,7 @@ import '../site.css';
 import '../explore-collection.css';
 import '../journal.css';
 import '../nexo-motion.css';
+import '../research-tools.css';
 import {Footer} from '@/components/Footer';
 import {Header} from '@/components/Header';
 import {MotionObserver} from '@/components/Motion';
@@ -46,8 +47,9 @@ export default async function LocaleLayout({children, params}: {children: ReactN
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
-      {'@type': 'WebSite', '@id': `${SITE_URL}/#site`, name: BRAND_NAME, alternateName: `NEXO — ${BRAND_SIGNATURE}`, url: SITE_URL, inLanguage: LOCALES.map(code => HTML_LANG[code]), description: tr(D.tagline, locale)},
-      {'@type': 'Person', '@id': `${SITE_URL}/#director`, name: profile.name, affiliation: {'@type': 'ResearchOrganization', name: 'NEXO Research Institute'}, ...(profile.orcid ? {sameAs: [`https://orcid.org/${profile.orcid}`]} : {})}
+      {'@type': 'WebSite', '@id': `${SITE_URL}/#site`, publisher: {'@id': SITE_URL + '/#institute'}, name: BRAND_NAME, alternateName: `NEXO — ${BRAND_SIGNATURE}`, url: SITE_URL, inLanguage: LOCALES.map(code => HTML_LANG[code]), description: tr(D.tagline, locale)},
+      {'@type': 'ResearchOrganization', '@id': SITE_URL + '/#institute', name: BRAND_NAME, url: SITE_URL, logo: SITE_URL + '/brand/lente-n.svg', founder: {'@id': SITE_URL + '/#director'}},
+      {'@type': 'Person', '@id': `${SITE_URL}/#director`, name: profile.name, affiliation: {'@id': SITE_URL + '/#institute', '@type': 'ResearchOrganization', name: BRAND_NAME}, ...(profile.orcid ? {sameAs: [`https://orcid.org/${profile.orcid}`]} : {})}
     ]
   };
   return (

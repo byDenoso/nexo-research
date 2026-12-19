@@ -59,7 +59,7 @@
 }
 
 /* Pantheon+: a one-to-one count of groups of ten. No morphing numbers. */
-.feature {border-top:1px solid var(--line); padding-block:var(--chapter); position:relative}
+.feature {scroll-margin-top:calc(var(--header-size) + .75rem);border-top:1px solid var(--line); padding-block:var(--chapter); position:relative}
 .feature .kicker {gap:.65rem; row-gap:.2rem}
 .feature .kicker span {color:var(--muted)}
 .feature h2 {margin:1.1rem 0; font-size:clamp(1.95rem,3.35vw,3.25rem); max-width:23ch}

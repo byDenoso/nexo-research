@@ -77,3 +77,9 @@
 .fold {color:var(--desi-cyan);background:transparent;border:0;padding:0 .35rem;min-height:44px;font-weight:600;cursor:pointer}
 .marker {position:absolute;z-index:2;transform:translate(-50%,-50%);width:24px;height:24px;border-radius:50%;border:2px solid var(--desi-cyan);box-shadow:0 0 0 1px var(--surface);pointer-events:none}
 .readout {font:400 .84rem/1.5 var(--font-sans);color:var(--desi-ink);min-height:2.6em}
+
+.modes {display:flex;align-items:center;justify-content:space-between;gap:.4rem .8rem;flex-wrap:wrap;font-size:.91rem}
+.modes>div:first-child {color:var(--desi-muted)}
+.modes>div:last-child {display:flex;flex-wrap:wrap;gap:.5rem}
+.modes button {min-height:44px;padding:.45rem .8rem;border:1px solid currentColor;border-radius:4px;cursor:pointer;color:var(--accent);background:var(--bg);font-weight:570}
+.modes button:is(:hover,:focus-visible) {background:var(--brand);color:white}

@@ -25,8 +25,27 @@ export function getDossier(id: string): Dossier | undefined {
   return dossierCache.get(id);
 }
 
+// Derive every current description from the same dated correction, leaving source records intact.
+export function currentMethod(item: Result) {
+  return getDossier(item.id)?.method ?? item.method;
+}
+
 export function lastDossierCorrection(dossier: Dossier | undefined): string | undefined {
   return dossier?.corrections?.map(entry => entry.date).sort().at(-1);
+}
+
+// An input reference is distinct from a package. A source date is not a run date.
+const packageIds = new Set(['T-6b4cb4922cd0','T-f468ceab845d']);
+export function recordProvenance(item: Result) {
+  const dossier = getDossier(item.id);
+  const linked = item.publicSource?.source;
+  const bundle = packageIds.has(item.id) ? linked : undefined;
+  const code = [...(dossier?.code ?? []), ...(item.approval?.code ?? [])];
+  return {
+    code, bundle, reference: bundle ? undefined : linked,
+    analysisDate: dossier?.analysisDate,
+    artifacts: dossier?.artefacts ?? []
+  };
 }
 
 // Date of the last editorial revision of each static route, maintained by hand in pages.json.

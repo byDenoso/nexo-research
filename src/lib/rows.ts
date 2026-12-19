@@ -5,7 +5,9 @@ import {pathSlug, type Family} from './families.ts';
 import {DATASETS} from './data.ts';
 import type {ResultCardData} from '../components/ui.tsx';
 import {familyHeading, familyQuestion, familyEntry, readResult, isNegative} from './editorial.ts';
-import {fold} from './search.ts';
+import {CAMPAIGNS} from './campaigns.ts';
+import type {Publication} from './schemas.ts';
+import {keywords} from './search.ts';
 import {MAIN_OF} from './main-questions.ts';
 
 export function toResultCard(item: Result, locale: Locale): ResultCardData {
@@ -41,7 +43,7 @@ function baseRow(family: Family, locale: Locale): FamilyRow {
     surveys,
     // Editorial title and description first, then every record in both languages; folded so the
     // query ignores case and accents.
-    haystack: fold([
+    haystack: keywords([
       family.slugs.pt, family.slugs.en, ...surveys,
       familyHeading(family, 'pt'), familyHeading(family, 'en'),
       familyQuestion(family, 'pt'), familyQuestion(family, 'en'),
@@ -73,8 +75,23 @@ export function toFamilyRows(families: Family[], locale: Locale): FamilyRow[] {
       statuses: [...new Set([...row.statuses, ...rest.flatMap(r => r.statuses)])],
       surveys: [...new Set([...row.surveys, ...rest.flatMap(r => r.surveys)])],
       negative: row.negative || rest.some(r => r.negative),
-      haystack: [row.haystack, ...rest.map(r => r.haystack)].join(' '),
+      haystack: keywords([row.haystack, ...rest.map(r => r.haystack)].join(' ')),
       related: rest.map(r => ({slug:r.slug, entrySlug:r.entrySlug, title:r.title, recordCount:r.recordCount, keywords:r.haystack}))
     };
   });
+}
+
+export function resources(papers: Publication[]) {
+  return [
+    ...CAMPAIGNS.map(c => ({
+      path: '/campaigns/' + c.id,
+      pt: pick(c.title,'pt'), en: pick(c.title,'en'),
+      keywords: keywords([c.id, c.doi, ...Object.values(c.title), ...Object.values(c.area),
+        ...Object.values(c.summary), ...Object.values(c.reading), ...Object.values(c.question)].join(' '))
+    })),
+    ...papers.map(p => ({
+      path: '/publications#' + p.id, pt: p.title, en: p.title,
+      keywords: keywords([p.title, ...p.authors, p.venue, p.doi, p.arxiv, ...Object.values(p.abstract)].join(' '))
+    }))
+  ];
 }

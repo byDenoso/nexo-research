@@ -32,3 +32,19 @@
 }
 .frame small {color:var(--muted);font:500 .76rem/1.5 var(--font-mono);margin-top:.55rem}
 .card[id="camb-next"] .image {object-fit:contain;background:#071528}
+
+.title a {color:inherit;text-decoration:none}
+.title a svg {display:inline;width:.8em;height:.8em;color:var(--accent)}
+.title a:is(:hover,:focus-visible){color:var(--accent);text-decoration:underline;text-underline-offset:.14em}
+.study {padding-block:clamp(1.5rem,4vw,4rem);display:grid;gap:1.75rem}
+.study header {max-width:63rem}
+.study h1 {font-size:clamp(2rem,4.4vw,4.4rem);line-height:1.04;letter-spacing:-.045em;text-wrap:balance;margin:.85rem 0}
+.spread {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:clamp(1.5rem,4.5vw,5rem);border-top:1px solid var(--line);padding-top:1.6rem}
+.spread h2 {font-size:1.26rem;line-height:1.25;letter-spacing:-.025em}
+.spread p {line-height:1.56;margin:.65rem 0 1.3rem}
+.spread .reading {font-size:clamp(1.1rem,1.65vw,1.42rem);line-height:1.44;letter-spacing:-.015em}
+.spread figure {margin:0}
+.spread img {width:100%;max-height:29rem;object-fit:contain;background:#070e20}
+.spread figcaption {padding:.8rem 0;font-size:.95rem;line-height:1.5;color:var(--muted)}
+.study footer {display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);padding-top:1rem}
+@media(max-width:48rem){.spread{grid-template-columns:1fr;gap:1rem}.spread figure{order:2}.study h1{font-size:clamp(1.85rem,7.5vw,3.2rem)}}

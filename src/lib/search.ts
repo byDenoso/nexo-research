@@ -22,3 +22,11 @@ export function matches(haystack: string, query: string) {
 }
 
 export const PAGE_SIZE = 24;
+
+// matches() looks up independent terms. A word only needs to travel once per index.
+export const keywords = (text: string) => [...new Set(fold(text).split(' '))].join(' ');
+export type Resource = {path:string; pt:string; en:string; keywords:string};
+export function findResources(index: Resource[], query: string) {
+  const term = fold(query);
+  return term.length >= 2 ? index.filter(item => matches(item.keywords, term)) : [];
+}

@@ -1,6 +1,11 @@
 // Builds the public manifest from the last validated Tower snapshot plus editorial approvals.
 import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {z} from 'zod';
+import {createHash} from 'node:crypto';
+import {currentMethod, getDossier, getPublications, recordProvenance, lastDossierCorrection} from '../src/lib/data.ts';
+import {getFamilies} from '../src/lib/families.ts';
+import {familyHeading} from '../src/lib/editorial.ts';
+import {toFamilyRows, resources} from '../src/lib/rows.ts';
 import {cataloguePaths} from '../src/lib/catalogue-paths.ts';
 import {buildManifest, siteBuildDay} from '../src/lib/build.ts';
 import {approvals as approvalsSchema, dossiers as dossiersSchema, publications as publicationsSchema, projects as projectsSchema, towerPublic, publicTestSummaries} from '../src/lib/schemas.ts';
@@ -35,4 +40,34 @@ for (const [file, data] of [['catalogue-redirects', catalogue.redirects], ['cata
 writeFileSync(new URL('../data/generated/manifest.json', import.meta.url), JSON.stringify(manifest));
 writeFileSync(new URL('../data/generated/site-build.json', import.meta.url), JSON.stringify({date: siteBuildDay()}));
 writeFileSync(new URL('../public/public-test-summaries.json', import.meta.url), JSON.stringify(supplements, null, 2) + '\n');
+// Public data only. The source snapshot stays untouched. Corrections accompany each export.
+mkdirSync(new URL('../public/records/', import.meta.url), {recursive: true});
+const records = manifest.results.map(item => {
+  const dossier = getDossier(item.id);
+  const {code, bundle, analysisDate, artifacts, reference} = recordProvenance(item);
+  const record = {...item, method: currentMethod(item), dossier: dossier ?? null};
+  const file = '/records/' + item.id + '.json';
+  const content = JSON.stringify(record, null, 2) + '\n';
+  writeFileSync(new URL('../public' + file, import.meta.url), content);
+  return {
+    id: item.id, file, sha256: createHash('sha256').update(content).digest('hex'),
+    pt: '/pt/results/' + item.slugs.pt, en: '/en/results/' + item.slugs.en,
+    updated: item.updatedAt, analysisDate: analysisDate ?? null, corrected: lastDossierCorrection(dossier) ?? null,
+    sourceDate: item.publicSource?.sourceDate ?? null, reference: reference?.url ?? null,
+    code: code.map(c=>c.url), bundle: bundle?.url ?? null, artifacts: artifacts.map(a=>a.url)
+  };
+});
+writeFileSync(new URL('../public/records/index.json', import.meta.url), JSON.stringify({records}, null, 2) + '\n');
+
+// The menu loads this chunk on demand. It shares the catalogue's bilingual terms and builds offline.
+const families = getFamilies(manifest.results);
+const words = new Map(toFamilyRows(families,'pt').map(r => [r.familyKey, r.haystack]));
+const discovery = {
+  resources: resources(getPublications()),
+  questions: families.filter(f => words.has(f.slugs.en)).map(f => ({
+    slugs: f.slugs, pt: familyHeading(f,'pt'), en: familyHeading(f,'en'), keywords: words.get(f.slugs.en)
+  })),
+  runs: manifest.results.map(r => ({id: r.id, slugs: r.slugs}))
+};
+writeFileSync(new URL('../data/generated/discovery.json',import.meta.url),JSON.stringify(discovery));
 console.log(`manifest: ${manifest.results.length} results, ${manifest.results.filter(item => item.figure).length} with figure, ${approvals.length} approvals, ${dossiers.length} dossiers`);

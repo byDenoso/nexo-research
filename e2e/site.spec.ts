@@ -123,7 +123,7 @@ test('a highlighted record carries its dossier and its own figure', async ({page
   await expect(page.locator('#method .record-correction')).toContainText('prior em Ωm adotado no lugar da likelihood de CMB');
   await expect(page.locator('#rerun tbody tr')).toHaveCount(8);
   await expect(dossier.getByRole('link', {name: /arXiv:2401\.02929/})).toHaveAttribute('href', 'https://arxiv.org/abs/2401.02929');
-  const analysisDate = dossier.getByText('Data da análise · —', {exact: true});
+  const analysisDate = dossier.getByText('Data da análise · Data não informada na fonte', {exact: true});
   await expect(analysisDate).toBeVisible();
   await expect(analysisDate.locator('time')).toHaveCount(0);
   await expect(page.locator('.nx-plot-emphasis')).toHaveCount(1);
@@ -243,7 +243,7 @@ test('the methods index opens the existing test section by keyboard', async ({pa
 test('public update dates are consistent across the site and independent of the scientific snapshot', async ({page}) => {
   const date = getBuildDate();
   for (const locale of ['pt', 'en']) {
-    const label = locale === 'pt' ? 'Atualizado em:' : 'Updated:';
+    const label = locale === 'pt' ? 'Versão do site' : 'Site build';
     await page.goto('/'+locale+'/results');
     const facts = page.locator('.nx-catalogue-head dl');
     await expect(facts.getByText(label, {exact:true})).toBeVisible();

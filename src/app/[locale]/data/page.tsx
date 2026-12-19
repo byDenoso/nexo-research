@@ -7,9 +7,9 @@ import {PantheonPlate} from '@/components/PantheonPlate';
 import {ScienceAtlas} from '@/components/ScienceAtlas';
 import {DataSequence} from '@/components/EditorialFigures';
 import {PageHead} from '@/components/ui';
-import {datasetMentions, getBuildDate, getManifest, getResults} from '@/lib/data';
+import {datasetMentions, getBuildDate, getManifest, getResults, recordProvenance} from '@/lib/data';
 import {D, tr} from '@/lib/dict';
-import {fmtDate, isLocale} from '@/lib/i18n';
+import {fmtDate, isLocale, pick} from '@/lib/i18n';
 import {SITE_URL, datasetMentionId, href, pageMeta} from '@/lib/seo';
 
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}) {
@@ -22,7 +22,12 @@ export default async function DataPage({params}: {params: Promise<{locale: strin
   const {locale} = await params;
   if (!isLocale(locale)) notFound();
   const {generatedFrom: source, catalogue} = getManifest();
-  const mentions = datasetMentions(getResults());
+  const results = getResults();
+  const mentions = datasetMentions(results);
+  const linked = results.filter(r => {
+    const {code, bundle} = recordProvenance(r);
+    return code.length || bundle;
+  });
   const d = D.data;
   const pt = locale === 'pt';
   const buildDate = getBuildDate();
@@ -64,10 +69,22 @@ export default async function DataPage({params}: {params: Promise<{locale: strin
         <section aria-labelledby="snap" className="card motion-reveal p-6">
           <h2 id="snap" className="text-xl font-semibold">{pt ? 'Catálogo público e suas fontes' : 'Public catalogue and its sources'}</h2>
           <p className="mt-3">{pt ? `${catalogue.tests} registros públicos: ${source.tests} no catálogo de testes e ${catalogue.supplements} resumos editoriais de fontes públicas.` : `${catalogue.tests} public records: ${source.tests} in the test catalogue and ${catalogue.supplements} editorial summaries of public sources.`}</p>
-          <p className="mt-2 text-sm text-muted">{pt ? 'Atualizado em:' : 'Updated:'} <time dateTime={buildDate}>{fmtDate(buildDate, locale)}</time></p>
+          <p className="mt-2 text-sm text-muted">{pt ? 'Versão do site' : 'Site build'} · <time dateTime={buildDate}>{fmtDate(buildDate, locale)}</time></p>
+          <h3 className="mt-4 font-semibold">{pt ? 'Índice de reprodução' : 'Reproducibility index'}</h3>
+          <p className="mt-2 text-sm">{pt
+            ? 'O índice traz um link e um SHA-256 por ficha. Distingue código, pacotes, referências e datas. Um campo vazio indica que a fonte não fornece essa informação.'
+            : 'The index includes a link and a SHA-256 checksum per record. It separates code, packages, references and dates. Empty fields indicate missing source information.'}</p>
+          <p className="mt-3"><a className="text-link" href="/records/index.json" download>{pt ? 'Baixar índice' : 'Download index'} · {results.length} {pt ? 'fichas' : 'records'} (JSON)</a></p>
+          <details className="mt-3">
+            <summary>{pt ? 'Fichas com código ou pacote vinculado' : 'Records with linked code or packages'} · {linked.length}</summary>
+            <ul className="mt-2 grid gap-3" role="list">{linked.map(r=><li key={r.id}>
+              <Link className="text-link" prefetch={false} href={href(locale, '/results/' + r.slugs[locale])}>{pick(r.question,locale)}</Link>
+            </li>)}</ul>
+          </details>
           <h3 className="mt-4 font-semibold">{pt ? 'Catálogo de testes' : 'Test catalogue'}</h3>
           <dl className="mt-4 grid grid-cols-1 gap-x-8 gap-y-1 text-sm sm:grid-cols-[max-content_minmax(0,1fr)] sm:gap-y-2 [&_dd]:mb-3 sm:[&_dd]:mb-0">
             <dt className="text-muted">{pt ? 'Fonte' : 'Source'}</dt><dd className="font-mono">{pt ? 'Catálogo público' : 'Public catalogue'}</dd>
+            <dt className="text-muted">{pt ? 'Versão da base' : 'Data release'}</dt><dd className="font-mono">{fmtDate(source.latestUpdate,locale)}</dd>
             <dt className="text-muted">{tr(d.tests, locale)}</dt><dd className="font-mono">{source.tests}</dd>
             <dt className="text-muted">{tr(d.visuals, locale)}</dt><dd className="font-mono">{source.visuals}</dd>
             <dt className="text-muted">{pt ? 'Formato' : 'Format'}</dt><dd className="font-mono">JSON</dd>

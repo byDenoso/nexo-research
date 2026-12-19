@@ -88,7 +88,7 @@ test.describe('no JavaScript', () => {
     await page.goto('/pt');
     await expect(page.getByRole('heading', {level: 1})).toBeVisible();
     await expect(page.locator('main a[data-image]').first()).toBeVisible();
-    await expect(page.locator('section[aria-labelledby="featured-result"] figure svg')).toHaveCSS('opacity', '1');
+    await expect(page.locator('section#featured-result figure svg')).toHaveCSS('opacity', '1');
     await expect(page.locator('html')).not.toHaveAttribute('data-lab-motion', '');
   });
 });

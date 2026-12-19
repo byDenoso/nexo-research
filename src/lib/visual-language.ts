@@ -43,5 +43,6 @@ export function visualText(text: string, locale: Locale): string {
     [/\bz\s*=\s*/gu,'redshift de ','redshift of '],
   ];
   const translated = names.reduce((value,[pattern,portuguese,english]) => value.replace(pattern,pt?portuguese:english),text);
+  if (pt && translated.includes('o diferença no ajuste')) return translated.replace(/\bo diferença no ajuste/g, 'a diferença no ajuste');
   return /^[A-ZÀ-Ý]/u.test(text) ? translated.charAt(0).toLocaleUpperCase(locale) + translated.slice(1) : translated;
 }

@@ -1,6 +1,6 @@
 # NEXO Research
 
-Public scientific portal of NEXO, a research system in computational and observational cosmology directed by Dener Pereira (Federal University of Rio de Janeiro). Portuguese (`/pt`) and English (`/en`).
+Public scientific portal of NEXO, an independent research institute in computational and observational cosmology directed by Dener Pereira (Barra Mansa, Brazil). Portuguese (`/pt`) and English (`/en`).
 
 Next.js (App Router, React Server Components), TypeScript strict, Tailwind CSS 4, MDX, KaTeX, Zod, Vitest, Playwright. Static generation for every page.
 
@@ -46,13 +46,16 @@ Statuses are `CANDIDATE`, `TESTING`, `VALIDATED`, `REFUTED` and `PUBLISHED`. A r
 ## Commands
 
 ```bash
-npm install
+npm ci
+npm run data:build   # generate the manifest and search index before development
 npm run dev          # development server
-npm run check        # typecheck, unit tests, manifest build, private-material scan
-npm run build        # manifest + production build
+npm run check        # data build, typecheck, unit tests and private-material scan
+npm run build        # data, social cards and production build
 npm run test:e2e     # Playwright (use PW_CHANNEL=chrome to use an installed Chrome)
 npm run data:sync    # refresh the snapshot (CI builds it from the public Pantheon repository)
 ```
+
+The public index at /records/index.json lists localized URLs, SHA-256 checksums and available reproduction links for each record. Source dates and analysis dates are distinct. Missing dates stay null. The record files, index and cards are generated, so they do not belong in version control.
 
 ## Environment
 

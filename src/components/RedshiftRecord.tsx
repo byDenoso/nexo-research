@@ -7,7 +7,8 @@ import {familyFor, pathSlug} from '@/lib/families';
 import {ModelCurves} from '@/components/experiments/ModelCurves';
 import Link from 'next/link';
 import {redshiftQuestion} from '@/lib/editorial';
-import {getManifest, lastDossierCorrection} from '@/lib/data';
+import {RecordTools} from './RecordTools';
+import {currentMethod, getManifest, lastDossierCorrection} from '@/lib/data';
 import {D, tr} from '@/lib/dict';
 import {fmtDate, pick, type Locale} from '@/lib/i18n';
 import {href} from '@/lib/seo';
@@ -60,7 +61,7 @@ export function RedshiftRecord({item, dossier, locale, archivedFigures}: {
         <div className="nx-record-body">
           <section className="nx-method" id="method">
             <h2>{pt ? 'Condições e método' : 'Conditions and method'}</h2>
-            <p>{pt?'Comparamos o ajuste à amostra completa com o ajuste depois de retirar uma faixa de redshift, preservando as demais condições.':'We compare the fit to the full sample with the fit after excluding a redshift band, keeping the other conditions fixed.'}</p><details className="nx-archive"><summary>{pt?'Configuração e cálculo':'Configuration and calculation'}</summary><p>{pick(dossier.method ?? item.method, locale)}</p><p>Ωm = 0.3 ± 0.01</p>
+            <p>{pt?'Comparamos o ajuste à amostra completa com o ajuste depois de retirar uma faixa de redshift, preservando as demais condições.':'We compare the fit to the full sample with the fit after excluding a redshift band, keeping the other conditions fixed.'}</p><details className="nx-archive"><summary>{pt?'Configuração e cálculo':'Configuration and calculation'}</summary><p>{pick(currentMethod(item), locale)}</p><p>Ωm = 0.3 ± 0.01</p>
             <p>{pt ? 'A fração removida é 1 − Δχ² após o corte / Δχ² da amostra completa, em cada compilação. Repetições com diferentes recortes e priors compartilham dados.' : 'The fraction removed is 1 − Δχ² after the cut / full-sample Δχ², for each compilation. Repeated analyses with different cuts and priors share data.'}</p></details>
             {dossier.corrections?.map(entry => (
               <div key={entry.date} className="record-correction nx-correction">
@@ -110,13 +111,20 @@ export function RedshiftRecord({item, dossier, locale, archivedFigures}: {
             </dl>
             <h3>{pt ? 'Análise reproduzível' : 'Reproducible analysis'}</h3>
             <ul role="list">
-              {dossier.code?.map(entry => <li key={entry.url}><a className="text-link" href={entry.url}>{pt ? 'Código da análise' : 'Analysis code'}</a></li>)}
+              {dossier.code?.map(entry => <li key={entry.url}><a className="text-link" href={entry.url}>{entry.label}</a></li>)}
               {dossier.artefacts?.map(entry => <li key={entry.url}><a className="text-link" href={entry.url}>{entry.label}</a></li>)}
               <li><a className="text-link" href="/atlas-public.json">{pt ? 'Catálogo público (JSON)' : 'Public catalogue (JSON)'}</a></li>
             </ul>
+            <details className="nx-archive">
+              <summary>{pt ? 'Como repetir o ajuste' : 'How to rerun the fit'}</summary>
+              <p>{pt ? 'Baixe a versão 95bd99da855f e, na pasta T-05ae703af393, execute os dois comandos em um ambiente Python isolado.' : 'Download revision 95bd99da855f and run these commands in T-05ae703af393 using an isolated Python environment.'}</p>
+              <pre style={{whiteSpace:'pre-wrap'}}><code>{'pip install -r requirements.txt\npython reproduce.py'}</code></pre>
+              <p>{pt ? 'Compare result.json com expected.json. A reexecução de referência é de 12/11/2026.' : 'Compare result.json with expected.json from the reference rerun on 12 November 2026.'}</p>
+            </details>
+            <RecordTools item={item} locale={locale} />
             <p className="nx-source-technical">{pt ? 'Versão do catálogo' : 'Catalogue version'} · <time dateTime={snapshot.latestUpdate}>{fmtDate(snapshot.latestUpdate, locale)}</time></p>
             {correction && <p className="nx-source-technical">{pt ? 'Última correção editorial' : 'Last editorial correction'} · <time dateTime={correction}>{fmtDate(correction, locale)}</time></p>}
-            <p className="nx-source-technical">{pt ? 'Data da análise' : 'Analysis date'} · {dossier.analysisDate ? <time dateTime={dossier.analysisDate}>{fmtDate(dossier.analysisDate, locale)}</time> : '—'}</p>
+            <p className="nx-source-technical">{pt ? 'Data da análise' : 'Analysis date'} · {dossier.analysisDate ? <time dateTime={dossier.analysisDate}>{fmtDate(dossier.analysisDate, locale)}</time> : (pt ? 'Data não informada na fonte' : 'Date not reported by the source')}</p>
             {item.publishedAt && <p className="nx-source-technical">{tr(D.results.publicRecordDate, locale)} · <time dateTime={item.publishedAt}>{fmtDate(item.publishedAt, locale)}</time></p>}
             <p className="nx-source-technical">{tr(D.results.updated, locale)} · <time dateTime={item.updatedAt}>{fmtDate(item.updatedAt, locale)}</time></p>
             <Link className="text-link arrow-link" href={href(locale, '/data')}>{tr(D.data.title, locale)}</Link>
@@ -125,7 +133,7 @@ export function RedshiftRecord({item, dossier, locale, archivedFigures}: {
         <section className="run-links">
           <h2>{pt?'Sensibilidade aos cortes de redshift':'Sensitivity to redshift cuts'}</h2>
           <p>{pt?'Compare faixas e condições de ajuste. As variantes usam dados em comum.':'Compare ranges and fit conditions. Variants share data.'}</p>
-          <Link href={familyUrl+'#variants-heading'} className="text-link">{pt?'Explorar as execuções relacionadas':'Explore related runs'}</Link>
+          <Link href={familyUrl+'#compare-runs'} className="text-link">{pt?'Explorar as execuções relacionadas':'Explore related runs'}</Link>
         </section>
         <ModelCurves locale={locale} />
         {dossier.nonPhantomProfile && <NonPhantomProfile profile={dossier.nonPhantomProfile} locale={locale} />}

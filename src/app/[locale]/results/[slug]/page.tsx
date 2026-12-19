@@ -2,6 +2,7 @@ import {runLabel} from '@/lib/run-label';
 import {familyLab} from '@/lib/laboratories';
 import {Arrow} from '@/components/Arrow';
 import {ReadingMode} from '@/components/ReadingMode';
+import {RecordTools} from '@/components/RecordTools';
 import {CatalogueReturn} from '@/components/CatalogueReturn';
 import {FigureExport} from '@/components/FigureExport';
 import {SchoolLink} from '@/components/SchoolLink';
@@ -16,7 +17,7 @@ import {PairChart, pairOf} from '@/components/PairChart';
 import {SensitivityChart} from '@/components/SensitivityChart';
 import {redshiftId} from '@/components/RedshiftFigure';
 import {RedshiftRecord} from '@/components/RedshiftRecord';
-import {DATASETS, getDossier, getManifest, getResult, getResults, lastDossierCorrection} from '@/lib/data';
+import {currentMethod, DATASETS, recordProvenance, getDossier, getManifest, getResult, getResults, lastDossierCorrection} from '@/lib/data';
 import {familyFor, pathSlug} from '@/lib/families';
 import {scientificText, sameText, releaseLabel} from '@/lib/format';
 import {D, tr} from '@/lib/dict';
@@ -106,7 +107,10 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
   const snapshot = getManifest().generatedFrom;
   const correction = lastDossierCorrection(dossier);
   const mentioned = DATASETS.filter(([, pattern]) => pattern.test(`${item.question.en} ${item.method.en} ${item.result.en}`)).map(([name]) => name);
-  const missing = '—';
+  const missing = pt ? 'Não informado na fonte' : 'Not reported by the source';
+  const {code: scripts, artifacts, bundle, reference: source, analysisDate} = recordProvenance(item);
+  const code = [...scripts,...artifacts];
+  if (bundle) code.push({label: pick(bundle.label, locale), url: bundle.url});
   const conditions = limitations.map(entry => scientificText(pick(entry, locale), locale))
     .filter((entry, index, entries) => !sameText(entry, scientificText(reading.limit, locale)) &&
       !entries.slice(0, index).some(previous => sameText(entry, previous)));
@@ -134,7 +138,7 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
           <ReadingMode locale={locale} technical={<>
             <p className="record-deck">{scientificText(pick(item.question,locale),locale)}</p>
             <p>{scientificText(pick(item.result,locale),locale)}</p>
-            <p>{scientificText(pick(dossier?.method ?? item.method,locale),locale)}</p>
+            <p>{scientificText(pick(currentMethod(item),locale),locale)}</p>
           </>}>
             <p className="record-deck">{visualText(reading.finding,locale)}</p>
           </ReadingMode>
@@ -159,12 +163,12 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
             )}
           </div>
           <Block id="method" title={tr(R.method, locale)}>
-            <p>{visualText(scientificText(pick(dossier?.method ?? item.method, locale), locale),locale)}</p>
+            <p>{visualText(scientificText(pick(currentMethod(item), locale), locale),locale)}</p>
             {dossier?.corrections?.map(entry => (
               <p key={entry.date} className="record-correction"><strong>{pt ? 'Correção de' : 'Correction of'} <time dateTime={entry.date}>{fmtDate(entry.date, locale)}</time>.</strong> {visualText(scientificText(pick(entry.note, locale), locale),locale)}</p>
             ))}
           </Block>
-          <details className="record-block"><summary>{pt?'Registro técnico completo':'Full technical record'}</summary><p>{reading.question}</p><p>{reading.finding}</p><p>{reading.why}</p><p>{reading.limit}</p><p>{scientificText(pick(item.question,locale),locale)}</p><p>{scientificText(pick(item.result,locale),locale)}</p><p>{scientificText(pick(dossier?.method ?? item.method,locale),locale)}</p><ul>{conditions.map((entry,index)=><li key={index}>{entry}</li>)}</ul><p>{scientificText(interpretation,locale)}</p></details>
+          <details className="record-block"><summary>{pt?'Registro técnico completo':'Full technical record'}</summary><p>{reading.question}</p><p>{reading.finding}</p><p>{reading.why}</p><p>{reading.limit}</p><p>{scientificText(pick(item.question,locale),locale)}</p><p>{scientificText(pick(item.result,locale),locale)}</p><p>{scientificText(pick(currentMethod(item),locale),locale)}</p><ul>{conditions.map((entry,index)=><li key={index}>{entry}</li>)}</ul><p>{scientificText(interpretation,locale)}</p></details>
           {dossier?.rerun && (
             <Block id="rerun" title={pt ? 'Reexecução do código publicado' : 'Rerun of the published code'}>
               <p>{pt ? 'Valores obtidos ao rodar novamente o script em' : 'Values returned when the script was run again on'} <time dateTime={dossier.rerun.date}>{fmtDate(dossier.rerun.date, locale)}</time>.</p>
@@ -218,13 +222,13 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
                   </ul>
                 ) : mentioned.length > 0 ? (
                   <>{mentioned.join(', ')}<span className="dossier-note">{pt ? 'Conjuntos citados no resumo.' : 'Datasets cited in the summary.'}</span></>
-                ) : missing}
+                ) : approval?.dataset ?? (pt ? 'A fonte não identifica o conjunto de dados.' : 'The source does not identify the dataset.')}
               </dd>
             </div>
             <div>
               <dt>{pt ? 'Origem do registro' : 'Record origin'}</dt>
               <dd>{item.publicSource ? <>
-                {pt ? 'Análise do NEXO sobre dados públicos, de' : 'NEXO analysis of public data, run on'} <time dateTime={item.publicSource.sourceDate}>{fmtDate(item.publicSource.sourceDate, locale)}</time>.
+                {pt ? 'Data da fonte pública' : 'Public source date'} <time dateTime={item.publicSource.sourceDate}>{fmtDate(item.publicSource.sourceDate, locale)}</time>.
                 <span className="dossier-note">{pick(item.publicSource.review, locale)}</span>
               </> : <>
                 <time dateTime={snapshot.latestUpdate}>{fmtDate(snapshot.latestUpdate, locale)}</time>
@@ -234,16 +238,20 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
             <div>
               <dt>{tr(R.code, locale)}</dt>
               <dd>
-                {item.publicSource && !dossier?.code?.length && !dossier?.artefacts?.length ? <a className="text-link" href={item.publicSource.source.url} target="_blank" rel="noopener noreferrer">{pick(item.publicSource.source.label, locale)} <Arrow out /></a> : dossier?.code?.length || dossier?.artefacts?.length ? (
+                {code.length ? (
                   <ul role="list" className="dossier-data">
-                    {[...(dossier.code ?? []), ...(dossier.artefacts ?? [])].map(entry => <li key={entry.url}><a className="text-link" href={entry.url} target="_blank" rel="noopener noreferrer">{entry.label} <Arrow out /></a></li>)}
+                    {code.map(entry => <li key={entry.url}><a className="text-link" href={entry.url} target="_blank" rel="noopener noreferrer">{entry.label} <Arrow out /></a></li>)}
                   </ul>
-                ) : '—'}
+                ) : pt ? 'Nenhum código vinculado a esta ficha.' : 'No code linked to this record.'}
               </dd>
             </div>
+            {source && <div>
+              <dt>{pt ? 'Referência da fonte' : 'Source reference'}</dt>
+              <dd><a className="text-link" href={source.url}>{pick(source.label, locale)} <Arrow out /></a></dd>
+            </div>}
             <div>
               <dt>{pt ? 'Data da análise' : 'Analysis date'}</dt>
-              <dd>{dossier?.analysisDate ? <time dateTime={dossier.analysisDate}>{fmtDate(dossier.analysisDate, locale)}</time> : missing}</dd>
+              <dd>{analysisDate ? <time dateTime={analysisDate}>{fmtDate(analysisDate, locale)}</time> : (pt ? 'Data não informada na fonte' : 'Date not reported by the source')}</dd>
             </div>
             {correction && <div><dt>{pt ? 'Última correção editorial' : 'Last editorial correction'}</dt><dd><time dateTime={correction}>{fmtDate(correction, locale)}</time></dd></div>}
             {rows.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
@@ -254,6 +262,7 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
               <ul role="list">{approval.parameters.map(entry => <li key={entry.name}>{entry.name} = {scientificText(entry.value, locale)}</li>)}</ul></details>
             </>
           )}
+          <RecordTools item={item} locale={locale} />
           <p className="record-provenance-note">{pt
             ? 'A proveniência reúne as informações declaradas na fonte de cada registro.'
             : 'Provenance brings together the information stated in the source of each record.'}</p>

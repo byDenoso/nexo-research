@@ -54,7 +54,7 @@ test('search suggestions, unambiguous acronyms, campaign recovery and direct ana
   await expect(page).toHaveURL(/\/en\/results\?q=ACT$/);
   await expect(page.locator('#catalogue-count')).toContainText('1 of 17');
   await input.fill('Gaia');
-  await expect(page.locator('.search-recovery a')).toHaveAttribute('href','/en/campaigns');
+  await expect(page.locator('.site-matches a[href="/en/campaigns/m31"]')).toBeVisible();
   await input.fill('t-05ae703af393');
   await page.locator('.exact-run').click();
   await expect(page).toHaveURL(/redshift-sensitivity-des-sn5yr-and-union3$/);

@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "node scripts/dev.mjs",
-    "build": "npm run data:build && next build && node scripts/check-public-copy.mjs",
+    "build": "npm run data:build && node scripts/share.mjs && next build && node scripts/check-public-copy.mjs",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
@@ -16,7 +16,7 @@
     "data:build": "node scripts/responsive-imagery.mjs && node scripts/build-data.mjs && node scripts/pack-observatory.mjs",
     "data:sync": "node scripts/sync-tower.mjs",
     "scan": "node scripts/scan-private.mjs",
-    "check": "npm run typecheck && npm test && npm run data:build && npm run scan"
+    "check": "npm run data:build && npm run typecheck && npm test && npm run scan"
   },
   "dependencies": {
     "@fontsource-variable/figtree": "5.3.1",

@@ -1,3 +1,4 @@
+import {BRAND_NAME} from '@/lib/brand';
 import {FieldStudy} from '@/components/FieldStudy';
 import {ObservationIndex} from '@/components/ObservationIndex';
 import Link from 'next/link';
@@ -22,11 +23,11 @@ function percent(value: number, locale: Locale) {
 
 const copy = {
   pt: {
-    title: 'Instituto de Pesquisa NEXO',
+    title: BRAND_NAME,
     introduction: 'Estudamos a expansão do Universo, o movimento de Andrômeda e o fundo cósmico de micro-ondas com dados públicos do DESI, do Gaia e do Planck.',
     explore: 'Explorar resultados',
     heroCredit: 'Fatia do céu com 31.845 galáxias do DESI DR1. Cada ponto é uma galáxia.',
-    about: 'O NEXO Research é um instituto independente, fundado e dirigido por Dener Pereira. Trabalha com levantamentos públicos de galáxias, estrelas e do fundo cósmico de micro-ondas. O catálogo reúne os resultados, os métodos e as fontes de dados.',
+    about: 'O NEXO Research Institute é um instituto independente fundado e dirigido por Dener Pereira. Trabalha com levantamentos públicos de galáxias, estrelas e do fundo cósmico de micro-ondas. O catálogo reúne os resultados, os métodos e as fontes de dados.',
     facts: [['Área', 'Cosmologia observacional'], ['Dados', 'DESI, Gaia, JWST, Euclid, Planck'], ['Código', 'Python e CAMB'], ['Licenças', 'MIT e CC BY 4.0']],
     shortcutsLabel: 'Explore o NEXO',
     shortcuts: [
@@ -54,11 +55,11 @@ const copy = {
     smaller: 'Sinal menor que nos dados',
   },
   en: {
-    title: 'NEXO Research Institute',
+    title: BRAND_NAME,
     introduction: 'We study the expansion of the Universe, the motion of Andromeda and the cosmic microwave background with public data from DESI, Gaia and Planck.',
     explore: 'Explore results',
     heroCredit: 'A slice of the sky with 31,845 galaxies from DESI DR1. Each point is a galaxy.',
-    about: 'NEXO Research is an independent institute, founded and directed by Dener Pereira. It works with public surveys of galaxies, stars and the cosmic microwave background. The catalogue brings together findings, methods and data sources.',
+    about: 'Dener Pereira founded and directs the independent NEXO Research Institute. It works with public surveys of galaxies, stars and the cosmic microwave background. The catalogue brings together findings, methods and data sources.',
     facts: [['Field', 'Observational cosmology'], ['Data', 'DESI, Gaia, JWST, Euclid, Planck'], ['Code', 'Python and CAMB'], ['Licences', 'MIT and CC BY 4.0']],
     shortcutsLabel: 'Explore NEXO',
     shortcuts: [
@@ -128,7 +129,8 @@ function SimulationShare({locale}: {locale: Locale}) {
 
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}) {
   const {locale} = await params;
-  return isLocale(locale) ? pageMeta(locale, '', copy[locale].title, copy[locale].introduction) : {};
+  if (!isLocale(locale)) return {};
+  return {...pageMeta(locale, '', BRAND_NAME, copy[locale].introduction), title: {absolute: BRAND_NAME}};
 }
 
 export default async function Home({params}: {params: Promise<{locale: string}>}) {
@@ -170,10 +172,10 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
         </div>
       </section>
 
-      <section data-atlas-chapter data-feature-study className={`wrap ${styles.feature}`} aria-labelledby="featured-result">
+      <section data-atlas-chapter id="featured-result" data-feature-study className={`wrap ${styles.feature}`} aria-labelledby="featured-question">
         <div>
           <p className={styles.kicker}>{t.featured} <span aria-hidden="true">/</span> Pantheon+</p>
-          <h2 id="featured-result">{t.question}</h2>
+          <h2 id="featured-question">{t.question}</h2>
           <p className={styles.method}>{t.method}</p>
           <details className={styles.interpret}>
             <summary>{pt?'Como interpretar os 64,8%?':'What does 64.8% mean?'}</summary>
