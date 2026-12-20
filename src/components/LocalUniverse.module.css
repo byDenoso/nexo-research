@@ -45,3 +45,16 @@
 }
 @media(prefers-reduced-motion:no-preference){.scales button {transition:border-color var(--nx-follow),color var(--nx-follow)}.stage g {transition:opacity .16s ease-out}}
 @media print {.instrument,.stage {print-color-adjust:exact}.controls,.panel .check,.panel select,.scales button[aria-pressed=false]{display:none}}
+.stage[data-explore=true] {touch-action:none}
+.viewbar,.pilot {display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap;padding:.5rem .75rem;background:#0c1c32}
+.viewbar {border-bottom:1px solid #344660}
+.viewbar div {display:flex;border:1px solid #455a74;border-radius:var(--control-radius);padding:2px}
+.viewbar button,.pilot button {border:0;background:transparent;color:#cad9ed;padding:.45rem .75rem;border-radius:var(--control-radius);line-height:1.2}
+.viewbar button[aria-pressed=true],.pilot button[aria-pressed=true] {color:#fff;background:#21456a}
+.viewbar>span,.kind {font:500 .78rem/1.4 var(--font-mono);color:#c1d2e9}
+.pilot {border-top:1px solid #344660;justify-content:flex-end;background:#071427}
+.pilot button {border:1px solid #415570}
+.pilot button:last-child {color:#ffdaa4}
+.panel .kind {color:var(--muted);margin:0}
+@media(max-width:36rem){.viewbar,.pilot{padding:.4rem .5rem}.viewbar>span{font-size:.7rem}.pilot{justify-content:space-between}.pilot button,.viewbar button{padding:.4rem .6rem}}
+@media print {.viewbar,.pilot{display:none}}

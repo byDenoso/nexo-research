@@ -41,7 +41,7 @@ export default async function AreaPage(props: Props) {
     {chapters.length > 1 && <nav className="research-story-index" aria-label={pt ? 'Nesta linha de pesquisa' : 'In this research area'}>
       {chapters.map(chapter => <a href={'#' + chapter.id} key={chapter.id}>{chapter.label}</a>)}
     </nav>}
-    {line==='local-group' && <LocalUniverse locale={locale}/>}
+    {line==='local-group' && <LocalUniverse locale={locale} explorer/>}
     {line==='probes' && <p><Link className="text-link" href={href(locale,'/observatorio#campo-cmb')}>
       {pt?'Comparar os mapas e espectros de Planck, ACT e SPT':'Compare Planck, ACT and SPT maps and spectra'}
     </Link></p>}

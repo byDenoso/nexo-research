@@ -44,7 +44,13 @@ export async function captureSvg(svg: SVGSVGElement, name: string, plate:{png:bo
     if (!href || !href.startsWith('/')) continue;
     const response = await fetch(href);
     if (!response.ok) throw Error('Image unavailable');
-    img.setAttribute('href', 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(await response.text()));
+    if(/\.webp$/i.test(href)) {
+      const blob=await response.blob();
+      const data=await new Promise<string>((resolve,reject)=>{
+        const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=reject;reader.readAsDataURL(blob);
+      });
+      img.setAttribute('href',data);
+    } else img.setAttribute('href', 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(await response.text()));
   }
   copy.setAttribute('xmlns','http://www.w3.org/2000/svg');
   const serialize=(node:SVGSVGElement)=>new XMLSerializer().serializeToString(node);
