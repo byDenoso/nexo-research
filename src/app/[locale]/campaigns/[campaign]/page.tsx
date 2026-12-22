@@ -36,11 +36,11 @@ export default async function CampaignPage({params}: Props) {
       <figure>
         <img src={study.image} alt={pick(study.caption,locale).split('.')[0]} />
         <figcaption>{pick(study.caption,locale)}</figcaption>
-        <Link className="text-link" href={href(locale,study.related)}>
+        {study.related && <Link className="text-link" href={href(locale,study.related)}>
           {study.id === 'pantheon-step' ? (pt ? 'Ver as 10.000 simulações' : 'View the 10,000 simulations') :
-            study.id === 'lenses' ? (pt ? 'Pesquisa em galáxias' : 'Galaxy research') :
+            study.related === '/research/galaxies' ? (pt ? 'Pesquisa em galáxias' : 'Galaxy research') :
               (pt ? 'Explorar a observação' : 'Explore the observation')} <Arrow />
-        </Link>
+        </Link>}
       </figure>
       <div>
         <h2>{study.state === 'running' ? (pt ? 'O que investigamos' : 'Research objective') : (pt ? 'O que encontramos' : 'Findings')}</h2>

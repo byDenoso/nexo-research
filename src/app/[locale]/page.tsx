@@ -222,7 +222,7 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
           <h2 id="campaigns">{t.campaigns}</h2>
           <p className={styles.lead}>{t.campaignsLead}</p>
         </div>
-        <CampaignCards locale={locale}/>
+        <CampaignCards locale={locale} limit={6}/>
         <p className={styles.more}>
           <Link href={href(locale, '/campaigns')} prefetch={false}>{t.allCampaigns} <Arrow /></Link>
         </p>
