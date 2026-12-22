@@ -1,5 +1,5 @@
 import type {Locale} from '@/lib/i18n';
-import type {Laboratory} from '@/lib/laboratories';
+import {COSMOS_LABS, type Laboratory} from '@/lib/laboratories';
 import {Arrow} from './Arrow';
 
 const labs = {
@@ -16,7 +16,7 @@ export function SchoolLink({locale,lab}: {locale:Locale;lab:Laboratory|undefined
   const copy=lab && labs[lab];
   return <aside className="journal-school">
     <span>Cosmos do Zero · {pt?'Simulação didática':'Educational simulation in Portuguese'}</span>
-    <a href={'https://cosmos-do-zero.vercel.app/laboratorios/'+(lab?lab+'/':'')}>
+    <a href={COSMOS_LABS+(lab?lab+'/':'')}>
       {copy?copy[pt?0:1]:pt?'Laboratórios de astronomia':'Astronomy labs'} <Arrow out />
     </a>
     <p>{copy?copy[pt?2:3]:pt?'Explore os modelos físicos nos laboratórios interativos.':'Explore physical models in interactive laboratories.'}</p>

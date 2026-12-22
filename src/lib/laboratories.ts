@@ -1,6 +1,7 @@
 import type {Line} from './schemas.ts';
 
 export type Laboratory = 'expansao' | 'energia-escura' | 'estruturas' | 'lentes' | 'orbitas' | 'cmb' | 'rotacao';
+export const COSMOS_LABS = 'https://cosmos.denerpereira.com.br/laboratorios/';
 // Stable family keys are the same for a question and its runs in either language.
 const byFamily: Record<string,Laboratory> = {
   'cold-dark-matter-anomalies-and-baryonic-effects':'rotacao',

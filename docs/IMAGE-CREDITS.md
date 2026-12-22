@@ -38,6 +38,19 @@ and brightness are illustrative and encode no measurement. Rendered with Blender
   from the public [Pantheon+ data release](https://github.com/PantheonPlusSH0ES/DataRelease).
 - The figure illustrates the sample geometry. It is not a NEXO result.
 
+## Campaign illustrations
+
+`scripts/campaign-imagery.mjs` draws these files in `public/imagery/`.
+
+| File | Content | Source |
+|---|---|---|
+| `tno-belt.webp` | Catalogued objects farther from the Sun than Neptune at the table epoch, projected on the ecliptic, with the orbits of the giant planets drawn as circles | [Minor Planet Center, Distant.txt](https://www.minorplanetcenter.net/iau/MPCORB/Distant.txt), downloaded on 22 December 2026 |
+| `distant-orbits.webp` | Orbits of 27 catalogued objects with semi-major axis of at least 150 au, perihelion of at least 40 au and two or more oppositions | Same table |
+| `dark-companion.webp` | Schematic of a visible star and a dark companion, not to scale | NEXO Research |
+| `jades-transients-wide.webp` | Landscape crop of `jades-transients.jpg` | Credit in the JADES table above |
+
+The two maps contain only published objects. No NEXO detection is plotted.
+
 ## NEXO Research Institute identity
 
 - The [orbital mark](../src/app/icon.svg) is an original NEXO Research asset. The navigation and
