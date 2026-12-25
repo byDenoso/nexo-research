@@ -18,48 +18,54 @@
 .heroInner,.feature,.about,.library,.blockIntro {
   display:grid; grid-template-columns:var(--spread); column-gap:var(--binding); row-gap:1.5rem;
 }
-.heroInner {align-items:center; padding-block:clamp(1.4rem, 3vw, 3rem) var(--chapter)}
-.heroText {display:grid; gap:clamp(1.12rem, 1.7vw, 1.65rem)}
+/* Atlas. The plate and reading surface share the same black level. */
+.hero {
+  --sky-text:#f8fbff; --sky-ice:#9fc6ff; --sky-line:#30415a;
+  background:radial-gradient(ellipse 49% 105% at 0 100%,#102657 0%,#0a142b 52%,transparent 100%),#05070b;
+  color:var(--sky-text); border-bottom:1px solid var(--sky-line);
+}
+.hero :focus-visible {outline:3px solid #afceff;outline-offset:3px}
+.heroInner {
+  grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); align-items:center;
+  column-gap:clamp(1.4rem,3.5vw,3.3rem); row-gap:0; padding-top:clamp(1.65rem,2.4vw,2.4rem);
+}
+.heroText {display:grid;gap:clamp(1.05rem,1.55vw,1.6rem);padding:.5rem 0 2rem;min-width:0}
 .edition,.feature .kicker {display:flex; align-items:center; gap:.85rem; flex-wrap:wrap}
 .edition::before,.feature .kicker::before,.library .kicker::before {
-  content:""; display:inline-block; width:2.25rem; height:2px; background:currentColor;
-  transform-origin:left;
+  content:""; display:inline-block; width:2.25rem; height:2px; background:currentColor;transform-origin:left;
 }
-:global(html:root[data-theme]) .home .hero h1 {
-  color:var(--ink); font-size:clamp(2.8rem,5.35vw,4.95rem); line-height:.99;
-  font-weight:590; letter-spacing:-.058em; text-wrap:balance; margin:0;
+.hero .edition {color:var(--sky-ice);letter-spacing:.12em;row-gap:.25rem}
+.edition span {color:#6f89aa}
+.home .hero .headline {
+  color:var(--sky-text);font:560 clamp(3.8rem,6.7vw,6.3rem)/.95 var(--font-sans);
+  letter-spacing:-.048em;text-wrap:initial;margin:0;
 }
-.hero h1 span {color:var(--accent); letter-spacing:-.04em}
+.headline span {display:block;color:var(--sky-ice)}
+.introduction>span {grid-area:1 / 1}
+.introduction>span[aria-hidden=true] {visibility:hidden}
 .introduction {
-  max-width:46ch; font-size:clamp(1.08rem,1.38vw,1.25rem);
-  line-height:1.54; color:var(--muted); text-wrap:pretty;
+  display:grid;max-width:45ch;font-size:clamp(1.04rem,1.35vw,1.22rem);
+  line-height:1.5;color:#d0daec;text-wrap:pretty;
 }
-.actions {display:flex; gap:.2rem 1.4rem; flex-wrap:wrap; align-items:center}
+.actions {display:flex;gap:.25rem 1.55rem;flex-wrap:wrap;align-items:center}
 .actions a,.source,.more a {
-  display:inline-flex; align-items:center; min-height:var(--control-size); gap:.7rem;
-  color:var(--accent); font-weight:610; text-underline-offset:.27em;
+  display:inline-flex;align-items:center;min-height:var(--control-size);gap:.65rem;
+  color:var(--accent);font-weight:610;text-underline-offset:.27em;
 }
-.actions a {text-decoration:none}
-.actions a span {font-size:1.25rem; line-height:1}
+.actions a {text-decoration:none;color:var(--sky-text);min-height:48px}
 .actions .explore {
-  background:var(--brand); color:#fff; gap:1.05rem;
-  padding:.84rem 1.2rem; border-radius:var(--control-radius);
+  background:#154bd2;color:white;gap:1.4rem;padding:.84rem 1.28rem;border-radius:var(--control-radius);
 }
-.actions .explore:is(:hover,:focus-visible,:active) {background:var(--brand-hover)}
-.inset {min-width:0}
-.sky {display:block; width:100%; height:auto; aspect-ratio:9/5; object-fit:contain; background:#05070c}
-.plate {
-  display:flex; align-items:center; justify-content:space-between; gap:1rem;
-  min-height:3rem; padding-top:.45rem; font-size:.93rem; line-height:1.5;
-  text-decoration:none; color:var(--muted); text-wrap:pretty;
+.actions .explore:is(:hover,:focus-visible,:active) {background:#245de6}
+.actions a:not(.explore) {text-decoration:underline;text-decoration-color:#7187ab}
+.actions a:not(.explore):hover {color:var(--sky-ice);text-decoration-color:currentColor}
+@media(min-width:53rem) and (max-width:63rem){
+  .home .hero .headline {font-size:6.3vw}
+  .hero .edition {font-size:.69rem;gap:.55rem}
+  .hero .actions {column-gap:.9rem;font-size:.93rem}
 }
-.plate svg {color:var(--accent)}
-.plate:is(:hover,:focus-visible),.actions a[href^="#"]:is(:hover,:focus-visible) {
-  color:var(--accent); text-decoration:underline; text-underline-offset:.28em;
-}
-
 /* Pantheon+: a one-to-one count of groups of ten. No morphing numbers. */
-.feature {scroll-margin-top:calc(var(--header-size) + .75rem);border-top:1px solid var(--line); padding-block:var(--chapter); position:relative}
+.feature {margin-top:var(--chapter);scroll-margin-top:calc(var(--header-size) + .75rem);border-top:1px solid var(--line); padding-block:var(--chapter); position:relative}
 .feature .kicker {gap:.65rem; row-gap:.2rem}
 .feature .kicker span {color:var(--muted)}
 .feature h2 {margin:1.1rem 0; font-size:clamp(1.95rem,3.35vw,3.25rem); max-width:23ch}
@@ -118,7 +124,7 @@
 .tile {display:block; position:relative; min-width:0; color:var(--muted); line-height:1.5; text-decoration:none}
 .frame {display:grid; overflow:clip; min-width:0; min-height:0; background:#070b14}
 .tile img {width:100%; aspect-ratio:1.55; object-fit:cover}
-.tile[data-image="m31"] img,.tile[data-image="cmb"] img {object-fit:contain}
+.tile[data-image="stars"] img,.tile[data-image="orbits"] img {object-fit:contain; background:#05070b}
 .tile>div {border-top:1px solid var(--line); margin-top:.75rem; padding-top:.85rem}
 .tile strong {
   display:flex; align-items:baseline; gap:.72rem; color:var(--ink); font-weight:600;
@@ -153,12 +159,25 @@
   .actions {gap:.2rem .95rem; font-size:.96rem}
   .actions .explore {padding-inline:.92rem; gap:.65rem}
 }
+@media(min-width:53.01rem) and (max-height:59rem) {
+  .heroInner {padding-top:1.1rem}
+  .heroText {gap:.92rem;padding:.4rem 0 1.3rem}
+  .home .hero .headline {font-size:clamp(3.35rem,min(6.3vw,10svh),5rem)}
+  .hero .introduction {font-size:clamp(1rem,1.3vw,1.125rem);line-height:1.43}
+  .hero .actions .explore {padding-block:.69rem}
+}
 @media(max-width:53rem) {
   .home {--spread:minmax(0,1fr)}
-  .heroInner {padding-block:clamp(1.6rem,4.4vw,2.8rem) 1.6rem; row-gap:1.05rem}
-  .heroText {gap:1rem}
-  :global(html:root[data-theme]) .home .hero h1 {font-size:clamp(2.45rem,10.89vw,4.35rem); max-width:15ch}
-  .introduction {max-width:54ch; font-size:1.075rem; line-height:1.48}
+  .hero {background:radial-gradient(ellipse 95% 50% at 0 0,#11275a 0%,#0a142b 52%,transparent 100%),#05070b}
+  .heroInner {grid-template-columns:minmax(0,1fr);padding-top:clamp(1.45rem,4.3vw,2.8rem)}
+  .heroText {gap:.9rem;padding:0 0 .9rem}
+  .home .hero .headline {font-size:clamp(2.95rem,13.6vw,4.7rem)}
+  .introduction {max-width:55ch;font-size:1.04rem;line-height:1.41}
+  .hero .actions {gap:.2rem clamp(.75rem,4.1vw,1.7rem)}
+  .hero .actions a {min-height:44px}
+  .hero .actions .explore {padding:.68rem 1.04rem}
+  .hero .edition {gap:.62rem; font-size:.69rem;letter-spacing:.09em}
+  .hero .actions .explore {gap:.8rem}
   .feature h2 {margin:.65rem 0; max-width:28ch}
   .feature .interpret {margin-top:1rem}
   .feature .figure {margin-top:1.25rem}
@@ -171,11 +190,10 @@
 }
 @media(max-width:38rem) {
   .tiles {grid-template-columns:minmax(0,1fr); gap:1.9rem}
-  .tile img {aspect-ratio:2.05}
+  .tile img {aspect-ratio:1.85}
   .tile strong {font-size:1.55rem}
   .tile>div {border:0; padding-top:.15rem}
   .tile small {margin-top:.5rem}
-  .plate {font-size:.88rem; line-height:1.45; padding-top:.8rem}
   .stat {display:grid; gap:.4rem}
   .stat strong {font-size:4.25rem}
   .legend li {font-size:.88rem; grid-template-columns:.66rem 3.1rem 1fr auto; gap:.5rem}
@@ -186,17 +204,29 @@
 @media(max-width:22.5rem) {
   .edition::before,.feature .kicker::before {width:1rem}
   .actions {gap:.1rem .8rem; font-size:.91rem}
-  .actions .explore {padding:.7rem .72rem}
-  .actions a span {display:none}
+  .actions .explore {padding:.7rem .54rem}
+  .hero .actions .explore {padding:.6rem .75rem}
+  .hero .edition {font-size:.64rem;gap:.48rem}
+  .hero .actions {gap:.7rem}
+  .hero .actions a,.hero .actions .explore {font-size:.875rem;gap:.45rem}
   .feature .kicker {gap:.4rem}
   .legend li {grid-template-columns:.6rem 3rem 1fr}
   .legend b {grid-column:3}
   .about dl>div {grid-template-columns:5rem 1fr}
 }
+@media(max-width:19rem) {
+  .hero .actions .explore {padding-inline:.62rem}
+  .hero .edition {font-size:.6rem;letter-spacing:.05em}
+}
+
+@media(max-width:36rem) {
+  .home .hero .headline {font-size:clamp(1.72rem,9.52vw,3.45rem);line-height:1.05}
+  .headline span {display:inline}
+}
 
 /* Chapter rules maintain the printed hierarchy when motion is turned off. */
 .home [data-atlas-chapter] {position:relative}
-.home [data-atlas-chapter]::before {
+.home [data-atlas-chapter]:not([id=week])::before {
   content:""; position:absolute; inset:-1px auto auto 0; width:clamp(2.3rem,10vw,8.75rem); height:2px;
   transform-origin:left; pointer-events:none; background:var(--accent);
 }
@@ -219,10 +249,9 @@
     animation:ink .58s var(--nx-cinematic-ease) !important;
   }
   .edition::before {animation:ink .54s var(--nx-cinematic-ease) backwards !important}
-  .hero .introduction {animation:settle .42s var(--nx-cinematic-ease) 55ms backwards !important}
+  .hero .introduction>span[aria-hidden=false] {animation:settle .35s var(--nx-cinematic-ease) backwards !important}
   .hero .actions {animation:settle .44s var(--nx-cinematic-ease) 105ms backwards !important}
-  .inset .plate {animation:settle .45s var(--nx-cinematic-ease) 140ms backwards !important}
-  .plate,.shortcuts a,.tile strong,.actions a span,.source,.more a,.library a,.interpret summary::after {
+  .shortcuts a,.tile strong,.actions a svg,.source,.more a,.library a,.interpret summary::after {
     transition:color var(--nx-response),translate var(--nx-follow),text-underline-offset var(--nx-response),transform var(--nx-follow);
   }
   .shortcuts a::after {
@@ -233,19 +262,19 @@
   .tile img {transition:scale var(--nx-photo)}
   .tile:focus-visible img {scale:1.045}
   .tile:active img {scale:1.02; transition-duration:110ms}
-  .actions a:focus-visible span {translate:0 3px}
+  .actions a:focus-visible svg {translate:3px 0}
   .interpret[open] p {animation:disclosure-settle .28s var(--nx-cinematic-ease) !important}
   @media (hover:hover) and (pointer:fine) {
     .shortcuts a:hover::after {transform:scaleX(1)}
     .actions .explore:hover:not(:active) {translate:0 -2px}
-    .actions a:hover span {translate:0 3px}
+    .actions a:hover svg {translate:3px 0}
     .tile:hover:not(:active) img {scale:1.045}
     .source:hover,.more a:hover {text-underline-offset:.4em}
   }
   @media (pointer:coarse) {
     :global(html[data-js]) .home [data-atlas-chapter][data-in]::before {animation-duration:.56s !important}
     :global(html[data-js]) .home [data-atlas-chapter][data-in] h2 {animation-name:chapter-note-compact !important; animation-duration:.44s !important}
-    .hero :is(.introduction,.actions,.plate) {animation-duration:.3s !important; animation-delay:0ms !important}
+    .hero :is(.introduction,.actions) {animation-duration:.3s !important; animation-delay:0ms !important}
   }
 }
 @keyframes chapter-rule {
@@ -268,7 +297,8 @@
 @media print {
   .heroInner,.feature,.about,.library {grid-template-columns:1fr 1fr; gap:2rem; padding-block:1rem}
   .hero .actions,.shortcuts {display:none}
-  .hero h1 {font-size:2.2rem!important}
-  .library a,.plate,.inset,.feature {break-inside:avoid}
+  .hero {background:white;--sky-text:black;--sky-ice:#0033a0}
+  .hero .introduction {color:black}
+  .library a,.hero,.feature {break-inside:avoid}
   .feature>div:first-child,.library>div:first-child {position:static}
 }

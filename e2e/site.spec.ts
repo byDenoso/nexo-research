@@ -62,7 +62,13 @@ test('results page filters, paginates and links to a detail page', async ({page}
   await page.getByRole('button', {name: 'Limpar filtros'}).click();
   await page.getByRole('heading', {level: 3}).first().getByRole('link').click();
   await expect(page).toHaveURL(/\/pt\/results\/families\//);
-  await expect(page.getByText('Execuções e variações')).toBeVisible();
+  await expect(page.getByRole('link',{name:'Consultar análise'})).toBeVisible();
+  // The first family may have just one run. Open a known multi-run family for comparison.
+  await page.goBack();
+  await page.locator('.nx-question-index h3 a[href="/pt/results/families/exclusao-de-tracadores-bao"]').click();
+  await expect(page.getByRole('heading',{name:'Comparar execuções'})).toBeVisible();
+  const tracerRuns = questions.find(f=>f.slugs.en==='bao-tracer-exclusion')!.records;
+  await expect(page.locator('#compare-runs select').first().locator('option')).toHaveCount(tracerRuns.length);
 });
 
 test.describe('initial results', () => {
@@ -331,6 +337,8 @@ test('the homepage is responsive and shows a sourced result with the original DE
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
     await expect(page.locator('main figure')).toBeVisible();
     await expect(page.locator('main canvas')).toHaveCount(0);
+    await expect(page.locator('html')).toHaveAttribute('data-lab-motion','');
+    await page.getByRole('button',{name:'DESI',exact:true}).click();
     const sky=page.locator('[data-hero] picture img');
     await expect(sky).toHaveAttribute('src','/imagery/desi-hero.jpg');
     await expect.poll(()=>sky.evaluate((img:HTMLImageElement)=>img.naturalWidth)).toBeGreaterThan(0);

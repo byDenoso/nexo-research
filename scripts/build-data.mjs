@@ -6,6 +6,7 @@ import {currentMethod, getDossier, getPublications, recordProvenance, lastDossie
 import {getFamilies} from '../src/lib/families.ts';
 import {familyHeading} from '../src/lib/editorial.ts';
 import {toFamilyRows, resources} from '../src/lib/rows.ts';
+import {week,weekTable,counts,fields,eclipsing,receipts} from '../src/lib/astro-week.ts';
 import {cataloguePaths} from '../src/lib/catalogue-paths.ts';
 import {buildManifest, siteBuildDay} from '../src/lib/build.ts';
 import {approvals as approvalsSchema, dossiers as dossiersSchema, publications as publicationsSchema, projects as projectsSchema, towerPublic, publicTestSummaries} from '../src/lib/schemas.ts';
@@ -58,6 +59,41 @@ const records = manifest.results.map(item => {
   };
 });
 writeFileSync(new URL('../public/records/index.json', import.meta.url), JSON.stringify({records}, null, 2) + '\n');
+
+// This edition has independent samples. Leave totals and subsets labelled,
+// and generate the spreadsheet from the same data that drive the charts.
+const {tnos,quadruples,giants,compactRed}=week;
+const rows=[
+  ['tnos','cfht','fields_planned',tnos.plannedFields,'fields'],
+  ['tnos','cfht','fields_searched',fields,'fields'],
+  ['tnos','cfht','selected',counts.tnos,'candidates'],
+  ...tnos.stages.flatMap(({fields,selected},i)=>[
+    ['tnos','cfht_stage_'+(i+1),'fields_searched',fields,'fields'],
+    ['tnos','cfht_stage_'+(i+1),'selected',selected,'candidates']
+  ]),
+  ['tnos','mpc','received_for_processing',receipts,'submissions'],
+  ['tnos','mpc_cfht','included_in_selection',tnos.mpc.cfht,'submissions'],
+  ['tnos','mpc_decam','received_for_processing',tnos.mpc.decam,'submissions'],
+  ['tnos','mpc_decam','known_object',tnos.mpc.matchedToKnownObject,'objects'],
+  ['quadruples','all','selected',counts.quadruples,'candidates'],
+  ['quadruples','two_eclipse_signals','selected',eclipsing,'candidates'],
+  ['quadruples','two_eclipse_signals','second_signal_in_another_survey',quadruples.secondSignalInAnotherSurvey,'candidates'],
+  ...Object.entries(quadruples.twoEclipsingPairs).map(([region,n])=>['quadruples',region,'two_eclipse_signals',n,'candidates']),
+  ['quadruples','wide_pairs','selected',quadruples.widePairs,'candidates'],
+  ['quadruples','all','estimated_chance_alignments',quadruples.approximateChanceAlignments,'candidates'],
+  ...Object.entries(giants).filter(([,g])=>typeof g==='object').flatMap(([sample,g])=>[
+    ['dusty-giants',sample,'sample_size',g.sample,'stars'],
+    ['dusty-giants',sample,'dust_signature',g.dust,'stars']
+  ]),
+  ['compact-red','firstSample','cluster_fields',compactRed.firstSample.clusterFields,'fields'],
+  ...['firstSample','additionalSky'].flatMap(sample=>[
+    ['compact-red',sample,'area',compactRed[sample].squareArcmin,'arcmin2'],
+    ['compact-red',sample,'selected',compactRed[sample].candidates,'sources'],
+    ['compact-red',sample,'highest_model_mean_contaminants',compactRed[sample].upperModelMean,'sources']
+  ])
+];
+const csv=['as_of,campaign,sample,measurement,value,unit', ...rows.map(row=>[week.period.through,...row].join(','))];
+writeFileSync(new URL('../public'+weekTable,import.meta.url),csv.join('\r\n')+'\r\n');
 
 // The menu loads this chunk on demand. It shares the catalogue's bilingual terms and builds offline.
 const families = getFamilies(manifest.results);

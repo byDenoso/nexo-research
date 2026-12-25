@@ -1,3 +1,5 @@
+import {atlasSrcSet} from '@/lib/atlas-images';
+import {isTopic, weekFile} from '@/lib/astro-week';
 import {Arrow} from './Arrow';
 import {href} from '@/lib/seo';
 import Link from 'next/link';
@@ -6,14 +8,15 @@ import {COSMOS_LABS} from '@/lib/laboratories';
 import {pick, type Locale} from '@/lib/i18n';
 import styles from './CampaignCards.module.css';
 
-export function CampaignCards({locale, heading = 'h3', limit}: {locale: Locale; heading?: 'h2' | 'h3'; limit?: number}) {
+export function CampaignCards({locale, heading = 'h3', limit, skipWeekly=false}: {locale: Locale; heading?: 'h2' | 'h3'; limit?: number; skipWeekly?: boolean}) {
   const pt = locale === 'pt';
   const Title = heading;
   return (
     <ul role="list" className={styles.grid}>
-      {CAMPAIGNS.slice(0, limit).map((campaign, index) => (
+      {CAMPAIGNS.filter(c=>!skipWeekly||!isTopic(c.id)).slice(0, limit).map((campaign, index) => (
         <li key={campaign.id} id={campaign.id} className={styles.card} data-reveal style={{'--i': index} as React.CSSProperties}>
-          <span className={styles.frame}><img className={styles.image} src={campaign.image} loading="lazy" width="240" height="155" alt="" />
+          <span className={styles.frame}><img className={styles.image} src={campaign.image}
+            srcSet={atlasSrcSet(campaign.image)} sizes="(max-width: 42rem) 92vw, (min-width: 86rem) 14rem, 18vw" loading="lazy" width="240" height="155" alt="" />
             {campaign.id==='camb-next' && <small>{pt?'TT observado · NASA LAMBDA':'Observed TT · NASA LAMBDA'}</small>}
           </span>
           <div className={styles.body}>
@@ -42,6 +45,7 @@ export function CampaignLinks({locale,campaign}: {locale:Locale; campaign:Campai
     </a>}
     {campaign.plan && <a href={campaign.plan}>{pt ? 'Pré-registro' : 'Analysis plan'}</a>}
     {campaign.doi && <a href={'https://doi.org/' + campaign.doi}>DOI {campaign.doi}</a>}
-    {!campaign.code && !campaign.doi && <span>{pt ? 'Pacote em preparação' : 'Package in preparation'}</span>}
+    {isTopic(campaign.id) && <a href={weekFile} download>{pt?'Contagens das campanhas (JSON)':'Campaign counts (JSON)'}</a>}
+    {!isTopic(campaign.id) && !campaign.code && !campaign.doi && <span>{pt ? 'Pacote em preparação' : 'Package in preparation'}</span>}
   </p>;
 }

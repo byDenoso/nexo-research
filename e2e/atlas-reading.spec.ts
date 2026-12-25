@@ -5,6 +5,8 @@ for (const locale of ['pt','en'] as const) {
   test(`${locale}: the atlas plate is uncropped, static, labelled and independent of scroll`, async ({page}) => {
     await page.emulateMedia({reducedMotion:'no-preference'});
     await page.goto('/' + locale);
+    await expect(page.locator('html')).toHaveAttribute('data-lab-motion','');
+    await page.getByRole('button',{name:'DESI',exact:true}).click();
     const image = page.locator('[data-hero] picture img');
     await image.evaluate(node => (node as HTMLImageElement).decode());
     await expect(image).toHaveCSS('animation-name', 'none');

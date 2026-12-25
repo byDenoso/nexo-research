@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-25",
+    "kind": "campaigns",
+    "title": {
+      "pt-BR": "Astrofísica de 19 a 25 de dezembro",
+      "en": "Astrophysics, 19–25 December"
+    },
+    "body": {
+      "pt-BR": "A busca em 879 campos do CFHT selecionou 66 candidatos além de Netuno. O levantamento de sistemas quádruplos reúne 1.094 candidatos. Veja também as comparações entre gigantes com poeira e as contagens de fontes vermelhas do Webb.",
+      "en": "A search of 879 CFHT fields selected 66 candidates beyond Neptune. The quadruple star survey lists 1,094 candidate systems. The report also compares dusty giants and counts compact red sources in Webb images."
+    },
+    "url": "https://nexoresearch.org/pt/results#week"
+  },
+  {
     "date": "2026-11-27",
     "kind": "catalogue",
     "title": {

@@ -1,3 +1,4 @@
+import {counts, fields, number, week, eclipsing} from './astro-week.ts';
 import type {Localized} from './i18n';
 
 const REPO = 'https://github.com/byDenoso/nexo-campaigns';
@@ -25,17 +26,72 @@ const t = (pt: string, en: string): Localized => ({'pt-BR': pt, en});
 export const CAMPAIGNS: readonly Campaign[] = [
   {
     id: 'tnos',
-    question: t('O que ainda falta encontrar além de Netuno?', 'What is still to be found beyond Neptune?'),
-    reading: t('Um objeto além de Netuno anda tão devagar que, numa foto só, parece uma estrela. Ele se revela quando comparamos noites diferentes. As posições e as órbitas dos objetos enviados ficam reservadas até sair a designação.', 'An object beyond Neptune moves so slowly that it looks like a star in a single exposure. Comparing different nights gives it away. The positions and orbits of the objects we sent are withheld until they are designated.'),
-    caption: t('Os objetos já catalogados além de Netuno, vistos de cima do Sistema Solar, com a órbita de Netuno em azul. Dados do Minor Planet Center.', 'Catalogued objects beyond Neptune, seen from above the Solar System, with the orbit of Neptune in blue. Data from the Minor Planet Center.'),
+    question: t('Como encontrar um objeto além de Netuno?', 'How do we find an object beyond Neptune?'),
+    reading: t(
+      'Numa imagem isolada, um objeto transnetuniano (TNO) pode parecer uma estrela. Quando comparamos noites diferentes, o ponto muda de posição em relação às estrelas. Ajustamos uma órbita e procuramos o objeto onde ela prevê que ele estaria em outras imagens.',
+      'In one image, a trans-Neptunian object (TNO) can look like a star. Compare different nights and it shifts against the stars. We fit an orbit and look for the object where that orbit predicts it should appear in other images.'
+    ),
+    caption: t('Objetos já catalogados além de Netuno, em projeção sobre o plano do Sistema Solar. A órbita de Netuno aparece em azul. Dados do Minor Planet Center.', 'Catalogued objects beyond Neptune projected onto the plane of the Solar System. The blue ring marks Neptune’s orbit. Data from the Minor Planet Center.'),
     area: t('Objetos transnetunianos', 'Trans-Neptunian objects'),
     state: 'running',
-    title: t('Objetos além de Netuno em imagens já feitas', 'Objects beyond Neptune in existing images'),
+    title: t('Busca de TNOs no arquivo do CFHT', 'TNO search in the CFHT archive'),
     summary: t(
-      'Busca por pontos que se movem devagar em imagens públicas de telescópios. Cinco objetos já foram enviados ao Minor Planet Center e aguardam designação.',
-      'A search for slow-moving points in public telescope images. Five objects have been sent to the Minor Planet Center and await designation.'
+      `Selecionamos ${counts.tnos} candidatos em ${fields} campos do telescópio Canadá–França–Havaí (CFHT). A contagem exclui os objetos que já tinham identificação no catálogo consultado.`,
+      `We selected ${counts.tnos} candidates in ${fields} fields from the Canada–France–Hawaii Telescope (CFHT). The count excludes objects identified in the catalogue we checked.`
     ),
     image: '/imagery/tno-belt.webp',
+  },
+  {
+    id: 'quadruples',
+    question: t('Como reconhecer quatro estrelas em dois pares?', 'How can we recognise four stars in two pairs?'),
+    reading: t(
+      'Quando uma estrela passa à frente de outra, o brilho do par diminui. Dois ritmos de eclipses no mesmo ponto do céu sugerem dois pares. Em outra busca, procuramos dois pontos separados que se movem juntos e apresentam sinais de uma companheira em cada um.',
+      'When one star passes in front of another, the pair dims. Two eclipse rhythms at the same spot in the sky suggest two pairs. In a separate search we looked for two sources moving together, each showing signs of a companion.'
+    ),
+    caption: t('Esquema de um sistema quádruplo. Cada par tem sua própria órbita e os dois pares giram em torno de um centro de massa comum. NEXO, fora de escala.', 'Diagram of a quadruple system. Each pair has its own orbit and both pairs orbit a common centre of mass. NEXO, not to scale.'),
+    area: t('Sistemas quádruplos', 'Quadruple systems'),
+    state: 'running',
+    title: t('Estrelas quádruplas no OGLE e no Gaia', 'Quadruple stars in OGLE and Gaia'),
+    summary: t(
+      `Dos ${number(counts.quadruples,'pt')} sistemas candidatos, ${eclipsing} apresentam dois sinais de eclipses. Outros ${week.quadruples.widePairs} são pares separados no céu, com indícios de que cada componente seja uma binária.`,
+      `Of the ${number(counts.quadruples,'en')} candidates, ${eclipsing} show two sets of eclipses. The other ${week.quadruples.widePairs} are wide pairs with evidence that each component is itself a binary.`
+    ),
+    image: '/imagery/two-binaries.svg',
+  },
+  {
+    id: 'dusty-giants',
+    question: t('Por que algumas estrelas gigantes giram tão depressa?', 'Why do some giant stars spin so fast?'),
+    reading: t(
+      'Ao se expandir, uma estrela tende a girar mais devagar. Uma companheira próxima pode acelerar esse giro. Outra possibilidade é que a gigante tenha engolido um corpo em órbita. A poeira ao redor da estrela pode guardar pistas desse processo.',
+      'Stars tend to spin more slowly as they expand. A close companion can spin a giant up. Another possibility is that the giant swallowed an orbiting body. Dust around the star may hold clues to that process.'
+    ),
+    caption: t('Ilustração esquemática de uma estrela gigante e da poeira ao seu redor. NEXO, fora de escala.', 'Schematic view of a giant star and surrounding dust. NEXO, not to scale.'),
+    area: t('Gigantes com poeira', 'Dusty giants'),
+    state: 'running',
+    title: t('Rotação e poeira em estrelas gigantes', 'Rotation and dust around giant stars'),
+    summary: t(
+      `Identificamos poeira em ${counts['dusty-giants']} das ${number(week.giants.rapidNoCloseCompanionDetected.sample,'pt')} gigantes de rotação rápida sem companheira próxima detectada. Entre as que têm uma companheira próxima, apenas uma apresentou o sinal.`,
+      `We found dust around ${counts['dusty-giants']} of ${number(week.giants.rapidNoCloseCompanionDetected.sample,'en')} rapidly rotating giants with no detected close companion. Only one rapid rotator with a close companion showed the signal.`
+    ),
+    image: '/imagery/dusty-giant.svg',
+  },
+  {
+    id: 'compact-red',
+    question: t('Quantas fontes vermelhas podem estar no Universo jovem?', 'How many red sources could lie in the early Universe?'),
+    reading: t(
+      'A gravidade de aglomerados de galáxias amplia a luz de fontes distantes. Nas imagens do telescópio James Webb, procuramos pontos vermelhos e compactos cujas cores sugerem um desvio para o vermelho acima de 7. Galáxias mais próximas com poeira e supernovas podem produzir cores parecidas.',
+      'The gravity of galaxy clusters magnifies light from distant sources. We searched James Webb Space Telescope images for compact red sources whose colours suggest a redshift above 7. Nearer dusty galaxies and supernovae can have similar colours.'
+    ),
+    caption: t('Campo de referência do Webb, JADES-GS-z14-0. A contagem usa outros campos, na direção de aglomerados. NASA, ESA, CSA, J. Olmsted (STScI), S. Carniani (Scuola Normale Superiore) e JADES.', 'Webb reference field, JADES-GS-z14-0. The counts come from separate fields towards clusters. NASA, ESA, CSA, J. Olmsted (STScI), S. Carniani (Scuola Normale Superiore) and JADES.'),
+    area: t('Universo jovem', 'Early Universe'),
+    state: 'running',
+    title: t('Fontes vermelhas compactas no Webb', 'Compact red sources in Webb images'),
+    summary: t(
+      `Em ${week.compactRed.firstSample.clusterFields} campos de aglomerados, selecionamos ${counts['compact-red']} candidatas com base nas cores. Entre os cenários testados, a maior média prevista de fontes que imitam essas cores foi ${number(week.compactRed.firstSample.upperModelMean,'pt',2)}.`,
+      `We selected ${counts['compact-red']} candidates by colour in ${week.compactRed.firstSample.clusterFields} galaxy cluster fields. Across the scenarios tested, the highest predicted mean number of sources mimicking those colours was ${number(week.compactRed.firstSample.upperModelMean,'en',2)}.`
+    ),
+    image: '/images/jades-gs-z14-0-field.jpg',
+    related: '/research/galaxies',
   },
   {
     id: 'planet-nine',
@@ -171,6 +227,6 @@ export const CAMPAIGN_STATE: Record<CampaignState, Localized> = {
 };
 
 export const IMAGE_CREDITS = t(
-  'Créditos de imagem · Planck SMICA (ESA e Planck Collaboration), supernovas Pantheon+ (Scolnic et al.), espectro TT observado de Planck, ACT e SPT (NASA LAMBDA), Andrômeda no infravermelho (unWISE, NASA/JPL-Caltech), Abell 370 (DESI Legacy Imaging Surveys DR10), objetos e órbitas além de Netuno (dados do Minor Planet Center) e transientes do campo JADES (NASA, ESA, CSA e STScI).',
-  'Image credits · Planck SMICA (ESA and the Planck Collaboration), Pantheon+ supernovae (Scolnic et al.), observed TT spectrum from Planck, ACT and SPT (NASA LAMBDA), Andromeda in the infrared (unWISE, NASA/JPL-Caltech), Abell 370 (DESI Legacy Imaging Surveys DR10), objects and orbits beyond Neptune (data from the Minor Planet Center) and transients in the JADES field (NASA, ESA, CSA and STScI).'
+  'Créditos de imagem · Planck SMICA (ESA e Planck Collaboration), supernovas Pantheon+ (Scolnic et al.), espectro TT observado de Planck, ACT e SPT (NASA LAMBDA), Andrômeda no infravermelho (unWISE, NASA/JPL-Caltech), Abell 370 (DESI Legacy Imaging Surveys DR10), objetos e órbitas além de Netuno (dados do Minor Planet Center), estrelas em esquema (NEXO) e campos JADES (NASA, ESA, CSA, STScI, J. Olmsted, S. Carniani e JADES).',
+  'Image credits · Planck SMICA (ESA and the Planck Collaboration), Pantheon+ supernovae (Scolnic et al.), observed TT spectrum from Planck, ACT and SPT (NASA LAMBDA), Andromeda in the infrared (unWISE, NASA/JPL-Caltech), Abell 370 (DESI Legacy Imaging Surveys DR10), objects and orbits beyond Neptune (data from the Minor Planet Center), stellar diagrams (NEXO) and JADES fields (NASA, ESA, CSA, STScI, J. Olmsted, S. Carniani and JADES).'
 );

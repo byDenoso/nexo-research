@@ -1,3 +1,4 @@
+import {AstroWeek} from '@/components/AstroWeek';
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {ResultsBrowser} from '@/components/ResultsBrowser';
@@ -28,7 +29,7 @@ export default async function ResultsPage({params}: {params: Promise<{locale: st
     <div className="nexo-editorial nx-catalogue">
       <header className="wrap nx-catalogue-head">
         <div>
-          <p className="nx-eyebrow">{pt ? 'Testes e análises' : 'Tests and analyses'}</p>
+          <p className="nx-eyebrow">{pt ? 'Astrofísica e cosmologia' : 'Astrophysics and cosmology'}</p>
           <h1>{tr(D.results.title, locale)}</h1>
           <p>{tr(D.results.lead, locale)}</p>
         </div>
@@ -39,9 +40,9 @@ export default async function ResultsPage({params}: {params: Promise<{locale: st
         </dl>
       </header>
       <div className="wrap nx-catalogue-content">
-        <ResultsBrowser resources={resources(getPublications())} rows={rows} locale={locale} />
+        <ResultsBrowser highlights={<AstroWeek locale={locale} compact/>} resources={resources(getPublications())} rows={rows} locale={locale} />
         <section className="catalogue-note" aria-labelledby="reproduce-title">
-          <p>{pt ? 'Último registro científico' : 'Latest scientific record'} · {fmtDate(catalogue.latestUpdate,locale)}</p>
+          <p>{pt ? 'Última análise do catálogo' : 'Latest catalogue analysis'} · {fmtDate(catalogue.latestUpdate,locale)}</p>
           <p>{pt ? 'Versão da base original' : 'Original data release'} · <time dateTime={generatedFrom.latestUpdate}>{fmtDate(generatedFrom.latestUpdate,locale)}</time>
             {news && <> · <Link href={href(locale,'/updates')} className="text-link">{pt ? 'Última notícia' : 'Latest news'} · {fmtDate(news.date, locale)}</Link></>}</p>
           <h2 id="reproduce-title">{pt ? 'Reproduza os gráficos' : 'Reproduce the figures'}</h2>

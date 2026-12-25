@@ -1,3 +1,4 @@
+import {weekDates,weekFile,weekTable} from '@/lib/astro-week';
 import {Arrow} from '@/components/Arrow';
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
@@ -52,6 +53,20 @@ export default async function DataPage({params}: {params: Promise<{locale: strin
           <Link href="#atlas">{pt ? 'Atlas de observáveis' : 'Observable atlas'} <span>↓</span></Link>
           <Link href={href(locale, '/code')}>{pt ? 'Código e reprodução' : 'Code and reproduction'} <span>→</span></Link>
         </nav>
+        <section id="astrophysics" className="source-access-section" aria-labelledby="astro-archive">
+          <div>
+            <p className="kicker">{weekDates[locale]}</p>
+            <h2 id="astro-archive">{pt?'Campanhas de astrofísica':'Astrophysics campaigns'}</h2>
+            <p>{pt
+              ? 'A tabela reúne as etapas da busca além de Netuno, as duas amostras de sistemas quádruplos, os grupos de gigantes e os campos do Webb. Cada linha indica o que foi contado e em qual amostra.'
+              : 'The table covers the stages of the search beyond Neptune, two samples of candidate quadruples, groups of giants and Webb fields. Each row identifies the measurement and its sample.'}</p>
+          </div>
+          <ul>
+            <li><a className="gap-2" href={weekTable} download>{pt?'Baixar a tabela de contagens':'Download the count table'} (CSV) <span aria-hidden="true">↓</span></a></li>
+            <li><a className="gap-2" href={weekFile} download>{pt?'Baixar as amostras e definições':'Download samples and definitions'} (JSON) <span aria-hidden="true">↓</span></a></li>
+            <li><Link className="gap-2" href={href(locale,'/results#week')}>{pt?'Ver os quatro resultados':'View all four findings'} <Arrow/></Link></li>
+          </ul>
+        </section>
         <ScienceAtlas locale={locale} />
         <section id="pantheon-volume" className="pantheon-archive" aria-label={pt ? 'Atlas tridimensional Pantheon+' : 'Pantheon+ three-dimensional atlas'}>
           <PantheonPlate locale={locale} />

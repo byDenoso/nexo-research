@@ -1,4 +1,8 @@
+import {atlasSrcSet} from '@/lib/atlas-images';
 import {BRAND_NAME} from '@/lib/brand';
+import {AstroWeek} from '@/components/AstroWeek';
+import {counts, fields, week, number} from '@/lib/astro-week';
+import {StudyIntro, StudyLink, StudyKicker, StudyHeadline, StudyProvider} from '@/components/StudySelection';
 import {FieldStudy} from '@/components/FieldStudy';
 import {ObservationIndex} from '@/components/ObservationIndex';
 import Link from 'next/link';
@@ -13,7 +17,7 @@ import {isLocale, pick, type Locale} from '@/lib/i18n';
 import {href, pageMeta} from '@/lib/seo';
 import styles from './home.module.css';
 
-const images=['desi-tile','/observatory/sky/milky-way.svg','abell370-ls','/observatory/sky/act.png'] as const;
+const images=['/imagery/distant-orbits.webp','/imagery/two-binaries.svg','abell370-ls','desi-tile'] as const;
 const simulations = {total: 10_000, comparable: 6_480, source: 'https://doi.org/10.5281/zenodo.23934478'} as const;
 const share = simulations.comparable / simulations.total;
 
@@ -21,31 +25,37 @@ function percent(value: number, locale: Locale) {
   return new Intl.NumberFormat(locale === 'pt' ? 'pt-BR' : 'en', {style: 'percent', maximumFractionDigits: 1}).format(value);
 }
 
+const {giants,compactRed}=week;
 const copy = {
   pt: {
     title: BRAND_NAME,
-    introduction: 'Estudamos a expansão do Universo, o movimento de Andrômeda e o fundo cósmico de micro-ondas com dados públicos do DESI, do Gaia e do Planck.',
+    introduction: {
+      tnos: `Comparamos ${fields} campos do céu em noites diferentes e selecionamos ${counts.tnos} candidatos a objetos transnetunianos.`,
+      quadruples: `Um ponto de luz pode esconder dois pares de estrelas. Selecionamos ${number(counts.quadruples,'pt')} possíveis sistemas quádruplos.`,
+      'dusty-giants': `Das ${number(giants.rapidNoCloseCompanionDetected.sample,'pt')} gigantes de rotação rápida sem companheira próxima detectada, ${counts['dusty-giants']} mostraram sinais de poeira.`,
+      'compact-red': `Em ${compactRed.firstSample.clusterFields} campos do Webb, ${counts['compact-red']} fontes compactas têm cores compatíveis com galáxias do Universo jovem.`,
+      desi: 'Usamos dados do DESI e de supernovas para testar se a densidade da energia escura mudou com o tempo.'
+    },
     explore: 'Explorar resultados',
-    heroCredit: 'Fatia do céu com 31.845 galáxias do DESI DR1. Cada ponto é uma galáxia.',
-    about: 'O NEXO Research Institute é um instituto independente fundado e dirigido por Dener Pereira. Trabalha com levantamentos públicos de galáxias, estrelas e do fundo cósmico de micro-ondas. O catálogo reúne os resultados, os métodos e as fontes de dados.',
-    facts: [['Área', 'Cosmologia observacional'], ['Dados', 'DESI, Gaia, JWST, Euclid, Planck'], ['Código', 'Python e CAMB'], ['Licenças', 'MIT e CC BY 4.0']],
+    about: 'O NEXO Research Institute é um instituto independente de astrofísica e cosmologia fundado e dirigido por Dener Pereira em Barra Mansa, RJ. Comparamos observações de diferentes épocas para medir o movimento e o brilho dos astros.',
+    facts: [['Áreas', 'Astrofísica e cosmologia'], ['Dados', 'CFHT, Gaia, OGLE, JWST, DESI, Planck'], ['Código', 'Python e CAMB'], ['Licenças', 'MIT e CC BY 4.0']],
     shortcutsLabel: 'Explore o NEXO',
     shortcuts: [
-      ['Pesquisa', 'Campanhas em andamento', '/campaigns'],
+      ['Grupo Local', 'Explore a Via Láctea em 3D', '/research/local-group#grupo-local'],
       ['Observatórios', 'Galáxias em 3D e mapas da CMB', '/observatorio#estruturas'],
-      ['Instituto', 'Como trabalhamos', '/methods'],
+      ['Ferramentas', 'Códigos e métodos', '/code'],
     ],
     programs: 'Programas de pesquisa',
     tiles: [
-      ['Expansão', 'Energia escura, supernovas e as medidas do DESI.', '/research/expansion', 'desi'],
-      ['Grupo Local', 'A Via Láctea, Andrômeda e suas vizinhas em 3D.', '/research/local-group', 'm31'],
+      ['Sistema Solar', 'Órbitas distantes e a busca pelo Planeta Nove.', '/campaigns/planet-nine', 'orbits'],
+      ['Estrelas', 'Eclipses e órbitas revelam sistemas múltiplos.', '/campaigns/quadruples', 'stars'],
       ['Galáxias', 'Lentes gravitacionais e galáxias distantes do JWST.', '/research/galaxies', 'lens'],
-      ['Ferramentas', 'CAMB Next e pacotes de análise disponíveis.', '/code', 'cmb'],
+      ['Cosmologia', 'Energia escura, supernovas e a expansão do Universo.', '/research/expansion', 'desi'],
     ],
-    campaigns: 'Campanhas de pesquisa',
+    campaigns: 'Outras campanhas',
     campaignsLead: 'Conheça a pergunta e o resultado de cada campanha. Os links levam ao código e aos arquivos disponíveis.',
     allCampaigns: 'Todas as campanhas',
-    featured: 'Resultado em destaque',
+    featured: 'Cosmologia',
     question: 'O brilho das supernovas muda de forma abrupta?',
     finding: 'das simulações sem degrau igualaram ou superaram o sinal observado nas supernovas',
     method: 'No Pantheon+, procuramos uma mudança abrupta no brilho padronizado em 62 cortes de redshift. Flutuações estatísticas produziram sinais tão fortes quanto o dos dados em 6.480 das 10.000 simulações.',
@@ -56,28 +66,33 @@ const copy = {
   },
   en: {
     title: BRAND_NAME,
-    introduction: 'We study the expansion of the Universe, the motion of Andromeda and the cosmic microwave background with public data from DESI, Gaia and Planck.',
+    introduction: {
+      tnos: `We tracked motion across ${fields} fields on different nights and selected ${counts.tnos} trans-Neptunian candidates.`,
+      quadruples: `One point of light can hide two pairs of stars. We selected ${number(counts.quadruples,'en')} candidate quadruple systems.`,
+      'dusty-giants': `We found signs of dust around ${counts['dusty-giants']} of ${number(giants.rapidNoCloseCompanionDetected.sample,'en')} fast-spinning giants with no detected close companion.`,
+      'compact-red': `Across ${compactRed.firstSample.clusterFields} Webb fields, ${counts['compact-red']} compact sources have colours consistent with galaxies in the early Universe.`,
+      desi: 'We use DESI and supernova data to test whether the density of dark energy has changed over time.'
+    },
     explore: 'Explore results',
-    heroCredit: 'A slice of the sky with 31,845 galaxies from DESI DR1. Each point is a galaxy.',
-    about: 'Dener Pereira founded and directs the independent NEXO Research Institute. It works with public surveys of galaxies, stars and the cosmic microwave background. The catalogue brings together findings, methods and data sources.',
-    facts: [['Field', 'Observational cosmology'], ['Data', 'DESI, Gaia, JWST, Euclid, Planck'], ['Code', 'Python and CAMB'], ['Licences', 'MIT and CC BY 4.0']],
+    about: 'Dener Pereira founded and directs the NEXO Research Institute, an independent astrophysics and cosmology institute in Barra Mansa, Brazil. We compare observations across time to measure changes in motion and brightness.',
+    facts: [['Fields', 'Astrophysics and cosmology'], ['Data', 'CFHT, Gaia, OGLE, JWST, DESI, Planck'], ['Code', 'Python and CAMB'], ['Licences', 'MIT and CC BY 4.0']],
     shortcutsLabel: 'Explore NEXO',
     shortcuts: [
-      ['Research', 'Campaigns in progress', '/campaigns'],
+      ['Local Group', 'Explore the Milky Way in 3D', '/research/local-group#grupo-local'],
       ['Observatories', '3D galaxies and CMB maps', '/observatorio#estruturas'],
-      ['Institute', 'How we work', '/methods'],
+      ['Tools', 'Code and methods', '/code'],
     ],
     programs: 'Research programmes',
     tiles: [
-      ['Expansion', 'Dark energy, supernovae and the DESI measurements.', '/research/expansion', 'desi'],
-      ['Local Group', 'The Milky Way, Andromeda and their neighbours in 3D.', '/research/local-group', 'm31'],
+      ['Solar System', 'Distant orbits and the search for Planet Nine.', '/campaigns/planet-nine', 'orbits'],
+      ['Stars', 'Eclipses and orbits reveal multiple star systems.', '/campaigns/quadruples', 'stars'],
       ['Galaxies', 'Gravitational lenses and distant JWST galaxies.', '/research/galaxies', 'lens'],
-      ['Tools', 'CAMB Next and available analysis packages.', '/code', 'cmb'],
+      ['Cosmology', 'Dark energy, supernovae and cosmic expansion.', '/research/expansion', 'desi'],
     ],
-    campaigns: 'Research campaigns',
+    campaigns: 'Other campaigns',
     campaignsLead: 'Explore the question and findings of each campaign. Follow the links to available code and files.',
     allCampaigns: 'All campaigns',
-    featured: 'Featured result',
+    featured: 'Cosmology',
     question: 'Is there an abrupt change in supernova brightness?',
     finding: 'of simulations without a step matched or exceeded the signal seen in the supernova data',
     method: 'In Pantheon+, we searched for an abrupt change in standardised brightness at 62 redshift cuts. Statistical fluctuations produced a signal at least as strong as the one in the data in 6,480 out of 10,000 simulations.',
@@ -130,7 +145,7 @@ function SimulationShare({locale}: {locale: Locale}) {
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}) {
   const {locale} = await params;
   if (!isLocale(locale)) return {};
-  return {...pageMeta(locale, '', BRAND_NAME, copy[locale].introduction), title: {absolute: BRAND_NAME}};
+  return {...pageMeta(locale, '', BRAND_NAME, copy[locale].introduction.tnos), title: {absolute: BRAND_NAME}};
 }
 
 export default async function Home({params}: {params: Promise<{locale: string}>}) {
@@ -138,39 +153,72 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
   if (!isLocale(locale)) notFound();
   const t = copy[locale];
   const pt = locale === 'pt';
-  const [before, after] = t.title.split('NEXO');
 
   return (
     <div className={styles.home}>
       <ExpansionBookmark locale={locale}/>
-      <section className={styles.hero} data-hero>
-        <div className={`wrap ${styles.heroInner}`}>
-          <div className={styles.heroText}>
-            <p className={styles.edition}>{locale==='pt'?'Cosmologia observacional':'Observational cosmology'}</p>
-            <h1>{before}<span>NEXO</span>{after}</h1>
-            <p className={styles.introduction}>{t.introduction}</p>
-            <div className={styles.actions}>
-              <Link data-results-cta className={styles.explore} href={href(locale, '/results')} prefetch={false}>
-                {t.explore} <Arrow />
-              </Link>
-              <a href="#featured-result">{pt?'Ver o destaque':'Featured result'} <span aria-hidden="true">↓</span></a>
+      <StudyProvider>
+        <section className={styles.hero} data-hero>
+          <div className={`wrap ${styles.heroInner}`}>
+            <div className={styles.heroText}>
+              <h1 className="sr-only">{t.title}</h1>
+              <div className={styles.edition}><StudyKicker locale={locale}/></div>
+              <h2 className={styles.headline}><StudyHeadline locale={locale}/></h2>
+              <p className={styles.introduction}><StudyIntro copy={t.introduction}/></p>
+              <div className={styles.actions}>
+                <StudyLink locale={locale} className={styles.explore}/>
+                <Link data-results-cta href={href(locale, '/results')} prefetch={false}>
+                  {t.explore}
+                </Link>
+              </div>
             </div>
+            <FieldStudy locale={locale}/>
           </div>
-          <div className={styles.inset}>
-            <FieldStudy locale={locale}>
-              <picture>
-                <source type="image/webp" srcSet="/imagery/responsive/desi-hero-960.webp 960w, /imagery/responsive/desi-hero-1440.webp 1440w, /imagery/responsive/desi-hero-1800.webp 1800w"
-                  sizes="(min-width: 86rem) 42rem, (min-width: 53rem) 49vw, 92vw" />
-                <img src="/imagery/desi-hero.jpg" width="1800" height="1000" alt="" fetchPriority="high" className={styles.sky} />
-              </picture>
-            </FieldStudy>
-            <noscript><a className={styles.source} href="/imagery/desi-hero.jpg">{pt?'Ampliar campo':'Enlarge field'}</a></noscript>
-            <Link id="desi-caption" className={styles.plate} href={href(locale,'/observatorio#estruturas')} prefetch={false}>
-              <span>{t.heroCredit}</span> <Arrow />
+        </section>
+
+        <AstroWeek locale={locale}/>
+      </StudyProvider>
+
+      <nav className={`wrap ${styles.shortcuts}`} aria-label={t.shortcutsLabel}>
+        {t.shortcuts.map(([kicker, title, path]) => (
+          <Link key={path} href={href(locale, path)} prefetch={false}>
+            <span className={styles.kicker}>{kicker}</span>
+            <strong>{title} <Arrow /></strong>
+          </Link>
+        ))}
+      </nav>
+
+      <section className={`wrap ${styles.block}`} data-atlas-chapter aria-labelledby="programmes">
+        <h2 id="programmes" data-reveal>{t.programs}</h2>
+        <div className={styles.tiles}>
+          {t.tiles.map(([title, detail, path, image], index) => (
+            <Link key={path} href={href(locale, path)} prefetch={false} className={styles.tile} data-image={image} data-reveal style={{'--i': index} as React.CSSProperties}>
+              <span className={styles.frame}><img src={images[index]!.startsWith('/')?images[index]:'/imagery/' + images[index]+'.jpg'} loading="lazy" alt=""
+                srcSet={images[index]!.startsWith('/')?atlasSrcSet(images[index]!):[400,800].map(w=>'/imagery/responsive/'+images[index]+'-'+w+'.webp '+w+'w').join(', ')}
+                sizes="(min-width: 86rem) 19rem, (min-width: 62rem) 23vw, (min-width: 38rem) 45vw, 92vw" /></span>
+              <div>
+              <span className={styles.go}><Arrow /></span>
+              <strong><span className={styles.kicker} aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>{title}</strong>
+              <span>{detail}</span>
+              <small>{['Minor Planet Center',pt?'Esquema · NEXO':'Diagram · NEXO','Abell 370 · Legacy Surveys DR10','DESI DR1 · DESI Collaboration'][index]}</small>
+              </div>
             </Link>
-          </div>
+          ))}
         </div>
       </section>
+
+      <section className={`wrap ${styles.block}`} data-atlas-chapter aria-labelledby="campaigns">
+        <div className={styles.blockIntro} data-reveal>
+          <h2 id="campaigns">{t.campaigns}</h2>
+          <p className={styles.lead}>{t.campaignsLead}</p>
+        </div>
+        <CampaignCards locale={locale} limit={6} skipWeekly/>
+        <p className={styles.more}>
+          <Link href={href(locale, '/campaigns')} prefetch={false}>{t.allCampaigns} <Arrow /></Link>
+        </p>
+        <p className={styles.credit}>{pick(IMAGE_CREDITS, locale)}</p>
+      </section>
+
 
       <section data-atlas-chapter id="featured-result" data-feature-study className={`wrap ${styles.feature}`} aria-labelledby="featured-question">
         <div>
@@ -188,47 +236,6 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
           <SimulationShare locale={locale} />
         </div>
       </section>
-
-      <nav className={`wrap ${styles.shortcuts}`} aria-label={t.shortcutsLabel}>
-        {t.shortcuts.map(([kicker, title, path]) => (
-          <Link key={path} href={href(locale, path)} prefetch={false}>
-            <span className={styles.kicker}>{kicker}</span>
-            <strong>{title} <Arrow /></strong>
-          </Link>
-        ))}
-      </nav>
-
-      <section className={`wrap ${styles.block}`} data-atlas-chapter aria-labelledby="programmes">
-        <h2 id="programmes" data-reveal>{t.programs}</h2>
-        <div className={styles.tiles}>
-          {t.tiles.map(([title, detail, path, image], index) => (
-            <Link key={path} href={href(locale, path)} prefetch={false} className={styles.tile} data-image={image} data-reveal style={{'--i': index} as React.CSSProperties}>
-              <span className={styles.frame}><img src={images[index]!.startsWith('/')?images[index]:'/imagery/' + images[index]+'.jpg'} loading="lazy" alt=""
-                srcSet={images[index]!.startsWith('/')?undefined:[400,800].map(w=>'/imagery/responsive/'+images[index]+'-'+w+'.webp '+w+'w').join(', ')}
-                sizes="(min-width: 86rem) 19rem, (min-width: 62rem) 23vw, (min-width: 38rem) 45vw, 92vw" /></span>
-              <div>
-              <span className={styles.go}><Arrow /></span>
-              <strong><span className={styles.kicker} aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>{title}</strong>
-              <span>{detail}</span>
-              <small>{['DESI DR1 · DESI Collaboration','Pace · LVDB v1.1.3','Abell 370 · Legacy Surveys DR10','ACT DR6.02 · PA5 · 150 GHz'][index]}</small>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className={`wrap ${styles.block}`} data-atlas-chapter aria-labelledby="campaigns">
-        <div className={styles.blockIntro} data-reveal>
-          <h2 id="campaigns">{t.campaigns}</h2>
-          <p className={styles.lead}>{t.campaignsLead}</p>
-        </div>
-        <CampaignCards locale={locale} limit={6}/>
-        <p className={styles.more}>
-          <Link href={href(locale, '/campaigns')} prefetch={false}>{t.allCampaigns} <Arrow /></Link>
-        </p>
-        <p className={styles.credit}>{pick(IMAGE_CREDITS, locale)}</p>
-      </section>
-
 
       <ObservationIndex locale={locale}/>
       <section className={`wrap ${styles.library}`} data-atlas-chapter aria-labelledby="library-heading">

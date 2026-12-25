@@ -96,3 +96,20 @@ Add to `data/curated/publications.json` only works the author cleared for public
 ## Identifier stability
 
 Result identifiers are the first 12 hex characters of the SHA-256 of the English question text. Editing the question changes the identifier; keep the old identifier in the approval record if a link must survive.
+
+## Weekly campaigns
+
+The edition dated 19–25 December 2026 reports the state of four campaigns at
+the cut-off. Each number has a different unit. Counts are cumulative within
+each sample. Keep selection, submission receipts, designations and discovery
+credit separate. Do not add the two CFHT receipts to the CFHT candidate count.
+
+Create a dated file beside `public/astrophysics-2026-12-25.json` for each
+approved edition. Run `npm run data:build` to derive the companion CSV. Keep older downloads available. Reference the new file in
+`src/lib/astro-week.ts`, check both languages in the campaign and weekly
+copy, revise the dated news entry, and verify the chart scales and tests.
+Only aggregate counts and public data services belong here. The figures
+illustrate separate reference fields or schematic systems. Keep candidate
+identifiers, positions, internal records and individual observing dates
+out of the public export. The counts do not add records to the research
+catalogue or change its status decisions.

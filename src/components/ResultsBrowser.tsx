@@ -36,7 +36,7 @@ const statuses = Object.keys(D.status) as Status[];
 const asLine = (value: string | null): Line | 'all' => (lines.some(line => line === value) ? value as Line : 'all');
 const asStatus = (value: string | null): Status | 'all' => (statuses.some(status => status === value) ? value as Status : 'all');
 
-export function ResultsBrowser({rows, locale, resources = []}: {rows: FamilyRow[]; locale: Locale; resources?: Resource[]}) {
+export function ResultsBrowser({rows, locale, resources = [], highlights}: {highlights?:React.ReactNode; rows: FamilyRow[]; locale: Locale; resources?: Resource[]}) {
   const [advanced, showFilters] = useState(false);
   const [sort,setSort] = useState<'editorial' | 'latest' | 'runs' | 'title'>('editorial');
   const [query, setQuery] = useState('');
@@ -317,6 +317,7 @@ export function ResultsBrowser({rows, locale, resources = []}: {rows: FamilyRow[
             (toggle?.offsetWidth ? toggle : searchInput.current)?.focus({preventScroll:true});
           }}>{item.label}<span aria-hidden="true">×</span></button>)}
       </div>}
+      {!searching && highlights}
       <div className="catalogue-tools">
         <p tabIndex={-1} className="results-count" id="catalogue-count" role="status" aria-live="polite" aria-atomic="true">
           <span key={filtered.length+'-'+executionCount}>

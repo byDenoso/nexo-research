@@ -1,0 +1,38 @@
+{
+  "institute": "NEXO Research Institute",
+  "period": {"from": "2026-12-19", "through": "2026-12-25"},
+  "scope": "Selected campaign results as of the end date. Counts describe separate samples and stages of analysis. Do not sum them.",
+  "tnos": {
+    "instrument": "CFHT/MegaCam",
+    "unit": "Candidates selected for reporting, once per object, after cross-matching. Distinct from submissions or designations.",
+    "plannedFields": 981,
+    "stages": [
+      {"fields": 364, "selected": 49},
+      {"fields": 201, "selected": 9},
+      {"fields": 314, "selected": 8}
+    ],
+    "mpc": {
+      "scope": "Processing receipts across CFHT and DECam. The two CFHT cases are already in the selected sample.",
+      "cfht": 2, "decam": 5, "matchedToKnownObject": 1
+    }
+  },
+  "quadruples": {
+    "unit": "Candidate stellar systems, not individual stars.",
+    "twoEclipsingPairs": {"galacticBulge": 403, "largeMagellanicCloud": 126, "smallMagellanicCloud": 46},
+    "widePairs": 519,
+    "secondSignalInAnotherSurvey": 294,
+    "approximateChanceAlignments": 75
+  },
+  "giants": {
+    "unit": "Stars with infrared excess attributed to circumstellar dust, by comparison group.",
+    "rapidNoCloseCompanionDetected": {"dust": 41, "sample": 1063},
+    "rapidCloseBinary": {"dust": 1, "sample": 1134},
+    "comparisonGiants": {"dust": 4, "sample": 3068}
+  },
+  "compactRed": {
+    "instrument": "JWST/NIRCam",
+    "unit": "Compact red photometric candidates at z > 7. Expected counts refer to modelled contaminants, not a measurement uncertainty.",
+    "firstSample": {"clusterFields": 33, "squareArcmin": 301.98, "candidates": 14, "upperModelMean": 1.7},
+    "additionalSky": {"squareArcmin": 79.2, "candidates": 7, "upperModelMean": 0.66}
+  }
+}

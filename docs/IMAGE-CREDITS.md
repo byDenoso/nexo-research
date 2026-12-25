@@ -65,3 +65,14 @@ The two maps contain only published objects. No NEXO detection is plotted.
 | How the public archive reaches the portal | NEXO Research | [Documented data flow](../README.md#data-flow) |
 
 The diagrams use accessible HTML and CSS in [EditorialFigures.tsx](../src/components/EditorialFigures.tsx).
+
+## Weekly astrophysics
+
+The Neptune plate reuses the institute's `tno-belt.webp` projection of
+catalogued orbits. The Webb plate uses the JADES reference field credited
+above. Neither image locates research candidates. The diagrams
+`two-binaries.svg` and `dusty-giant.svg` are original NEXO schematics,
+with illustrative colours and scales. The count diagrams use a linear
+layout with one dot per selected candidate, independent of sky position.
+The responsive build resizes the full Neptune, distant-orbit and JADES
+fields for the screen, preserving the original files for magnification.

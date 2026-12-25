@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1240" height="800" viewBox="-620 -400 1240 800">
+ <defs>
+  <radialGradient id="bg"><stop stop-color="#0a1b35"/><stop offset="1" stop-color="#030713"/></radialGradient>
+  <radialGradient id="halo"><stop stop-color="#b6dfff"/><stop offset=".28" stop-color="#509aff" stop-opacity=".55"/><stop offset="1" stop-color="#1568ff" stop-opacity="0"/></radialGradient>
+  <radialGradient id="warm"><stop stop-color="#fff5de"/><stop offset=".22" stop-color="#ffb965" stop-opacity=".76"/><stop offset="1" stop-color="#dc5419" stop-opacity="0"/></radialGradient>
+  <g id="a">
+   <circle r="150" fill="url(#halo)"/><circle r="32" fill="#d5e7ff"/><circle r="29" fill="#f3fbff"/>
+  </g>
+  <g id="b">
+   <circle r="90" fill="url(#warm)"/><circle r="19" fill="#ffc383"/><circle r="17" fill="#ffebc0"/>
+  </g>
+  <g id="center" fill="none" stroke="#dcecfe" stroke-width="1.5">
+   <path d="M-11 0H11M0 -11V11"/><circle r="6"/>
+  </g>
+  <g id="ticks" fill="none" stroke="#7095c5" stroke-width="2"><path d="M-534 -328h45m-45 0v45M534 328h-45m45 0v-45"/></g>
+ </defs>
+ <rect x="-620" y="-400" width="1240" height="800" fill="url(#bg)"/>
+ <use xlink:href="#ticks"/><use xlink:href="#ticks" transform="scale(1 -1)"/>
+ <g transform="rotate(-18)">
+  <g stroke="#77a3dd" fill="none" stroke-width="2">
+   <ellipse rx="350" ry="202" stroke-dasharray="5 9"/>
+   <path d="M-350 0H350" stroke-opacity=".28"/>
+  </g>
+  <g transform="translate(-350 0) rotate(41)">
+   <g fill="none" stroke="#a5ceff" stroke-width="2.6"><ellipse rx="76" ry="42"/><ellipse rx="138" ry="76"/></g>
+   <use xlink:href="#a" x="-76"/><use xlink:href="#b" x="138"/><use xlink:href="#center"/>
+  </g>
+  <g transform="translate(350 0) rotate(-28)">
+   <g fill="none" stroke="#a5ceff" stroke-width="2.6"><ellipse rx="68" ry="47"/><ellipse rx="123.5" ry="85.5"/></g>
+   <use xlink:href="#a" x="68"/><use xlink:href="#b" x="-123.5"/><use xlink:href="#center"/>
+  </g>
+ </g>
+ <use xlink:href="#center"/>
+</svg>

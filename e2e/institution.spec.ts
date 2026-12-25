@@ -8,6 +8,7 @@ async function visit(page: Page, route: string) {
 
 test('the DESI plate zooms without changing the field and returns focus, then opens a different observation',async({page})=>{
   await visit(page,'/pt');
+  await page.getByRole('button',{name:'DESI',exact:true}).click();
   const open=page.getByRole('button',{name:'Ampliar campo'});
   await open.focus();
   await open.press('Enter');

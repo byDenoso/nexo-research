@@ -10,6 +10,7 @@ import {href, pageMeta} from '@/lib/seo';
 import {updateLink} from '@/lib/update-links';
 
 const kinds = {
+  campaigns: {pt: 'Campanhas', en: 'Campaigns'},
   catalogue: {pt: 'Catálogo', en: 'Catalogue'},
   software: {pt: 'Software', en: 'Software'},
   site: {pt: 'Site', en: 'Website'}

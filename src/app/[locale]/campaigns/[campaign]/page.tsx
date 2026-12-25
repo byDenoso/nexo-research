@@ -1,3 +1,6 @@
+import {atlasSrcSet} from '@/lib/atlas-images';
+import {Findings} from '@/components/AstroWeek';
+import {isTopic} from '@/lib/astro-week';
 import {notFound} from 'next/navigation';
 import Link from 'next/link';
 import {Arrow} from '@/components/Arrow';
@@ -34,8 +37,10 @@ export default async function CampaignPage({params}: Props) {
     </header>
     <div className={styles.spread}>
       <figure>
-        <img src={study.image} alt={pick(study.caption,locale).split('.')[0]} />
-        <figcaption>{pick(study.caption,locale)}</figcaption>
+        <img src={study.image} srcSet={atlasSrcSet(study.image)} sizes="(max-width: 48rem) 92vw, (min-width: 86rem) 37rem, 44vw"
+          alt={pick(study.caption,locale).split('.')[0]} />
+        <figcaption>{pick(study.caption,locale)}{study.id==='compact-red' &&
+          <> <a className="text-link" href="https://esawebb.org/images/jades5/">{pt?'Imagem original':'Original image'}</a></>}</figcaption>
         {study.related && <Link className="text-link" href={href(locale,study.related)}>
           {study.id === 'pantheon-step' ? (pt ? 'Ver as 10.000 simulações' : 'View the 10,000 simulations') :
             study.related === '/research/galaxies' ? (pt ? 'Pesquisa em galáxias' : 'Galaxy research') :
@@ -47,9 +52,10 @@ export default async function CampaignPage({params}: Props) {
         <p className={styles.reading}>{pick(study.reading,locale)}</p>
         <h2>{pick(study.title,locale)}</h2>
         <p>{pick(study.summary,locale)}</p>
-        <CampaignLinks locale={locale} campaign={study}/>
+        {!isTopic(study.id) && <CampaignLinks locale={locale} campaign={study}/>}
       </div>
     </div>
+    {isTopic(study.id) && <Findings id={study.id} locale={locale}/>}
     <footer><CatalogueReturn locale={locale} />
       <Link href={href(locale,'/campaigns/'+next.id)} className="text-link">{pt ? 'Próxima campanha' : 'Next campaign'} · {pick(next.area,locale)} →</Link>
     </footer>

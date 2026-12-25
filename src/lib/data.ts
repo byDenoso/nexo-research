@@ -63,7 +63,7 @@ export const getProfile = () => profile.parse(json('curated/profile.json'));
 
 const update = z.object({
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-  kind: z.enum(['catalogue', 'software', 'site']),
+  kind: z.enum(['catalogue', 'campaigns', 'software', 'site']),
   title: z.object({'pt-BR': z.string(), en: z.string()}),
   body: z.object({'pt-BR': z.string(), en: z.string()}),
   url: z.string().url().optional()

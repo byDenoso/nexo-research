@@ -97,7 +97,7 @@ test.describe('the server document without scripts', () => {
 test('section motion starts on entry and respects reduced motion', async ({page}) => {
   await page.emulateMedia({reducedMotion: 'no-preference'});
   await page.goto('/pt/data');
-  const source = page.locator('.source-access-section');
+  const source = page.locator('section[aria-labelledby="public-sources"]');
   await expect(source).not.toHaveAttribute('data-scroll-enter', /./);
   await source.scrollIntoViewIfNeeded();
   await expect(source).toHaveAttribute('data-scroll-enter', /^[0-2]$/);

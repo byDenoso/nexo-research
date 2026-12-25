@@ -228,6 +228,7 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
             <div>
               <dt>{pt ? 'Origem do registro' : 'Record origin'}</dt>
               <dd>{item.publicSource ? <>
+                {bundle && <span className="dossier-note">{pt ? 'Análise do NEXO sobre dados públicos.' : 'NEXO analysis of public data.'}</span>}
                 {pt ? 'Data da fonte pública' : 'Public source date'} <time dateTime={item.publicSource.sourceDate}>{fmtDate(item.publicSource.sourceDate, locale)}</time>.
                 <span className="dossier-note">{pick(item.publicSource.review, locale)}</span>
               </> : <>

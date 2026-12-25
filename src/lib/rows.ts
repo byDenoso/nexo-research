@@ -1,3 +1,4 @@
+import {sources, isTopic} from './astro-week.ts';
 import {fmtDate, pick, type Locale} from './i18n.ts';
 import type {Result} from './schemas.ts';
 import type {FamilyRow} from '../components/ResultsBrowser.tsx';
@@ -86,7 +87,7 @@ export function resources(papers: Publication[]) {
     ...CAMPAIGNS.map(c => ({
       path: '/campaigns/' + c.id,
       pt: pick(c.title,'pt'), en: pick(c.title,'en'),
-      keywords: keywords([c.id, c.doi, ...Object.values(c.title), ...Object.values(c.area),
+      keywords: keywords([c.id, c.doi, c.id === 'tnos' ? 'MPC DECam' : '', ...(isTopic(c.id) ? sources[c.id].map(([name])=>name) : []), ...Object.values(c.title), ...Object.values(c.area),
         ...Object.values(c.summary), ...Object.values(c.reading), ...Object.values(c.question)].join(' '))
     })),
     ...papers.map(p => ({

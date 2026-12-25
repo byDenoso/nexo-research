@@ -1,6 +1,6 @@
 # NEXO Research
 
-Public scientific portal of NEXO, an independent research institute in computational and observational cosmology directed by Dener Pereira (Barra Mansa, Brazil). Portuguese (`/pt`) and English (`/en`).
+Public scientific portal of NEXO, an independent research institute in astrophysics and cosmology directed by Dener Pereira (Barra Mansa, Brazil). Portuguese (`/pt`) and English (`/en`).
 
 Next.js (App Router, React Server Components), TypeScript strict, Tailwind CSS 4, MDX, KaTeX, Zod, Vitest, Playwright. Static generation for every page.
 
@@ -8,11 +8,13 @@ Next.js (App Router, React Server Components), TypeScript strict, Tailwind CSS 4
 
 | Route | Content |
 |---|---|
+| `/` | Selectable sky atlas and dated astrophysics findings |
+| `/campaigns`, `/campaigns/[campaign]` | Study questions, reference fields, findings and source links |
 | `/research` | Research lines with their projects and public results |
 | `/results`, `/results/[slug]` | Public test summaries with status, provenance and key figures |
 | `/projects` | Research programmes |
 | `/methods` | Methodology and reproducibility (MDX, equations in KaTeX) |
-| `/data` | The Tower snapshot in use (SHA-256) and the data sets named in the summaries |
+| `/data` | Weekly aggregate CSV and JSON, public catalogue snapshot and cited data sets |
 | `/code` | Public repositories |
 | `/updates` | Public records by update date |
 | `/about`, `/contact` | Researcher and collaboration |
@@ -32,6 +34,12 @@ static pages
 ```
 
 The browser never calls the Tower. If the Tower is unavailable the site keeps the last committed snapshot.
+
+### Weekly campaign findings
+
+The home page, catalogue, research overview, data page and individual campaigns share a
+dated set of aggregate observations. The data build generates the CSV from the dated JSON. See [the editorial procedure](docs/EDITORIAL.md#weekly-campaigns).
+Campaign figures do not increment the count of published catalogue records.
 
 ### Scientific status
 

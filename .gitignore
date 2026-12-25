@@ -15,5 +15,6 @@ data/generated
 public/observatory/packed-v1/
 reproduce/out/
 public/imagery/responsive/
+public/astrophysics-*.csv
 public/records/
 public/share/

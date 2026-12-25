@@ -1,3 +1,4 @@
+import {AstroWeek} from '@/components/AstroWeek';
 import {visualText} from '@/lib/visual-language';
 import {ResearchAreas} from '@/components/ResearchAreas';
 import Link from 'next/link';
@@ -37,8 +38,9 @@ export default async function ResearchPage({params}: {params: Promise<{locale: s
       <PageHead
         kicker={pt ? 'Pesquisa' : 'Research'}
         title={pt ? 'Linhas de pesquisa' : 'Research areas'}
-        lead={pt ? 'A pesquisa abrange cosmologia observacional, modelos de energia escura, primeiras galáxias e astrofísica extragaláctica.' : 'Research covers observational cosmology, dark energy models, the earliest galaxies and extragalactic astrophysics.'}
+        lead={tr(D.research.lead, locale)}
       />
+      <div className="wrap"><AstroWeek locale={locale} compact/></div>
       <ResearchAreas locale={locale} figure={<ResearchObservation locale={locale}/>} areas={LINES.map(line=>{
             const count = results.filter(item => item.lines.includes(line)).length;
             const areaProjects = projects.filter(project => project.line === line);

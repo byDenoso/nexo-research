@@ -14,7 +14,7 @@ export function fold(text: string): string {
 }
 
 // Only fixed, known terms enter these expressions. "ACT" must not match "impact".
-const tokens = new Map(['act','spt','cmb','bao','desi','des','cpl','s8','h0','gaia','erosita','jwst','planck','omegam','w0wa','dr1','dr2']
+const tokens = new Map(['act','mpc','wise','ogle','cfht','spt','cmb','bao','desi','des','cpl','s8','h0','gaia','erosita','jwst','planck','omegam','w0wa','dr1','dr2']
   .map(term => [term, new RegExp('(?:^|[^\\p{L}\\p{N}])'+term+'(?=$|[^\\p{L}\\p{N}])','u')]));
 
 export function matches(haystack: string, query: string) {

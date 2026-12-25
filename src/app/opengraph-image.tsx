@@ -26,7 +26,7 @@ export default async function Image() {
           <img src={mark} alt="" width={266} height={84} />
         </div>
         <div style={{display: 'flex', flexDirection: 'column', gap: 22}}>
-          <div style={{fontSize: 18, letterSpacing: 5, color: '#cfdcff'}}>INDEPENDENT COSMOLOGY RESEARCH</div>
+          <div style={{fontSize: 18, letterSpacing: 5, color: '#cfdcff'}}>ASTROPHYSICS &amp; COSMOLOGY</div>
           <div style={{display: 'flex', flexDirection: 'column', fontSize: 76, fontWeight: 400, letterSpacing: -2, lineHeight: 1.06}}>
             <div style={{display: 'flex'}}><span style={{color: '#79d3e8', fontWeight: 600}}>N</span><span>ature,</span></div>
             <div style={{display: 'flex', alignItems: 'baseline'}}><span style={{color: '#79d3e8', fontWeight: 600}}>Ex</span><span>ploration&nbsp;&amp;&nbsp;</span><span style={{color: '#79d3e8', fontWeight: 600}}>O</span><span>rigins</span></div>

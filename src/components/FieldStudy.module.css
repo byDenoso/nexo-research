@@ -1,35 +1,84 @@
-/* Keep every data pixel visible. Framing, labels and controls live outside the plate. */
-.open {
-  display:block; width:100%; padding:0; border:0; color:var(--ink); background:none;
-  cursor:zoom-in; text-align:left;
+.plate {min-width:0;align-self:center}
+.mount {position:relative;touch-action:pan-y pinch-zoom}
+.sky {display:block;width:100%;height:auto;aspect-ratio:1.72;object-fit:contain;cursor:zoom-in;user-select:none}
+.caption {
+  display:grid;grid-template-columns:auto 1fr auto;gap:1.05rem;align-items:center;
+  min-height:calc(2.8em + 1.6rem);padding:.65rem 0 .95rem;
+  font-size:.89rem;line-height:1.4;text-decoration:none;color:#bdcbe2;text-wrap:pretty;
 }
-.rail,.expand,.top,.tools,.dialog button {display:flex; align-items:center}
-.rail {justify-content:space-between; gap:.55rem; min-height:44px}
-.rail > span:first-child {font:500 .77rem/1.4 var(--font-mono);letter-spacing:.045em}
-.credit {color:var(--muted);letter-spacing:0}
-.expand {flex:none; gap:.55rem; color:var(--accent); font-size:.95rem; font-weight:620}
-.mount {display:block; position:relative}
-.mount::before,.mount::after {
-  content:""; position:absolute; z-index:1; pointer-events:none; width:1.15rem; aspect-ratio:1;
-  border:solid var(--accent); border-width:2px 0 0 2px; inset:-5px auto auto -5px;
+.counter {font:500 .8rem/1.3 var(--font-mono);color:var(--sky-ice);letter-spacing:.04em}
+.counter i {font-style:normal;color:#8096b8;margin:0 .43em}
+.caption strong {font-weight:610;color:var(--sky-text)}
+.caption svg {color:var(--sky-ice)}
+.caption:hover span:nth-child(2),.rail .expand:hover {text-decoration:underline;text-underline-offset:.25em}
+.rail,.switcher,.expand,.top,.tools,.dialog button {display:flex;align-items:center}
+.rail {grid-column:1/-1;border-top:1px solid var(--sky-line);justify-content:space-between;gap:1rem}
+.switcher {flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:60rem}
+.rail button {
+  display:flex;align-items:center;justify-content:center;gap:clamp(.52rem,1vw,1rem);cursor:pointer;
+  color:#c2d0e6;background:none;border:0;padding:0;font:560 1rem/1.35 var(--font-sans);min-height:44px;
 }
-.mount::after {inset:auto -5px -5px auto; border-width:0 2px 2px 0}
-.open:is(:hover,:focus-visible) .expand {text-decoration:underline; text-underline-offset:.23em}
-@media(max-width:66rem) and (min-width:53rem),(max-width:27.5rem) {
-  .credit {display:block; font:400 .68rem/1.45 var(--font-mono)}
-  .rail {padding-bottom:.4rem}
-  .rail>span:first-child {font-size:.7rem}
+.switcher button {position:relative;min-height:clamp(4rem,5.5vw,5rem);width:100%}
+.switcher button::before {
+  content:'';position:absolute;inset:-1px 0 auto;height:3px;background:currentColor;
+  transform:scaleX(0);transform-origin:center;
+}
+.switcher svg {color:#98b6e8;width:clamp(1.65rem,2.45vw,2.35rem);height:auto}
+.rail button[aria-pressed=true] {color:#a9ccff;background:#7eb0ff13}
+.switcher button[aria-pressed=true]::before {transform:scaleX(1)}
+.rail button:hover {color:white;background:#a6c8ff14}
+.rail button:is([aria-pressed=true],:hover) svg {color:inherit}
+.rail .expand {color:var(--sky-text);gap:.6rem;padding-inline:.6rem;font-size:.93rem}
+.credit {color:inherit;text-underline-offset:.15em}
+@media(max-width:67rem) {
+  .caption {font-size:.845rem;gap:.65rem}
+  .rail button {font-size:.92rem}
+}
+@media(min-width:53.01rem) and (max-height:59rem) {
+  .sky {height:clamp(16rem,41svh,23rem)}
+  .caption {min-height:calc(2.8em + 1rem);padding:.35rem 0 .65rem}
+  .switcher button {min-height:3.6rem}
+}
+@media(max-width:53rem) {
+  .mount {max-width:37rem;margin:auto}
+  .rail {gap:.42rem}
+  .caption {max-width:37rem;margin:auto;min-height:calc(2.8em + 1.45rem);padding:.55rem 0 .9rem}
+}
+@media(max-width:45rem) {
+  .rail .expand span {display:none}
+  .rail .expand {width:44px;padding:0}
+  .switcher button {flex-direction:column;gap:.18rem;font-size:.8rem;min-height:4.2rem}
+  .switcher button svg {width:1.65rem}
+}
+@media(max-width:31rem) {
+  .caption {font-size:.8rem;gap:.62rem}
+  .counter {font-size:.72rem}
+  .counter i {margin:0 .2em}
+  .plate .caption svg {width:16px}
+  .mount {margin-inline:-.55rem}
+}
+@media(min-width:23rem) and (max-width:31rem) and (max-height:54rem){
+  .sky {aspect-ratio:1.91}
+  .caption {min-height:calc(2.8em + 1.1rem);padding:.35rem 0 .75rem}
+  .switcher button {min-height:3.8rem}
+}
+@media(max-width:23rem) {
+  .rail {gap:0}
+  .switcher button {font-size:.72rem}
+  .counter {display:none}
+  .caption {grid-template-columns:1fr auto;margin-inline:0}
+}
+@media(max-width:20rem) {
+  .switcher button {font-size:.655rem}
+  .rail .expand {width:35px}
+  .caption {min-height:calc(4.2em + 1.45rem)}
 }
 @media(prefers-reduced-motion:no-preference) {
-  .mount::before,.mount::after,.expand svg {transition:translate var(--nx-follow),scale var(--nx-follow)}
-  .mount::before {animation:register .55s var(--nx-cinematic-ease) 80ms backwards !important; transform-origin:top left}
-  .mount::after {animation:register .55s var(--nx-cinematic-ease) 155ms backwards !important; transform-origin:bottom right}
-  .open:is(:hover,:focus-visible) .mount::before {translate:-3px -3px}
-  .open:is(:hover,:focus-visible) .mount::after {translate:3px 3px}
-  .open:is(:hover,:focus-visible) .expand svg {scale:1.15}
+  .switcher button::before,.rail button svg {transition:transform var(--nx-follow)}
+  .rail button {transition:color var(--nx-response),background-color var(--nx-response)}
+  .rail button:hover svg {transform:scale(1.09)}
 }
-@keyframes register {from {transform:scale(.15); opacity:0} to {transform:none; opacity:1}}
-
+@media print {.caption,.caption strong {color:black}}
 .dialog {
   position:fixed; inset:0; margin:auto; border:0; width:100%; height:100dvh; max-width:none; max-height:none;
   padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
@@ -46,8 +95,8 @@
 /* Even a near-zero global reduced-motion duration can defer width by
    one frame and lose the zoom centre. The raster and its locator never tween. */
 .viewport,.overview span {transition-property:none !important}
-.viewport {width:calc(var(--magnification) * 100%); flex:none; display:grid; place-items:center; margin:auto; aspect-ratio:9/5}
-@supports(width:1cqw) {.viewport {width:calc(var(--magnification) * min(100cqw,180cqh))}}
+.viewport {width:calc(var(--magnification) * 100%); flex:none; display:grid; place-items:center; margin:auto; aspect-ratio:var(--ratio)}
+@supports(width:1cqw) {.viewport {width:calc(var(--magnification) * min(100cqw,100cqh * var(--ratio)))}}
 .viewport img {width:100%; height:100%; min-width:0; min-height:0; object-fit:contain; user-select:none}
 .top,.tools {justify-content:space-between; gap:.75rem; flex-wrap:wrap}
 .top strong {font:500 1rem var(--font-mono); letter-spacing:.08em}
@@ -61,15 +110,15 @@
 .dialog button:is([aria-pressed=true],:focus-visible) {background:#e8efff; color:#05132d}
 .tools p {flex:1; color:#cfdcf8; font-size:.93rem; line-height:1.45; text-align:center}
 .tools .overview {
-  position:relative; display:block; width:7.3rem; aspect-ratio:9/5; overflow:hidden;
+  position:relative; display:block; width:7.3rem; aspect-ratio:var(--ratio); overflow:hidden;
   cursor:crosshair; padding:0; border:0; box-shadow:0 0 0 1px #63738e;
 }
 .overview:disabled {opacity:.65;cursor:default}
 .overview img {display:block;width:100%;height:100%;object-fit:contain}
 .overview span {position:absolute;inset:0;border:1.5px solid white;box-shadow:0 0 0 100vw #0307168f;pointer-events:none}
 .overview:disabled span {border-color:transparent; box-shadow:none}
-:global(html:not([data-js])) .open {pointer-events:none}
-:global(html:not([data-js])) .expand {display:none}
+:global(html:not([data-js])) .sky {pointer-events:none}
+:global(html:not([data-js])) .rail {display:none}
 .dialog :focus-visible {outline:3px solid #bed4ff; outline-offset:2px}
 @media(max-width:45rem) {
   .tools p {order:1;flex-basis:100%;font-size:.84rem;text-align:left}
@@ -91,4 +140,4 @@
   .dialog button:not(.overview):active {transform:scale(.96)}
 }
 @keyframes appear {from {opacity:.7;translate:0 5px} to {opacity:1;translate:none}}
-@media print {.dialog,.expand {display:none!important}}
+@media print {.dialog,.rail {display:none!important}}
