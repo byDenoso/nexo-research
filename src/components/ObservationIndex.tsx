@@ -3,6 +3,7 @@
 import {useState} from 'react';
 import Link from 'next/link';
 import type {Locale} from '@/lib/i18n';
+import {FieldPreview} from './FieldSurface';
 import {Arrow} from './Arrow';
 import styles from './ObservationIndex.module.css';
 
@@ -51,7 +52,9 @@ export function ObservationIndex({locale}:{locale:Locale}) {
       <div className={styles.frame} id="observing-plate">
         <div key={item.id} className={styles.mount} data-observing-frame data-changed={switched ? '' : undefined}
           data-direction={backward ? 'back' : 'ahead'}>
-          <img src={item.src} loading="lazy" alt={item.name} width="1200" height="600" decoding="async"/>
+          <FieldPreview field="map" locale={locale}>
+            <img src={item.src} draggable={false} loading="lazy" alt={item.name} width="1200" height="600" decoding="async"/>
+          </FieldPreview>
           <span className={styles.collimator} aria-hidden="true" />
         </div>
         <small key={item.credit}>{item.credit}</small>

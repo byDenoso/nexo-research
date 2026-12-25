@@ -124,7 +124,7 @@ export function AstroWeek({locale,compact=false}:{compact?:boolean} & Props) {
             <p>{n.finding}</p>
             <Link prefetch={false} href={studyUrl(locale,id)}>{n.link} <Arrow/></Link>
           </div>
-          <StudyChart id={id} locale={locale} title={n.caption}/>
+          <StudyChart key={id} id={id} locale={locale} title={n.caption}/>
         </>
       };
     })}/>}
@@ -142,7 +142,7 @@ export function Findings({id,locale}:{id: Topic} & Props) {
       <p>{n.detail}</p>
     </div>
     <div>
-      <StudyChart id={id} locale={locale} title={n.caption}/>
+      <StudyChart key={id} id={id} locale={locale} title={n.caption}/>
       <div className={styles.links}>
         <a href={weekTable} download>{pt?'Baixar tabela (CSV)':'Download table (CSV)'} <span aria-hidden="true">↓</span></a>
         <a href={weekFile} download>{pt?'Baixar contagens (JSON)':'Download counts (JSON)'} <span aria-hidden="true">↓</span></a>

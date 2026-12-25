@@ -2,9 +2,9 @@
   --gap:clamp(1rem,2.25vw,2.1rem);
   border-top:1px solid var(--line); padding-block:clamp(1.35rem,2.45vw,2.35rem) 0;
 }
-.mast,.row>div:first-child {display:flex; flex-wrap:wrap; gap:.45rem 1.2rem; align-items:baseline;justify-content:space-between}
+.mast,.row>span:first-child {display:flex; flex-wrap:wrap; gap:.45rem 1.2rem; align-items:baseline;justify-content:space-between}
 .week .mast h2 {margin:0;font-size:clamp(1.6rem,2.6vw,2.42rem);font-weight:590;letter-spacing:-.04em;line-height:1.12;color:var(--ink)}
-.mast>span,.date,.instrument,.stages>div>span,.sample h4 {
+.mast>span,.date,.instrument,.stages>button>span:first-child,.sample>span:first-child {
   font:500 .76rem/1.5 var(--font-mono);text-transform:uppercase;letter-spacing:.07em;color:var(--muted)
 }
 .choices {margin-top:clamp(1.15rem,1.8vw,1.8rem);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line)}
@@ -49,8 +49,8 @@
 .progress .track {margin:0;flex:1;height:.44rem}
 .progress b {font:500 .92rem/1.4 var(--font-mono);color:var(--accent)}
 .stages,.groups {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.55rem,1.45vw,1.4rem);font-size:1rem;line-height:1.35}
-.stages>div,.groups>div {display:flex;flex-direction:column;gap:.1rem;min-width:0}
-.stages>div+div,.groups>div+div {border-left:1px solid var(--line);padding-left:clamp(.55rem,1.45vw,1.4rem)}
+.stages>button,.groups>button {display:flex;flex-direction:column;gap:.1rem;min-width:0}
+.stages>button+button,.groups>button+button {border-left:1px solid var(--line);padding-left:clamp(.55rem,1.45vw,1.4rem)}
 .stages small {display:block;font-size:.9rem;color:var(--muted)}
 .dots {width:min(100%,9.6rem);aspect-ratio:2;color:var(--accent);margin:.55rem 0}
 .dots svg {display:block}
@@ -59,14 +59,14 @@
 .stages .dots {width:100%;aspect-ratio:auto;height:clamp(3rem,6vw,4.8rem)}
 .stages .dots svg {width:min(100%,9.6rem);max-height:100%}
 .groups .dots {aspect-ratio:40/15;width:100%;margin:0 0 .8rem}
-.row {font-size:.95rem;line-height:1.4;font-variant-numeric:tabular-nums;margin:.68rem 0}
-.row>div:first-child {gap:.15rem .6rem}
-.row strong {font-weight:600;color:var(--accent)}
-.track {height:.53rem;background:color-mix(in srgb,var(--muted) 15%,transparent);margin-top:.35rem}
+.row {display:block;font-size:.95rem;line-height:1.4;font-variant-numeric:tabular-nums;margin:.68rem 0}
+.row>span:first-child {gap:.15rem .6rem}
+.row b {font-weight:600;color:var(--accent)}
+.track {display:block;height:.53rem;background:color-mix(in srgb,var(--muted) 15%,transparent);margin-top:.35rem}
 .track span {display:block;height:100%;background:var(--accent)}
 .track [data-model] {background:repeating-linear-gradient(-55deg,var(--accent) 0 2px,transparent 2px 4px)}
-.sample+.sample {margin-top:1.25rem}
-.sample h4 {margin:0}
+.sample+.sample {margin-top:.65rem}
+.sample>span:first-child {margin:0}
 .sample .row {margin:.36rem 0}
 .compact {padding:1.8rem 0;border-top:0}
 .compact .mast h2 {font-size:clamp(1.45rem,2vw,2rem)}
@@ -143,12 +143,12 @@
 @media (max-width:36rem) {
   .week .mast h2 {font-size:1.62rem}
   .mast>span,.date {font-size:.7rem;letter-spacing:.04em}
-  .instrument,.stages>div>span {font-size:.66rem;letter-spacing:.05em}
+  .instrument,.stages>button>span:first-child {font-size:.66rem;letter-spacing:.05em}
   .choices strong {font-size:2.72rem}
   .week .choices .meaning {font-size:.96rem}
   .stages,.groups,.stages small {font-size:.84rem}
   .chart h3 {font-size:1.04rem}
-  .row {margin:.95rem 0}
+  .row {margin:.6rem 0}
 }
 @media(max-width:23rem) {
   .week .choices :is(a,button) {--inset:.58rem}
@@ -169,3 +169,67 @@
   .week,.panel,.finding {break-inside:avoid}
   .choices button::after,.choices button svg {display:none}
 }
+
+/* The readout follows a group, so the chart scale never has to change. */
+.chart button {
+  position:relative;text-align:start;background:none;color:inherit;font:inherit;
+  width:100%;border:0;padding:.4rem 0 .72rem;cursor:pointer;
+}
+.chart>button {display:block;padding-block:.22rem}
+.chart button[aria-pressed=true] {color:var(--accent)}
+.chart button::after{
+  content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--accent);
+  transform:scaleX(0);transform-origin:left
+}
+.chart button[aria-pressed=true]::after {transform:scaleX(1)}
+.chart>button::after {
+  inset:.4rem auto .4rem -.54rem;height:auto;width:2px;
+  transform:scaleY(0);transform-origin:center
+}
+.chart>button[aria-pressed=true]::after {transform:scaleY(1)}
+.chart [data-reading]:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+.chart .track {overflow:hidden}
+.chart .track span {position:relative;overflow:hidden}
+.chart .dots {display:block}
+.readout {
+  display:flex;align-items:center;gap:.8rem;min-height:3.65rem;padding:.7rem 0;
+  color:var(--accent);border-block:1px solid var(--line);line-height:1.35;font-size:.94rem;
+}
+.readout svg {flex-shrink:0}
+.readout b {font-size:1.28rem;letter-spacing:-.035em;font-weight:600;font-variant-numeric:tabular-nums}
+.readout span {color:var(--muted)}
+:global(html:not([data-js])) .chart button {pointer-events:none;color:inherit}
+:global(html:not([data-js])) .chart button::after,:global(html:not([data-js])) .readout {display:none}
+@media(max-width:36rem){
+  .readout {gap:.5rem;font-size:.87rem}
+  .readout b {font-size:1.12rem}
+  .readout svg {width:27px}
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .chart button {transition:color var(--nx-response)}
+  .chart button::after {transition:transform .38s var(--nx-cinematic-ease)}
+  .readout circle {transition:stroke-dashoffset .62s var(--nx-cinematic-ease)}
+  /* The institutional stylesheet disables keyframes by default. Opt in here only. */
+  .chart[data-shown] .dots path {animation:plot .51s var(--nx-cinematic-ease) var(--plot-delay) backwards !important}
+  .chart[data-shown] .track span {animation:plot .83s var(--nx-cinematic-ease) backwards !important}
+  .chart[data-shown] .row+.row .track span {animation-delay:.14s !important}
+  .chart[data-shown] :is(button:hover,button:focus-visible) .dots path {
+    /* Preserve the completed reveal when the pointer leaves a column. */
+    animation:plot .51s var(--nx-cinematic-ease) var(--plot-delay) backwards,illuminate .54s ease-out var(--plot-delay) !important
+  }
+  .chart button:is(:hover,:focus-visible) .track span::after {
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(90deg,transparent,#ffffff8a,transparent);
+    animation:scan .85s ease-out both !important
+  }
+  .choices :is(a,button):is(:hover,:focus-visible) svg {animation:point .66s ease-out !important}
+  .choices :is(button,a):is(:hover,:focus-visible) strong {translate:0 -.12rem}
+  .choices strong {transition:translate var(--nx-follow)}
+  .index a img {transition:filter var(--nx-follow)}
+  .index a:is(:hover,:focus-visible) img {filter:brightness(1.24) saturate(1.24)}
+}
+@keyframes plot {from {clip-path:inset(0 100% 0 0)} to {clip-path:inset(0)}}
+@keyframes illuminate {0%,100% {opacity:1} 30% {opacity:.45;filter:drop-shadow(0 0 3px var(--accent))}}
+@keyframes scan {from {translate:-100%} to {translate:100%}}
+@keyframes point {35% {translate:0 5px} 65% {translate:0 -1px} 100% {translate:0 0}}
+@media print {.chart button::after,.readout {display:none}}

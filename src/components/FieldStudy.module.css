@@ -141,3 +141,80 @@
 }
 @keyframes appear {from {opacity:.7;translate:0 5px} to {opacity:1;translate:none}}
 @media print {.dialog,.rail {display:none!important}}
+
+/* Canvas and the readout share the plate's coordinate system. The original
+   picture remains the only click target and the only content in print. */
+.surface {position:relative;isolation:isolate;overflow:clip;line-height:0}
+.surface img {display:block}
+.surface .overlay,.mode {pointer-events:none;position:absolute}
+.surface .overlay {
+  inset:50% auto auto 50%;transform:translate(-50%,-50%);max-width:none;
+  visibility:hidden;opacity:0;z-index:1
+}
+.surface[data-running] .overlay {visibility:visible}
+.mode {
+  left:.65rem;bottom:.45rem;z-index:2;padding:.3rem .55rem;border-left:2px solid #9fc6ff;
+  color:#d7e9ff;background:#050812d9;font:500 clamp(.6rem,.97vw,.7rem)/1.4 var(--font-mono);
+  text-transform:uppercase;letter-spacing:.075em;opacity:0
+}
+.surface[data-running] .mode {opacity:1}
+.surface[data-field=dusty-giants] .mode {color:#ffe6b8;border-color:#ffbd71}
+.surface:not(.mount .surface) {cursor:crosshair}
+.rail .play {gap:.55rem;color:#c6dbfc;font-size:.93rem;min-width:6.1rem}
+.rail .play svg {color:#9fc6ff}
+.rail .expand,.rail .play {border-radius:3px}
+.rail .expand {white-space:nowrap}
+:global(html:not([data-js])) .rail .play {display:none}
+@media(min-width:53.01rem) and (max-width:68rem) {
+  .rail {gap:.4rem}
+  .rail .play,.rail .expand {min-width:44px;padding:0 .5rem}
+  .rail .play span,.rail .expand span {display:none}
+}
+@media(max-width:53rem) {
+  .rail .play {min-width:44px}
+  .rail .play span {display:none}
+  .rail .expand span {display:none}
+  .rail .expand {padding:0;width:44px}
+}
+@media(max-width:32rem) {
+  .rail {gap:0}
+  .switcher button {font-size:clamp(.625rem,2.85vw,.8rem)}
+  .rail .play,.rail .expand {min-width:0;width:clamp(32px,10vw,44px)}
+  .mode {font-size:.56rem;bottom:.2rem;left:.25rem}
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .mode {transition:opacity .18s ease;transition-delay:0s}
+  .surface[data-running] .mode {transition-delay:.09s}
+  .caption svg {transition:translate .28s var(--nx-cinematic-ease)}
+  .caption:is(:hover,:focus-visible) svg {translate:5px 0}
+  .switcher button:is(:hover,:focus-visible)::before {transform:scaleX(.62)}
+  .switcher button[aria-pressed=true]::before {transform:scaleX(1)}
+  .switcher button:is(:hover,:focus-visible) svg {filter:drop-shadow(0 0 5px #77baff7a)}
+  .switcher button:is(:hover,:focus-visible) svg circle,.switcher button:is(:hover,:focus-visible) svg>g {
+    transform-origin:18px 18px;animation:orbit-icon .82s cubic-bezier(.22,.75,.3,1) !important
+  }
+  .switcher button:is(:hover,:focus-visible) svg [stroke-dasharray] {animation:trace-icon 1s ease-out !important}
+  .rail .play:is(:hover,:focus-visible) svg {transform:scale(1.18)}
+  .expand:is(:hover,:focus-visible) svg {transform:scale(1.23)}
+}
+@keyframes orbit-icon {from {rotate:-42deg} 55% {rotate:9deg} to {rotate:0deg}}
+@keyframes trace-icon {from {stroke-dashoffset:36} to {stroke-dashoffset:0}}
+@media print,(prefers-reduced-motion:reduce) {
+  .rail .play,.surface .overlay,.mode {display:none!important}
+}
+
+.preview {position:relative;touch-action:pan-y pinch-zoom}
+.preview .play {
+  position:absolute;inset:auto .4rem .4rem auto;z-index:3;
+  display:grid;place-items:center;cursor:pointer;
+  border:none;padding:0;color:#dfedff;background:#041127c9;width:44px;height:44px;border-radius:50%
+}
+.preview .play:is(:hover,:focus-visible) {background:#154bd2;color:white}
+.preview .play:focus-visible {outline:2px solid white;outline-offset:2px}
+:global(html:not([data-js])) .preview .play {display:none}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .preview .play {transition:background-color var(--nx-follow)}
+  .preview .play svg {transition:scale var(--nx-follow)}
+  .preview .play:is(:hover,:focus-visible) svg {scale:1.19}
+}
+@media print,(prefers-reduced-motion:reduce) {.preview .play {display:none}}

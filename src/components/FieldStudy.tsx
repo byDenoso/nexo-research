@@ -6,6 +6,7 @@ import type {Locale} from '@/lib/i18n';
 import Link from 'next/link';
 import {Arrow} from './Arrow';
 import {FieldIcon} from './FieldIcon';
+import {FieldSurface, PlayField, usePlayback} from './FieldSurface';
 import {studyPath, useStudy} from './StudySelection';
 import styles from './FieldStudy.module.css';
 
@@ -60,6 +61,12 @@ export function FieldStudy({locale}: {locale: Locale}) {
   const [scale, zoom] = useState(1);
   const anchor = useRef<{x: number; y: number} | null>(null);
   const [loaded, open] = useState(false);
+  const [playing, play] = usePlayback();
+  function enlarge(){
+    play(false);
+    open(true);
+    modal.current?.showModal();
+  }
   const drag = useRef<{x: number; y: number; left: number; top: number} | null>(null);
   const label = pt ? 'Ampliar campo' : 'Enlarge field';
 
@@ -130,13 +137,15 @@ export function FieldStudy({locale}: {locale: Locale}) {
             choose(plates[nextIndex(dx<0?1:-1)]!.id);
           }
         }}>
-        <picture key={plate.src}>
-          {plate.id==='desi' && <source type="image/webp" srcSet="/imagery/responsive/desi-hero-960.webp 960w, /imagery/responsive/desi-hero-1440.webp 1440w, /imagery/responsive/desi-hero-1800.webp 1800w"
-            sizes="(min-width: 86rem) 43rem, (min-width: 53rem) 50vw, 92vw" />}
-          <img src={plate.src} srcSet={atlasSrcSet(plate.src)} sizes="(min-width: 86rem) 43rem, (min-width: 53rem) 50vw, 92vw"
-            width={plate.width} height={plate.height} alt="" fetchPriority="high" className={styles.sky}
-            onClick={()=>{open(true);modal.current?.showModal();}} />
-        </picture>
+        <FieldSurface field={field} locale={locale} playing={playing}>
+          <picture key={plate.src}>
+            {plate.id==='desi' && <source type="image/webp" srcSet="/imagery/responsive/desi-hero-960.webp 960w, /imagery/responsive/desi-hero-1440.webp 1440w, /imagery/responsive/desi-hero-1800.webp 1800w"
+              sizes="(min-width: 86rem) 43rem, (min-width: 53rem) 50vw, 92vw" />}
+            <img src={plate.src} srcSet={atlasSrcSet(plate.src)} sizes="(min-width: 86rem) 43rem, (min-width: 53rem) 50vw, 92vw"
+              width={plate.width} height={plate.height} alt="" fetchPriority="high" className={styles.sky}
+              draggable={false} onClick={enlarge} />
+          </picture>
+        </FieldSurface>
       </div>
       <Link id="field-caption" className={styles.caption} href={studyPath(locale,field)} prefetch={false}>
         <span aria-hidden="true" className={styles.counter}>0{index+1}<i>/</i>05</span>
@@ -155,8 +164,9 @@ export function FieldStudy({locale}: {locale: Locale}) {
           }}
           onClick={()=>choose(p.id)}><FieldIcon field={p.id}/>{p.name}</button>)}
       </div>
+      <PlayField locale={locale} playing={playing} controls="sky-plate" toggle={()=>play(p=>!p)}/>
       <button type="button" className={styles.expand} aria-label={label} aria-describedby="field-caption" aria-haspopup="dialog"
-        onClick={()=>{open(true);modal.current?.showModal();}}>
+        onClick={enlarge}>
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7">
           <path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/>
         </svg>

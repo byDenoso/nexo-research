@@ -5,7 +5,7 @@ import type {gsap} from 'gsap';
 import styles from './SimulationGuide.module.css';
 
 // Keep the server-rendered figure, both counts and the export controls intact.
-// Only the annotation underlines move. Nothing needs JavaScript to be readable.
+// Hovering links each annotation to the corresponding symbols. Nothing needs JavaScript to be readable.
 export function SimulationGuide({children, className = ''}: {children: ReactNode; className?: string}) {
   const ref = useRef<HTMLElement>(null);
 

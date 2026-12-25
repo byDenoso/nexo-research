@@ -1,4 +1,5 @@
 import {atlasSrcSet} from '@/lib/atlas-images';
+import {FieldPreview} from '@/components/FieldSurface';
 import {Findings} from '@/components/AstroWeek';
 import {isTopic} from '@/lib/astro-week';
 import {notFound} from 'next/navigation';
@@ -28,6 +29,8 @@ export default async function CampaignPage({params}: Props) {
   const study = CAMPAIGNS.find(c => c.id === campaign);
   if (!isLocale(locale) || !study) notFound();
   const pt = locale === 'pt';
+  const image = <img draggable={false} src={study.image} srcSet={atlasSrcSet(study.image)} sizes="(max-width: 48rem) 92vw, (min-width: 86rem) 37rem, 44vw"
+    alt={pick(study.caption,locale).split('.')[0]} />;
   const next = CAMPAIGNS[(CAMPAIGNS.indexOf(study)+1) % CAMPAIGNS.length]!;
   return <article className={'wrap '+styles.study}>
     <nav><Link className="text-link" href={href(locale,'/campaigns')}>← {pt ? 'Campanhas' : 'Campaigns'}</Link></nav>
@@ -37,8 +40,7 @@ export default async function CampaignPage({params}: Props) {
     </header>
     <div className={styles.spread}>
       <figure>
-        <img src={study.image} srcSet={atlasSrcSet(study.image)} sizes="(max-width: 48rem) 92vw, (min-width: 86rem) 37rem, 44vw"
-          alt={pick(study.caption,locale).split('.')[0]} />
+        {isTopic(study.id)?<FieldPreview field={study.id} locale={locale}>{image}</FieldPreview>:image}
         <figcaption>{pick(study.caption,locale)}{study.id==='compact-red' &&
           <> <a className="text-link" href="https://esawebb.org/images/jades5/">{pt?'Imagem original':'Original image'}</a></>}</figcaption>
         {study.related && <Link className="text-link" href={href(locale,study.related)}>

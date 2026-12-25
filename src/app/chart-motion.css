@@ -66,3 +66,20 @@
 @media (prefers-reduced-motion: reduce) {
   .chart-inspector *, .plate-bin rect, .chart-frame, .model-curve-inspector [data-curve], .nx-fit-bar { transition: none !important; animation: none !important; }
 }
+
+@media screen and (prefers-reduced-motion:no-preference) {
+  /* Keep the data underneath fixed while the selected mark gains a halo. */
+  .chart-inspector [data-chart-active] > circle:not(.chart-hit),
+  .chart-inspector circle[data-chart-active] {
+    animation:nx-acquire .54s ease-out !important;
+  }
+  .chart-inspector .chart-reading[data-reading] {
+    animation:nx-inspect .22s var(--nx-cinematic-ease) !important
+  }
+  @keyframes nx-acquire {
+    35% {filter:drop-shadow(0 0 3px var(--accent))}
+  }
+  @keyframes nx-inspect {
+    from {translate:0 .4rem} to {translate:0 0}
+  }
+}

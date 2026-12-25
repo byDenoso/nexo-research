@@ -29,7 +29,7 @@ export function WeekSelector({locale, entries}: {
         <noscript><a href={entry.url}>{entry.label}</a></noscript>
       </div>)}
     </div>
-    <div id="week-display" aria-live="polite" aria-atomic="true">
+    <div id="week-display" aria-live="polite" aria-relevant="additions">
       <div key={selected.id} className={styles.panel}>{selected.panel}</div>
     </div>
   </>;

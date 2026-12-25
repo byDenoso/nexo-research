@@ -4,6 +4,7 @@ import {AstroWeek} from '@/components/AstroWeek';
 import {counts, fields, week, number} from '@/lib/astro-week';
 import {StudyIntro, StudyLink, StudyKicker, StudyHeadline, StudyProvider} from '@/components/StudySelection';
 import {FieldStudy} from '@/components/FieldStudy';
+import {ProgrammeImage} from '@/components/ProgrammeImage';
 import {ObservationIndex} from '@/components/ObservationIndex';
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
@@ -193,9 +194,9 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
         <div className={styles.tiles}>
           {t.tiles.map(([title, detail, path, image], index) => (
             <Link key={path} href={href(locale, path)} prefetch={false} className={styles.tile} data-image={image} data-reveal style={{'--i': index} as React.CSSProperties}>
-              <span className={styles.frame}><img src={images[index]!.startsWith('/')?images[index]:'/imagery/' + images[index]+'.jpg'} loading="lazy" alt=""
+              <ProgrammeImage><img src={images[index]!.startsWith('/')?images[index]:'/imagery/' + images[index]+'.jpg'} loading="lazy" alt=""
                 srcSet={images[index]!.startsWith('/')?atlasSrcSet(images[index]!):[400,800].map(w=>'/imagery/responsive/'+images[index]+'-'+w+'.webp '+w+'w').join(', ')}
-                sizes="(min-width: 86rem) 19rem, (min-width: 62rem) 23vw, (min-width: 38rem) 45vw, 92vw" /></span>
+                sizes="(min-width: 86rem) 19rem, (min-width: 62rem) 23vw, (min-width: 38rem) 45vw, 92vw" /></ProgrammeImage>
               <div>
               <span className={styles.go}><Arrow /></span>
               <strong><span className={styles.kicker} aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>{title}</strong>

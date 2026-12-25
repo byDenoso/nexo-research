@@ -76,3 +76,12 @@ with illustrative colours and scales. The count diagrams use a linear
 layout with one dot per selected candidate, independent of sky position.
 The responsive build resizes the full Neptune, distant-orbit and JADES
 fields for the screen, preserving the original files for magnification.
+
+### Interactive viewing
+
+The atlas draws a temporary layer on pointer input or explicit playback. The Neptune
+effect repels brightness peaks in the displayed projection. Blended points can
+share a peak. The stellar orbits and dust grains illustrate motion without a time
+scale. The Webb and observatory lenses enlarge the underlying image by 2.5×.
+The DESI ring highlights pixels within a band of the displayed projection.
+The enlarged viewer, printed figures, counts and downloads retain the source data.

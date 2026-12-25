@@ -21,3 +21,17 @@
     transform: scaleX(var(--nx-guide-x, 0));
   }
 }
+
+/* Link each pattern to its legend without moving or adding samples. */
+@media screen and (hover:hover) {
+  .guide>svg>path {cursor:crosshair}
+  .guide:has(>ul>li:first-child:hover,>svg>path:first-of-type:hover)>svg>path:last-of-type,
+  .guide:has(>ul>li:last-child:hover,>svg>path:last-of-type:hover)>svg>path:first-of-type {opacity:.35}
+  .guide:has(>svg>path:first-of-type:hover)>ul>li:first-child,
+  .guide:has(>svg>path:last-of-type:hover)>ul>li:last-child,
+  .guide>ul>li:hover {background:color-mix(in srgb,var(--accent) 8%,transparent)}
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .guide>svg>path {transition:opacity .35s ease-out}
+  .guide>ul>li {transition:background-color var(--nx-follow)}
+}

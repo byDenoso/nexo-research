@@ -122,7 +122,7 @@
   gap:2rem clamp(1rem,2vw,2rem); margin-top:var(--section-head-space);
 }
 .tile {display:block; position:relative; min-width:0; color:var(--muted); line-height:1.5; text-decoration:none}
-.frame {display:grid; overflow:clip; min-width:0; min-height:0; background:#070b14}
+.frame {position:relative;display:grid; overflow:clip; min-width:0; min-height:0; background:#070b14}
 .tile img {width:100%; aspect-ratio:1.55; object-fit:cover}
 .tile[data-image="stars"] img,.tile[data-image="orbits"] img {object-fit:contain; background:#05070b}
 .tile>div {border-top:1px solid var(--line); margin-top:.75rem; padding-top:.85rem}
@@ -234,8 +234,24 @@
   padding-top:clamp(1.35rem,2.55vw,2.45rem); border-top:1px solid var(--line);
 }
 
-/* Motion is isolated to the paper, instrument UI and linked thumbnails.
-   The observed DESI field and both cohorts have their final geometry at first paint. */
+/* Programmes share the atlas viewfinder. It follows the pointer on hover
+   and stays centred on keyboard focus. */
+.frame>svg {
+  position:absolute;left:var(--aim-x,50%);top:var(--aim-y,50%);translate:-50% -50%;
+  color:#dcf2ff;opacity:0;pointer-events:none;scale:1.52;
+  border-radius:50%;box-shadow:0 0 0 40rem #02071540;
+  background:radial-gradient(closest-side,#3e90ed26,transparent);
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .frame>svg {transition:scale .52s var(--nx-cinematic-ease),opacity .18s ease-out}
+  .tile:focus-visible .frame>svg {opacity:1;scale:1}
+  .hero .headline span {animation:line-in .46s var(--nx-cinematic-ease) !important}
+  @media (hover:hover) and (pointer:fine){
+    .frame:hover>svg {opacity:1;scale:1}
+  }
+}
+@keyframes line-in {from {opacity:.62;filter:blur(2px)} to {opacity:1;filter:blur(0)}}
+
 @media screen and (prefers-reduced-motion:no-preference) {
   /* Shared one-shot observer. Without JS or when motion is reduced, rules
      and headings are fully present. No opacity mask covers the figures. */

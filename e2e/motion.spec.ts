@@ -35,13 +35,13 @@ test('hover responds to a fine pointer without changing document geometry', asyn
   await card.scrollIntoViewIfNeeded();
   const initial = await card.evaluate(el => ({w: el.clientWidth, h: el.clientHeight}));
   await card.hover();
-  await expect(card.locator('svg')).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 3, 0)');
+  await expect(card.locator('svg.nx-arrow')).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 3, 0)');
   expect(await card.evaluate(el => ({w: el.clientWidth, h: el.clientHeight}))).toEqual(initial);
   await page.mouse.move(0, 0);
-  await expect(card.locator('svg')).toHaveCSS('transform','none');
+  await expect(card.locator('svg.nx-arrow')).toHaveCSS('transform','none');
   await page.emulateMedia({reducedMotion: 'reduce'});
   await card.hover();
-  await expect(card.locator('svg')).toHaveCSS('transform','none');
+  await expect(card.locator('svg.nx-arrow')).toHaveCSS('transform','none');
 });
 
 test('navigation preserves route, controls and readable data with either theme', async ({page}) => {

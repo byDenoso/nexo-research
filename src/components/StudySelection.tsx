@@ -16,7 +16,7 @@ export function useStudy() {
 }
 
 // One selection changes the introduction, the atlas and the finding together.
-// Only controls and text change. No observation is animated or repositioned.
+// The overlay responds to the pointer independently of the scientific data.
 export function StudyProvider({children}:{children:ReactNode}) {
   const [topic,setTopic] = useState<Topic>('tnos');
   const [cosmology,showCosmology] = useState(false);
@@ -55,7 +55,7 @@ const titles = {
 export function StudyHeadline({locale}:{locale:Locale}) {
   const {field}=useStudy();
   const [,first,last]=titles[locale][field];
-  return <>{first}{' '}<span>{last}</span></>;
+  return <>{first}{' '}<span key={field}>{last}</span></>;
 }
 
 export function StudyKicker({locale}:{locale:Locale}) {
