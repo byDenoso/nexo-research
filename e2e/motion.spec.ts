@@ -17,7 +17,7 @@ test('cinematic title, section and menu entrances are bounded and accessible', a
   await expect(menu).not.toHaveAttribute('open', '');
   await page.goto('/pt/data');
   await expect(page.getByRole('heading', {level: 1})).toHaveCSS('animation-name', 'nx-title-arrive');
-  const section = page.locator('.source-access-section');
+  const section = page.getByRole('region', {name: 'Fontes de dados e software', exact: true});
   await section.scrollIntoViewIfNeeded();
   await expect(section).toHaveAttribute('data-scroll-enter', /^[0-2]$/);
   await expect(section).toHaveCSS('animation-name', 'nx-section-entry');
