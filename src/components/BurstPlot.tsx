@@ -12,6 +12,7 @@ export function BurstPlot({points,locale}:{points:Point[];locale:Locale}) {
   const [active,select]=useState(0);
   const current=points[active]!;
   const fmt=(value:number)=>number(value,locale,2);
+  const profile=(i:number)=>String(i+1).padStart(2,'0');
   const y=(value:number)=>100-value/30*100;
   return <figure className={styles.plot} data-burst>
     <figcaption>{pt?'Excesso de contagem no GBM':'GBM count rate excess'} <span>{pt?'IC simultâneo de 95%':'Simultaneous 95% CI'}</span></figcaption>
@@ -22,11 +23,11 @@ export function BurstPlot({points,locale}:{points:Point[];locale:Locale}) {
         select(Math.max(0,Math.min(points.length-1,Math.floor((event.clientX-left)*points.length/width))));
       }}>
         {points.map((p,i)=>
-          <button type="button" key={i} aria-pressed={i===active} aria-label={`${pt?'Perfil':'Profile'} ${i+1} · ${fmt(p.excess)}% (${fmt(p.low)}–${fmt(p.high)}%)`}
+          <button type="button" key={i} aria-pressed={i===active} aria-label={`${pt?'Perfil':'Profile'} ${profile(i)} · ${fmt(p.excess)}% (${fmt(p.low)}–${fmt(p.high)}%)`}
             onPointerDown={()=>select(i)} onFocus={()=>select(i)} onClick={()=>select(i)}>
             <i style={{top:y(p.high)+'%',height:(p.high-p.low)/30*100+'%'}}/>
             <b style={{top:y(p.excess)+'%'}}/>
-            <span>0{i+1}</span>
+            <span>{profile(i)}</span>
           </button>)}
       </div>
     </div>

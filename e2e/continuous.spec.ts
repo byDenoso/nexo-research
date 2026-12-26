@@ -12,6 +12,10 @@ for(const locale of ['pt','en']){
     await expect(page.locator('#latest-title')).toBeInViewport();
     const plot=page.locator('[data-burst]');
     await expect(plot.locator('button')).toHaveCount(6);
+    for(const button of await plot.getByRole('button').all()){
+      const label=await button.innerText();
+      await expect(button).toHaveAccessibleName(new RegExp('^'+(locale==='pt'?'Perfil ':'Profile ')+label+' ·'));
+    }
     await plot.locator('button').last().press('Enter');
     await expect(plot.locator('output b')).toHaveText(locale==='pt'?'+5,64%':'+5.64%');
     await page.locator('[aria-controls="sky-plate week-display"]').nth(1).click();
