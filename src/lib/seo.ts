@@ -1,7 +1,7 @@
 import type {Metadata} from 'next';
 import {translatedPaths} from './navigation-redirects.ts';
 import {BRAND_FULL_NAME} from './brand.ts';
-import {HTML_LANG, LOCALES, OG_LOCALE, type Locale} from './i18n.ts';
+import {HTML_LANG, LOCALES, OG_LOCALE, type Locale} from './locale-codes.ts';
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://nexoresearch.org';
 export function href(locale: Locale, path = ''): string {

@@ -1,3 +1,4 @@
+import '@/app/documents.css';
 import {visualText} from '@/lib/visual-language';
 import Link from 'next/link';
 import {notFound} from 'next/navigation';

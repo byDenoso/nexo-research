@@ -1,74 +1,3 @@
-@font-face {
-  font-family: 'Barlow Semi Condensed';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url('@fontsource/barlow-semi-condensed/files/barlow-semi-condensed-latin-600-normal.woff2') format('woff2');
-}
-:root { --heading: 'Barlow Semi Condensed', var(--font-sans); }
-:root[data-theme=light] body:not(:has(main .external-references, main .bibliography)) {
-  --bg: #f7f6f2;
-  --raised: #eeefeb;
-  background-color: var(--bg);
-}
-
-/* The header keeps the same controls and contrast across both site themes. */
-.site-header {backdrop-filter: none; -webkit-backdrop-filter: none}
-.site-header .site-menu {display: block}
-.site-header .site-menu-label {display: none}
-.site-header .header-controls {gap: .25rem}
-.site-header .header-control, body .site-header .header-living {border-radius: .4rem}
-body .site-header .header-living, body:has(.nexo-editorial) .site-header .header-living {
-  display: inline-flex; align-items: center; gap: .5rem; min-height: 40px; white-space: nowrap;
-  color: #e8f1ff; border: 1px solid #405471; background: #111e30;
-}
-body .site-header .header-living:is(:hover,:focus-visible,[aria-current]) {background: #203859; border-color: #9bbcff; text-decoration: none}
-.site-header .primary-nav a::after {background: #8cb6ff; height: 2px}
-html[data-lab-motion] .primary-nav a[aria-current] {text-decoration: none}
-.site-header .primary-nav a[aria-current]::after {transform: scaleX(1)}
-.site-header .site-menu[open] summary {border-color: #879bb7}
-.site-header .site-menu-panel {
-  z-index: 2; width: min(35rem, calc(100vw - 2 * var(--gutter))); max-height: min(75dvh, 37rem);
-  overflow-y: auto; overscroll-behavior: contain; scroll-padding-block-start: 4.5rem; padding: .9rem; border: 1px solid #41516a;
-  border-radius: .65rem; background: #0c1523; color: #ecf1fa; box-shadow: 0 16px 45px #02050b36;
-}
-.menu-search {display: none}
-html[data-js] .menu-search {
-  position: sticky; top: 0; z-index: 1; box-shadow: 0 0 0 .85rem var(--premium-shell);
-  display: flex; align-items: center; gap: .65rem; background: #162438; border: 1px solid #435775;
-  padding: .42rem .65rem; border-radius: .35rem;
-}
-.menu-search input {min-width: 0; flex: 1; color: #fff; background: transparent; min-height: 2rem; font-size: 1rem}
-.menu-search input::placeholder {color: #bfcfe5}
-.menu-search:focus-within {outline: 2px solid #9ec2ff; outline-offset: 1px}
-.menu-search input:focus {outline: none}
-.menu-search kbd {color: #b9c9dc; font: 400 .68rem var(--font-mono); white-space: nowrap}
-.menu-groups {display: grid; grid-template-columns: 1fr 1.1fr; gap: 1.25rem; padding-top: .45rem}
-.menu-groups > div > p {font: 500 .72rem/1.5 var(--font-mono); color: #9cb7da; margin: .6rem .4rem .25rem}
-.site-menu-panel .menu-groups ul {display: grid; grid-template-columns: 1fr; gap: 0}
-.site-menu-panel .menu-groups a {display: flex; min-block-size: 2.75rem; padding: .45rem; border-block-end: 1px solid #2c384a; border-radius: 0; color: #edf3ff}
-.site-menu-panel .menu-groups a:is(:hover,:focus-visible,[aria-current]) {background: #1b304d; text-decoration: none}
-.menu-empty {margin: 1rem .45rem; color: #cbd6e6}
-.site-header .site-menu-panel .menu-groups a[aria-current]{border-inline-start:3px solid var(--accent);font-weight:650}
-.site-header .site-menu-panel .menu-catalogue{display:flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600;overflow-wrap:anywhere}
-@media (min-width: 70rem) {.site-header .site-menu-label {display: inline}}
-@media (max-width: 34rem) {
-  .site-header .site-menu-panel {position: fixed; inset: calc(var(--header-size) + .2rem) var(--gutter) auto; width: auto; max-height: calc(100dvh - var(--header-size) - 1rem)}
-  .menu-groups {grid-template-columns: 1fr; gap: .45rem}
-  .site-header .site-menu-panel {padding-bottom:max(.9rem,env(safe-area-inset-bottom))}
-  .menu-search kbd {display: none}
-}
-@media (max-width: 416px) {
-  .site-header .header-inner {width: calc(100% - 1rem); gap: .2rem}
-  .site-header .wordmark {font-size: 1.35rem; gap: .2rem}
-  .site-header .wordmark::before {inline-size: 1.05rem; block-size: 1.05rem}
-  .site-header .wordmark .wordmark-rest {display: none}
-  .site-header .header-controls {gap: .12rem}
-  .site-header .header-controls .header-control {min-inline-size: clamp(34px, 11.8vw, 44px); min-height: 44px; padding-inline: .2rem}
-  body .site-header .header-living, body:has(.nexo-editorial) .site-header .header-living {gap: .12rem; padding-inline: .35rem; font-size: .75rem}
-  .header-living span {display: none}
-}
-
 /* A catalogue plate with two views of the same published sample. */
 .nx-home .cover-grid {gap: clamp(1.3rem, 3.5vw, 3.6rem); padding-block: clamp(2rem, 5vw, 5.25rem) 3.2rem}
 .nx-home .cover-copy h1 {
@@ -164,7 +93,6 @@ main:not(:has(.external-references,.bibliography)) .section-intro .page-lead {co
 .nx-question-index article {padding-inline: .6rem; border-inline-start: 2px solid transparent}
 .nx-question-index article:is(:hover,:focus-within) {border-inline-start-color: var(--accent); background-color: var(--raised)}
 :is(.methods-index,.research-index,.about-layout nav) a[aria-current=location] {color: var(--accent); text-decoration: underline; text-underline-offset: .24em; text-decoration-thickness: 2px}
-.site-footer .footer-links a:is(:hover,:focus-visible), .resource-routes a:is(:hover,:focus-visible) {text-decoration: underline; text-underline-offset: .23em}
 
 /* Both panels remain readable as ordinary document sections without JavaScript. */
 .living-tabs {display: flex; gap: .25rem 1rem; border-bottom: 1px solid var(--line); flex-wrap: wrap}
@@ -186,20 +114,11 @@ html[data-js] .living-sections:not([data-enhanced]):has(#expansao-em-etapas:targ
   .living-tabs svg {flex: none; width: 16px}
 }
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes workspace-enter {from {transform: translateY(.38rem)} to {transform: translateY(0)}}
-  main:not(:has(.external-references,.bibliography)) .section-intro h1, .nx-catalogue-head h1, .nx-record-header h1,
-  .record-head h1, .living-panel:not([hidden]) > section > header, .plate-stage > .plate-distribution {
+  /* A routed title already has its own entrance in cinematic-motion.css. */
+  main:not(:has(.external-references,.bibliography)) .section-intro h1:not([data-route-enter]),
+  :is(.nx-catalogue-head,.nx-record-header,.record-head) h1:not([data-route-enter]),
+  .living-panel:not([hidden]) > section > header, .plate-stage > .plate-distribution {
     animation: workspace-enter .3s var(--lab-ease) both !important;
   }
-  .living-tabs a::after, :is(.chapter-experiment span,.site-footer .footer-links a,.menu-groups a,.plate-modes button,.nx-question-index article) {
-    transition: transform .2s var(--lab-ease), background-color .18s, color .18s, border-color .18s;
-  }
-  .chapter-experiment:is(:hover,:focus-visible) span, .site-footer .footer-links a:is(:hover,:focus-visible) {transform: translateX(3px)}
   .plate-modes button:active {transform: scale(.96)}
-  @supports (animation-timeline: scroll(root block)) {
-    html[data-lab-motion] body .site-header::after {
-      animation: reading-progress 1s linear both !important; animation-timeline: scroll(root block) !important;
-      animation-range: normal; background: #83b3ff;
-    }
-  }
 }

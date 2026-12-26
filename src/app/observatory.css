@@ -1,63 +1,5 @@
 /* Observatory — visual layer only. Existing chart values and accessible alternatives stay intact. */
-:root {
-  --heading: var(--font-sans);
-  --lab-radius: .25rem;
-  --radius: .25rem;
-  font-variant-numeric: tabular-nums;
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #05070d;
-  --surface: #0b1020;
-  --raised: #111b2b;
-  --line: #28394d;
-  --control-line: #71869c;
-  --ink: #eaf1f8;
-  --muted: #b0c1d3;
-  --accent: #79d3e8;
-  --accent-hover: #b3e9f5;
-  --accent-ink: #08141c;
-  --brand: #79d3e8;
-  --brand-hover: #b3e9f5;
-  --on-brand: #08141c;
-  --brand-outline: #79d3e8;
-  --ok: #92d7c1;
-  --warn: #f0c47c;
-  --bad: #f0a3ae;
-  --series-1: #79d3e8;
-  --series-2: #f0c47c;
-  --hero-field: #080d17;
-  --hero-grid: #203043;
-  --shadow: 0 12px 32px #0003;
-  --model-b: #f0c47c;
-}
 /* Header and optical plate retain the instrument palette in either theme. */
-body .site-header, :root[data-theme="light"] body:has(.nexo-editorial) .site-header {
-  --ink: #eaf1f8;
-  --muted: #b0c1d3;
-  --surface: #0b1020;
-  --raised: #111b2b;
-  --line: #28394d;
-  --accent: #79d3e8;
-  --control-line: #71869c;
-  color: var(--ink);
-  background: #080d17;
-  border-block-end: 1px solid #33475d;
-}
-body .site-header .header-living, body:has(.nexo-editorial) .site-header .header-living {
-  border-color: #536f83;
-  color: #cbe5ee;
-  background: #101c2b;
-}
-body .site-header .header-living:is(:hover,:focus-visible,[aria-current]) {
-  background: #1a3444;
-  border-color: #79d3e8;
-}
-.site-header .primary-nav a::after { background: #79d3e8; }
-.site-header .header-control, body .site-header .header-living { border-radius: .2rem; }
-.site-header .site-menu-panel { background: #0b1020; border-color: #536f83; border-radius: .25rem; }
-.site-header .wordmark::before { color: #79d3e8; }
-.site-header :focus-visible, .institute-cover :focus-visible { outline: 2px solid #b3e9f5; outline-offset: 3px; }
 .institute-cover {
   --accent: #79d3e8;
   --accent-ink: #08141c;
@@ -144,7 +86,6 @@ html[data-js] .plate-modes { border-color: #536f83; border-radius: .2rem; }
   padding: 0;
   background: none;
 }
-:root[data-theme="dark"] .status-badge[data-status="CANDIDATE"] { --status-tone: var(--warn); }
 :root[data-theme="dark"] .outcome-tag { color: var(--warn); border-color: #a17c47; }
 :root[data-theme="dark"] .nx-home .nx-paper-figure,
 :root[data-theme="dark"] .atlas figure {
@@ -210,8 +151,6 @@ html[data-js] .plate-modes { border-color: #536f83; border-radius: .2rem; }
 :root[data-theme="dark"] .record-evidence,
 :root[data-theme="dark"] .record-provenance,
 :root[data-theme="dark"] .visible-limit { background: var(--surface); border-color: var(--line); }
-:root[data-theme="dark"] .site-footer { background: #080d17; }
-:root[data-theme="dark"] :focus-visible { outline-color: var(--accent); }
 @media (min-width: 56rem) {
   .nx-home .cover-grid { grid-template-columns: minmax(0,.83fr) minmax(0,1.17fr); }
 }
@@ -239,57 +178,7 @@ html[data-js] .plate-modes { border-color: #536f83; border-radius: .2rem; }
 }
 
 /* NEXO institutional lockup: the orbital mark and existing Plex fonts stay unchanged. */
-.institutional-wordmark { flex: none; }
 /* Neutralize the legacy single-span wordmark opacity at every level of the new lockup. */
-.institutional-wordmark span { opacity: 1; margin-inline: 0; font-weight: inherit; }
-.institutional-wordmark .brand-lockup {
-  display: grid;
-  gap: .2rem;
-  color: inherit;
-  min-inline-size: 0;
-}
-.institutional-wordmark .brand-main {
-  display: flex;
-  align-items: baseline;
-  gap: .42rem;
-  color: inherit;
-  white-space: nowrap;
-}
-.institutional-wordmark .brand-nexo { color: inherit; font: inherit; }
-.institutional-wordmark .brand-descriptor,
-.institutional-wordmark .brand-institute {
-  font: 500 .75rem/1.1 var(--font-sans);
-  letter-spacing: 0;
-  color: inherit;
-}
-.institutional-wordmark .brand-signature {
-  font: 400 .6875rem/1.25 var(--font-sans);
-  letter-spacing: .01em;
-  color: var(--muted);
-  white-space: nowrap;
-}
-.institutional-wordmark .brand-signature strong {
-  font-weight: 600;
-  color: var(--accent);
-}
-.site-header .institutional-wordmark .brand-signature,
-.site-footer .institutional-wordmark .brand-signature { color: #b0c1d3; }
-.site-header .institutional-wordmark .brand-signature strong,
-.site-footer .institutional-wordmark .brand-signature strong { color: #79d3e8; }
-.site-footer .institutional-wordmark .brand-signature { font-size: .82rem; }
-@media (max-width: 35rem) {
-  .site-header .institutional-wordmark { font-size: 1.45rem; gap: .3rem; }
-  .site-header .institutional-wordmark .brand-main { gap: .35rem; }
-  .site-header .institutional-wordmark .brand-institute { display: none; }
-  .site-header .institutional-wordmark .brand-signature { font-size: .65rem; }
-  /* The full destination remains in the keyboard-accessible SiteMenu. */
-  body .site-header .header-living, body:has(.nexo-editorial) .site-header .header-living { display: none; }
-}
-@media (max-width: 23rem) {
-  .site-header .institutional-wordmark { font-size: 1.3rem; gap: .2rem; }
-  .site-header .institutional-wordmark .brand-signature { font-size: .625rem; }
-  .site-header .institutional-wordmark .brand-descriptor { font-size: .69rem; }
-}
 
 .institute-cover[data-observatory] {
   background: #05070d;
@@ -447,8 +336,6 @@ html:not([data-js]) .desi-activate { display: none; }
 .pantheon-archive .volume-plate { background: #0b1020; color: #d9e8f3; border: 1px solid #435b70; border-radius: .35rem; }
 .pantheon-archive .volume-plate :focus-visible { outline: 2px solid #b3e9f5; outline-offset: 2px; }
 
-@keyframes desi-fade-in { from { opacity: 0; } to { opacity: 1; } }
-
 @media (min-width: 56rem) {
   .nx-home [data-observatory] .cover-grid { grid-template-columns: minmax(0,.76fr) minmax(0,1.24fr); }
 }
@@ -478,34 +365,9 @@ html:not([data-js]) .desi-activate { display: none; }
   animation: desi-loading-sweep 1.15s ease-in-out infinite !important;
 }
 
-@keyframes desi-loading-sweep { to { background-position: -100% 0; } }
-@keyframes nx-section-entry { from { translate: 0 7px; } to { translate: none; } }
-
-:is(main, .site-header, footer) :is(.btn, .icon-btn, .arrow-link, .text-link, summary, [role="tab"]) { -webkit-tap-highlight-color: #58abd62e; }
-
 @media (prefers-reduced-motion: no-preference) {
-  main [data-scroll-enter] {
-    animation: nx-section-entry 300ms var(--lab-ease) backwards !important;
-    animation-delay: var(--section-delay, 0ms) !important;
-  }
-  main [data-scroll-enter="1"] { --section-delay: 32ms; }
-  main [data-scroll-enter="2"] { --section-delay: 64ms; }
-  :is(main, .site-header, footer) :is(.btn, .icon-btn, .arrow-link, .text-link, summary, [role="tab"]) {
-    transition: translate 220ms cubic-bezier(.2,.85,.32,1.24);
-  }
-  :is(main, .site-header, footer) :is(.btn, .icon-btn, [role="tab"]):active { translate: 0 1px; }
-  :is(main, .site-header, footer) :is(.arrow-link, .resource-routes a) > span[aria-hidden] {
-    display: inline-block;
-    transition: translate 210ms cubic-bezier(.2,.85,.32,1.24);
-  }
-  :is(main, .site-header, footer) :is(.arrow-link, .resource-routes a):focus-visible > span[aria-hidden] { translate: .2rem 0; }
   html:has(:is(.chapter-nav, .methods-index, .research-index, .resource-routes, .about-layout nav) a[href^="#"]:focus):not(:has(.data-mention:target)) {
     scroll-behavior: smooth !important;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    :is(main, .site-header, footer) :is(.btn, .icon-btn):enabled:hover { translate: 0 -1px; }
-    :is(main, .site-header, footer) :is(.arrow-link, .resource-routes a):hover > span[aria-hidden] { translate: .2rem 0; }
-    :is(main, .site-header, footer) .text-link:hover { text-decoration-color: currentColor; }
   }
 }
 @media (prefers-reduced-motion: reduce) {

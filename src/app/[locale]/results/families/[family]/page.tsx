@@ -1,3 +1,4 @@
+import '@/app/documents.css';
 import {RunComparison} from '@/components/RunComparison';
 import {runLabel} from '@/lib/run-label';
 import {firstCut, redshiftId} from '@/components/RedshiftFigure';

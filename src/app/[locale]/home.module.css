@@ -21,8 +21,22 @@
 /* Atlas. The plate and reading surface share the same black level. */
 .hero {
   --sky-text:#f8fbff; --sky-ice:#9fc6ff; --sky-line:#30415a;
-  background:radial-gradient(ellipse 49% 105% at 0 100%,#102657 0%,#0a142b 52%,transparent 100%),#05070b;
+  position:relative;isolation:isolate;
+  background:radial-gradient(ellipse 47% 130% at 0 100%,#122f66,#0a1835 48%,transparent),
+    radial-gradient(ellipse 23% 100% at 23% 0,#09182c,transparent),#05070b;
   color:var(--sky-text); border-bottom:1px solid var(--sky-line);
+}
+@media screen {
+  .hero .sidereal {
+    position:absolute;inset:0 auto auto 0;pointer-events:none;z-index:-1;width:49%;height:100%;
+    mask-image:linear-gradient(90deg,black 70%,transparent);
+  }
+  @media (forced-colors:none) {
+    .hero .headline span {
+      color:transparent;background:linear-gradient(112deg,#c4e8ff,#88b8ff 70%,#9bd5ff);
+      background-clip:text;-webkit-background-clip:text;
+    }
+  }
 }
 .hero :focus-visible {outline:3px solid #afceff;outline-offset:3px}
 .heroInner {
@@ -54,9 +68,9 @@
 }
 .actions a {text-decoration:none;color:var(--sky-text);min-height:48px}
 .actions .explore {
-  background:#154bd2;color:white;gap:1.4rem;padding:.84rem 1.28rem;border-radius:var(--control-radius);
+  background:linear-gradient(110deg,#195cea,#1448cb);box-shadow:inset 0 1px 0 #a2daf958,0 5px 24px #00215b47;color:white;gap:1.4rem;padding:.84rem 1.28rem;border-radius:var(--control-radius);
 }
-.actions .explore:is(:hover,:focus-visible,:active) {background:#245de6}
+.actions .explore:is(:hover,:focus-visible,:active) {background:#215ce0}
 .actions a:not(.explore) {text-decoration:underline;text-decoration-color:#7187ab}
 .actions a:not(.explore):hover {color:var(--sky-ice);text-decoration-color:currentColor}
 @media(min-width:53rem) and (max-width:63rem){
@@ -168,7 +182,8 @@
 }
 @media(max-width:53rem) {
   .home {--spread:minmax(0,1fr)}
-  .hero {background:radial-gradient(ellipse 95% 50% at 0 0,#11275a 0%,#0a142b 52%,transparent 100%),#05070b}
+  .hero {background:radial-gradient(ellipse 112% 44% at 0 0,#132f62 0%,#0a1733 50%,transparent),#05070b}
+  .hero .sidereal {width:100%;height:48%;mask-image:linear-gradient(black 60%,transparent)}
   .heroInner {grid-template-columns:minmax(0,1fr);padding-top:clamp(1.45rem,4.3vw,2.8rem)}
   .heroText {gap:.9rem;padding:0 0 .9rem}
   .home .hero .headline {font-size:clamp(2.95rem,13.6vw,4.7rem)}
@@ -220,7 +235,12 @@
 }
 
 @media(max-width:36rem) {
-  .home .hero .headline {font-size:clamp(1.72rem,9.52vw,3.45rem);line-height:1.05}
+  /* Keep the rail stationary while changing between short and long titles. */
+  .home .hero .headline {
+    font-size:clamp(1.72rem,9.52vw,3.45rem);line-height:clamp(2.1rem,11.5vw,3.94rem);
+    transition-property:none !important;
+  }
+  .home .hero:has([data-field=tnos]) .headline {font-size:clamp(2rem,10.95vw,3.75rem)}
   .headline span {display:inline}
 }
 
@@ -245,12 +265,14 @@
 @media screen and (prefers-reduced-motion:no-preference) {
   .frame>svg {transition:scale .52s var(--nx-cinematic-ease),opacity .18s ease-out}
   .tile:focus-visible .frame>svg,.frame:active>svg {opacity:1;scale:1}
+  .hero .sidereal {animation:sidereal 1.8s var(--nx-cinematic-ease) !important}
   .hero .headline span {animation:line-in .46s var(--nx-cinematic-ease) !important}
   @media (hover:hover) and (pointer:fine){
     .frame:hover>svg {opacity:1;scale:1}
   }
 }
-@keyframes line-in {from {opacity:.62;filter:blur(2px)} to {opacity:1;filter:blur(0)}}
+@keyframes sidereal {from {opacity:.3;translate:-1% 0} to {opacity:1;translate:none}}
+@keyframes line-in {from {opacity:.7;translate:0 .08em} to {opacity:1;translate:none}}
 
 @media screen and (prefers-reduced-motion:no-preference) {
   /* Shared one-shot observer. Without JS or when motion is reduced, rules
@@ -312,7 +334,7 @@
 @keyframes disclosure-settle {from {translate:0 .4rem} to {translate:none}}
 @media print {
   .heroInner,.feature,.about,.library {grid-template-columns:1fr 1fr; gap:2rem; padding-block:1rem}
-  .hero .actions,.shortcuts {display:none}
+  .hero .actions,.shortcuts,.sidereal {display:none}
   .hero {background:white;--sky-text:black;--sky-ice:#0033a0}
   .hero .introduction {color:black}
   .library a,.hero,.feature {break-inside:avoid}
@@ -324,3 +346,25 @@
 .block .credit summary::after {content:'+';font-size:1.2rem;margin-left:.55rem}
 .block .credit[open] summary::after {content:'−'}
 @media(max-width:53rem){.block .archiveLink {justify-self:start}}
+
+/* Estimate the height of offscreen grids until the first layout. Keep
+   sticky chapters, reading slots and the full-width sky band in flow. */
+@media screen {
+  .home>.block {content-visibility:auto;contain-intrinsic-block-size:auto 27rem}
+  .home>.block[aria-labelledby=campaigns] {contain-intrinsic-block-size:auto 114rem}
+  .home>[aria-labelledby=latest-title] {content-visibility:auto;contain-intrinsic-block-size:auto 52rem}
+}
+@media screen and (max-width:62rem) {
+  .home>.block {contain-intrinsic-block-size:auto 53rem}
+  .home>.block[aria-labelledby=campaigns] {contain-intrinsic-block-size:auto 124rem}
+}
+@media screen and (max-width:53rem) {
+  .home>[aria-labelledby=latest-title] {contain-intrinsic-block-size:auto 80rem}
+  .home>.library {content-visibility:auto;contain-intrinsic-block-size:auto 23rem}
+  .home>.about {content-visibility:auto;contain-intrinsic-block-size:auto 23rem}
+}
+@media screen and (max-width:42rem) {
+  .home>.block {contain-intrinsic-block-size:auto 91rem}
+  .home>.block[aria-labelledby=campaigns] {contain-intrinsic-block-size:auto 245rem}
+  .home>[aria-labelledby=latest-title] {contain-intrinsic-block-size:auto 101rem}
+}

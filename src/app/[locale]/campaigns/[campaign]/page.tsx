@@ -1,3 +1,4 @@
+import '@/app/documents.css';
 import {atlasSrcSet} from '@/lib/atlas-images';
 import {FieldPreview} from '@/components/FieldSurface';
 import {Findings} from '@/components/AstroWeek';

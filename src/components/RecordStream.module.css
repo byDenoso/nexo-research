@@ -3,7 +3,13 @@
 .stream .heading h2 {font-size:clamp(1.65rem,3.35vw,3.25rem)}
 .heading a,.end a,.end button {display:inline-flex;align-items:center;gap:.6rem;min-height:44px;color:var(--accent);font-weight:590;text-underline-offset:.25em}
 .stream>ol {list-style:none;padding:0;margin:1.5rem 0 0;border-bottom:1px solid var(--line)}
-.stream>ol>li {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:1rem 3vw;border-top:1px solid var(--line);padding-block:clamp(1.6rem,3vw,2.8rem);overflow-wrap:anywhere}
+.stream>ol>li {position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:1rem 3vw;border-top:1px solid var(--line);padding-block:clamp(1.6rem,3vw,2.8rem);overflow-wrap:anywhere}
+.stream>ol>li::before {
+  content:'';position:absolute;inset:-1px auto auto 0;width:clamp(3rem,12vw,10rem);height:2px;
+  background:var(--accent);transform:scaleX(0);transform-origin:left;
+}
+.stream>ol>li:focus-within::before {transform:scaleX(1)}
+@media(hover:hover) and (pointer:fine) {.stream>ol>li:hover::before {transform:scaleX(1)}}
 .stream time,.stream li>div:first-child span,.end>span {display:block;color:var(--muted);font:500 .79rem/1.55 var(--font-mono)}
 .stream time {text-transform:uppercase;color:var(--accent);letter-spacing:.045em;margin-bottom:.55rem}
 .stream li h3 {margin:0 0 .65rem;font-size:clamp(1.25rem,1.95vw,1.85rem);line-height:1.2;letter-spacing:-.025em;font-weight:590;max-width:45ch;text-wrap:pretty}
@@ -22,6 +28,15 @@
   .end {column-gap:.55rem;font-size:.91rem}
 }
 @media(prefers-reduced-motion:no-preference){
+  .stream>ol>li::before {transition:transform .42s var(--nx-cinematic-ease)}
   .stream li h3 svg {transition:translate var(--nx-follow)}
   .stream li h3 a:is(:hover,:focus-visible) svg {translate:4px 0}
+}
+/* The archive grows in place. Lay out each record as it approaches the
+   viewport, retaining its measured height on the way back up. */
+@media screen {
+  .stream>ol>li {content-visibility:auto;contain-intrinsic-block-size:auto 6.5rem}
+}
+@media screen and (max-width:45rem) {
+  .stream>ol>li {contain-intrinsic-block-size:auto 13.5rem}
 }

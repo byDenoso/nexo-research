@@ -1,3 +1,4 @@
+import '@/app/documents.css';
 import {StandaloneOnly} from '@/components/ReadingFlow';
 import {AstroWeek} from '@/components/AstroWeek';
 import Link from 'next/link';

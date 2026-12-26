@@ -139,7 +139,7 @@ export function FieldStudy({locale}: {locale: Locale}) {
       </Link>
     </div>
     <div className={styles.rail}>
-      <div className={styles.switcher} ref={switcher}
+      <div className={styles.switcher} ref={switcher} style={{'--plate':index} as CSSProperties}
         onTouchStart={e=>{
           const t=e.touches[0];
           swipe.current=e.touches.length===1 && t ? {x:t.clientX,y:t.clientY} : null;

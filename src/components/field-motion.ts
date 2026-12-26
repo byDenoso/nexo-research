@@ -65,6 +65,15 @@ function belt(g:Context,source:HTMLImageElement,h:number):Draw {
     g.globalAlpha=strength;
     g.lineWidth=2.9;g.strokeStyle='#b0eaff';
     g.beginPath();g.arc(0,0,orbit,angle-.23,angle+.23);g.stroke();
+    // A pair of moving limb marks tracks the bearing on Neptune's orbit.
+    g.save();g.rotate(angle);
+    for(const side of [-1,1]){
+      g.rotate(.24*side);
+      g.strokeStyle='#93dafd';g.lineWidth=1.8;
+      g.beginPath();g.moveTo(orbit-6,0);g.lineTo(orbit+8,0);g.stroke();
+      g.rotate(-.24*side);
+    }
+    g.restore();
     glow(g,0,0,43,'#ffb75492');glow(g,0,0,17,'#ffdf99d6');
     circle(g,0,0,5,'#fff5cf');
     glow(g,x,y,164,'#2366c433');

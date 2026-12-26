@@ -1,3 +1,4 @@
+import '@/app/documents.css';
 import {notFound} from 'next/navigation';
 import {MethodsSequence} from '@/components/EditorialFigures';
 import {MethodJourney} from '@/components/MethodJourney';

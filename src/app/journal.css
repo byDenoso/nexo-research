@@ -1,13 +1,4 @@
 /* Print-like reading surfaces. The sky is confined to the DESI plate. */
-html:root[data-theme=light] {--bg:#f9fafb;--ink:#0a1937;--muted:#485974;--accent:#0033a0;--brand:#0033a0;--line:#ced6e1}
-html:root[data-theme=dark] {--bg:#090f1d;--ink:#f3f6fc;--muted:#b6c4da;--accent:#90beff;--line:#344564}
-html:root[data-theme] body {background:var(--bg)!important;color:var(--ink)}
-html:root[data-theme] body::before, html:root[data-theme] body::after{content:none!important;display:none!important}
-html:root[data-theme] body .site-header {inset-block-start:0!important;margin:0 auto;width:100%;border-radius:0!important;border:0;border-bottom:1px solid var(--line)!important}
-html:root[data-theme] body .site-header::before{background:var(--bg)!important;box-shadow:none!important;backdrop-filter:none!important}
-html:root[data-theme] body .header-inner{width:min(var(--frame),100% - 2 * var(--gutter));margin-inline:auto;padding-inline:0}
-html:root[data-theme] body .site-header .header-living{background:#0033a0!important;color:#fff!important;border-radius:4px!important;border:0!important;box-shadow:none!important}
-.site-header .header-living:hover{text-decoration:underline}
 html:root[data-theme] .nx-catalogue .nx-catalogue-head {padding-block:clamp(1.6rem,4vw,3.3rem) 1.4rem;gap:1.5rem}
 html:root[data-theme] .nx-catalogue .nx-catalogue-head h1{font-size:clamp(2rem,4.7vw,4rem);font-weight:560;letter-spacing:-.045em}
 .nx-catalogue-head dl>div:last-child{grid-column:1/-1}
@@ -103,8 +94,6 @@ html:root[data-theme] .nx-catalogue .nx-filters{display:grid;gap:.65rem;position
 .nx-catalogue-detail li+li{border-top:1px solid var(--line)}
 .nx-catalogue-detail li{padding:.7rem 0}
 .nx-catalogue-detail + .nx-catalogue-detail{margin-top:0}
-:is(main,.site-menu) a .nx-arrow{display:inline-block;flex:none;vertical-align:middle;width:1.1em;height:1.1em}
-.nx-question-run .text-link{white-space:nowrap}
 @media(prefers-reduced-motion:no-preference){:is(.nx-catalogue-detail,.journal-group) summary::before{transition:transform var(--nx-response)}}
 .nx-question-index :is(a,p,li) {overflow-wrap:anywhere}
 @media(max-width:50rem) {
@@ -142,20 +131,7 @@ html:root[data-theme] .nx-catalogue .nx-filters{display:grid;gap:.65rem;position
   .nx-catalogue .nx-filters .nx-search input{padding-inline:.55rem}
   .nx-search svg{display:none}
 }
-.figure-tools {display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;padding-top:.7rem;margin-top:1rem;border-top:1px solid var(--line);color:var(--accent);font:500 .8rem/1.35 var(--nx-data)}
-.figure-tools span {margin-right:auto;letter-spacing:.025em}
-.figure-tools button,.reading-mode button,.sky-actions button {cursor:pointer;min-height:44px;min-width:44px;background:var(--surface);border:1px solid var(--control-line);border-radius:var(--control-radius);padding:.45rem .8rem;color:var(--accent)}
-.figure-tools button:hover,.reading-mode button[aria-pressed=true],.sky-actions button:hover {background:var(--brand);border-color:var(--brand);color:white}
-.figure-tools button:disabled {cursor:progress;opacity:.64}
-.figure-tools small {flex-basis:100%;font-size:.9rem;color:var(--bad)}
-@media(max-width:27rem){.figure-tools span {flex-basis:100%}}
 @media print {
-  html:root[data-theme],html:root[data-theme] body,html:root[data-theme] main,html:root[data-theme] main * {
-    --bg:white;--surface:white;--raised:white;--ink:#07142e;--muted:#394c66;--accent:#0033a0;--line:#b3bfcd;
-    --page-ink:#07142e;--page-paper:white;--page-muted:#394c66;--page-accent:#0033a0;--figure-solid:#0033a0;--figure-stripe:#405571;
-    print-color-adjust:exact;box-shadow:none!important;animation:none!important
-  }
-  .site-header,.site-footer,.figure-tools button,.reading-mode,.journal-school,.reading-jumps,.nx-jumps,.nx-crumbs,.nx-filters,.catalogue-tools button {display:none!important}
   html:root[data-theme] body main :is(.nx-record-lead,.record-layout,.nx-record-body,.brief-reading) {display:block}
   html:root[data-theme] main .record-head {background:#fff;color:#07142e}
   html:root[data-theme] .nx-plot-track .nx-hatched {
@@ -164,8 +140,6 @@ html:root[data-theme] .nx-catalogue .nx-filters{display:grid;gap:.65rem;position
   }
   html:root[data-theme] .nx-plot .nx-plot-track>span {opacity:1}
   .plot-reading,.experiment-tools {display:none}
-  .figure-tools {display:block}
-  .figure-tools::after {content:' · nexoresearch.org'}
   figure,.record-figure,.nx-plot-row,tr {break-inside:avoid}
 }
 .reading-mode,.record-links {display:flex;flex-wrap:wrap;gap:.4rem}
@@ -186,7 +160,6 @@ html:root[data-theme] .nx-catalogue .nx-filters{display:grid;gap:.65rem;position
 .nx-plot-track:focus-visible,.nx-plot-track:hover {background:var(--paper-blue)}
 .nx-plot .plot-reading {min-height:2.75em;margin-top:.6rem;font-size:.85rem;line-height:1.4;color:var(--accent)}
 .nx-plot-legend button {min-height:44px}
-.nx-plot .figure-tools {margin-top:.35rem}
 .nx-plot-missing {white-space:nowrap}
 .journal-main-figure .record-figure {border-top:2px solid var(--accent);padding-block:1.3rem}
 @media(max-width:40rem) {
@@ -237,7 +210,6 @@ html:root .nx-catalogue .search-options button{color:var(--accent);text-decorati
   html:root[data-theme] main .cmb-sheet {display:block;text-align:center}
   .cmb-sheet img {width:100%;height:auto;display:block;object-fit:contain}
   html:root[data-theme] .cmb-section{break-before:page;display:block!important}
-  html:root[data-theme] main :is(.cmb-stage,.cmb-hint,.cmb-sphere .experiment-tools,.desi-tools,.desi-toolbar,.desi-controls,.site-menu,.figure-tools button,.nx-question-index button){display:none!important}
   html:root[data-theme] .cmb-sphere{display:block!important;break-inside:avoid;max-width:100%;margin:1rem 0}
   .journal-family,.journal-family > :last-child,.journal-family .family-records,.journal-family .family-records > :last-child{margin-bottom:0!important;padding-bottom:0!important;border-bottom:0!important}
   .family-record,.record-figure,.journal-main-figure > figure {break-inside:avoid}
@@ -251,10 +223,7 @@ html:root .nx-catalogue .search-options button{color:var(--accent);text-decorati
   .cut-guide [role=group]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
   .cut-guide button{font:570 clamp(.85rem,1.3vw,1rem)/1.15 var(--font-sans);min-height:44px;color:var(--muted);background:none;border-bottom:2px solid transparent;cursor:pointer}
   .cut-guide button:is(:hover,:focus-visible,[aria-pressed=true]){color:var(--accent);border-bottom-color:currentColor;background:var(--paper-blue)}
-  #cut-comparison{padding-top:.75rem;color:var(--ink)}
   .nx-plot #cut-comparison p{font:400 .92rem/1.35 var(--font-sans);margin:0;min-height:2.7em;color:var(--muted)}
-  #cut-comparison>div>div{display:flex;gap:1rem;justify-content:space-between;margin-top:.25rem;font:550 .93rem/1.4 var(--font-sans)}
-  #cut-comparison b{display:block;font:500 clamp(1.07rem,1.7vw,1.42rem)/1.4 var(--font-mono);letter-spacing:-.04em;color:var(--accent)}
   .nx-paper-figure .nx-plot-emphasis{box-shadow:inset 3px 0 var(--accent)}
   .nx-catalogue .group-finding{max-width:65ch;margin-block:.6rem}
   .group-finding strong{display:block;color:var(--ink)}
@@ -324,5 +293,4 @@ html:root .nx-catalogue .search-options button{color:var(--accent);text-decorati
     animation:nx-folio-rule 500ms var(--nx-cinematic-ease) backwards !important;
   }
   .reading-mode::after,.cut-guide [role=group]::after {transition:transform var(--nx-follow)}
-  @keyframes nx-folio-rule {from {transform:scaleX(0)} to {transform:scaleX(1)}}
 }

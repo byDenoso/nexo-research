@@ -1,3 +1,4 @@
+import '@/app/documents.css';
 import {weekDates,weekFile,weekTable} from '@/lib/astro-week';
 import {Arrow} from '@/components/Arrow';
 import Link from 'next/link';

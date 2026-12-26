@@ -1,3 +1,4 @@
+import '@/app/documents.css';
 import Link from 'next/link';
 import {notFound, redirect} from 'next/navigation';
 import {FamilyCard, PageHead} from '@/components/ui';

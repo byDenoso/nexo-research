@@ -1,5 +1,17 @@
 .plate {min-width:0;align-self:center}
 .mount {position:relative;touch-action:pan-y pinch-zoom}
+/* Finder marks sit on the instrument frame, outside the image overlay. */
+@media screen {
+  .mount::after {
+    --mark:linear-gradient(#81bcff,#81bcff);
+    content:'';position:absolute;inset:.2rem 0;pointer-events:none;opacity:.46;
+    background:var(--mark) left top,var(--mark) right top,var(--mark) left bottom,var(--mark) right bottom,
+      var(--mark) left top,var(--mark) right top,var(--mark) left bottom,var(--mark) right bottom;
+    background-repeat:no-repeat;
+    background-size:15px 1px,15px 1px,15px 1px,15px 1px,1px 15px,1px 15px,1px 15px,1px 15px;
+  }
+  .mount:has([data-running])::after {opacity:1}
+}
 .sky {display:block;width:100%;height:auto;aspect-ratio:1.72;object-fit:contain;cursor:zoom-in;user-select:none}
 .caption {
   display:grid;grid-template-columns:auto 1fr auto;gap:1.05rem;align-items:center;
@@ -13,7 +25,12 @@
 .caption:hover span:nth-child(2),.rail .expand:hover {text-decoration:underline;text-underline-offset:.25em}
 .rail,.switcher,.expand,.top,.tools,.dialog button {display:flex;align-items:center}
 .rail {grid-column:1/-1;border-top:1px solid var(--sky-line);justify-content:space-between;gap:1rem}
-.switcher {flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:60rem}
+.switcher {position:relative;isolation:isolate;flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:60rem}
+.switcher::after {
+  content:'';position:absolute;inset:-1px auto 0 0;width:20%;pointer-events:none;z-index:-1;
+  transform:translateX(calc(var(--plate) * 100%));border-top:2px solid #9dd8ff;
+  background:linear-gradient(180deg,#489aff38,#196bff0d);
+}
 .rail button {
   display:flex;align-items:center;justify-content:center;gap:clamp(.52rem,1vw,1rem);cursor:pointer;
   color:#c2d0e6;background:none;border:0;padding:0;font:560 1rem/1.35 var(--font-sans);min-height:44px;
@@ -24,8 +41,7 @@
   transform:scaleX(0);transform-origin:center;
 }
 .switcher svg {color:#98b6e8;width:clamp(1.65rem,2.45vw,2.35rem);height:auto}
-.rail button[aria-pressed=true] {color:#a9ccff;background:#7eb0ff13}
-.switcher button[aria-pressed=true]::before {transform:scaleX(1)}
+.rail button[aria-pressed=true] {color:#c2e4ff}
 .rail button:hover {color:white;background:#a6c8ff14}
 .rail button:is([aria-pressed=true],:hover) svg {color:inherit}
 .rail .expand {color:var(--sky-text);gap:.6rem;padding-inline:.6rem;font-size:.93rem}
@@ -74,6 +90,9 @@
   .caption {min-height:calc(4.2em + 1.45rem)}
 }
 @media(prefers-reduced-motion:no-preference) {
+  .mount::after {transition:transform .44s var(--nx-cinematic-ease),opacity .3s}
+  .mount:has([data-running])::after {transform:scale(.96,.94)}
+  .switcher::after {transition:transform .48s var(--nx-cinematic-ease)}
   .switcher button::before,.rail button svg {transition:transform var(--nx-follow)}
   .rail button {transition:color var(--nx-response),background-color var(--nx-response)}
   .rail button:hover svg {transform:scale(1.09)}
@@ -184,10 +203,9 @@
 @media screen and (prefers-reduced-motion:no-preference) {
   .caption svg {transition:translate .28s var(--nx-cinematic-ease)}
   .caption:is(:hover,:focus-visible) svg {translate:5px 0}
-  .switcher button:is(:hover,:focus-visible)::before {transform:scaleX(.62)}
-  .switcher button[aria-pressed=true]::before {transform:scaleX(1)}
+  .switcher button:not([aria-pressed=true]):is(:hover,:focus-visible)::before {transform:scaleX(.62)}
   .switcher button:is(:hover,:focus-visible) svg {filter:drop-shadow(0 0 5px #77baff7a)}
-  .switcher button:is(:hover,:focus-visible) svg circle,.switcher button:is(:hover,:focus-visible) svg>g {
+  .switcher button:is(:hover,:focus-visible,[aria-pressed=true]) svg circle,.switcher button:is(:hover,:focus-visible,[aria-pressed=true]) svg>g {
     transform-origin:18px 18px;animation:orbit-icon .82s cubic-bezier(.22,.75,.3,1) !important
   }
   .switcher button:is(:hover,:focus-visible) svg [stroke-dasharray] {animation:trace-icon 1s ease-out !important}

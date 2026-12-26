@@ -1,3 +1,4 @@
+import '@/app/documents.css';
 import {Arrow} from '@/components/Arrow';
 import Link from 'next/link';
 import {notFound} from 'next/navigation';

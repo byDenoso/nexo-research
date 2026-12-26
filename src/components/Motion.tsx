@@ -9,15 +9,44 @@ export function MotionObserver() {
   useEffect(() => {
     const root = document.documentElement;
     const main = document.querySelector('main');
-    root.dataset.labMotion = '';
     const nav = document.querySelectorAll<HTMLAnchorElement>('.primary-nav a, .header-living');
+    const chapters = new Map<Element, HTMLAnchorElement>();
     for (const link of nav) {
       const url = new URL(link.href);
-      if (url.hash) continue;
+      if (url.hash) {
+        const section = document.getElementById(url.hash.slice(1))?.closest('[data-stream] > section');
+        if (section) chapters.set(section, link);
+        continue;
+      }
       if (url.pathname === pathname) link.setAttribute('aria-current', 'page');
       else if (pathname.startsWith(url.pathname + '/')) link.setAttribute('aria-current', 'location');
     }
 
+    // Use the same underline as keyboard navigation. A narrow band below the
+    // fixed header tracks each chapter without measuring it on every scroll.
+    let chapterObserver: IntersectionObserver | undefined;
+    function observeChapters() {
+      chapterObserver?.disconnect();
+      if (!matchMedia('(min-width: 35rem)').matches) {
+        chapters.forEach(link => link.removeAttribute('aria-current'));
+        return;
+      }
+      const line = Math.max(0, Math.min(160, innerHeight - 2));
+      chapterObserver = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          const link = chapters.get(entry.target)!;
+          if (entry.isIntersecting) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        }
+      }, {rootMargin: `-${line}px 0px -${Math.max(0, innerHeight - line - 1)}px 0px`});
+      chapters.forEach((_, section) => chapterObserver!.observe(section));
+    }
+    if (chapters.size && 'IntersectionObserver' in window) {
+      observeChapters();
+      window.addEventListener('resize', observeChapters);
+    }
+
+    root.dataset.labMotion = '';
     const toc = Array.from(main?.querySelectorAll<HTMLAnchorElement>('.methods-index a[href^="#"], .research-index a[href^="#"], .research-story-index a[href^="#"], .about-layout nav a[href^="#"]') ?? [])
       .flatMap(link => {
         const target = document.getElementById(link.hash.slice(1));
@@ -75,7 +104,9 @@ export function MotionObserver() {
     const visited = new Set<HTMLElement>();
     // Animate meaningful, bounded units rather than every node in a document.
     // A single intersection observer is shared by the page and its footer.
-    const selector = [
+    // Atlas chapters have their own observer. Document routes also animate
+    // their sections when opened inside the reading slot.
+    const selector = pathname.split('/').length === 2 ? 'article[id]' : [
       '.section-masthead', '.nx-observation > div', '.nx-observation > figure', '.nx-lead-copy', '.section-heading',
       '.model-lab > header', '.research-question h2', '.prose-nx h2', '.record-block h2', '.nx-index-title', '.motion-reveal',
       '.inst-log > li', '.inst-projects > li', '.family-section-title', '.atlas-intro h2', '.publication-strip', '.bibliography > li',
@@ -194,6 +225,8 @@ export function MotionObserver() {
       main?.removeEventListener('animationend', onScroll);
       main?.removeEventListener('animationcancel', onScroll);
       for (const {link} of toc) link.removeAttribute('aria-current');
+      chapterObserver?.disconnect();
+      window.removeEventListener('resize', observeChapters);
       nav.forEach(link => link.removeAttribute('aria-current'));
       delete root.dataset.labMotion;
       delete root.dataset.motionHidden;

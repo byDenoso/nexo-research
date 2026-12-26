@@ -1,19 +1,4 @@
 /* Typesetting, institutional signature and science instruments. */
-:root {
-  --nx-title: clamp(1.85rem,3.2vw,2.85rem);
-  --nx-data: var(--font-plex-mono),ui-monospace,monospace;
-  --nx-star: var(--accent);
-  --nx-ease: var(--nx-motion-ease);
-  --lg-rim: 105 128 161;
-  --lg-radius-sm: var(--control-radius);
-}
-body :is(h1,h2,h3) {font-family:var(--nx-display);text-wrap:balance}
-a,button {transition:color var(--motion),background-color var(--motion),border-color var(--motion)}
-:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
-html:root[data-theme] body .site-header {background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;padding-top:env(safe-area-inset-top)}
-.site-header .primary-nav a {white-space:nowrap}
-.site-header .primary-nav a[aria-current] {color:var(--accent);text-decoration:underline;text-underline-offset:.5rem;text-decoration-thickness:2px}
-.site-menu-panel {background:var(--surface)}
 .nx-paper-figure {padding:var(--panel-pad);border-radius:var(--radius)}
 .nx-limit {padding:1rem 1.15rem;border-block:1px solid var(--line)}
 .nx-limit h2 {margin-block-start:0}
@@ -37,17 +22,6 @@ html:root[data-theme] body .site-header {background:var(--bg);backdrop-filter:no
 }
 
 /* Assinatura do NEXO sempre visível: Nature, Exploration & Origins, iniciais N, Ex, O em destaque. */
-.site-header .brand-signature { display: block !important; font-size: .7rem; letter-spacing: .01em; white-space: nowrap; }
-.site-header .brand-signature strong { font-weight: 700; color: var(--accent); }
-:root[data-theme="light"] .site-header .brand-signature { color: #4a5678; }
-:root[data-theme="light"] .site-header .brand-signature strong { color: var(--accent); }
-:root[data-theme="dark"] .site-header .brand-signature strong { color: #8fb0ff; }
-:root[data-theme="light"] .site-header .brand-nexo { color: #0b1640; }
-@media (min-width: 48rem) and (max-width: 72rem) {
-  .site-header .brand-institute { display: none; }
-  .site-header .primary-nav a { font-size: .8125rem; }
-  .site-header .header-living { padding-inline: .7rem !important; font-size: .8125rem; }
-}
 
 /* Com o 3D ligado, a imagem estática sai de baixo do canvas. */
 .desi-stage :is(img, .desi-mobile-poster)[aria-hidden="true"] { opacity: 0; }
@@ -117,7 +91,6 @@ html:root[data-theme] body .site-header {background:var(--bg);backdrop-filter:no
 /* Segunda parte do destaque: o corte de baixo z lido com o offset. */
 .nx-lead-followup { grid-column: 1 / -1; display: grid; gap: clamp(1rem, 3vw, 2.5rem); align-items: start; margin-block-start: var(--space-8); padding-block-start: var(--space-6); border-block-start: 1px solid rgb(var(--lg-rim) / .35); }
 @media (min-width: 56rem) { .nx-lead-followup { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } }
-@media(max-width:50rem) {#question-map[data-auto] {display:none}}
 :root[data-theme=light] .desi-observatory .desi-layer {background:var(--bg);color:var(--ink)}
 :root[data-theme=light] .desi-observatory .desi-tool {background:var(--surface);color:var(--ink);border-color:var(--line)}
 :root[data-theme=light] .desi-observatory .desi-tool:enabled:hover {background:var(--bg);border-color:var(--accent)}

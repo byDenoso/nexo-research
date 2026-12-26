@@ -1,3 +1,4 @@
+import '@/app/documents.css';
 import {runLabel} from '@/lib/run-label';
 import {Arrow} from '@/components/Arrow';
 import {ReadingMode} from '@/components/ReadingMode';

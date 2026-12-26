@@ -1,3 +1,4 @@
+import '@/app/documents.css';
 import {notFound} from 'next/navigation';
 import {PageHead} from '@/components/ui';
 import {getPublications} from '@/lib/data';

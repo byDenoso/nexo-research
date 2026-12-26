@@ -1,3 +1,4 @@
+import '@/app/documents.css';
 import {notFound} from 'next/navigation';
 import {CampaignCards} from '@/components/CampaignCards';
 import {PageHead} from '@/components/ui';

@@ -1,3 +1,4 @@
+import '@/app/documents.css';
 import {LocalUniverse} from '@/components/LocalUniverse';
 import Link from 'next/link';
 import {notFound} from 'next/navigation';

@@ -1,5 +1,3 @@
-:root {--lab-radius:.8rem;--lab-ease:cubic-bezier(.22,.74,.23,1);--model-b:#a45521}
-:root[data-theme=dark] {--model-b:#ffc288}
 :root[data-theme=light] body:has(.nx-home,.expansion-story,.model-lab,.bao-lab,.atlas) {--bg:#f7f6f2;background-color:var(--bg)}
 .institute-cover {position:relative;isolation:isolate;background:#02050b;overflow:clip}
 .cosmic-field {position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 72% 45%,#0c1d37 0%,#02050b 75%)}
@@ -60,43 +58,28 @@
   .sky-volume .experiment-viewport,.bao-lab .experiment-viewport {min-height:10.5rem}
   .experiment-static {min-height:inherit}
   .chapter-nav {gap:.22rem .85rem}
-  .header-inner,.header-controls {min-width:0}
   .lab-columns aside {overflow-wrap:anywhere}
 }
 @media (max-width:340px) {
-  .header-inner {gap:.25rem}
-  body .header-controls {gap:.22rem}
-  body .header-controls .header-living {padding-inline:.28rem;font-size:.72rem}
   .nx-home .cover-grid {padding-bottom:2.9rem}
   .nx-home .cover-copy h1 {font-size:2.7rem}
   .nx-home .cover-actions {gap:.25rem .5rem}
 }
 @media (prefers-reduced-motion:no-preference) {
-  @keyframes cover-enter {from {transform:translateY(.6rem)}to {transform:none}}
   .cover-copy > :is(h1,p,.cover-actions) {animation:cover-enter .48s var(--lab-ease) backwards !important}
   .cover-copy h1 {animation-delay:50ms !important}.cover-copy > p:last-of-type {animation-delay:85ms !important}.cover-copy .cover-actions {animation-delay:125ms !important}
-  html[data-lab-motion] :is(.menu-stroke,.experiment-tools button,.experiment-mode,.cover-actions a,.story-steps article) {transition:transform .2s var(--lab-ease),opacity .18s,border-color .18s,background-color .18s}
-  html[data-lab-motion] .site-menu[open] .menu-stroke.top {transform:translate(6px,-1px) rotate(45deg);transform-origin:3px 6px}
-  html[data-lab-motion] .site-menu[open] .menu-stroke.bottom {transform:translate(6px,1px) rotate(-45deg);transform-origin:3px 18px}
-  html[data-lab-motion] .site-menu[open] .menu-stroke.middle {opacity:0}
-  html[data-lab-motion] .site-menu[open] .site-menu-panel {animation:cover-enter .18s var(--lab-ease) both !important}
   .experiment-tools button:active,.cover-actions a:active,.experiment-mode:active {transform:scale(.975)}
 }
 @media (prefers-reduced-motion:reduce) {
   .cosmic-field canvas,.cover-motion-switch {display:none}
   :is(.experiment-frame,.model-lab,.story-steps) * {transition:none!important;animation:none!important}
 }
-html[data-lab-motion] .primary-nav a[aria-current] {text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.45rem}
 @media (prefers-reduced-motion:no-preference) {
   /* Motion spring sampled at stiffness 430, damping 31, mass 1. Applied only to the control icon. */
   .experiment-mode {transition:transform 450ms linear(0,.1581,.4447,.7011,.8768,.9751,1.0181,1.0291,1.0253,1.017,1.0093,1.004,1.0009,.9995,1)}
   .experiment-mode:active {transform:scale(.955)}
-  html[data-lab-motion] .menu-stroke {transition:d .19s var(--lab-ease),opacity .17s;transform:none!important}
-  html[data-lab-motion] .site-menu[open] .menu-stroke.top {d:path("M5 5L19 19")}
-  html[data-lab-motion] .site-menu[open] .menu-stroke.bottom {d:path("M5 19L19 5")}
 }
 @media (prefers-reduced-motion:no-preference) {
-  @keyframes sky-drift {from {transform:scale(1.05) translate(-.7%,.35%)}to {transform:scale(1.05) translate(.7%,-.35%)}}
   .cosmic-field[data-quality=composited] canvas {animation:sky-drift 38s ease-in-out infinite alternate !important}
   .cosmic-field[data-running=false] canvas {animation-play-state:paused !important}
 }

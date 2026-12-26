@@ -20,13 +20,16 @@
 }
 .choices button::after {
   content:'';position:absolute;inset:auto 0 -1px;height:3px;background:var(--accent);
-  transform:scaleX(0);transform-origin:left;
+  transform:scaleX(0);transform-origin:center;
 }
 .choices button[aria-pressed=true]::after {transform:scaleX(1)}
 .choices button[aria-pressed=true],.choices :is(button,a):is(:hover,:focus-visible) {
-  background:color-mix(in srgb,var(--accent) 6%,transparent);color:var(--accent)
+  background:color-mix(in srgb,var(--accent) 5%,transparent);color:var(--accent)
 }
 .choices svg {position:absolute;top:1.1rem;right:var(--inset);color:var(--accent);pointer-events:none}
+.choices button[aria-pressed=true] {
+  background-image:linear-gradient(160deg,transparent 38%,color-mix(in srgb,var(--accent) 6%,transparent));
+}
 .choices button[aria-pressed=true] svg {transform:translateY(3px)}
 .choices .instrument {max-width:calc(100% - 20px);color:var(--muted);font-size:.72rem}
 .choices strong {font-size:clamp(3rem,5vw,4.65rem);line-height:1.02;font-weight:570;letter-spacing:-.058em;color:var(--accent)}
@@ -225,11 +228,14 @@
   .choices :is(a,button):is(:hover,:focus-visible) svg {animation:point .66s ease-out !important}
   .choices :is(button,a):is(:hover,:focus-visible) strong {translate:0 -.12rem}
   .choices strong {transition:translate var(--nx-follow)}
+  .choices button[aria-pressed=true] strong {animation:select .38s var(--nx-cinematic-ease) !important}
+  .choices button:not([aria-pressed=true]):is(:hover,:focus-visible)::after {transform:scaleX(.32)}
   .index a img {transition:filter var(--nx-follow)}
   .index a:is(:hover,:focus-visible) img {filter:brightness(1.24) saturate(1.24)}
 }
 @keyframes plot {from {clip-path:inset(0 100% 0 0)} to {clip-path:inset(0)}}
 @keyframes illuminate {0%,100% {opacity:1} 30% {opacity:.45;filter:drop-shadow(0 0 3px var(--accent))}}
 @keyframes scan {from {translate:-100%} to {translate:100%}}
+@keyframes select {from {transform:translateY(.07em)} to {transform:none}}
 @keyframes point {35% {translate:0 5px} 65% {translate:0 -1px} 100% {translate:0 0}}
 @media print {.chart button::after,.readout {display:none}}

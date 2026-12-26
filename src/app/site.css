@@ -1,24 +1,11 @@
 @import './plex-fonts.css';
-@import './globals.css';
-@import './editorial.css';
-@import './research-preview.css';
-@import './institute.css';
-@import './experiments.css';
-@import './interface.css';
-@import './fit-comparison.css';
-@import './observatory.css';
-
+@import './frame.css';
 @import './premium-tokens.css';
-@import './premium-home.css';
-@import './premium-pages.css';
-
-@import './instituto.css';
 @import './cinematic-motion.css';
-@import './chart-motion.css';
 @import './performance.css';
 @import './layout-audit.css';
-@import './institute-portal.css';
 @import './figtree.css';
+@import './nexo-motion.css';
 
 /* Lente N */
 .wordmark.institutional-wordmark::before { content: none; }

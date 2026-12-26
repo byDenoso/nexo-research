@@ -6,6 +6,7 @@ import {BRAND_NAME} from '@/lib/brand';
 import {AstroWeek} from '@/components/AstroWeek';
 import {counts, fields, week, number} from '@/lib/astro-week';
 import {StudyIntro, StudyLink, StudyKicker, StudyHeadline, StudyProvider} from '@/components/StudySelection';
+import {Sidereal} from '@/components/Sidereal';
 import {FieldStudy} from '@/components/FieldStudy';
 import {ProgrammeImage} from '@/components/ProgrammeImage';
 import {ObservationIndex} from '@/components/ObservationIndex';
@@ -155,6 +156,7 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
       <ExpansionBookmark locale={locale}/>
       <StudyProvider>
         <section className={styles.hero} data-hero>
+          <Sidereal/>
           <div className={`wrap ${styles.heroInner}`}>
             <div className={styles.heroText}>
               <CoverTitle>{t.title}</CoverTitle>

@@ -1,3 +1,4 @@
+import '@/app/documents.css';
 import {BaoComparison} from '@/components/experiments/BaoComparison';
 import {SchoolLink} from '@/components/SchoolLink';
 import {notFound} from 'next/navigation';

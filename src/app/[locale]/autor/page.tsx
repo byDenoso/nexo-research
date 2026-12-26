@@ -1,3 +1,4 @@
+import '@/app/documents.css';
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {getProfile} from '@/lib/data';
