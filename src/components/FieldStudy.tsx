@@ -18,31 +18,31 @@ export function FieldStudy({locale}: {locale: Locale}) {
     {
       id:'tnos', name:pt?'Netuno' : 'Neptune', title:'Minor Planet Center',
       src:'/imagery/tno-belt.webp', width:1800, height:1160,
-      caption:pt?'Objetos catalogados. Em azul, a órbita de Netuno.':'Known objects. Neptune’s orbit is shown in blue.',
+      caption:pt?'Cinturão de Kuiper · órbita de Netuno em azul.':'Kuiper belt · Neptune’s orbit in blue.',
       credit:pt?'Projeção do NEXO com dados do Minor Planet Center':'NEXO projection using Minor Planet Center data',
     },
     {
-      id:'quadruples', name:pt?'Pares':'Pairs', title:pt?'Dois pares de estrelas':'Two pairs of stars',
+      id:'quadruples', name:pt?'Pares':'Pairs', title:pt?'Sistema quádruplo':'Quadruple system',
       src:'/imagery/two-binaries.svg', width:1240, height:800,
-      caption:pt?'Esquema de um sistema quádruplo sem escala.':'Diagram of a quadruple system, not to scale.',
+      caption:pt?'Duas binárias eclipsantes.':'Two eclipsing binaries.',
       credit:pt?'Diagrama do NEXO':'NEXO diagram',
     },
     {
       id:'dusty-giants', name:pt?'Gigantes':'Giants', title:pt?'Estrela gigante':'Giant star',
       src:'/imagery/dusty-giant.svg', width:1240, height:800,
-      caption:pt?'Poeira ao redor da estrela. Esquema sem escala.':'Diagram of surrounding dust, not to scale.',
+      caption:pt?'Disco de poeira circunstelar.':'Circumstellar dust disc.',
       credit:pt?'Diagrama do NEXO':'NEXO diagram',
     },
     {
       id:'compact-red', name:'Webb', title:'JWST · NIRCam',
       src:'/images/jades-gs-z14-0-field.jpg', width:3200, height:2133,
-      caption:pt?'Campo de referência em torno de JADES-GS-z14-0.':'Reference field around JADES-GS-z14-0.',
+      caption:pt?'Campo de JADES-GS-z14-0.':'JADES-GS-z14-0 field.',
       credit:'NASA, ESA, CSA, J. Olmsted (STScI), S. Carniani (Scuola Normale Superiore), JADES',
     },
     {
       id:'desi', name:'DESI', title:'DESI DR1',
       src:'/imagery/desi-hero.jpg', width:1800, height:1000,
-      caption:pt?'31.845 galáxias. Cada ponto é uma galáxia.':'31,845 galaxies. Each dot represents one galaxy.',
+      caption:pt?'31.845 galáxias.':'31,845 galaxies.',
       credit:'DESI Collaboration · DR1',
     }
   ] as const;
@@ -122,22 +122,8 @@ export function FieldStudy({locale}: {locale: Locale}) {
 
   return <>
     <div id="sky-plate" className={styles.plate} aria-live="polite" aria-atomic="true">
-      <div className={styles.mount}
-        onTouchStart={e=>{
-          const t=e.touches[0];
-          swipe.current=e.touches.length===1 && t ? {x:t.clientX,y:t.clientY} : null;
-        }}
-        onTouchCancel={()=>{swipe.current=null;}}
-        onTouchEnd={e=>{
-          const start=swipe.current, t=e.changedTouches[0];
-          swipe.current=null;
-          if (!start || !t) return;
-          const dx=t.clientX-start.x;
-          if (Math.abs(dx)>Math.max(45,Math.abs(t.clientY-start.y)*1.7)) {
-            choose(plates[nextIndex(dx<0?1:-1)]!.id);
-          }
-        }}>
-        <FieldSurface field={field} locale={locale} playing={playing}>
+      <div className={styles.mount}>
+        <FieldSurface field={field} playing={playing}>
           <picture key={plate.src}>
             {plate.id==='desi' && <source type="image/webp" srcSet="/imagery/responsive/desi-hero-960.webp 960w, /imagery/responsive/desi-hero-1440.webp 1440w, /imagery/responsive/desi-hero-1800.webp 1800w"
               sizes="(min-width: 86rem) 43rem, (min-width: 53rem) 50vw, 92vw" />}
@@ -153,7 +139,22 @@ export function FieldStudy({locale}: {locale: Locale}) {
       </Link>
     </div>
     <div className={styles.rail}>
-      <div className={styles.switcher} ref={switcher} role="group" aria-label={pt?'Escolha o campo':'Choose a field'}>
+      <div className={styles.switcher} ref={switcher}
+        onTouchStart={e=>{
+          const t=e.touches[0];
+          swipe.current=e.touches.length===1 && t ? {x:t.clientX,y:t.clientY} : null;
+        }}
+        onTouchCancel={()=>{swipe.current=null;}}
+        onTouchEnd={e=>{
+          const start=swipe.current, t=e.changedTouches[0];
+          swipe.current=null;
+          if (!start || !t) return;
+          const dx=t.clientX-start.x;
+          if (Math.abs(dx)>Math.max(45,Math.abs(t.clientY-start.y)*1.7)) {
+            choose(plates[nextIndex(dx<0?1:-1)]!.id);
+          }
+        }}
+        role="group" aria-label={pt?'Escolha o campo':'Choose a field'}>
         {plates.map((p,from)=><button key={p.id} type="button" aria-pressed={field===p.id} aria-controls="sky-plate week-display"
           onKeyDown={event=>{
             const key=event.key;
@@ -202,7 +203,7 @@ export function FieldStudy({locale}: {locale: Locale}) {
         <div role="group" aria-label={pt?'Ampliação':'Magnification'}>
           {[1,2,4].map(factor => <button type="button" key={factor} aria-pressed={factor === scale} onClick={() => change(factor)}>{factor}×</button>)}
         </div>
-        <p>{pt?'Arraste a imagem ampliada para explorar.':'Drag the enlarged image to explore.'}<br/>{plate.id==='compact-red'?<a href="https://esawebb.org/images/jades5/" className={styles.credit}>{plate.credit}</a>:plate.credit}</p>
+        <p>{plate.id==='compact-red'?<a href="https://esawebb.org/images/jades5/" className={styles.credit}>{plate.credit}</a>:plate.credit}</p>
         <button className={styles.overview} type="button" disabled={scale === 1}
           aria-label={pt?'Centralizar campo ampliado':'Centre the enlarged field'}
           title={pt?'Toque para ir a uma região. Enter centraliza o campo.':'Tap a region to navigate. Enter centres the field.'}

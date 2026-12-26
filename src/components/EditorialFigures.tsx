@@ -13,9 +13,8 @@ export function ResearchObservation({locale}: {locale: Locale}) {
         <Image src={goodsSouth.image} alt={pt ? 'Campo GOODS-Sul, com galáxias de diferentes cores e formas' : 'GOODS-South field, with galaxies of different colours and shapes'} fill sizes="(min-width: 64rem) 56vw, 92vw" />
       </div>
       <figcaption className={styles.photoCaption}>
-        <span className="kicker">{pt ? 'Observação externa · JWST / NIRCam' : 'External observation · JWST / NIRCam'}</span>
+        <span className="kicker">{'JADES · JWST / NIRCam'}</span>
         <strong className={styles.title} id="research-observation-title">{title}</strong>
-        <p>{pt ? 'Recorte do levantamento JADES que ilustra a observação de galáxias distantes.' : 'Crop from the JADES survey illustrating observations of distant galaxies.'}</p>
         <a className="text-link" href={goodsSouth.source}>
           {goodsSouth.credit}
         </a>

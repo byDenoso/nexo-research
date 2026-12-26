@@ -1,8 +1,6 @@
 import {runLabel} from '@/lib/run-label';
-import {familyLab} from '@/lib/laboratories';
 import {ReadingMode} from './ReadingMode';
 import {CatalogueReturn} from './CatalogueReturn';
-import {SchoolLink} from '@/components/SchoolLink';
 import {familyFor, pathSlug} from '@/lib/families';
 import {ModelCurves} from '@/components/experiments/ModelCurves';
 import Link from 'next/link';
@@ -48,7 +46,7 @@ export function RedshiftRecord({item, dossier, locale, archivedFigures}: {
               <p className="nx-deck"><RedshiftFinding locale={locale} precise /></p>
               <p>{pt?'O teste pergunta quanto da preferência pelo modelo variável se concentra nas supernovas próximas. As porcentagens medem a queda no ganho de ajuste.':'This test asks how much of the preference for the evolving model comes from nearby supernovae. The percentages measure the drop in fit improvement.'}</p>
             </ReadingMode>
-            <p className="nx-status">{tr(D.status[item.status].d, locale)}</p>
+            <p className="nx-status">{tr(D.status[item.status].n, locale)}</p>
             <RedshiftLimit locale={locale} />
             <nav className="nx-jumps" aria-label={pt ? 'Seções do teste' : 'Sections of the test'}>
               <a className="text-link" href="#method">{pt ? 'Condições e método' : 'Conditions and method'} <span aria-hidden="true">↓</span></a>
@@ -138,7 +136,6 @@ export function RedshiftRecord({item, dossier, locale, archivedFigures}: {
         <ModelCurves locale={locale} />
         {dossier.nonPhantomProfile && <NonPhantomProfile profile={dossier.nonPhantomProfile} locale={locale} />}
       </div>
-      <div className="wrap"><SchoolLink locale={locale} lab={family && familyLab(family)} /></div>
     </article>
   );
 }

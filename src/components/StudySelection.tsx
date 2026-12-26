@@ -38,14 +38,14 @@ export function StudyIntro({copy}:{copy:Record<Field,string>}) {
 const titles = {
   pt: {
     tnos:['Sistema Solar','Além de','Netuno'],
-    quadruples:['Sistemas múltiplos','Quatro','estrelas?'],
+    quadruples:['Sistemas múltiplos','Sistemas','quádruplos'],
     'dusty-giants':['Evolução estelar','Gigantes','com poeira'],
     'compact-red':['Galáxias distantes','O Universo','jovem'],
     desi:['Cosmologia','A expansão','cósmica']
   },
   en: {
     tnos:['Solar System','Beyond','Neptune'],
-    quadruples:['Multiple stars','Four stars','in one dot?'],
+    quadruples:['Multiple stars','Quadruple','systems'],
     'dusty-giants':['Stellar evolution','Dusty','giants'],
     'compact-red':['Distant galaxies','The early','Universe'],
     desi:['Cosmology','Cosmic','expansion']

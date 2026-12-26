@@ -6,7 +6,7 @@ import {notFound} from 'next/navigation';
 import Link from 'next/link';
 import {Arrow} from '@/components/Arrow';
 import {CampaignLinks} from '@/components/CampaignCards';
-import {CatalogueReturn} from '@/components/CatalogueReturn';
+
 import styles from '@/components/CampaignCards.module.css';
 import {CAMPAIGNS, CAMPAIGN_STATE} from '@/lib/campaigns';
 import {isLocale, LOCALES, pick} from '@/lib/i18n';
@@ -50,7 +50,7 @@ export default async function CampaignPage({params}: Props) {
         </Link>}
       </figure>
       <div>
-        <h2>{study.state === 'running' ? (pt ? 'O que investigamos' : 'Research objective') : (pt ? 'O que encontramos' : 'Findings')}</h2>
+        <h2>{study.state === 'running' ? (pt ? 'Objetivo' : 'Research objective') : (pt ? 'Resultado' : 'Findings')}</h2>
         <p className={styles.reading}>{pick(study.reading,locale)}</p>
         <h2>{pick(study.title,locale)}</h2>
         <p>{pick(study.summary,locale)}</p>
@@ -58,8 +58,8 @@ export default async function CampaignPage({params}: Props) {
       </div>
     </div>
     {isTopic(study.id) && <Findings id={study.id} locale={locale}/>}
-    <footer><CatalogueReturn locale={locale} />
+    <nav className={styles.next}>
       <Link href={href(locale,'/campaigns/'+next.id)} className="text-link">{pt ? 'Próxima campanha' : 'Next campaign'} · {pick(next.area,locale)} →</Link>
-    </footer>
+    </nav>
   </article>;
 }

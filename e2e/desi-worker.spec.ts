@@ -175,10 +175,10 @@ test('worker renders the exact filtered catalogue, camera gestures, rotation, fu
   await stage.scrollIntoViewIfNeeded();
   await expect(stage).toHaveAttribute('data-running', 'false');
 
-  // The desktop header link is hidden on small screens; the footer link is a
-  // real Next.js client navigation available in both viewport modes.
-  await page.locator('footer a[href="/pt/research"]').click({timeout: 10_000});
-  await expect(page).toHaveURL(/\/pt\/research/);
+  // Return through the compact footer on both desktop and mobile.
+  await page.locator('footer a[href="/pt#main"]').click({timeout: 10_000});
+  await expect(page).toHaveURL(/\/pt#main$/);
+  await expect(page.locator('[data-hero]')).toBeInViewport();
   await expect(stage).toHaveCount(0);
   await expect.poll(() => page.workers().includes(worker)).toBe(false);
 });

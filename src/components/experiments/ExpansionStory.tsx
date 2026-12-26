@@ -76,7 +76,7 @@ export function ExpansionStory({locale}:{locale:Locale}) {
           <text x="40" y="197" fill="currentColor" fontSize="13">{pt?'Comprimento de onda':'Wavelength'}: {format(wavelength,0)} nm</text>
         </svg>
       </ExperimentFrame>
-      <p className="experiment-note">{pt?'Simulação ilustrativa. As setas indicam a recessão relativa. O anel de referência cresce com a distância física.':'Illustrative simulation. Arrows indicate relative recession. The reference ring expands with physical distance.'}</p>
+      <p className="experiment-note">{pt?'As setas indicam a recessão relativa. O anel de referência cresce com a distância física.':'Arrows indicate relative recession. The reference ring expands with physical distance.'}</p>
       <label className="lab-time">{pt?'Tempo cósmico':'Cosmic time'} · {format(age)} Gyr<input aria-label={pt?'Tempo cósmico':'Cosmic time'} type="range" min={start} max={end} step=".01" value={age} onChange={e=>seek(Number(e.target.value))}/></label>
       <div className="experiment-tools"><button type="button" onClick={()=>{setFollow(false);if(age>=end)setAge(start);play(!playing);}}>{playing?(pt?'Pausar':'Pause'):(pt?'Reproduzir':'Play')}</button>
         <button type="button" onClick={()=>seek(start)}>{pt?'Reiniciar':'Restart'}</button>

@@ -71,7 +71,7 @@ for (const locale of ['pt','en'] as const) {
     expect(groups).toEqual([648,352]);
     const note = page.locator('[data-feature-study] details');
     await note.locator('summary').press('Enter');
-    await expect(note.locator('p')).toContainText(pt?'outra análise':'different analysis');
+    await expect(note.locator('p')).toContainText(pt?'maior sinal entre os 62 cortes':'largest signal across all 62 cuts');
   });
 
   test(`${locale}: all four observatory plates lead to their own dataset`, async ({page}) => {

@@ -48,7 +48,7 @@
 .progress {display:flex;align-items:center;gap:1rem;margin:-.6rem 0 1rem}
 .progress .track {margin:0;flex:1;height:.44rem}
 .progress b {font:500 .92rem/1.4 var(--font-mono);color:var(--accent)}
-.stages,.groups {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.55rem,1.45vw,1.4rem);font-size:1rem;line-height:1.35}
+.stages,.groups {touch-action:pan-y pinch-zoom;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.55rem,1.45vw,1.4rem);font-size:1rem;line-height:1.35}
 .stages>button,.groups>button {display:flex;flex-direction:column;gap:.1rem;min-width:0}
 .stages>button+button,.groups>button+button {border-left:1px solid var(--line);padding-left:clamp(.55rem,1.45vw,1.4rem)}
 .stages small {display:block;font-size:.9rem;color:var(--muted)}
@@ -175,7 +175,7 @@
   position:relative;text-align:start;background:none;color:inherit;font:inherit;
   width:100%;border:0;padding:.4rem 0 .72rem;cursor:pointer;
 }
-.chart>button {display:block;padding-block:.22rem}
+.chart>button {display:block;padding-block:.22rem;touch-action:pinch-zoom}
 .chart button[aria-pressed=true] {color:var(--accent)}
 .chart button::after{
   content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--accent);

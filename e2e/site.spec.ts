@@ -25,9 +25,11 @@ test('the home and menu expose the catalogue and bibliography in each language',
     await page.goto(`/${locale}`);
     const catalogue = page.locator('main [data-results-cta]');
     await expect(catalogue).toHaveAccessibleName(locale === 'pt' ? 'Explorar resultados' : 'Explore results');
-    await expect(catalogue).toHaveAttribute('href', `/${locale}/results`);
-    await expect(page.locator(`header a[href="/${locale}/campaigns"]`)).toHaveCount(2);
-    await expect(page.locator(`footer a[href="/${locale}/campaigns"]`)).toHaveCount(1);
+    await expect(catalogue).toHaveAttribute('href', `/${locale}#latest`);
+    await expect(page.locator(`header a[href="/${locale}#campaigns"]`)).toHaveCount(2);
+    await expect(page.locator('footer nav')).toHaveCount(0);
+    await expect(page.locator(`footer a[href="/${locale}#main"]`)).toHaveCount(1);
+    await expect(page.locator(`#archive a[href="/${locale}/results"]`)).toHaveCount(1);
     await expect(page.locator('a[href*="/resultados-abertos"]')).toHaveCount(0);
     expect((await request.get(`/${locale}/publications`)).status()).toBe(200);
   }
@@ -335,7 +337,8 @@ test('the homepage is responsive and shows a sourced result with the original DE
     await page.setViewportSize({width,height:900});
     await page.goto('/pt');
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-    await expect(page.locator('main figure')).toBeVisible();
+    await expect(page.locator('main figure[data-burst]')).toBeVisible();
+    await expect(page.locator('#featured-result figure')).toBeVisible();
     await expect(page.locator('main canvas')).toHaveCount(0);
     await expect(page.locator('html')).toHaveAttribute('data-lab-motion','');
     await page.getByRole('button',{name:'DESI',exact:true}).click();
@@ -371,7 +374,7 @@ test('public editorial summaries remain distinct from the Tower snapshot', async
   await expect(source).toContainText('Análise do NEXO sobre dados públicos');
   await expect(source.getByRole('link', {name: /Zenodo/}).first()).toHaveAttribute('href', 'https://doi.org/10.5281/zenodo.24455170');
   await expect(source).not.toContainText('atlas-public.json');
-  await expect(page.locator('.evidence-explained')).toContainText('Registro de análise com seus dados e condições de teste.');
+  await expect(page.locator('.evidence-explained')).toContainText('Análise registrada');
   await expect(page.locator('.status-badge, .outcome-tag')).toHaveCount(0);
 });
 
@@ -381,6 +384,6 @@ test('public pages use prose instead of decorative scientific status tags', asyn
       await page.goto('/' + lang + route);
       await expect(page.locator('.status-badge, .outcome-tag, .family-tag')).toHaveCount(0);
     }
-    await expect(page.locator('.nx-status')).toContainText(lang === 'pt' ? 'Registro de análise com seus dados e condições de teste.' : 'Analysis record with its data and test conditions.');
+    await expect(page.locator('.nx-status')).toContainText(lang === 'pt' ? 'Análise registrada' : 'Documented analysis');
   }
 });

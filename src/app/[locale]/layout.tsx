@@ -7,6 +7,7 @@ import '../explore-collection.css';
 import '../journal.css';
 import '../nexo-motion.css';
 import '../research-tools.css';
+import {ReadingFlow} from '@/components/ReadingFlow';
 import {Footer} from '@/components/Footer';
 import {Header} from '@/components/Header';
 import {MotionObserver} from '@/components/Motion';
@@ -40,7 +41,7 @@ export async function generateMetadata({params}: {params: Promise<{locale: strin
 
 const themeScript = `document.documentElement.dataset.js='';try{var s=localStorage.getItem('nexo-theme');var t=s==='dark'||s==='light'?s:'light';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}`;
 
-export default async function LocaleLayout({children, params}: {children: ReactNode; params: Promise<{locale: string}>}) {
+export default async function LocaleLayout({children, stream, params}: {children: ReactNode; stream: ReactNode; params: Promise<{locale: string}>}) {
   const {locale} = await params;
   if (!isLocale(locale)) notFound();
   const profile = getProfile();
@@ -61,7 +62,7 @@ export default async function LocaleLayout({children, params}: {children: ReactN
       <body className="min-h-dvh flex flex-col">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-accent focus:px-3 focus:py-2 focus:text-accent-ink">{tr(D.skip, locale)}</a>
         <Header locale={locale} />
-        <main id="main" className="flex-1" tabIndex={-1}>{children}</main>
+        <main id="main" className="flex-1" tabIndex={-1}>{stream}<ReadingFlow locale={locale}>{children}</ReadingFlow></main>
         <Footer locale={locale} />
         <MotionObserver />
         <SiteFX />

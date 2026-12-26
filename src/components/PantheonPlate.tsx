@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import {useState} from 'react';
 import type {Locale} from '@/lib/i18n';
 import sample from '../../data/source/pantheon-sky-summary.json';
@@ -57,7 +58,7 @@ export function PantheonPlate({locale}: {locale: Locale}) {
       <details><summary>{pt ? 'Como interpretar e fonte' : 'Interpretation and source'}</summary>
         <p>{distribution
           ? (pt ? 'Cada objeto entra uma vez, pelo CID. As faixas têm largura de 0,25 em redshift no referencial do CMB e incluem o limite inferior.' : 'Each CID is counted once. CMB-frame redshift bins have width 0.25 and include their lower edge.')
-          : (pt ? 'As cascas marcam z = 0,1, 0,5, 1 e 2. As distâncias comóveis usam ΛCDM plano, Ωₘ = 0,3 e H₀ = 70 km/s/Mpc. Cor e brilho ilustrativos destacam a geometria espacial do catálogo Pantheon+.' : 'Shells mark z = 0.1, 0.5, 1 and 2. Comoving distances assume flat ΛCDM, Ωₘ = 0.3 and H₀ = 70 km/s/Mpc. Illustrative colour and brightness highlight the spatial geometry of the Pantheon+ catalogue.')}
+          : (pt ? 'As cascas marcam z = 0,1, 0,5, 1 e 2. As distâncias comóveis usam ΛCDM plano, Ωₘ = 0,3 e H₀ = 70 km/s/Mpc.' : 'Shells mark z = 0.1, 0.5, 1 and 2. Comoving distances assume flat ΛCDM, Ωₘ = 0.3 and H₀ = 70 km/s/Mpc.')}
           {' '}<a href={sample.source}>{pt ? 'Dados Pantheon+' : 'Pantheon+ data'}</a> · <a href="https://arxiv.org/abs/2112.03863">Scolnic et al. (2022)</a>.
         </p>
         {distribution && <table><caption>{pt ? 'Supernovas por faixa de redshift' : 'Supernovae per redshift bin'}</caption>
@@ -65,7 +66,7 @@ export function PantheonPlate({locale}: {locale: Locale}) {
           <tbody>{sample.redshiftCounts.map((n,i) => <tr key={i}><th scope="row">{number.format(i*sample.redshiftBinWidth)} ≤ z &lt; {number.format((i+1)*sample.redshiftBinWidth)}</th><td>{number.format(n)}</td></tr>)}</tbody>
         </table>}
       </details>
-      <a href={'/'+locale+'/data#atlas'}>{pt ? 'Explorar observáveis' : 'Explore observables'} <span aria-hidden="true">→</span></a>
+      <Link prefetch={false} href={'/'+locale+'/data#atlas'}>{pt ? 'Explorar observáveis' : 'Explore observables'} <span aria-hidden="true">→</span></Link>
     </div>
   </figure>;
 }

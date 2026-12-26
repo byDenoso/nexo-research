@@ -49,9 +49,10 @@ test('navigation preserves route, controls and readable data with either theme',
   await page.goto('/pt');
   await page.getByRole('button', {name: 'Alternar tema'}).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await page.getByRole('link', {name: 'Resultado vivo', exact: false}).first().click();
+  await page.locator('.site-menu summary').click();
+  await page.locator('.site-menu').getByRole('link', {name: 'Resultado Vivo', exact: true}).click();
   await expect(page).toHaveURL(/\/pt\/resultado-vivo/);
-  await expect(page.getByRole('heading', {level: 1})).toBeVisible();
+  await expect(page.locator('[data-reading-slot] h1')).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await expect(page.locator('main h1')).toHaveAttribute('data-route-enter', '');
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
@@ -87,6 +88,7 @@ test.describe('no JavaScript', () => {
   test('titles, cards, graphs and links are present without waiting for motion', async ({page}) => {
     await page.goto('/pt');
     await expect(page.getByRole('heading', {level: 1})).toBeVisible();
+    await expect(page.locator('[data-burst] output')).toContainText('+23,30%');
     await expect(page.locator('main a[data-image]').first()).toBeVisible();
     await expect(page.locator('section#featured-result figure svg')).toHaveCSS('opacity', '1');
     await expect(page.locator('html')).not.toHaveAttribute('data-lab-motion', '');

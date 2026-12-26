@@ -3,14 +3,27 @@
     "date": "2026-12-25",
     "kind": "campaigns",
     "title": {
+      "pt-BR": "Pulsos tardios em explosões de raios gama",
+      "en": "Late pulses in gamma-ray bursts"
+    },
+    "body": {
+      "pt-BR": "Em 6 de 22 eventos com cobertura útil, o Fermi/GBM reproduziu o perfil temporal medido pelo Swift/BAT. Nenhuma das 45 janelas de controle satisfez o mesmo critério.",
+      "en": "Fermi/GBM reproduced the Swift/BAT time profile in 6 of 22 events with usable coverage. None of the 45 control windows met the same criterion."
+    },
+    "url": "https://nexoresearch.org/pt#latest"
+  },
+  {
+    "date": "2026-12-25",
+    "kind": "campaigns",
+    "title": {
       "pt-BR": "Astrofísica de 19 a 25 de dezembro",
       "en": "Astrophysics, 19–25 December"
     },
     "body": {
-      "pt-BR": "A busca em 879 campos do CFHT selecionou 66 candidatos além de Netuno. O levantamento de sistemas quádruplos reúne 1.094 candidatos. Veja também as comparações entre gigantes com poeira e as contagens de fontes vermelhas do Webb.",
-      "en": "A search of 879 CFHT fields selected 66 candidates beyond Neptune. The quadruple star survey lists 1,094 candidate systems. The report also compares dusty giants and counts compact red sources in Webb images."
+      "pt-BR": "A seleção do CFHT reúne 66 candidatos transnetunianos em 879 campos. OGLE e Gaia somam 1.094 candidatos a sistemas quádruplos. A análise do WISE identifica poeira em 41 gigantes rápidas sem companheira próxima detectada. No JWST, 14 fontes compactas passam pelos cortes fotométricos em 33 campos de aglomerados.",
+      "en": "The CFHT selection includes 66 trans-Neptunian candidates across 879 fields. OGLE and Gaia yield 1,094 candidate quadruple systems. WISE reveals dust around 41 rapidly rotating giants with no detected close companion. In 33 cluster fields, 14 compact JWST sources pass the photometric cuts."
     },
-    "url": "https://nexoresearch.org/pt/results#week"
+    "url": "https://nexoresearch.org/pt#week"
   },
   {
     "date": "2026-11-27",

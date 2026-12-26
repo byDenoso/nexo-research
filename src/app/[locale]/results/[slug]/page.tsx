@@ -1,11 +1,9 @@
 import {runLabel} from '@/lib/run-label';
-import {familyLab} from '@/lib/laboratories';
 import {Arrow} from '@/components/Arrow';
 import {ReadingMode} from '@/components/ReadingMode';
 import {RecordTools} from '@/components/RecordTools';
 import {CatalogueReturn} from '@/components/CatalogueReturn';
 import {FigureExport} from '@/components/FigureExport';
-import {SchoolLink} from '@/components/SchoolLink';
 import {ResultPointExplorer} from '@/components/ResultPointExplorer';
 import {visualText} from '@/lib/visual-language';
 import {ModelCurves} from '@/components/experiments/ModelCurves';
@@ -142,7 +140,7 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
           </>}>
             <p className="record-deck">{visualText(reading.finding,locale)}</p>
           </ReadingMode>
-          {item.statusSource !== 'default' && <p className="record-status-note">{approval?.statusNote ? pick(approval.statusNote, locale) : tr(D.status[item.status].d, locale)}</p>}
+          {item.statusSource !== 'default' && <p className="record-status-note">{approval?.statusNote ? pick(approval.statusNote, locale) : tr(D.status[item.status].n, locale)}</p>}
         </div>
       </header>
       {figures.length > 0 && <div className="wrap journal-main-figure">
@@ -150,7 +148,7 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
       </div>}
       <section className="wrap brief-reading" aria-label={pt ? 'Contexto da análise' : 'Analysis context'}>
         <div><h2>{pt ? 'Contexto científico' : 'Scientific context'}</h2><p>{visualText(reading.why,locale)}</p></div>
-        <div className="visible-limit" id={hasConditions && !limitCount ? "limits" : undefined}><strong>{pt ? 'Leitura do resultado' : 'Result interpretation'}</strong><p>{visualText(reading.limit,locale)}</p><p className="evidence-explained">{tr(D.status[item.status].d, locale)}</p></div>
+        <div className="visible-limit" id={hasConditions && !limitCount ? "limits" : undefined}><strong>{pt ? 'Leitura do resultado' : 'Result interpretation'}</strong><p>{visualText(reading.limit,locale)}</p><p className="evidence-explained">{tr(D.status[item.status].n, locale)}</p></div>
         <nav className="reading-jumps" aria-label={pt ? 'Aprofundar este resultado' : 'Explore this result'}><a href="#result">{pt ? 'O resultado' : 'The result'} ↓</a><a href="#method">{pt ? 'Como foi testado' : 'How it was tested'} ↓</a><a href="#record-provenance-title">{pt ? 'Dados, código e fontes' : 'Data, code and sources'} ↓</a></nav>
       </section>
       <div className="wrap page-body record-layout">
@@ -264,9 +262,6 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
             </>
           )}
           <RecordTools item={item} locale={locale} />
-          <p className="record-provenance-note">{pt
-            ? 'A proveniência reúne as informações declaradas na fonte de cada registro.'
-            : 'Provenance brings together the information stated in the source of each record.'}</p>
           <Link href={href(locale, '/data')} prefetch={false} className="text-link arrow-link">{tr(D.data.title, locale)}</Link>
         </aside>
       </div>
@@ -277,14 +272,12 @@ export default async function ResultPage({params}: {params: Promise<{locale: str
         </div>
       )}
       {family && family.records.length>1 && <section className="wrap run-links">
-        <h2>{pt?'Outras execuções da mesma pergunta':'Other runs for this question'}</h2>
-        <p>{pt?'Compare as condições de cada teste. As execuções podem compartilhar observações.':'Compare the conditions of each test. Runs can share observations.'}</p>
+        <h2>{pt?'Análises relacionadas':'Related analyses'}</h2>
         <ul>{family.records.filter(r=>r.id!==item.id).slice(0,3).map(r=><li key={r.slug}>
           <Link prefetch={false} href={href(locale,'/results/'+pathSlug(r,locale))}>{pick(r.question,locale)}</Link>
         </li>)}</ul>
         <Link className="text-link" prefetch={false} href={href(locale,'/results/families/'+pathSlug(family,locale))+'#variants-heading'}>{pt?'Ver todas as execuções':'See all runs'}</Link>
       </section>}
-      <div className="wrap"><SchoolLink locale={locale} lab={family && familyLab(family)} /></div>
     </article>
   );
 }

@@ -1,0 +1,86 @@
+{
+  "through": "2026-12-25",
+  "timezone": "America/Sao_Paulo",
+  "grb": {
+    "survey": "Swift/BAT × Fermi/GBM",
+    "tested": 23,
+    "coverage": 22,
+    "controls": 45,
+    "controlMatches": 0,
+    "measure": "GBM central rate relative to the higher of the two flanking rates, in percent. Simultaneous 95% intervals. Profiles ranked by the test statistic.",
+    "matches": [
+      {
+        "excess": 23.3,
+        "low": 19.36,
+        "high": 27.36
+      },
+      {
+        "excess": 12.49,
+        "low": 9.69,
+        "high": 15.38
+      },
+      {
+        "excess": 12.17,
+        "low": 9.34,
+        "high": 15.08
+      },
+      {
+        "excess": 4.99,
+        "low": 2.54,
+        "high": 7.5
+      },
+      {
+        "excess": 4.11,
+        "low": 0.31,
+        "high": 8.06
+      },
+      {
+        "excess": 5.64,
+        "low": 2.72,
+        "high": 8.64
+      }
+    ],
+    "robustAtThreePercent": 3
+  },
+  "eclipses": {
+    "survey": "OGLE",
+    "sample": "Small Magellanic Cloud",
+    "pairs": 49,
+    "oppositeDelays": 7,
+    "expected": 1.38,
+    "p": 0.0006,
+    "minimumSeasons": 15
+  },
+  "lithium": {
+    "survey": "LAMOST",
+    "lineAngstrom": 6707.8,
+    "thresholdMilliAngstrom": 150,
+    "rapidNoCloseCompanionDetected": [
+      22,
+      91
+    ],
+    "rapidCloseBinary": [
+      1,
+      100
+    ],
+    "comparisonGiants": [
+      4,
+      285
+    ],
+    "criterion": "EW > 150 mÅ"
+  },
+  "transits": {
+    "survey": "TESS × Gaia DR3 NSS",
+    "sample": "TESS planet candidates with a Gaia NSS solution",
+    "systems": 57,
+    "periodMatches": 34,
+    "tolerance": 0.01,
+    "periodRatios": [
+      0.5,
+      1,
+      2
+    ],
+    "previouslyListed": 29,
+    "reference": "https://arxiv.org/abs/2310.12380"
+  }
+}

@@ -218,7 +218,7 @@ export const LIVE_RESULT_SCENARIOS: Record<ScenarioId, LiveResultScenario> = {
     },
     consequence: {
       pt: 'O ajuste conjunto melhora sob a hipótese de massa zero. Isso mede a sensibilidade à hipótese adotada.',
-      en: 'The joint fit improves under the zero-mass assumption. This illustrates the fit’s sensitivity to the assumption.',
+      en: 'The joint fit improves under the zero-mass assumption. The fit is sensitive to this assumption.',
     },
     sourceIds: ['synthesis', 'planck', 'desi'],
     status: 'provisional',

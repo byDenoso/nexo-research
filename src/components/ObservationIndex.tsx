@@ -16,20 +16,20 @@ export function ObservationIndex({locale}:{locale:Locale}) {
   }
   const entries=[
     {id:'estruturas',name:'DESI × eROSITA',src:'/observatory/frame-dark-1200.webp',
-      title:pt?'Como as galáxias se distribuem no espaço?':'How are galaxies distributed in space?',
-      description:pt?'Gire o mapa e mude o intervalo de redshift para explorar outra seleção do DESI, com 143.633 galáxias e 941 grupos e aglomerados do eROSITA.':'Rotate the map and adjust the redshift interval to explore a different DESI sample with 143,633 galaxies and 941 eROSITA groups and clusters.',
+      title:pt?'Estrutura em grande escala':'Large-scale structure',
+      description:pt?'143.633 galáxias do DESI e 941 grupos e aglomerados do eROSITA. Seleção por redshift.':'143,633 DESI galaxies and 941 eROSITA groups and clusters. Redshift selection.',
       credit:'DESI DR1 · eROSITA eRASS1'},
     {id:'cmb',name:'Planck',src:'/imagery/responsive/planck-preview.webp',
-      title:pt?'O que varia no céu de micro-ondas?':'What varies across the microwave sky?',
-      description:pt?'Compare as pequenas diferenças de temperatura da radiação cósmica de fundo. No observatório, gire a esfera e examine os resíduos de emissão da Via Láctea.':'Compare small variations in the temperature of the cosmic microwave background. Rotate the sphere to inspect residual emission from the Milky Way.',
+      title:pt?'Radiação cósmica de fundo':'Cosmic microwave background',
+      description:pt?'Anisotropias de temperatura e resíduos de emissão da Via Láctea.':'Temperature anisotropies and residual emission from the Milky Way.',
       credit:'ESA / Planck · SMICA 2015'},
     {id:'campo-cmb',name:'ACT × SPT',src:'/observatory/sky/spt-fine.png',
-      title:pt?'Os telescópios veem as mesmas manchas?':'Do the telescopes see the same patches?',
-      description:pt?'Marque uma região do céu e compare os mapas de Planck, ACT e SPT. Explore depois os espectros de temperatura e polarização.':'Mark a patch of sky to compare the Planck, ACT and SPT maps. Then explore temperature and polarisation spectra.',
+      title:pt?'Campos comuns da CMB':'Overlapping CMB fields',
+      description:pt?'Mapas de Planck, ACT e SPT. Espectros de temperatura e polarização.':'Planck, ACT and SPT maps. Temperature and polarisation spectra.',
       credit:pt?'SPT-SZ · 150 GHz · detalhes finos':'SPT-SZ · 150 GHz · fine structure'},
     {id:'grupo-local',name:pt?'Grupo Local':'Local Group',src:'/observatory/sky/laniakea.svg',
-      title:pt?'Onde ficam as vizinhas da Via Láctea?':'Where are the Milky Way’s neighbours?',
-      description:pt?'Gire o mapa das galáxias próximas, selecione uma satélite e veja a posição da Via Láctea em Laniakea.':'Rotate the map of nearby galaxies, select a satellite and locate the Milky Way within Laniakea.',
+      title:pt?'Via Láctea e satélites':'Milky Way and satellites',
+      description:pt?'Distribuição espacial das galáxias do Grupo Local e posição da Via Láctea em Laniakea.':'Spatial distribution of Local Group galaxies and the Milky Way’s position in Laniakea.',
       credit:'Laniakea · Cosmicflows-4 · Giani et al.'}
   ];
   const item=entries[map]!;

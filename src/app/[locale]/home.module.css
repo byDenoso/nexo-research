@@ -7,8 +7,8 @@
   --chapter: clamp(2.25rem, 4.25vw, 4.25rem);
   padding-bottom: var(--section-space);
 }
-.home :is(p,figure,dl) {margin:0}
-.home h2 {
+.home :is(p,figure,dl):not(:where([data-reading-slot] *)) {margin:0}
+.home h2:not(:where([data-reading-slot] *)) {
   margin:0; font-size:var(--nx-title); font-weight:590; line-height:1.08;
   letter-spacing:-.044em; text-wrap:balance;
 }
@@ -244,7 +244,7 @@
 }
 @media screen and (prefers-reduced-motion:no-preference) {
   .frame>svg {transition:scale .52s var(--nx-cinematic-ease),opacity .18s ease-out}
-  .tile:focus-visible .frame>svg {opacity:1;scale:1}
+  .tile:focus-visible .frame>svg,.frame:active>svg {opacity:1;scale:1}
   .hero .headline span {animation:line-in .46s var(--nx-cinematic-ease) !important}
   @media (hover:hover) and (pointer:fine){
     .frame:hover>svg {opacity:1;scale:1}
@@ -318,3 +318,9 @@
   .library a,.hero,.feature {break-inside:avoid}
   .feature>div:first-child,.library>div:first-child {position:static}
 }
+
+.block .archiveLink {align-self:center;justify-self:end;color:var(--accent);font-weight:590;text-underline-offset:.25rem}
+.block .credit summary {display:inline-flex;align-items:center;min-height:44px;cursor:pointer;list-style:none}
+.block .credit summary::after {content:'+';font-size:1.2rem;margin-left:.55rem}
+.block .credit[open] summary::after {content:'−'}
+@media(max-width:53rem){.block .archiveLink {justify-self:start}}

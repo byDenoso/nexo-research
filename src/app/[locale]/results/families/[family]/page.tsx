@@ -1,11 +1,9 @@
 import {RunComparison} from '@/components/RunComparison';
 import {runLabel} from '@/lib/run-label';
 import {firstCut, redshiftId} from '@/components/RedshiftFigure';
-import {familyLab} from '@/lib/laboratories';
 import {Arrow} from '@/components/Arrow';
 import {ReadingMode} from '@/components/ReadingMode';
 import {CatalogueReturn} from '@/components/CatalogueReturn';
-import {SchoolLink} from '@/components/SchoolLink';
 import {toFamilyRows} from '@/lib/rows';
 import {sensitivityPoints} from '@/lib/sensitivity';
 import {visualText} from '@/lib/visual-language';
@@ -100,7 +98,6 @@ export default async function FamilyPage({params}: {params: Promise<{locale: str
         )}
         {figure && <div id="family-figure">{figure}</div>}
         {runs.length > 1 && <RunComparison key={slug} rows={runs} locale={locale} />}
-        <SchoolLink locale={locale} lab={familyLab(family)} />
       </div>
     </article>
   );

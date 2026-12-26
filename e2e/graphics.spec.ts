@@ -31,7 +31,9 @@ test('figures are complete and sit on the published values', async ({page}) => {
 test('reduced motion shows every figure complete at once', async ({page}) => {
   await page.emulateMedia({reducedMotion: 'reduce'});
   await page.goto('/en');
-  await expect(page.locator('main figure')).toContainText('64.8%');
+  await expect(page.locator('[data-burst] button')).toHaveCount(6);
+  await expect(page.locator('[data-burst] output')).toContainText('%');
+  await expect(page.locator('[data-feature-study] figure')).toContainText('64.8%');
   await page.goto('/en/results/t-0e94e9e2951b');
   await expect(page.locator('.record-figure .pair output')).toHaveText('2.18 σ');
   await page.goto('/en/results/t-05ae703af393');

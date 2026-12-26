@@ -41,13 +41,14 @@ test('measure the cover and its results navigation in Chromium', async ({page}, 
   console.log('NEXO lab sample', info.project.name, JSON.stringify(metrics));
   await info.attach('lab-sample.json', {body: JSON.stringify(metrics), contentType: 'application/json'});
   await primaryAction.click();
-  await expect(page).toHaveURL(/\/pt\/results$/);
+  await expect(page).toHaveURL(/\/pt#latest$/);
+  await expect(page.locator('#latest-title')).toBeInViewport();
   const header = page.locator('.site-header');
   const menu = header.locator('.site-menu > summary');
   if (await menu.isVisible()) await menu.click();
   const menuPanel = header.locator('.site-menu-panel');
-  await expect(menuPanel.getByRole('link', {name: 'Explorar resultados', exact: true})).toHaveAttribute('href', '/pt/results');
-  await expect(menuPanel.getByRole('link', {name: 'Campanhas', exact: true})).toHaveAttribute('href', '/pt/campaigns');
+  await expect(menuPanel.getByRole('link', {name: 'Explorar resultados', exact: true})).toHaveAttribute('href', '/pt#latest');
+  await expect(menuPanel.getByRole('link', {name: 'Campanhas', exact: true})).toHaveAttribute('href', '/pt#campaigns');
 });
 
 test('atlas chapters, research selection and persistent catalogue sort',async({page})=>{

@@ -36,19 +36,22 @@ test('the menu handles arrows and hands a scientific term to the catalogue', asy
   const search = menu.getByRole('searchbox');
   await search.press('ArrowDown');
   await expect(menu.getByRole('link', {name:'Explore results'})).toBeFocused();
-  await page.keyboard.press('ArrowDown');
-  await expect(menu.getByRole('link', {name:'Observatories'})).toBeFocused();
-  await page.keyboard.press('ArrowUp');
-  await page.keyboard.press('ArrowUp');
+  const shortcuts = ['Results archive', 'Search and filters', 'Research areas', 'Observatories'];
+  for(const name of shortcuts) {
+    await page.keyboard.press('ArrowDown');
+    await expect(menu.getByRole('link', {name, exact:true})).toBeFocused();
+  }
+  for(let i=0;i<=shortcuts.length;i++) await page.keyboard.press('ArrowUp');
   await expect(search).toBeFocused();
   await search.fill('Planck');
   await expect(menu.getByRole('link',{name:'Search the catalogue'})).toBeVisible();
   await search.press('Enter');
   await expect(page).toHaveURL(/\/en\/results\?q=Planck$/);
+  await expect(menu).not.toHaveAttribute('open', '');
   await expect(page.getByRole('searchbox')).toHaveValue('Planck');
   const link = page.locator('.nx-question-index h3 a[href$="dynamical-dark-energy-and-high-l-planck"]');
   await link.click();
-  await expect(page.locator('h1')).toContainText('small angular scales measured by Planck');
+  await expect(page.locator('h1')).toContainText('high-ℓ Planck');
   await expect.poll(() => page.title()).toContain(await page.locator('h1').innerText());
 });
 

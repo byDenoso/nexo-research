@@ -27,11 +27,8 @@ export const CAMPAIGNS: readonly Campaign[] = [
   {
     id: 'tnos',
     question: t('Como encontrar um objeto além de Netuno?', 'How do we find an object beyond Neptune?'),
-    reading: t(
-      'Numa imagem isolada, um objeto transnetuniano (TNO) pode parecer uma estrela. Quando comparamos noites diferentes, o ponto muda de posição em relação às estrelas. Ajustamos uma órbita e procuramos o objeto onde ela prevê que ele estaria em outras imagens.',
-      'In one image, a trans-Neptunian object (TNO) can look like a star. Compare different nights and it shifts against the stars. We fit an orbit and look for the object where that orbit predicts it should appear in other images.'
-    ),
-    caption: t('Objetos já catalogados além de Netuno, em projeção sobre o plano do Sistema Solar. A órbita de Netuno aparece em azul. Dados do Minor Planet Center.', 'Catalogued objects beyond Neptune projected onto the plane of the Solar System. The blue ring marks Neptune’s orbit. Data from the Minor Planet Center.'),
+    reading: t('Ajustamos as órbitas a detecções de várias noites e comparamos as posições previstas com exposições de outras épocas.', 'We fitted orbits to detections on multiple nights and compared the predicted positions with exposures at other epochs.'),
+    caption: t('Objetos catalogados no plano da eclíptica. Órbita de Netuno em azul · Minor Planet Center.', 'Catalogued objects in the ecliptic plane. Neptune’s orbit in blue · Minor Planet Center.'),
     area: t('Objetos transnetunianos', 'Trans-Neptunian objects'),
     state: 'running',
     title: t('Busca de TNOs no arquivo do CFHT', 'TNO search in the CFHT archive'),
@@ -44,11 +41,8 @@ export const CAMPAIGNS: readonly Campaign[] = [
   {
     id: 'quadruples',
     question: t('Como reconhecer quatro estrelas em dois pares?', 'How can we recognise four stars in two pairs?'),
-    reading: t(
-      'Quando uma estrela passa à frente de outra, o brilho do par diminui. Dois ritmos de eclipses no mesmo ponto do céu sugerem dois pares. Em outra busca, procuramos dois pontos separados que se movem juntos e apresentam sinais de uma companheira em cada um.',
-      'When one star passes in front of another, the pair dims. Two eclipse rhythms at the same spot in the sky suggest two pairs. In a separate search we looked for two sources moving together, each showing signs of a companion.'
-    ),
-    caption: t('Esquema de um sistema quádruplo. Cada par tem sua própria órbita e os dois pares giram em torno de um centro de massa comum. NEXO, fora de escala.', 'Diagram of a quadruple system. Each pair has its own orbit and both pairs orbit a common centre of mass. NEXO, not to scale.'),
+    reading: t('Selecionamos curvas com dois períodos de eclipse e pares de movimento próprio comum com indícios de multiplicidade nos dois componentes.', 'We selected light curves with two eclipse periods and common proper motion pairs with evidence of multiplicity in both components.'),
+    caption: t('Duas binárias em órbita do baricentro comum.', 'Two binaries orbiting a common barycentre.'),
     area: t('Sistemas quádruplos', 'Quadruple systems'),
     state: 'running',
     title: t('Estrelas quádruplas no OGLE e no Gaia', 'Quadruple stars in OGLE and Gaia'),
@@ -61,11 +55,8 @@ export const CAMPAIGNS: readonly Campaign[] = [
   {
     id: 'dusty-giants',
     question: t('Por que algumas estrelas gigantes giram tão depressa?', 'Why do some giant stars spin so fast?'),
-    reading: t(
-      'Ao se expandir, uma estrela tende a girar mais devagar. Uma companheira próxima pode acelerar esse giro. Outra possibilidade é que a gigante tenha engolido um corpo em órbita. A poeira ao redor da estrela pode guardar pistas desse processo.',
-      'Stars tend to spin more slowly as they expand. A close companion can spin a giant up. Another possibility is that the giant swallowed an orbiting body. Dust around the star may hold clues to that process.'
-    ),
-    caption: t('Ilustração esquemática de uma estrela gigante e da poeira ao seu redor. NEXO, fora de escala.', 'Schematic view of a giant star and surrounding dust. NEXO, not to scale.'),
+    reading: t('Comparamos o excesso infravermelho em gigantes de rotação rápida com e sem companheira próxima detectada e em uma amostra de controle.', 'We compared infrared excess in rapidly rotating giants with and without detected close companions and in a control sample.'),
+    caption: t('Gigante com disco de poeira circunstelar.', 'Giant star with a circumstellar dust disc.'),
     area: t('Gigantes com poeira', 'Dusty giants'),
     state: 'running',
     title: t('Rotação e poeira em estrelas gigantes', 'Rotation and dust around giant stars'),
@@ -96,8 +87,8 @@ export const CAMPAIGNS: readonly Campaign[] = [
   {
     id: 'planet-nine',
     question: t('Existe um planeta desconhecido além de Netuno?', 'Is there an unknown planet beyond Neptune?'),
-    reading: t('Alguns objetos muito distantes parecem ter órbitas alinhadas, e um planeta ainda não visto poderia explicar isso. Testamos se o alinhamento pode vir apenas dos lugares para onde os telescópios apontaram. Também procuramos o planeta em imagens públicas. Até agora, ele não apareceu.', 'Some very distant objects seem to have aligned orbits, and an unseen planet could explain it. We test whether the alignment could come only from where telescopes have pointed. We also look for the planet in public images. It has not turned up so far.'),
-    caption: t('Órbitas de 27 objetos conhecidos que nunca chegam perto de Netuno, cuja órbita é o círculo azul no centro. Dados do Minor Planet Center.', 'Orbits of 27 known objects that never come close to Neptune, whose orbit is the blue circle at the centre. Data from the Minor Planet Center.'),
+    reading: t('Modelamos o efeito da cobertura dos levantamentos na distribuição orbital dos objetos mais distantes. A busca em imagens públicas segue sem detecção do Planeta Nove.', 'We model survey coverage in the orbital distribution of distant objects. The search of archival images has yielded no Planet Nine detection.'),
+    caption: t('Órbitas de 27 objetos distantes e de Netuno em azul · Minor Planet Center.', 'Orbits of 27 distant objects and Neptune in blue · Minor Planet Center.'),
     area: t('Planeta 9', 'Planet Nine'),
     state: 'running',
     title: t('O Planeta 9 nas órbitas e nas imagens', 'Planet Nine in orbits and in images'),
@@ -111,7 +102,7 @@ export const CAMPAIGNS: readonly Campaign[] = [
     id: 'neutron-stars',
     question: t('Há estrelas de nêutrons escondidas ao lado de estrelas comuns?', 'Are neutron stars hiding beside ordinary stars?'),
     reading: t('Uma estrela de nêutrons sem pulsos detectados quase não aparece nas observações. Mas ela puxa a estrela vizinha, e o Gaia mede esse balanço. A massa da companheira ajuda a distinguir uma estrela de nêutrons de uma anã branca. A análise está em andamento.', 'A neutron star with no detected pulses barely shows up in observations. But it pulls on the star beside it, and Gaia measures that wobble. The mass of the companion helps tell a neutron star from a white dwarf. The analysis is ongoing.'),
-    caption: t('Esquema de uma estrela visível e uma companheira escura em torno do centro de massa comum, fora de escala. NEXO Research Institute.', 'Sketch of a visible star and a dark companion around their common centre of mass, not to scale. NEXO Research Institute.'),
+    caption: t('Estrela visível e companheira escura em órbita do baricentro.', 'A visible star and a dark companion orbiting their barycentre.'),
     area: t('Estrelas de nêutrons', 'Neutron stars'),
     state: 'running',
     title: t('Companheiras escuras no Gaia DR4', 'Dark companions in Gaia DR4'),
@@ -124,7 +115,7 @@ export const CAMPAIGNS: readonly Campaign[] = [
   {
     id: 'transients',
     question: t('O que aparece e some no céu?', 'What appears and fades in the sky?'),
-    reading: t('Comparamos observações do mesmo lugar feitas em datas diferentes. A mudança pode vir de uma supernova, de uma estrela em erupção ou de um buraco negro engolindo matéria. Também pode ser defeito da imagem, por isso cada caso é conferido em outros catálogos.', 'We compare observations of the same place taken on different dates. A change may come from a supernova, a star in outburst or a black hole swallowing matter. It may also be an image defect, so each case is checked against other catalogues.'),
+    reading: t('Comparamos fotometria de múltiplas épocas e verificamos a recorrência dos sinais em instrumentos independentes.', 'We compare multi-epoch photometry and check for recurring signals across independent instruments.'),
     caption: t('Campo do James Webb com transientes já publicados, marcados por círculos. NASA, ESA, CSA, STScI e JADES.', 'James Webb field with published transients marked by circles. NASA, ESA, CSA, STScI and JADES.'),
     related: '/research/galaxies',
     area: t('Transientes', 'Transients'),
@@ -204,7 +195,7 @@ export const CAMPAIGNS: readonly Campaign[] = [
   {
     id: 'camb-next',
     question: t('Quanto os cálculos de CAMB e CLASS concordam?', 'How closely do CAMB and CLASS agree?'),
-    reading: t('A maior diferença relativa reportada foi de 0,37% no espectro EE. A comparação cobre cinco cosmologias. O gráfico ao lado mostra observações independentes da comparação dos códigos.', 'The largest reported relative difference was 0.37% for EE. The comparison covers five cosmologies. The illustration shows observations separate from this code comparison.'),
+    reading: t('A maior diferença relativa reportada foi de 0,37% no espectro EE. A comparação cobre cinco cosmologias. O espectro TT reúne observações do Planck, ACT e SPT.', 'The largest reported relative difference was 0.37% for EE. The comparison covers five cosmologies. The TT spectrum combines Planck, ACT and SPT observations.'),
     caption: t('Espectro TT observado por Planck, ACT e SPT. NASA LAMBDA.', 'Observed TT spectrum from Planck, ACT and SPT. NASA LAMBDA.'),
     related: '/observatorio#espectros',
     area: t('Códigos de cosmologia', 'Cosmology codes'),
@@ -227,6 +218,6 @@ export const CAMPAIGN_STATE: Record<CampaignState, Localized> = {
 };
 
 export const IMAGE_CREDITS = t(
-  'Créditos de imagem · Planck SMICA (ESA e Planck Collaboration), supernovas Pantheon+ (Scolnic et al.), espectro TT observado de Planck, ACT e SPT (NASA LAMBDA), Andrômeda no infravermelho (unWISE, NASA/JPL-Caltech), Abell 370 (DESI Legacy Imaging Surveys DR10), objetos e órbitas além de Netuno (dados do Minor Planet Center), estrelas em esquema (NEXO) e campos JADES (NASA, ESA, CSA, STScI, J. Olmsted, S. Carniani e JADES).',
-  'Image credits · Planck SMICA (ESA and the Planck Collaboration), Pantheon+ supernovae (Scolnic et al.), observed TT spectrum from Planck, ACT and SPT (NASA LAMBDA), Andromeda in the infrared (unWISE, NASA/JPL-Caltech), Abell 370 (DESI Legacy Imaging Surveys DR10), objects and orbits beyond Neptune (data from the Minor Planet Center), stellar diagrams (NEXO) and JADES fields (NASA, ESA, CSA, STScI, J. Olmsted, S. Carniani and JADES).'
+  'Planck SMICA (ESA e Planck Collaboration), supernovas Pantheon+ (Scolnic et al.), espectro TT observado de Planck, ACT e SPT (NASA LAMBDA), Andrômeda no infravermelho (unWISE, NASA/JPL-Caltech), Abell 370 (DESI Legacy Imaging Surveys DR10), objetos e órbitas além de Netuno (dados do Minor Planet Center), estrelas (NEXO) e campos JADES (NASA, ESA, CSA, STScI, J. Olmsted, S. Carniani e JADES).',
+  'Planck SMICA (ESA and the Planck Collaboration), Pantheon+ supernovae (Scolnic et al.), observed TT spectrum from Planck, ACT and SPT (NASA LAMBDA), Andromeda in the infrared (unWISE, NASA/JPL-Caltech), Abell 370 (DESI Legacy Imaging Surveys DR10), objects and orbits beyond Neptune (data from the Minor Planet Center), stars (NEXO) and JADES fields (NASA, ESA, CSA, STScI, J. Olmsted, S. Carniani and JADES).'
 );

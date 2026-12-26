@@ -55,12 +55,12 @@ test('orbits a model, flies to it, pans, resets and exports a self-contained pla
   await expect(model.locator('[data-resolved]')).toHaveCount(1);
   const at=await model.getAttribute('transform');await sky.press('d');
   await expect(model).not.toHaveAttribute('transform',at!);
-  await expect(map.getByText('Illustrative models',{exact:true})).toBeVisible();
+  await expect(map.getByText('Morphology models',{exact:true})).toBeVisible();
   for(const ext of ['SVG','PNG']){
     const dl=page.waitForEvent('download');await map.getByRole('button',{name:ext,exact:true}).click();
     const entry=await dl;expect(entry.suggestedFilename()).toBe('NEXO-group-m_031.'+ext.toLowerCase());
     const bytes=await readFile((await entry.path())!);
-    if(ext==='SVG'){const xml=bytes.toString();expect(xml.match(/data:image\/webp;base64,/g)).toHaveLength(5);expect(xml).toContain('illustrative shapes');expect(xml).not.toContain('href="/imagery/local-group/')}
+    if(ext==='SVG'){const xml=bytes.toString();expect(xml.match(/data:image\/webp;base64,/g)).toHaveLength(5);expect(xml).toContain('morphology model');expect(xml).not.toContain('href="/imagery/local-group/')}
     else {expect(bytes.subarray(1,4).toString()).toBe('PNG');expect(bytes.length).toBeGreaterThan(25000)}
   }
   await sky.press('Home');await expect(menu).toHaveValue('mw');

@@ -124,3 +124,58 @@ test('only the emphasis repeats when leaving a dot group',async({page,isMobile})
   await page.emulateMedia({reducedMotion:'reduce'});
   await expect(tile).toHaveCSS('opacity','0');
 });
+
+test('a finger clears both sides of the belt without play, zoom or a plate change',async({page,isMobile})=>{
+  test.skip(!isMobile,'Touchscreen input');
+  const cdp=await page.context().newCDPSession(page);
+  const image=page.locator('#sky-plate img');
+  await image.evaluate(async e=>{await (e as HTMLImageElement).decode();await document.fonts.ready;});
+  const box=(await image.boundingBox())!;
+  const w=Math.min(box.width,box.height*1800/1160);
+  const cy=box.y+box.height/2;
+  const cx=box.x+box.width/2;
+  const touch=(type:'touchStart'|'touchMove'|'touchEnd',x=0,y=0)=>cdp.send('Input.dispatchTouchEvent',{
+    type,touchPoints:type==='touchEnd'?[]:[{x:cx+w*x,y:cy+w*y}]
+  });
+  const layer=page.locator('#sky-plate [data-field="tnos"] canvas');
+  function pixels(side:number){
+    return layer.evaluate((el,side)=>{
+      const canvas=el as HTMLCanvasElement;
+      const w=canvas.width,h=canvas.height;
+      const data=canvas.getContext('2d')!.getImageData(0,0,w,h).data;
+      let count=0;
+      for(let y=Math.floor(h/2-.065*w);y<h/2+.065*w;y++)
+        for(let x=Math.floor(w*(.5+side-.065));x<w*(.5+side+.065);x++){
+          const radius=Math.hypot(x/w-.5-side,(y-h/2)/w);
+          if(radius>.035&&radius<.06&&data[4*(y*w+x)+2]!>110)count++;
+        }
+      return count;
+    },side);
+  }
+  const scroll=await page.evaluate(()=>scrollY);
+  await touch('touchStart');
+  await expect(layer).toBeVisible();
+  await expect.poll(()=>pixels(.245)).toBeGreaterThan(12);
+  const before=await pixels(.245);
+  for(let i=1;i<=7;i++)await touch('touchMove',i*.035,0);
+  await expect.poll(()=>pixels(.245)).toBeLessThan(before*.2);
+  const left=await pixels(-.245);
+  expect(left).toBeGreaterThan(12);
+  for(let i=1;i<=14;i++)await touch('touchMove',.245-i*.035,Math.sin(Math.PI*i/14)*.14);
+  await expect.poll(()=>pixels(-.245)).toBeLessThan(left*.2);
+  await expect.poll(()=>pixels(.245)).toBeGreaterThan(before*.7);
+  await touch('touchEnd');
+  await expect(layer).toHaveCount(0);
+  expect(await page.evaluate(()=>scrollY)).toBe(scroll);
+  await image.tap();
+  await expect(layer).toBeVisible();
+  await expect(layer).toHaveCount(0);
+  await expect(page.locator('dialog[open]')).toHaveCount(0);
+  await expect(page.locator('#sky-plate [data-field="tnos"]')).toHaveCount(1);
+  await expect(page.getByRole('button',{name:'Animar campo'})).toBeVisible();
+  const caption=(await page.locator('#field-caption').boundingBox())!;
+  await touch('touchStart',0,(caption.y+12-cy)/w);
+  for(let i=1;i<=8;i++)await touch('touchMove',0,(caption.y+12-cy-i*22)/w);
+  await touch('touchEnd');
+  await expect.poll(()=>page.evaluate(()=>scrollY)).toBeGreaterThan(scroll+50);
+});

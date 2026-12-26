@@ -41,7 +41,7 @@ export function ExperimentFrame({locale, name, label, active, scene, children, d
     try {
       if (ready && capture.current) capture.current();
       else if (staticView.current?.querySelector('svg')) await captureSvg(staticView.current.querySelector('svg')!, name,{
-        png, caption:name==='nexo-expansion'?(pt?'Simulação didática · expansão cósmica':'Illustrative simulation · cosmic expansion'):label,
+        png, caption:name==='nexo-expansion'?(pt?'Expansão cósmica':'Cosmic expansion'):label,
         source:name
       });
     } catch { setCaptureError(true); }

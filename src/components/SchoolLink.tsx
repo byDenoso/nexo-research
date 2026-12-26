@@ -15,11 +15,10 @@ export function SchoolLink({locale,lab}: {locale:Locale;lab:Laboratory|undefined
   const pt=locale==='pt';
   const copy=lab && labs[lab];
   return <aside className="journal-school">
-    <span>Cosmos do Zero · {pt?'Simulação didática':'Educational simulation in Portuguese'}</span>
+    <span>Cosmos do Zero</span>
     <a href={COSMOS_LABS+(lab?lab+'/':'')}>
       {copy?copy[pt?0:1]:pt?'Laboratórios de astronomia':'Astronomy labs'} <Arrow out />
     </a>
     <p>{copy?copy[pt?2:3]:pt?'Explore os modelos físicos nos laboratórios interativos.':'Explore physical models in interactive laboratories.'}</p>
-    <small>{pt?'O laboratório ilustra a física. As observações e os ajustes desta análise estão nas fontes do NEXO.':'The laboratory illustrates the physics. See the NEXO sources for the observations and fits used here.'}</small>
   </aside>;
 }

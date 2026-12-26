@@ -7,6 +7,7 @@ export function updateLink(url: string | undefined, locale: Locale): string | un
   if (!url) return undefined;
   const source = new URL(url);
   if (source.hostname !== 'nexoresearch.org' && source.origin !== new URL(SITE_URL).origin) return url;
+  if (/^\/(pt|en)$/.test(source.pathname)) return SITE_URL + href(locale) + source.search + source.hash;
   if (/^\/(pt|en)\/results$/.test(source.pathname)) return SITE_URL + href(locale,'/results') + source.search + source.hash;
   const result = source.pathname.match(/^\/(?:pt|en)\/results\/([^/]+)$/);
   if (!result?.[1]) return url;

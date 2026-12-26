@@ -14,24 +14,24 @@
 @media(max-width:42rem){
   .card {grid-template-columns:1fr;gap:1rem}
   .image {aspect-ratio:2.35}
-  .card[id="camb-next"] .image {aspect-ratio:1.65}
+  .card[id$="camb-next"] .image {aspect-ratio:1.65}
   .meta {gap:.25rem .7rem}
   .state {padding-left:.7rem}
 }
 
 @media screen and (prefers-reduced-motion:no-preference) {
   .card {transition:border-color var(--nx-follow)}
-  .card:not([id="camb-next"]) .image {transition:scale var(--nx-photo)}
+  .card:not([id$="camb-next"]) .image {transition:scale var(--nx-photo)}
   .card .links a {transition:text-underline-offset var(--nx-response),color var(--nx-response)}
   .card:focus-within {border-color:var(--accent)}
-  .card:not([id="camb-next"]):focus-within .image {scale:1.04}
+  .card:not([id$="camb-next"]):focus-within .image {scale:1.04}
   @media (hover:hover) and (pointer:fine) {
     .card:has(a):hover {border-color:var(--accent)}
-    .card:not([id="camb-next"]):has(a):hover .image {scale:1.04}
+    .card:not([id$="camb-next"]):has(a):hover .image {scale:1.04}
   }
 }
 .frame small {color:var(--muted);font:500 .76rem/1.5 var(--font-mono);margin-top:.55rem}
-.card[id="camb-next"] .image {object-fit:contain;background:#071528}
+.card[id$="camb-next"] .image {object-fit:contain;background:#071528}
 
 .title a {color:inherit;text-decoration:none}
 .title a svg {display:inline;width:.8em;height:.8em;color:var(--accent)}
@@ -46,13 +46,13 @@
 .spread figure {margin:0}
 .spread img {width:100%;max-height:29rem;object-fit:contain;background:#070e20}
 .spread figcaption {padding:.8rem 0;font-size:.95rem;line-height:1.5;color:var(--muted)}
-.study footer {display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);padding-top:1rem}
+.study .next {display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);padding-top:1rem}
 @media(max-width:48rem){.spread{grid-template-columns:1fr;gap:1rem}.spread figure{order:2}.study h1{font-size:clamp(1.85rem,7.5vw,3.2rem)}}
 
 /* A narrow band sweeps across the selected photograph. */
 @media screen and (prefers-reduced-motion:no-preference) {
-  .card:not([id="camb-next"]) .frame {position:relative;isolation:isolate}
-  .card:not([id="camb-next"]) .frame::after {
+  .card:not([id$="camb-next"]) .frame {position:relative;isolation:isolate}
+  .card:not([id$="camb-next"]) .frame::after {
     content:'';pointer-events:none;position:absolute;inset:0;
     background:linear-gradient(90deg,transparent 33%,#96dcff30 48%,#cff4ff90 50%,transparent 50%);
     translate:-100%;

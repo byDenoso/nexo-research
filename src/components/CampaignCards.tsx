@@ -14,7 +14,7 @@ export function CampaignCards({locale, heading = 'h3', limit, skipWeekly=false}:
   return (
     <ul role="list" className={styles.grid}>
       {CAMPAIGNS.filter(c=>!skipWeekly||!isTopic(c.id)).slice(0, limit).map((campaign, index) => (
-        <li key={campaign.id} id={campaign.id} className={styles.card} data-reveal style={{'--i': index} as React.CSSProperties}>
+        <li key={campaign.id} id={skipWeekly?'stream-'+campaign.id:campaign.id} className={styles.card} data-reveal style={{'--i': index} as React.CSSProperties}>
           <span className={styles.frame}><img className={styles.image} src={campaign.image}
             srcSet={atlasSrcSet(campaign.image)} sizes="(max-width: 42rem) 92vw, (min-width: 86rem) 14rem, 18vw" loading="lazy" width="240" height="155" alt="" />
             {campaign.id==='camb-next' && <small>{pt?'TT observado · NASA LAMBDA':'Observed TT · NASA LAMBDA'}</small>}
@@ -37,8 +37,8 @@ export function CampaignCards({locale, heading = 'h3', limit, skipWeekly=false}:
 export function CampaignLinks({locale,campaign}: {locale:Locale; campaign:Campaign}) {
   const pt = locale === 'pt';
   return <p className={styles.links}>
-    {campaign.id==='camb-next' && <a href={'/'+locale+'/observatorio#espectros'}>{pt?'Explorar espectros observados':'Explore observed spectra'}</a>}
-    {campaign.id==='m31' && <a href={'/'+locale+'/research/local-group#grupo-local'}>{pt?'Explorar o Grupo Local em 3D':'Explore the Local Group in 3D'}</a>}
+    {campaign.id==='camb-next' && <Link prefetch={false} href={'/'+locale+'/observatorio#espectros'}>{pt?'Explorar espectros observados':'Explore observed spectra'}</Link>}
+    {campaign.id==='m31' && <Link prefetch={false} href={'/'+locale+'/research/local-group#grupo-local'}>{pt?'Explorar o Grupo Local em 3D':'Explore the Local Group in 3D'}</Link>}
     {campaign.code && <a href={campaign.code}>{pt ? 'Código e pacote' : 'Code and package'} · {campaign.id === 'camb-next' ? 'CAMB Next' : campaign.id === 'cmb-hawking' ? 'CMB Hawking' : pick(campaign.area, locale)}</a>}
     {campaign.id==='lenses' && <a href={COSMOS_LABS+'lentes/'}>
       {pt?'Cosmos do Zero · Simule como uma lente separa as imagens de uma fonte':'Cosmos do Zero · Simulate how a lens splits a source into multiple images (in Portuguese)'}
@@ -46,6 +46,5 @@ export function CampaignLinks({locale,campaign}: {locale:Locale; campaign:Campai
     {campaign.plan && <a href={campaign.plan}>{pt ? 'Pré-registro' : 'Analysis plan'}</a>}
     {campaign.doi && <a href={'https://doi.org/' + campaign.doi}>DOI {campaign.doi}</a>}
     {isTopic(campaign.id) && <a href={weekFile} download>{pt?'Contagens das campanhas (JSON)':'Campaign counts (JSON)'}</a>}
-    {!isTopic(campaign.id) && !campaign.code && !campaign.doi && <span>{pt ? 'Pacote em preparação' : 'Package in preparation'}</span>}
   </p>;
 }

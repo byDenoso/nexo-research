@@ -5,19 +5,10 @@ import type {Locale} from '@/lib/i18n';
 import {instrument, type Plate} from './field-motion';
 import styles from './FieldStudy.module.css';
 
-const labels:Record<Plate,[string,string]>={
-  tnos:['Repulsão ilustrativa','Illustrative repulsion'],
-  quadruples:['Órbitas ilustrativas','Illustrative orbits'],
-  'dusty-giants':['Disco de poeira · esquema','Dust disc · schematic'],
-  'compact-red':['Lupa · 2,5×','Magnifier · 2.5×'],
-  map:['Lupa · 2,5×','Magnifier · 2.5×'],
-  desi:['Varredura radial','Radial scan'],
-};
-
 // The plate always remains a regular, selectable image. Only the overlay draws.
 // Both the full atlas and the individual campaign pages use this same surface.
-export function FieldSurface({field,locale,playing=false,children}:{
-  field:Plate; locale:Locale; playing?:boolean; children:ReactNode;
+export function FieldSurface({field,playing=false,children}:{
+  field:Plate; playing?:boolean; children:ReactNode;
 }){
   const surface=useRef<HTMLDivElement>(null);
   const play=useRef<((enabled:boolean)=>void)|null>(null);
@@ -32,7 +23,23 @@ export function FieldSurface({field,locale,playing=false,children}:{
     let raf=0,clock=0,previous=0,active=false,visible=true,autoplay=false,hover=false;
     let mx=0,my=0,x=0,y=0,strength=0,h=800;
     let draw:ReturnType<typeof instrument>|undefined;
-    let lastMove=0,opacity=0;
+    let lastMove=0,opacity=0,release=0;
+    let finger=false;
+    // IntersectionObserver can be a frame behind a finger after a fast scroll.
+    function down(e:PointerEvent){
+      if(!e.isPrimary){leave();return;}
+      clearTimeout(release);
+      finger=e.pointerType==='touch';
+      if(finger&&motion.matches){
+        host.setPointerCapture(e.pointerId);
+        visible=true;
+      }
+      move(e);
+    }
+    function click(e:MouseEvent){
+      // Touch explores the field. Magnification has its own control.
+      if(finger&&motion.matches&&e.detail){e.preventDefault();e.stopPropagation();}
+    }
     function resize(){
       const rect=img.getBoundingClientRect();
       if(!img.naturalWidth||!rect.width||!rect.height)return false;
@@ -86,10 +93,11 @@ export function FieldSurface({field,locale,playing=false,children}:{
         const r=field==='desi'?354+210*Math.sin(clock*1.3):333+33*Math.cos(clock*1.6);
         mx=r*Math.cos(a);my=Math.sin(a)*Math.min(r,h*.38);
       }
-      x+=(mx-x)*(1-Math.exp(-dt*24));y+=(my-y)*(1-Math.exp(-dt*24));
+      const follow=1-Math.exp(-dt*(finger?50:24));
+      x+=(mx-x)*follow;y+=(my-y)*follow;
       g.setTransform(layer.width/1240,0,0,layer.height/h,layer.width/2,layer.height/2);
       g.clearRect(-620,-h/2,1240,h);
-      g.save();draw!({x,y,dt,time:clock,strength});g.restore();
+      g.save();draw!({x,y,dt,time:clock,strength,touch:finger&&hover});g.restore();
       // A spring finishes returning before the original marks take over.
       opacity=wanted?Math.min(1,strength*1.12):Math.min(opacity,strength*3.5);
       layer.style.opacity=String(opacity);
@@ -104,8 +112,11 @@ export function FieldSurface({field,locale,playing=false,children}:{
       my=((e.clientY-rect.top)/rect.height-.5)*h;
       hover=true;lastMove=performance.now();request();
     }
-    function leave(){hover=false;if(active)request();else if(!autoplay)hide();}
-    function enter(e:PointerEvent){if(e.pointerType!=='touch')move(e);}
+    function leave(){clearTimeout(release);hover=false;if(active)request();else if(!autoplay)hide();}
+    function enter(e:PointerEvent){
+      if(e.pointerType!=='touch'){clearTimeout(release);finger=false;move(e);}
+    }
+    function exit(e:PointerEvent){if(e.pointerType!=='touch')leave();}
     function sync(){
       if(!visible||document.hidden||!motion.matches){hover=false;hide();}
       else if(autoplay||hover)request();
@@ -117,12 +128,17 @@ export function FieldSurface({field,locale,playing=false,children}:{
     io.observe(host);
     play.current=enabled=>{autoplay=enabled;lastMove=performance.now();if(active||enabled)request();};
     host.addEventListener('pointerenter',enter);
-    host.addEventListener('pointerdown',move);
+    host.addEventListener('pointerdown',down);
+    host.addEventListener('click',click,true);
     host.addEventListener('pointermove',move);
-    host.addEventListener('pointerleave',leave);
+    host.addEventListener('pointerleave',exit);
     host.addEventListener('pointercancel',leave);
     host.addEventListener('pointerup',releaseTouch);
-    function releaseTouch(e:PointerEvent){if(e.pointerType!=='mouse')leave();}
+    function releaseTouch(e:PointerEvent){
+      if(!e.isPrimary||e.pointerType==='mouse')return;
+      // Even a short tap must be visible once the finger lifts.
+      release=window.setTimeout(leave,210);
+    }
     window.addEventListener('blur',leave);
     document.addEventListener('visibilitychange',sync);
     motion.addEventListener('change',sync);
@@ -130,9 +146,11 @@ export function FieldSurface({field,locale,playing=false,children}:{
     return ()=>{
       play.current=null;hide();size.disconnect();io.disconnect();
       host.removeEventListener('pointerenter',enter);
-      host.removeEventListener('pointerdown',move);
+      host.removeEventListener('pointerdown',down);
+      host.removeEventListener('click',click,true);
+      clearTimeout(release);
       host.removeEventListener('pointermove',move);
-      host.removeEventListener('pointerleave',leave);
+      host.removeEventListener('pointerleave',exit);
       host.removeEventListener('pointercancel',leave);
       host.removeEventListener('pointerup',releaseTouch);
       window.removeEventListener('blur',leave);
@@ -145,7 +163,6 @@ export function FieldSurface({field,locale,playing=false,children}:{
 
   return <div ref={surface} data-field={field} className={styles.surface}>
     {children}
-    <div className={styles.mode} aria-hidden="true">{labels[field][locale==='pt'?0:1]}</div>
   </div>;
 }
 
@@ -180,7 +197,7 @@ export function PlayField({locale,playing,toggle,controls,map=false}:{
 export function FieldPreview({field,locale,children}:{field:Plate;locale:Locale;children:ReactNode}){
   const [playing,play]=usePlayback();
   return <div className={styles.preview}>
-    <FieldSurface field={field} locale={locale} playing={playing}>{children}</FieldSurface>
+    <FieldSurface field={field} playing={playing}>{children}</FieldSurface>
     <PlayField locale={locale} map={field==='map'} playing={playing} toggle={()=>play(p=>!p)}/>
   </div>;
 }

@@ -50,3 +50,23 @@
   .publication-catalogue li { break-inside: avoid; }
   .institute-film { display: none; }
 }
+
+[data-reading-slot] {
+  margin-block:var(--section-space);
+  border-block:1px solid var(--line);
+  padding-bottom:var(--section-space);
+  outline:none;
+}
+.reading-close {display:flex;justify-content:flex-end}
+.reading-close a {display:inline-flex;align-items:center;gap:.7rem;font-weight:590;color:var(--accent);min-height:48px}
+.reading-close span {font-size:1.5rem}
+body .site-footer:has(.institute-signature) {margin-top:0;border-top:1px solid var(--line)}
+.institute-signature {display:flex;gap:.65rem 2rem;flex-wrap:wrap;align-items:center;padding-block:1.45rem}
+.institute-signature a {display:inline-flex;min-height:44px;align-items:center;font-size:.95rem;text-underline-offset:.3rem}
+.institute-signature a:first-child {margin-right:auto}
+.institute-signature a:last-child {color:var(--accent)}
+@media(max-width:36rem) {
+  .institute-signature {justify-content:space-between;column-gap:1rem}
+  .institute-signature a:first-child {flex-basis:100%}
+}
+[data-stream] :is(#latest,#week,#observing-title,#campaigns,#programmes,#library-heading,#institute,#archive){scroll-margin-top:0}

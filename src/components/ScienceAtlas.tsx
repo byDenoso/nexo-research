@@ -38,10 +38,10 @@ export function ScienceAtlas({locale}: {locale: Locale}) {
   const xLabel = sky ? (pt ? 'Ascensão reta (°)' : 'Right ascension (°)') : view === 'spectrum' ? (pt ? 'Comprimento de onda (nm)' : 'Wavelength (nm)') : 'Redshift';
   const yLabel = sky ? (pt ? 'Declinação (°)' : 'Declination (°)') : dist ? (pt ? 'Supernovas por faixa' : 'Supernovae per bin') : expansion ? (pt?'Expansão relativa à atual':'Expansion relative to today') : (pt ? 'Intensidade relativa' : 'Relative intensity');
   const notes = {
-    sky: pt ? 'Um ponto por supernova. A projeção equatorial retangular mostra a cobertura angular. Fontes próximas na imagem podem estar a distâncias diferentes.' : 'One point per supernova. The rectangular equatorial projection shows angular coverage. Neighbouring points can be at different distances.',
+    sky: pt ? 'Cobertura angular em projeção equatorial retangular.' : 'Angular coverage in rectangular equatorial projection.',
     distribution: pt ? 'Contagem de objetos únicos por CID, em intervalos de 0,25 de redshift no referencial do CMB. O limite inferior pertence ao intervalo.' : 'Unique objects by CID in bins of width 0.25 in CMB-frame redshift. Each bin includes its lower edge.',
-    expansion: pt ? 'Exemplo teórico de Friedmann. A linha contínua usa ΛCDM plano com Ωₘ = 0,3. A tracejada usa apenas matéria, Ωₘ = 1. Ambas partem do mesmo H₀. Radiação desprezada.' : 'Friedmann model illustration. The solid line uses flat ΛCDM with Ωₘ = 0.3. The dashed line uses matter alone, Ωₘ = 1. Both start at the same H₀. Radiation is neglected.',
-    spectrum: pt ? 'Linha Hα ilustrativa. O pico de repouso em 656,28 nm se desloca para λ = λ₀(1 + z). O perfil gaussiano tem largura observada fixa de 10 nm (σ) e altura normalizada.' : 'Illustrative Hα line. Its rest peak at 656.28 nm shifts to λ = λ₀(1 + z). The Gaussian profile has fixed observed width of 10 nm (σ) and normalised height.',
+    expansion: pt ? 'A linha contínua usa ΛCDM plano com Ωₘ = 0,3. A tracejada usa apenas matéria, Ωₘ = 1. Ambas partem do mesmo H₀. Radiação desprezada.' : 'The solid line uses flat ΛCDM with Ωₘ = 0.3. The dashed line uses matter alone, Ωₘ = 1. Both start at the same H₀. Radiation is neglected.',
+    spectrum: pt ? 'Hα em repouso em 656,28 nm se desloca para λ = λ₀(1 + z). O perfil gaussiano tem largura observada fixa de 10 nm (σ) e altura normalizada.' : 'Hα at rest at 656.28 nm shifts to λ = λ₀(1 + z). The Gaussian profile has fixed observed width of 10 nm (σ) and normalised height.',
   };
   const source = sky || dist ? sample.source : expansion ? 'https://arxiv.org/abs/astro-ph/9905116' : 'https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable2.htm';
   const sourceName = sky || dist ? 'Pantheon+ · Pantheon+SH0ES.dat' : expansion ? 'Hogg (1999)' : 'NIST · H I';
@@ -64,7 +64,7 @@ export function ScienceAtlas({locale}: {locale: Locale}) {
       <a className="text-link" href={source}>{sourceName}</a>
       <Link className="text-link" href={href(locale, '/resultado-vivo')}>{pt ? 'Comparar as sondas de expansão e matéria' : 'Compare expansion and matter probes'}</Link>
     </div>
-    <figure><figcaption><strong>{title}</strong><span>{sky || dist ? 'Pantheon+ · '+f(sample.uniqueCID)+(pt?' supernovas':' supernovae') : pt ? 'Modelo ilustrativo' : 'Illustrative model'}</span></figcaption>
+    <figure><figcaption><strong>{title}</strong><span>{sky || dist ? 'Pantheon+ · '+f(sample.uniqueCID)+(pt?' supernovas':' supernovae') : view==='expansion'?'Friedmann':'Hα'}</span></figcaption>
       <p className="axis-note">{yLabel}</p>
       {sky ? <SkyVolume locale={locale}>{chart}</SkyVolume> : chart}
       <p className="axis-note axis-x">{xLabel}</p>

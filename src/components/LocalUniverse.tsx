@@ -293,7 +293,7 @@ export function LocalUniverse({locale,explorer=false}:{locale:Locale;explorer?:b
     try {
       await captureSvg(svg.current!,'NEXO-'+field+'-'+focus,{png,caption:basin?
         'Cosmicflows-4 · Giani et al. · SGZ ≤ '+number(cut*step,pt,4)+' h⁻¹ Mpc':
-        label(gal,pt)+' · '+number(gal.distance,pt,3)+' kpc '+(pt?'do Sol':'from the Sun')+' · '+(modeled?(pt?'formas, tamanhos e brilho ilustrativos; anéis abertos: incertos':'illustrative shapes, sizes and glow; open rings: uncertain'):(pt?'círculos vazios indicam classificação incerta':'open circles indicate uncertain status')),
+        label(gal,pt)+' · '+number(gal.distance,pt,3)+' kpc '+(pt?'do Sol':'from the Sun')+' · '+(modeled?(pt?'modelo morfológico · anéis abertos indicam classificação incerta':'morphology model · open rings indicate uncertain status'):(pt?'círculos vazios indicam classificação incerta':'open circles indicate uncertain status')),
         source:basin?'CF4 · Giani et al. (2024)':'Pace · LVDB v1.1.3'});
       save('idle');
     }catch{save('failed')}
@@ -314,7 +314,7 @@ export function LocalUniverse({locale,explorer=false}:{locale:Locale;explorer?:b
             <button aria-pressed={models} onClick={()=>setModels(true)}>{pt?'Galáxias':'Galaxies'}</button>
             <button aria-pressed={!models} onClick={()=>setModels(false)}>{pt?'Pontos':'Points'}</button>
           </div>
-          <span>{models?(pt?'Modelos ilustrativos':'Illustrative models'):(pt?'Centros do catálogo':'Catalogue centres')}</span>
+          <span>{models?(pt?'Modelos morfológicos':'Morphology models'):(pt?'Centros do catálogo':'Catalogue centres')}</span>
         </div>}
         <svg className={a.stage} ref={svg} viewBox={'0 0 '+width+' '+height} tabIndex={0} role="group"
           aria-label={title+' · '+totalsign} aria-describedby="near-controls"
@@ -412,7 +412,7 @@ export function LocalUniverse({locale,explorer=false}:{locale:Locale;explorer?:b
     </div>
     {busy==='failed'&&<p role="alert">{pt?'Falha ao exportar. Tente SVG.':'Export failed. Try SVG.'}</p>}
     {basin?<p className={s.note}>{pt?'Geometria supergaláctica de uma reconstrução do Cosmicflows-4. O corte remove camadas acima da altura selecionada. Os contornos passam a meia distância entre células ocupadas e vazias.':'Supergalactic geometry from a Cosmicflows-4 reconstruction. The cut removes layers above the selected height. Contours run halfway between occupied and empty cells.'} <a href="https://leolardo.github.io/Laniakea_Backreaction/">Giani et al.</a> · <a href="https://doi.org/10.1088/1475-7516/2026/09/E03">{pt?'Errata':'Erratum'}</a></p>:
-      <p className={s.note}>{explore?(pt?'Arraste para girar e toque para selecionar. Use dois dedos para aproximar e mover; no teclado, WASD desloca a vista. Os anéis estão separados por 100 kpc. Formas, tamanhos, inclinações e brilho são ilustrativos: só as posições dos centros e os valores da ficha vêm do atlas.':'Drag to orbit and tap to select. Pinch to zoom and pan; WASD moves the view. Rings are spaced by 100 kpc. Shapes, sizes, tilts and brightness are illustrative; only the centres and the values in the object panel come from the atlas.'):pt?'Arraste para girar e toque em um ponto para selecioná-lo. Os anéis de referência, espaçados em 100 kpc, ajudam a comparar distâncias. Os símbolos não representam tamanhos nem órbitas.':'Drag to rotate and tap a point to select it. Reference rings are spaced 100 kpc apart. Symbols indicate neither sizes nor orbits.'} <a href={link}>Pace · LVDB v1.1.3</a></p>}
+      <p className={s.note}>{pt?'Anéis a cada 100 kpc.':'Rings at 100 kpc intervals.'} <a href={link}>Pace · LVDB v1.1.3</a></p>}
     <details className={s.methods}><summary>{pt?'O que entra no mapa':'What the map includes'}</summary>
       <p>{pt?'Incluímos a Via Láctea, M31 e M33, as 71 entradas da amostra da Via Láctea e as 43 da amostra de M31 no Local Volume Database, além de 13 sistemas de campo a até 1 Mpc do centro adotado pelo catálogo para o Grupo Local. As amostras incluem possíveis satélites da Grande Nuvem de Magalhães e de M33. Pertencer à amostra não comprova vínculo gravitacional.':'We include the Milky Way, M31 and M33, all 71 entries in the Milky Way sample and all 43 in the M31 sample of the Local Volume Database, plus 13 field systems within 1 Mpc of the catalogue’s Local Group centre. These samples include possible satellites of the Large Magellanic Cloud and M33. Sample membership alone does not establish gravitational binding.'}</p>
       <p>{pt?'O atlas usa posição no céu e distância ao Sol em quiloparsecs (kpc), no referencial galactocêntrico do Astropy. As incertezas são do catálogo ou derivadas dos erros no módulo de distância. O preenchimento aberto inclui objetos cuja própria existência ainda é incerta. A projeção é ortográfica e a barra acompanha o enquadramento.':'The atlas uses sky positions and distances from the Sun in kiloparsecs (kpc) in the Astropy Galactocentric frame. Uncertainties are tabulated or derived from distance modulus errors. Open markers include objects whose existence is uncertain. The projection is orthographic and the scale bar tracks the view.'}</p>

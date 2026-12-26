@@ -10,7 +10,7 @@ for (const locale of ['pt', 'en'] as const) {
     await expect(page.locator('#result')).toContainText(pt ? '94,2%' : '94.2%');
     await expect(page.locator('#result')).toContainText(pt ? '54,0%' : '54.0%');
     await expect(page.locator('#limits')).toContainText(pt ? 'fração de Δχ²' : 'fraction of Δχ²');
-    await expect(page.locator('article')).toContainText(pt ? 'Registro de análise com seus dados e condições de teste.' : 'Analysis record with its data and test conditions.');
+    await expect(page.locator('article')).toContainText(pt ? 'Análise registrada' : 'Documented analysis');
     const method = page.locator('.nx-jumps a[href="#method"]');
     await method.focus();
     await page.keyboard.press('Enter');

@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import {Arrow} from '@/components/Arrow';
 import {usePathname} from 'next/navigation';
 import {useEffect, useRef, useState} from 'react';
@@ -28,7 +29,7 @@ export function SiteMenu({locale, sections, tools}: {locale: Locale; sections: D
   const knowledge = {href: href(locale, '/conhecimento'), label: pt ? 'Atlas de conhecimento' : 'Knowledge atlas'};
   const groups = [
     {title: pt ? 'Acessos diretos' : 'Shortcuts', links: tools},
-    {title: pt ? 'Páginas' : 'Pages', links: [...sections, knowledge]},
+    {title: pt ? 'Seções' : 'Sections', links: [...sections, knowledge]},
   ].map(group => ({...group, links: group.links.filter(item => matches(fold(item.label), query))}));
   const direct = groups.reduce((n,g) => n+g.links.length,0);
   const resourceLinks = (prefix:string) => resources.filter(item => item.path.startsWith(prefix))
@@ -105,15 +106,16 @@ export function SiteMenu({locale, sections, tools}: {locale: Locale; sections: D
         {groups.filter(group => group.links.length).map(group => <div key={group.title}>
           <p>{group.title}</p>
           <ul>{group.links.map(item => <li key={item.href}>
-            <a href={item.href} aria-current={item.href === pathname ? 'page' : pathname.startsWith(item.href+'/') && item.href !== href(locale) ? 'location' : undefined}
-              onClick={() => {if (details.current) details.current.open = false;}}>{item.label}{item.href.startsWith('https://') && <Arrow out />}</a>
+            <Link prefetch={false} href={item.href} aria-current={item.href === pathname ? 'page' : pathname.startsWith(item.href+'/') && item.href !== href(locale) ? 'location' : undefined}
+              onClick={() => {if (details.current) details.current.open = false;}}>{item.label}{item.href.startsWith('https://') && <Arrow out />}</Link>
           </li>)}</ul>
         </div>)}
       </div>
       <p className={total ? 'sr-only' : 'menu-empty'} role="status">{query.trim() && (total ? (pt ? 'Destinos encontrados' : 'Matching destinations') + ' · ' + total : (pt ? 'Nenhuma página encontrada.' : 'No matching pages.'))}</p>
-      {!!showCatalogue && <a className="menu-catalogue" href={catalogueSearch}>
+      {!!showCatalogue && <Link prefetch={false} className="menu-catalogue" href={catalogueSearch}
+        onClick={() => {if (details.current) details.current.open = false;}}>
         {pt ? 'Buscar no catálogo' : 'Search the catalogue'} <Arrow />
-      </a>}
+      </Link>}
     </nav>
   </details>;
 }

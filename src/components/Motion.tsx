@@ -13,6 +13,7 @@ export function MotionObserver() {
     const nav = document.querySelectorAll<HTMLAnchorElement>('.primary-nav a, .header-living');
     for (const link of nav) {
       const url = new URL(link.href);
+      if (url.hash) continue;
       if (url.pathname === pathname) link.setAttribute('aria-current', 'page');
       else if (pathname.startsWith(url.pathname + '/')) link.setAttribute('aria-current', 'location');
     }

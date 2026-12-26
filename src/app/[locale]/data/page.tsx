@@ -58,13 +58,21 @@ export default async function DataPage({params}: {params: Promise<{locale: strin
             <p className="kicker">{weekDates[locale]}</p>
             <h2 id="astro-archive">{pt?'Campanhas de astrofísica':'Astrophysics campaigns'}</h2>
             <p>{pt
-              ? 'A tabela reúne as etapas da busca além de Netuno, as duas amostras de sistemas quádruplos, os grupos de gigantes e os campos do Webb. Cada linha indica o que foi contado e em qual amostra.'
-              : 'The table covers the stages of the search beyond Neptune, two samples of candidate quadruples, groups of giants and Webb fields. Each row identifies the measurement and its sample.'}</p>
+              ? 'TNOs, sistemas quádruplos, gigantes com poeira e fontes compactas do JWST.'
+              : 'TNOs, quadruple systems, dusty giants and compact JWST sources.'}</p>
           </div>
           <ul>
             <li><a className="gap-2" href={weekTable} download>{pt?'Baixar a tabela de contagens':'Download the count table'} (CSV) <span aria-hidden="true">↓</span></a></li>
             <li><a className="gap-2" href={weekFile} download>{pt?'Baixar as amostras e definições':'Download samples and definitions'} (JSON) <span aria-hidden="true">↓</span></a></li>
-            <li><Link className="gap-2" href={href(locale,'/results#week')}>{pt?'Ver os quatro resultados':'View all four findings'} <Arrow/></Link></li>
+            <li><Link className="gap-2" href={href(locale,'#week')}>{pt?'Ver os quatro resultados':'View all four findings'} <Arrow/></Link></li>
+          </ul>
+        </section>
+        <section className="source-access-section" aria-labelledby="measurements">
+          <div><p className="kicker">{weekDates[locale]}</p><h2 id="measurements">{pt?'Séries temporais e espectroscopia':'Time series and spectroscopy'}</h2>
+          <p>Swift/BAT × Fermi/GBM · OGLE · LAMOST · TESS × Gaia DR3 NSS</p></div>
+          <ul>
+            <li><a className="gap-2" href="/observations-2026-12-25.json" download>{pt?'Medidas e intervalos':'Measurements and intervals'} (JSON) ↓</a></li>
+            <li><Link className="gap-2" href={href(locale,'#latest')}>{pt?'Resultados recentes':'Recent results'} <Arrow/></Link></li>
           </ul>
         </section>
         <ScienceAtlas locale={locale} />

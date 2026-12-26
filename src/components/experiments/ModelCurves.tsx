@@ -75,9 +75,9 @@ export function ModelCurves({locale,desi=false}:{locale:Locale;desi?:boolean}) {
     captureSvg(svg.current,'nexo-expansion',{png,caption}).catch(()=>setCaptureError(true));
   }
   return <section id="expansion-models" className="model-lab" aria-labelledby={title}>
-    <header><p className="nx-eyebrow">{pt?'Simulação ilustrativa':'Illustrative simulation'}</p>
+    <header><p className="nx-eyebrow">ΛCDM × CPL</p>
       <h2 id={title}>{pt?'Como a energia escura muda a curva de expansão?':'How does dark energy change the expansion curve?'}</h2>
-      <p>{pt?'Compare dois modelos: energia escura constante e energia escura que muda com o tempo. Experimente os controles para ver como cada hipótese altera a expansão.':'Compare two models: constant and evolving dark energy. Try the controls to see how each hypothesis changes expansion.'}</p></header>
+      <p>{pt?'Varie w₀ e wₐ no modelo CPL e compare com ΛCDM.':'Adjust w₀ and wₐ in the CPL model and compare with ΛCDM.'}</p></header>
     <div className="lab-columns"><div>
       <label className="lab-select">{pt?'Grandeza':'Observable'} <select aria-label={pt?'Grandeza':'Observable'} value={view} onChange={e=>setView(e.target.value as Observable)}>{(Object.entries(quantities) as [Observable,[string,string,string]][]).map(([id,q])=><option key={id} value={id}>{q[pt?0:1]}</option>)}</select></label>
       <svg viewBox="0 0 505 232" ref={svg} role="img" aria-label={quantities[view][pt?0:1]+' · '+xLabel} className="model-curve-inspector"

@@ -7,7 +7,7 @@ import {href} from '@/lib/seo';
 export function ExpansionBookmark({locale}: {locale: Locale}) {
   useEffect(() => {
     const followBookmark = () => {
-      if (location.hash === '#expansao-em-etapas') {
+      if (location.pathname===href(locale) && location.hash === '#expansao-em-etapas') {
         location.replace(href(locale, '/resultado-vivo') + location.search + location.hash);
       }
     };

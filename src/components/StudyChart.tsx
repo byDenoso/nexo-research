@@ -1,6 +1,6 @@
 'use client';
 
-import {useEffect, useRef, useState, type CSSProperties} from 'react';
+import {useEffect, useId, useRef, useState, type CSSProperties} from 'react';
 import type {Locale} from '@/lib/i18n';
 import {counts, eclipsing, fields, number, receipts, week, type Topic} from '@/lib/astro-week';
 import styles from './AstroWeek.module.css';
@@ -28,6 +28,7 @@ function Bar({label,amount,width,model=false}:{label:string;amount:string;width:
 }
 
 export function StudyChart({id,locale,title}:{id: Topic; locale: Locale; title:string}){
+  const key=useId();
   const pt=locale==='pt';
   const fmt=(value:number,places=0)=>number(value,locale,places);
   const {tnos,quadruples,giants,compactRed}=week;
@@ -83,7 +84,12 @@ export function StudyChart({id,locale,title}:{id: Topic; locale: Locale; title:s
       <span>{pt?'candidatas por 100 arcmin² nessa área':'candidates per 100 arcmin² in this area'}</span></>;
   }
 
-  return <div ref={chart} className={styles.chart} role="group" aria-label={title} data-chart={id}>
+  return <div ref={chart} className={styles.chart} role="group" aria-label={title} data-chart={id}
+    onPointerMove={e=>{
+      if(e.pointerType!=='touch')return;
+      const row=document.elementFromPoint(e.clientX,e.clientY)?.closest<HTMLElement>('[data-reading]');
+      if(row&&e.currentTarget.contains(row))select(Number(row.dataset.reading));
+    }}>
     <h3>{title}</h3>
     {id==='tnos' && <>
       <div className={styles.progress}>
@@ -93,7 +99,7 @@ export function StudyChart({id,locale,title}:{id: Topic; locale: Locale; title:s
       <div className={styles.stages}>
         {tnos.stages.map((stage,i)=><button key={stage.fields} {...mark(i)}>
           <span>{pt?'Etapa':'Stage'} {i+1}</span>
-          <span className={styles.dots}><CountGrid id={id+"-dots-"+i} count={stage.selected} columns={10}/></span>
+          <span className={styles.dots}><CountGrid id={key+"-dots-"+i} count={stage.selected} columns={10}/></span>
           <b>{stage.selected} {pt?'candidatos':'candidates'}</b>
           <small>{stage.fields} {pt?'campos':'fields'}</small>
         </button>)}
@@ -101,7 +107,7 @@ export function StudyChart({id,locale,title}:{id: Topic; locale: Locale; title:s
     </>}
     {id==='quadruples' && <div className={styles.groups}>
       {groups.map((n,i)=><button key={i} {...mark(i)}>
-        <span className={styles.dots}><CountGrid id={id+"-dots-"+i} count={n} columns={40} outline={i===1}/></span>
+        <span className={styles.dots}><CountGrid id={key+"-dots-"+i} count={n} columns={40} outline={i===1}/></span>
         <b>{fmt(n)} {i===0?(pt?'com dois pares eclipsantes':'with two eclipsing pairs'):(pt?'pares largos':'wide pairs')}</b>
       </button>)}
     </div>}
@@ -114,11 +120,9 @@ export function StudyChart({id,locale,title}:{id: Topic; locale: Locale; title:s
       <Bar label={pt?'Falsos positivos, média máxima':'False positives, highest mean'} amount={fmt(s.upperModelMean,2)} width={100*s.upperModelMean/compactRed.firstSample.candidates} model/>
     </button>)}
     <div className={styles.readout} role="status" aria-atomic="true">{reading()}</div>
-    {id==='tnos' && <p>{pt?`Cada ponto representa um candidato do CFHT. Dos ${receipts} envios recebidos pelo Minor Planet Center, ${tnos.mpc.cfht} estão nesta seleção e ${tnos.mpc.decam} vieram da câmera DECam.`:
-      `Each dot marks a CFHT candidate. Of the ${receipts} submissions received by the Minor Planet Center, ${tnos.mpc.cfht} are in this selection and ${tnos.mpc.decam} came from DECam.`}</p>}
+    {id==='tnos' && <p>{pt?`Minor Planet Center · ${receipts} envios recebidos (${tnos.mpc.cfht} CFHT e ${tnos.mpc.decam} DECam).`:
+      `Minor Planet Center · ${receipts} submissions received (${tnos.mpc.cfht} CFHT and ${tnos.mpc.decam} DECam).`}</p>}
     {id==='quadruples' && <p>{pt?`Dos ${eclipsing} com dois pares eclipsantes, ${regions.galacticBulge} ficam no bojo da Via Láctea, ${regions.largeMagellanicCloud} na Grande Nuvem de Magalhães e ${regions.smallMagellanicCloud} na Pequena.`:
       `Of the ${eclipsing} with two eclipsing pairs, ${regions.galacticBulge} are in the Galactic bulge, ${regions.largeMagellanicCloud} in the Large Magellanic Cloud and ${regions.smallMagellanicCloud} in the Small Magellanic Cloud.`}</p>}
-    {id==='dusty-giants' && <p>{pt?'Mesma escala de 0 a 4% nos três grupos. A fração compara as estrelas com poeira ao total de cada grupo.':'All three groups use a 0–4% scale. Fractions give the number of dusty stars over each group’s total.'}</p>}
-    {id==='compact-red' && <p>{pt?'Cada área foi analisada separadamente. As barras listradas mostram a maior média entre os modelos testados.':'Each area was analysed separately. Stripes show the largest mean across the models tested.'}</p>}
   </div>;
 }

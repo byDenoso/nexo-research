@@ -6,7 +6,7 @@ import {ExploreCollection} from '@/components/ExploreCollection';
 import {getUpdates} from '@/lib/data';
 import {D, tr} from '@/lib/dict';
 import {fmtDate, isLocale, pick} from '@/lib/i18n';
-import {href, pageMeta} from '@/lib/seo';
+import {href, pageMeta, SITE_URL} from '@/lib/seo';
 import {updateLink} from '@/lib/update-links';
 
 const kinds = {
@@ -37,7 +37,9 @@ export default async function UpdatesPage({params}: {params: Promise<{locale: st
             <p className="inst-label"><time dateTime={entry.date}>{fmtDate(entry.date, locale)}</time> · {kinds[entry.kind][locale]}</p>
             <h2>{visualText(pick(entry.title, locale),locale)}</h2>
             <p>{visualText(pick(entry.body,locale),locale)}</p>{(pick(entry.title,locale)!==visualText(pick(entry.title,locale),locale)||pick(entry.body,locale)!==visualText(pick(entry.body,locale),locale))&&<details><summary>{pt?'Descrição técnica original':'Original technical description'}</summary><p>{pick(entry.title,locale)}</p><p>{pick(entry.body,locale)}</p></details>}
-            {url && <p><a className="text-link" href={url} target="_blank" rel="noopener noreferrer">{pt ? 'Consultar referência' : 'View source'}</a></p>}
+            {url && <p>{url.startsWith(SITE_URL+'/')?
+              <Link prefetch={false} className="text-link" href={url.slice(SITE_URL.length)}>{pt?'Ver resultado':'View result'}</Link>:
+              <a className="text-link" href={url} target="_blank" rel="noopener noreferrer">{pt?'Fonte':'Source'}</a>}</p>}
           </li>
           );
         })}

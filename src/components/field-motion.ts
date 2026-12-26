@@ -5,7 +5,7 @@ import type {Field} from './StudySelection';
 export type Plate = Field | 'map';
 type Context = CanvasRenderingContext2D;
 type Pointer = {x:number; y:number};
-type Frame = Pointer & {time:number; dt:number; strength:number};
+type Frame = Pointer & {time:number; dt:number; strength:number; touch:boolean};
 type Draw = (frame:Frame)=>void;
 const W=1240, TAU=2*Math.PI, rad=Math.PI/180;
 const clamp=(x:number)=>Math.max(0,Math.min(1,x));
@@ -50,7 +50,7 @@ function belt(g:Context,source:HTMLImageElement,h:number):Draw {
     points.push({x:x-W/2,y:y-h/2,vx:0,vy:0,dx:0,dy:0,r:.66+b/188,distance:Math.hypot(x-W/2,y-h/2)});
   }
   raster.width=raster.height=1;
-  return ({x,y,dt,strength,time})=>{
+  return ({x,y,dt,strength,time,touch})=>{
     g.fillStyle='#05070b';g.fillRect(-W/2,-h/2,W,h);
     const orbit=30.07*11.4*W/1800;
     for(const distance of [5.2,9.58,19.2,30.07]){
@@ -70,13 +70,15 @@ function belt(g:Context,source:HTMLImageElement,h:number):Draw {
     glow(g,x,y,164,'#2366c433');
     // The elastic displacement depends on the resting distance. Integrate
     // velocity in seconds to keep the wake consistent across refresh rates.
-    const drag=Math.exp(-14*dt), spring=178*dt;
+    // Keep the displacement visible beyond a fingertip on a narrow screen.
+    const radius=touch?286:205;
+    const drag=Math.exp(-(touch?20:14)*dt), spring=(touch?390:178)*dt;
     g.strokeStyle='#69c9ff95';g.lineWidth=1.6;g.beginPath();
     for(const p of points){
       const ax=p.x-x,ay=p.y-y,dist2=ax*ax+ay*ay;
-      const dist=dist2<205*205?Math.sqrt(dist2):205;
-      const near=1-dist/205;
-      const push=158*near*near*strength/Math.max(.5,dist);
+      const dist=dist2<radius*radius?Math.sqrt(dist2):radius;
+      const near=1-dist/radius;
+      const push=(touch?232:158)*near*near*strength/Math.max(.5,dist);
       const wave=p.distance-orbit-340*pulse;
       const spread=strength*(.024+.065*(1-pulse)*clamp(1-Math.abs(wave)/87));
       p.vx=(p.vx+(ax*push+p.x*spread-p.dx)*spring)*drag;

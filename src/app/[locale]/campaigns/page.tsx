@@ -6,8 +6,8 @@ import {isLocale, pick} from '@/lib/i18n';
 import {pageMeta} from '@/lib/seo';
 
 const copy = {
-  pt: {title: 'Campanhas de pesquisa', lead: 'Conheça a pergunta e o resultado de cada campanha. Os links levam ao código e aos arquivos disponíveis.'},
-  en: {title: 'Research campaigns', lead: 'Explore the question and findings of each campaign. Follow the links to available code and files.'},
+  pt: {title: 'Campanhas de pesquisa', lead: 'Sistema Solar, estrelas, galáxias e cosmologia.'},
+  en: {title: 'Research campaigns', lead: 'Solar System, stars, galaxies and cosmology.'},
 };
 
 type Props = {params: Promise<{locale: string}>};
@@ -22,10 +22,10 @@ export default async function CampaignsPage({params}: Props) {
   if (!isLocale(locale)) notFound();
   const t = copy[locale];
   return <>
-    <PageHead title={t.title} lead={t.lead}/>
+    <PageHead title={t.title}/>
     <div className="wrap page-body">
       <CampaignCards locale={locale} heading="h2"/>
-      <p className="mt-8 text-sm" style={{color: 'var(--muted)'}}>{pick(IMAGE_CREDITS, locale)}</p>
+      <details className="mt-8 text-sm"><summary>{locale==='pt'?'Créditos das imagens':'Image credits'}</summary>{pick(IMAGE_CREDITS, locale)}</details>
     </div>
   </>;
 }

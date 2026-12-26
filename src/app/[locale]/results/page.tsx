@@ -1,3 +1,4 @@
+import {StandaloneOnly} from '@/components/ReadingFlow';
 import {AstroWeek} from '@/components/AstroWeek';
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
@@ -40,22 +41,20 @@ export default async function ResultsPage({params}: {params: Promise<{locale: st
         </dl>
       </header>
       <div className="wrap nx-catalogue-content">
-        <ResultsBrowser highlights={<AstroWeek locale={locale} compact/>} resources={resources(getPublications())} rows={rows} locale={locale} />
+        <ResultsBrowser highlights={<StandaloneOnly><AstroWeek locale={locale} compact/></StandaloneOnly>} resources={resources(getPublications())} rows={rows} locale={locale} />
         <section className="catalogue-note" aria-labelledby="reproduce-title">
           <p>{pt ? 'Última análise do catálogo' : 'Latest catalogue analysis'} · {fmtDate(catalogue.latestUpdate,locale)}</p>
           <p>{pt ? 'Versão da base original' : 'Original data release'} · <time dateTime={generatedFrom.latestUpdate}>{fmtDate(generatedFrom.latestUpdate,locale)}</time>
             {news && <> · <Link href={href(locale,'/updates')} className="text-link">{pt ? 'Última notícia' : 'Latest news'} · {fmtDate(news.date, locale)}</Link></>}</p>
           <h2 id="reproduce-title">{pt ? 'Reproduza os gráficos' : 'Reproduce the figures'}</h2>
           <p><Link href={href(locale,'/data')+'#snap'} className="text-link">{pt?'Fichas, código e índice de reprodução':'Records, code and reproducibility index'}</Link></p>
-          <p>{pt ? 'Dois scripts públicos refazem gráficos deste catálogo a partir dos arquivos de dados do próprio site, com saída idêntica a cada execução.' : 'Two public scripts redraw figures of this catalogue from the site’s own data files, with identical output on every run.'}</p>
           <ul>
             <li><a className="text-link" href="https://github.com/byDenoso/nexo-research/blob/main/reproduce/bao_tracer_holdout.py">bao_tracer_holdout.py</a> · {pt ? 'energia escura ao retirar cada família de traçadores BAO' : 'dark energy when each BAO tracer family is removed'}</li>
             <li><a className="text-link" href="https://github.com/byDenoso/nexo-research/blob/main/reproduce/pantheon_sky.py">pantheon_sky.py</a> · {pt ? 'supernovas do Pantheon+ no céu e em redshift' : 'Pantheon+ supernovae on the sky and in redshift'}</li>
           </ul>
         </section>
         <p className="catalogue-note">
-          {pt ? 'Cada registro conserva as condições da análise e sua etapa de verificação. Consulte os ' : 'Each record states the analysis conditions and its verification stage. See the '}
-          <Link prefetch={false} className="text-link" href={href(locale, '/methods') + '#result'}>{pt ? 'estados de evidência' : 'evidence statuses'}</Link>.
+          <Link prefetch={false} className="text-link" href={href(locale, '/methods') + '#result'}>{pt ? 'Estados de evidência' : 'Evidence statuses'}</Link>.
         </p>
       </div>
     </div>

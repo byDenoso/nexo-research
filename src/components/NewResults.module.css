@@ -1,0 +1,60 @@
+.results {margin-top:var(--chapter)}
+.intro,.plot figcaption,.plot output {display:flex;align-items:baseline;flex-wrap:wrap;gap:.6rem 1.4rem;justify-content:space-between}
+.intro {border-block:1px solid var(--line);padding:1.5rem 0;align-items:center}
+.results .intro h2 {font-size:clamp(1.6rem,2.6vw,2.42rem)}
+.intro a {display:inline-flex;align-items:center;gap:.6rem;font-weight:560;color:var(--accent);min-height:44px;text-underline-offset:.3rem}
+.feature {display:grid;grid-template-columns:var(--spread);align-items:center;gap:2rem var(--binding);padding-block:clamp(2rem,4vw,4rem)}
+.results .label,.plot figcaption span,.plot output span,.axes {font:500 .76rem/1.5 var(--font-mono);letter-spacing:.055em}
+.results .label {text-transform:uppercase;color:var(--accent)}
+.results h3 {margin:.7rem 0;font-size:clamp(1.4rem,2.2vw,2rem);line-height:1.11;letter-spacing:-.035em;font-weight:585;text-wrap:balance}
+.feature h3 {font-size:clamp(2rem,3.3vw,3.3rem);margin:1rem 0}
+.results p:not(.label) {color:var(--muted);line-height:1.54;text-wrap:pretty}
+.feature>div p:not(.label) {font-size:clamp(1.03rem,1.36vw,1.2rem);margin-top:1rem}
+.feature strong {color:var(--ink);font-weight:640}
+.rows {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line);padding:2rem 0}
+.rows article {padding-inline:clamp(1rem,2.6vw,2.8rem)}
+.rows article:first-child {padding-left:0}
+.rows article:last-child {padding-right:0}
+.rows article+article {border-left:1px solid var(--line)}
+.rows strong {display:block;color:var(--accent);font-size:clamp(2.25rem,3.4vw,3.6rem);letter-spacing:-.055em;line-height:1;font-weight:555;margin-top:.85rem}
+.rows h3 {font-size:clamp(1.3rem,1.77vw,1.8rem);margin:1rem 0 .75rem}
+.plot {min-width:0;--plot-margin:2.55rem}
+.plot figcaption {font-weight:600;font-size:1.14rem}
+.plot figcaption span,.axes,.plot output span {color:var(--muted)}
+.plot .axes {position:relative;margin:1.85rem 0 2rem var(--plot-margin);height:clamp(10rem,15.5vw,14.5rem)}
+.axes>div:not(.points) {position:absolute;display:flex;align-items:center;gap:.45rem;inset-inline:calc(-1 * var(--plot-margin)) 0;justify-content:flex-end;translate:0 -50%;letter-spacing:0}
+.axes>div:not(.points)::after {content:'';width:calc(100% - var(--plot-margin));height:1px;background:var(--line)}
+.points {position:absolute;inset:0;display:flex;touch-action:pan-y pinch-zoom;user-select:none}
+.points button {position:relative;flex:1;min-width:0;border:none;background:none;color:var(--muted);cursor:crosshair;font:inherit}
+.points span,.points b,.points i {position:absolute;left:50%;translate:-50% 0}
+.points span {top:calc(100% + .44rem)}
+.points button[aria-pressed=true] {color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.points b {translate:-50% -50%;height:11px;width:11px;background:currentColor;border-radius:50%;outline:2px solid var(--bg)}
+.points i {width:2px;background:currentColor}
+.points i::before,.points i::after {content:'';position:absolute;height:2px;width:18px;left:-8px;background:currentColor}
+.points i::before {top:0}
+.points i::after {bottom:0}
+.points button[aria-pressed=true] b {scale:1.24;box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 18%,transparent)}
+.plot output {gap:1rem;justify-content:start;font-variant-numeric:tabular-nums;padding:.8rem 0 .25rem}
+.plot output b {color:var(--accent);font-size:1.65rem;letter-spacing:-.025em;font-weight:565}
+.plot output span {font-size:.92rem;letter-spacing:0}
+.plot p {font-size:.92rem}
+@media(max-width:53rem){
+  .feature,.rows {grid-template-columns:minmax(0,1fr)}
+  .rows {padding:0}
+  .rows article {padding:1.6rem 0}
+  .rows article+article {border-left:0;border-top:1px solid var(--line)}
+  .rows article>div {display:flex;justify-content:space-between;align-items:center;gap:.6rem}
+  .rows strong {margin:0;font-size:2.1rem}
+  .rows h3 {font-size:1.45rem;margin-top:.6rem}
+  .intro {padding:1rem 0;gap:.36rem}
+  .intro a {font-size:.92rem}
+}
+@media(prefers-reduced-motion:no-preference){
+  .points button {transition:background-color .2s,color .18s}
+  .points b {transition:scale .25s var(--nx-cinematic-ease),box-shadow .25s}
+  .points button[aria-pressed=true] i {animation:expose .34s var(--nx-cinematic-ease) !important}
+}
+@keyframes expose {from {transform:scaleY(.6);opacity:.55} to {transform:scaleY(1);opacity:1}}
+
+.rows a {color:var(--accent);text-decoration:underline;text-underline-offset:.18em}
