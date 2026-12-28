@@ -7,7 +7,7 @@ const t = (pt: string, en: string): Pair => ({pt, en});
 
 export const D = {
   site: t(BRAND_NAME, BRAND_NAME),
-  tagline: t(`${BRAND_SIGNATURE}. Pesquisa independente em astrofísica e cosmologia com dados públicos, do Sistema Solar às primeiras galáxias.`, `${BRAND_SIGNATURE}. Independent astrophysics and cosmology research using public data, from the Solar System to the first galaxies.`),
+  tagline: t(`${BRAND_SIGNATURE}. Pesquisa independente em astronomia, astrofísica e cosmologia com dados públicos, do Sistema Solar às primeiras galáxias.`, `${BRAND_SIGNATURE}. Independent research in astronomy, astrophysics and cosmology using public data, from the Solar System to the first galaxies.`),
   mission: t(
     'O NEXO compara observações de diferentes telescópios para entender como se movem os astros, como evoluem as estrelas e como o Universo se expande.',
     'NEXO compares observations from different telescopes to study how celestial bodies move, how stars evolve and how the Universe expands.'
@@ -128,9 +128,9 @@ export const D = {
     private: t('O catálogo reúne os registros de pesquisa disponíveis ao público.', 'The catalogue brings together publicly available research records.')
   },
   code: {title: t('Código', 'Code'), lead: t('Código público do NEXO, incluindo as regras de validação e o código-fonte do site.', 'NEXO’s public software, including validation rules and the website source code.'), site: t('Código-fonte deste site', 'Source code of this site'), partial: t('O código de análise é liberado após reexecução. Cada resultado indica o material correspondente, quando disponível.', 'Analysis code is released after it has been rerun. Each result links to the corresponding material where available.'), none: t('Os materiais de análise disponíveis estão vinculados aos respectivos resultados.', 'Available analysis materials are linked from their corresponding results.')},
-  about: {title: t('O instituto', 'The institute'), lead: t(`${BRAND_SIGNATURE}. Instituto independente de astrofísica e cosmologia dirigido por Dener Pereira em Barra Mansa, Brasil.`, `${BRAND_SIGNATURE}. An independent astrophysics and cosmology institute led by Dener Pereira in Barra Mansa, Brazil.`)},
+  about: {title: t('O instituto', 'The institute'), lead: t(`${BRAND_SIGNATURE}. Instituto independente de pesquisa em astronomia, astrofísica e cosmologia, fundado e dirigido por Dener Pereira em Barra Mansa, Brasil.`, `${BRAND_SIGNATURE}. An independent research institute in astronomy, astrophysics and cosmology, founded and directed by Dener Pereira in Barra Mansa, Brazil.`)},
   contact: {title: t('Contato e colaboração', 'Contact and collaboration'), lead: t('Para propor uma verificação independente, indique o registro do catálogo e a análise que pretende repetir.', 'To propose an independent check, identify the catalogue record and the analysis you would repeat.'), none: t('O canal de contato público será divulgado aqui pelo pesquisador.', 'The public contact channel will be published here by the researcher.')},
-  footer: {navigation: t('Navegação do rodapé', 'Footer navigation'), line: t('Pesquisa independente em astrofísica e cosmologia com dados públicos.', 'Independent research in astrophysics and cosmology using public data.'), source: t('Código-fonte', 'Source code'), private: t('Área privada', 'Private area'), data: t('Dados e referências', 'Data and references')},
+  footer: {navigation: t('Navegação do rodapé', 'Footer navigation'), line: t('Pesquisa independente em astronomia, astrofísica e cosmologia com dados públicos.', 'Independent research in astrophysics and cosmology using public data.'), source: t('Código-fonte', 'Source code'), private: t('Área privada', 'Private area'), data: t('Dados e referências', 'Data and references')},
   notFound: {title: t('Página não encontrada', 'Page not found'), back: t('Voltar ao início', 'Back to home')}
 } as const;
 

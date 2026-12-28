@@ -1,6 +1,6 @@
-# NEXO Research
+# NEXO Research Institute
 
-Public scientific portal of NEXO, an independent research institute in astrophysics and cosmology directed by Dener Pereira (Barra Mansa, Brazil). Portuguese (`/pt`) and English (`/en`).
+Public scientific portal of NEXO, Nature, Exploration & Origins. Independent research in astronomy, astrophysics and cosmology, founded and directed by Dener Pereira (Barra Mansa, Brazil). Official site: [nexoresearch.org](https://nexoresearch.org/), in [Portuguese](https://nexoresearch.org/pt) and [English](https://nexoresearch.org/en).
 
 Next.js (App Router, React Server Components), TypeScript strict, Tailwind CSS 4, MDX, KaTeX, Zod, Vitest, Playwright. Static generation for every page.
 
