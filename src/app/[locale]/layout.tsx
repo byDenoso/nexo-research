@@ -10,8 +10,8 @@ import {MotionObserver} from '@/components/Motion';
 import {SiteFX} from '@/components/SiteFX';
 import {D, tr} from '@/lib/dict';
 import {HTML_LANG, LOCALES, isLocale} from '@/lib/i18n';
-import {SITE_URL, pageMeta} from '@/lib/seo';
-import {BRAND_NAME, BRAND_SIGNATURE, BRAND_FULL_NAME} from '@/lib/brand';
+import {SITE_URL, institutionDescription, institutionGraph, pageMeta} from '@/lib/seo';
+import {BRAND_NAME, BRAND_FULL_NAME} from '@/lib/brand';
 import {getProfile} from '@/lib/data';
 
 
@@ -32,7 +32,7 @@ export const viewport: Viewport = {viewportFit: 'cover', themeColor: [{media: '(
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}): Promise<Metadata> {
   const {locale} = await params;
   if (!isLocale(locale)) return {};
-  return {metadataBase: new URL(SITE_URL), ...pageMeta(locale, '', BRAND_FULL_NAME, tr(D.tagline, locale)), title: {default: BRAND_FULL_NAME, template: `%s · ${BRAND_NAME}`}};
+  return {metadataBase: new URL(SITE_URL), ...pageMeta(locale, '', BRAND_FULL_NAME, institutionDescription[locale]), title: {default: BRAND_FULL_NAME, template: `%s · ${BRAND_NAME}`}};
 }
 
 const themeScript = `document.documentElement.dataset.js='';try{var s=localStorage.getItem('nexo-theme');var t=s==='dark'||s==='light'?s:'light';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}`;
@@ -41,19 +41,12 @@ export default async function LocaleLayout({children, stream, params}: {children
   const {locale} = await params;
   if (!isLocale(locale)) notFound();
   const profile = getProfile();
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {'@type': 'WebSite', '@id': `${SITE_URL}/#site`, publisher: {'@id': SITE_URL + '/#institute'}, name: BRAND_NAME, alternateName: `NEXO — ${BRAND_SIGNATURE}`, url: SITE_URL, inLanguage: LOCALES.map(code => HTML_LANG[code]), description: tr(D.tagline, locale)},
-      {'@type': 'ResearchOrganization', '@id': SITE_URL + '/#institute', name: BRAND_NAME, url: SITE_URL, logo: SITE_URL + '/brand/lente-n.svg', founder: {'@id': SITE_URL + '/#director'}},
-      {'@type': 'Person', '@id': `${SITE_URL}/#director`, name: profile.name, affiliation: {'@id': SITE_URL + '/#institute', '@type': 'ResearchOrganization', name: BRAND_NAME}, ...(profile.orcid ? {sameAs: [`https://orcid.org/${profile.orcid}`]} : {})}
-    ]
-  };
+  const jsonLd = institutionGraph(locale, profile);
   return (
     <html className={figtree.variable} lang={HTML_LANG[locale]} suppressHydrationWarning data-theme="light">
       <head>
         <script dangerouslySetInnerHTML={{__html: themeScript}} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(jsonLd)}} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(jsonLd).replace(/</g, '\\u003c')}} />
       </head>
       <body className="min-h-dvh flex flex-col">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-accent focus:px-3 focus:py-2 focus:text-accent-ink">{tr(D.skip, locale)}</a>

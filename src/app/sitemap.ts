@@ -4,7 +4,7 @@ import {getManifest, getPageDates, getResults} from '@/lib/data';
 import {getFamilies, pathSlug} from '@/lib/families';
 import {LOCALES, ROUTES, type Locale} from '@/lib/i18n';
 import {LINES} from '@/lib/schemas';
-import {href, SITE_URL} from '@/lib/seo';
+import {href, SITE_URL, localizedAlternates} from '@/lib/seo';
 
 // Routes whose content also changes when the scientific snapshot changes.
 const DATA_DRIVEN = new Set(['', '/research', '/results', '/data', '/updates']);
@@ -26,6 +26,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const entries = [...campaigns, ...results, ...pages.map(page => ({...page, path: () => page.path})), ...families];
   return LOCALES.flatMap(locale => entries.map(({path, lastModified}) => ({
     url: SITE_URL + href(locale, path(locale)), lastModified: new Date(lastModified),
-    alternates: {languages: Object.fromEntries(LOCALES.map(code => [code === 'pt' ? 'pt-BR' : 'en', SITE_URL + href(code, path(code))]))}
+    alternates: {languages: localizedAlternates(path)}
   })));
 }

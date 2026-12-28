@@ -43,7 +43,7 @@ const copy = {
       desi: 'Usamos dados do DESI e de supernovas para testar se a densidade da energia escura mudou com o tempo.'
     },
     explore: 'Explorar resultados',
-    about: 'O NEXO Research Institute é um instituto independente de astrofísica e cosmologia fundado e dirigido por Dener Pereira em Barra Mansa, RJ.',
+    about: 'O NEXO Research Institute é um instituto independente de pesquisa em astronomia, astrofísica e cosmologia fundado e dirigido por Dener Pereira em Barra Mansa, RJ.',
     facts: [['Áreas', 'Astrofísica e cosmologia'], ['Dados', 'CFHT, Gaia, OGLE, JWST, DESI, Planck'], ['Código', 'Python e CAMB'], ['Licenças', 'MIT e CC BY 4.0']],
     shortcutsLabel: 'Explore o NEXO',
     shortcuts: [
@@ -78,7 +78,7 @@ const copy = {
       desi: 'We use DESI and supernova data to test whether the density of dark energy has changed over time.'
     },
     explore: 'Explore results',
-    about: 'Dener Pereira founded and directs the NEXO Research Institute, an independent astrophysics and cosmology institute in Barra Mansa, Brazil.',
+    about: 'Dener Pereira founded and directs the NEXO Research Institute, an independent research institute in astronomy, astrophysics and cosmology in Barra Mansa, Brazil.',
     facts: [['Fields', 'Astrophysics and cosmology'], ['Data', 'CFHT, Gaia, OGLE, JWST, DESI, Planck'], ['Code', 'Python and CAMB'], ['Licences', 'MIT and CC BY 4.0']],
     shortcutsLabel: 'Explore NEXO',
     shortcuts: [
