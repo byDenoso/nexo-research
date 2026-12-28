@@ -20,7 +20,7 @@ type Props={id:string;objectKey:string;kind:Appearance;x:number;y:number;r:numbe
 const n=(x:number)=>x.toFixed(3);
 export function GalaxyModel({id,objectKey,kind,x,y,r,project,accent,detail}:Props) {
   const data={'data-galaxy':objectKey,'data-model':kind};
-  if(kind==='open'||kind==='neutral')return <g {...data} transform={'translate('+x+' '+y+')'}>
+  if(kind==='open'||kind==='neutral')return <g {...data} transform={'translate('+n(x)+' '+n(y)+')'}>
     <circle r={r} stroke={accent} fill="#071427" fillOpacity=".75" strokeWidth={kind==='open'?1.4:.8} strokeDasharray={kind==='open'?'3 2':undefined}/>
   </g>;
   const {a,b,n:normal,ratio,angle}=attitude(objectKey,kind,project);
@@ -32,7 +32,7 @@ export function GalaxyModel({id,objectKey,kind,x,y,r,project,accent,detail}:Prop
   if(detail)for(const [u,v,w] of clouds[kind]){
     sparks+='M'+n((u*a.u+v*b.u+w*normal.u)*r)+' '+n((u*a.v+v*b.v+w*normal.v)*r)+'h.01';
   }
-  return <g {...data} transform={'translate('+x+' '+y+')'} pointerEvents="none">
+  return <g {...data} transform={'translate('+n(x)+' '+n(y)+')'} pointerEvents="none">
     <g transform={'scale('+n(r)+')'}>
       <g transform={tr}>
         <ellipse rx="1.12" ry="1.12" fill={'url(#'+id+'-glow)'} opacity={kind==='spiral'?.72:.45}/>

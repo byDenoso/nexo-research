@@ -2,6 +2,7 @@ import '@/app/documents.css';
 import {atlasSrcSet} from '@/lib/atlas-images';
 import {FieldPreview} from '@/components/FieldSurface';
 import {Findings} from '@/components/AstroWeek';
+import {OrbitLab} from '@/components/OrbitLab';
 import {isTopic} from '@/lib/astro-week';
 import {notFound} from 'next/navigation';
 import Link from 'next/link';
@@ -36,7 +37,7 @@ export default async function CampaignPage({params}: Props) {
   return <article className={'wrap '+styles.study}>
     <nav><Link className="text-link" href={href(locale,'/campaigns')}>← {pt ? 'Campanhas' : 'Campaigns'}</Link></nav>
     <header>
-      <p className={styles.meta}>{pick(study.area,locale)} <span className={styles.state}>{pick(CAMPAIGN_STATE[study.state],locale)}</span></p>
+      <p className={styles.meta}>{pick(study.area,locale)} <span className={styles.state} data-state={study.state}>{pick(CAMPAIGN_STATE[study.state],locale)}</span></p>
       <h1>{pick(study.question,locale)}</h1>
     </header>
     <div className={styles.spread}>
@@ -59,6 +60,7 @@ export default async function CampaignPage({params}: Props) {
       </div>
     </div>
     {isTopic(study.id) && <Findings id={study.id} locale={locale}/>}
+    {study.id==='tnos' && <OrbitLab locale={locale}/>}
     <nav className={styles.next}>
       <Link href={href(locale,'/campaigns/'+next.id)} className="text-link">{pt ? 'Próxima campanha' : 'Next campaign'} · {pick(next.area,locale)} →</Link>
     </nav>

@@ -1,0 +1,24 @@
+.lab {padding-block:clamp(1.45rem,4vw,3.6rem);border-top:1px solid var(--line);scroll-margin-top:6rem;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:1.4rem 5vw;align-items:center}
+.intro small {font:500 .78rem/1.55 var(--font-mono);color:var(--accent);letter-spacing:.07em;text-transform:uppercase}
+.intro h2 {margin:.85rem 0;font:500 clamp(1.85rem,3.6vw,3.7rem)/1.08 var(--editorial);letter-spacing:-.042em;text-wrap:balance}
+.lab p {color:var(--muted);font-size:1.03rem;line-height:1.56;max-width:62ch}
+.planets {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin-block:1.25rem}
+.planets button {min-height:46px;display:flex;align-items:center;justify-content:start;gap:.7rem;padding:.5rem .8rem;font-size:1rem;font-weight:590;border:1px solid var(--line);background:var(--bg);border-radius:4px;color:var(--ink);cursor:pointer}
+.planets button[aria-pressed=true] {background:#103688;color:#fff;border-color:#477bc8}
+.planets button:hover {border-color:var(--accent)}
+.planets i {width:.7rem;height:.7rem;border-radius:50%;box-shadow:0 0 0 1px #41587f}
+.lab dl {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.lab dt {color:var(--muted);font-size:.9rem}
+.lab dd {font-size:clamp(1.28rem,2.2vw,2rem);letter-spacing:-.03em;line-height:1.4;font-weight:590;color:var(--accent);margin:0}
+.instrument {padding-inline:clamp(1rem,2vw,1.5rem);background:radial-gradient(ellipse at 50% 40%,#0e2343 0%,#060c18 76%);color:#f1f7ff}
+.instrument svg {width:100%;height:auto;max-height:26rem;display:block;margin:auto}
+.controls {display:grid;grid-template-columns:1fr 1fr;gap:0 1.6rem;padding-block:.95rem .45rem;border-top:1px solid #36465d}
+.controls label {display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;font-size:.93rem;gap:.1rem .6rem}
+.controls span {color:#abdaff;font-variant-numeric:tabular-nums}
+.controls input {width:100%;height:44px;margin:0;accent-color:#9bceff;cursor:pointer}
+.controls input:focus-visible {outline:2px solid #bce5ff}
+.lab .key {grid-column:1/-1;max-width:110ch;font-size:.94rem;margin:0}
+.key a {color:var(--accent);text-decoration:underline;text-underline-offset:.2em}
+:global(html:not([data-js])) .controls,:global(html:not([data-js])) .planets {display:none}
+@media(max-width:56rem){.lab {grid-template-columns:minmax(0,1fr)}}
+@media(max-width:35rem){.controls {grid-template-columns:minmax(0,1fr)}}

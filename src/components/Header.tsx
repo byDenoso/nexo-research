@@ -23,17 +23,18 @@ export function Header({locale}: {locale: Locale}) {
     {href: href(locale), label: pt ? 'Início' : 'Home'},
     {href: href(locale, '/resultado-vivo'), label: living},
     {href: href(locale, '/autor'), label: 'Dener Pereira'},
-    ...NAV_ROUTES.filter(route => route !== 'results').map(route => ({href: href(locale, anchors[route] ?? '/'+route), label: label(route, locale)})),
+    ...NAV_ROUTES.filter(route => route !== 'results' && route !== 'campaigns').map(route => ({href: href(locale, anchors[route] ?? '/'+route), label: label(route, locale)})),
   ];
   const shortcuts = [
     {href: href(locale, anchors.results), label: label('results',locale)},
-    {href: href(locale, '#archive'), label: pt?'Arquivo de resultados':'Results archive'},
+    {href: href(locale, anchors.campaigns), label: label('campaigns', locale)},
+    {href: href(locale, '/publications'), label: tr(D.nav.publications, locale)},
     {href: href(locale, '/results'), label: pt?'Busca e filtros':'Search and filters'},
     {href: href(locale, '/research'), label: pt?'Linhas de pesquisa':'Research areas'},
     {href: href(locale, anchors.observatorio), label: pt ? 'Observatórios' : 'Observatories'},
+    {href: href(locale, '#archive'), label: pt?'Arquivo de resultados':'Results archive'},
     {href: href(locale, '/resultado-vivo#expansao-em-etapas'), label: pt ? 'Experimento de expansão' : 'Expansion experiment'},
     {href: href(locale, '/data#atlas'), label: pt ? 'Atlas de supernovas' : 'Supernova atlas'},
-    {href: href(locale, '/publications'), label: tr(D.nav.publications, locale)},
     {href: 'https://cosmos.denerpereira.com.br/', label: 'Cosmos do Zero'},
   ];
   return (
@@ -44,6 +45,7 @@ export function Header({locale}: {locale: Locale}) {
           <ul role="list">
             {primary.map(route => <li key={route}><Link href={href(locale, anchors[route] ?? '/'+route)} prefetch={false}>{label(route, locale)}</Link></li>)}
             <li><Link href={href(locale, anchors.observatorio)} prefetch={false}>{pt ? 'Observatórios' : 'Observatories'}</Link></li>
+            <li className="nav-publications"><Link href={href(locale,'/publications')} prefetch={false}>{tr(D.nav.publications, locale)}</Link></li>
           </ul>
         </nav>
         <div className="header-controls">

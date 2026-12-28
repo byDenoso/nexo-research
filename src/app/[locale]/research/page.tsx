@@ -42,7 +42,6 @@ export default async function ResearchPage({params}: {params: Promise<{locale: s
         title={pt ? 'Linhas de pesquisa' : 'Research areas'}
         lead={tr(D.research.lead, locale)}
       />
-      <StandaloneOnly><div className="wrap"><AstroWeek locale={locale} compact/></div></StandaloneOnly>
       <ResearchAreas locale={locale} figure={<ResearchObservation locale={locale}/>} areas={LINES.map(line=>{
             const count = results.filter(item => item.lines.includes(line)).length;
             const areaProjects = projects.filter(project => project.line === line);
@@ -73,6 +72,7 @@ export default async function ResearchPage({params}: {params: Promise<{locale: s
               </section>
             )};
           })}/>
+      <StandaloneOnly><div className="wrap"><AstroWeek locale={locale} compact/></div></StandaloneOnly>
     </>
   );
 }

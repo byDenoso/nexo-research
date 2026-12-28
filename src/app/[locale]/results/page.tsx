@@ -22,6 +22,7 @@ export default async function ResultsPage({params}: {params: Promise<{locale: st
   if (!isLocale(locale)) notFound();
   const pt = locale === 'pt';
   const results = getResults();
+  const validated = results.filter(r=>r.status==='VALIDATED').length;
   const rows = toFamilyRows(byLatest(getFamilies(results)), locale);
   const {generatedFrom, catalogue} = getManifest();
   const news = getUpdates()[0];
@@ -42,6 +43,11 @@ export default async function ResultsPage({params}: {params: Promise<{locale: st
         </dl>
       </header>
       <div className="wrap nx-catalogue-content">
+        <details className="evidence-key">
+          <summary>{pt?'Como ler as evidências':'How to read the evidence'}</summary>
+          <p>{pt?'Cada registro descreve um teste. Uma pergunta pode reunir vários testes. A validação exige reprodução e revisão segundo os critérios do projeto.':'Each record describes one test. A question can group several tests. Validation requires reproduction and review under the project criteria.'}</p>
+          <p>{pt?'Registros com o estado “Validado”':'Records marked “Validated”'} <strong>{validated} / {results.length}</strong> · <Link className="text-link" prefetch={false} href={href(locale,'/methods')+'#result'}>{pt?'Conhecer os critérios':'Read the criteria'}</Link></p>
+        </details>
         <ResultsBrowser highlights={<StandaloneOnly><AstroWeek locale={locale} compact/></StandaloneOnly>} resources={resources(getPublications())} rows={rows} locale={locale} />
         <section className="catalogue-note" aria-labelledby="reproduce-title">
           <p>{pt ? 'Última análise do catálogo' : 'Latest catalogue analysis'} · {fmtDate(catalogue.latestUpdate,locale)}</p>

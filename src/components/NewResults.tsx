@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import observations from '../../public/observations-2026-12-25.json';
 import type {Locale} from '@/lib/i18n';
 import {number} from '@/lib/astro-week';
@@ -37,18 +38,22 @@ export function NewResults({locale}:{locale:Locale}) {
   return <section className={'wrap '+styles.results} id="latest" aria-labelledby="latest-title" data-atlas-chapter>
     <div className={styles.intro}>
       <h2 id="latest-title">{pt?'Resultados recentes':'Recent results'}</h2>
-      <a href={'/observations-'+observations.through+'.json'} download>{pt?'Dados':'Data'} · JSON <span aria-hidden="true">↓</span></a>
+      <div className={styles.resources}>
+        <Link prefetch={false} href={'/'+locale+'/results'}>{pt?'Consultar o catálogo':'Browse the catalogue'} <span aria-hidden="true">→</span></Link>
+        <a href={'/observations-'+observations.through+'.json'} download>{pt?'Dados':'Data'} · JSON <span aria-hidden="true">↓</span></a>
+      </div>
     </div>
     <div className={styles.feature}>
       <div>
         <p className={styles.label}>{grb.survey}</p>
         <h3>{pt?'Pulsos tardios em explosões de raios gama':'Late pulses in gamma-ray bursts'}</h3>
+        <p>{pt?'O mesmo pulso de raios gama aparece em dois satélites depois da explosão?':'Did two satellites see the same pulse of gamma rays after the burst?'}</p>
         <p>{pt?
           <>O perfil tardio do Swift/BAT reaparece no Fermi/GBM em <strong>{grb.matches.length} de {grb.coverage} eventos</strong> com cobertura simultânea. Nenhuma das {grb.controls} janelas de controle passou pelo mesmo corte.</>:
           <>The late Swift/BAT profile recurs in Fermi/GBM data for <strong>{grb.matches.length} of {grb.coverage} events</strong> with simultaneous coverage. None of the {grb.controls} control windows passed the same test.</>}</p>
         <p>{pt?
-          `Com a tolerância à variação do fundo ampliada de 1% para 3% por segundo, ${grb.robustAtThreePercent} perfis ainda passam pelo corte.`:
-          `When the allowed background variation per second rose from 1% to 3%, ${grb.robustAtThreePercent} profiles retained the signal.`}</p>
+          `Ao admitir que o brilho de fundo varie até 3% por segundo, em vez de 1%, ${grb.robustAtThreePercent} perfis ainda passam pelo teste. Identificar a causa dos pulsos exige outro teste.`:
+          `When the allowed background variation per second rose from 1% to 3%, ${grb.robustAtThreePercent} profiles retained the signal. Identifying the cause of the pulses requires a separate test.`}</p>
       </div>
       <BurstPlot points={grb.matches} locale={locale}/>
     </div>

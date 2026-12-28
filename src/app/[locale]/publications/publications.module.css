@@ -1,0 +1,25 @@
+.index {list-style:none;padding:0}
+.index li {
+  display:grid;grid-template-columns:minmax(13rem,1fr) minmax(0,3fr);
+  align-items:baseline;gap:1.5rem 3rem;scroll-margin-block-start:6rem;
+  padding-block:clamp(1.5rem,3vw,3rem);border-block:1px solid var(--line);
+}
+.index h3 {font:490 clamp(1.7rem,3.1vw,3.15rem)/1.13 var(--editorial);letter-spacing:-.035em;margin:0;text-wrap:balance}
+.index p {margin:0;line-height:1.55}
+.index header {display:grid;gap:.5rem}
+.index header p:first-child {font:500 .78rem/1.5 var(--font-mono);letter-spacing:.05em;color:var(--accent);text-transform:uppercase}
+.index header time {color:var(--muted);font-size:.95rem}
+.index .abstract {font-size:clamp(1.04rem,1.38vw,1.24rem);margin:1.25rem 0;max-width:63ch;color:var(--muted)}
+.actions,.related {display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.8rem}
+.actions a,.related a {display:inline-flex;align-items:center;gap:.6rem;min-height:44px;text-underline-offset:.25em;color:var(--accent);font-weight:600}
+.actions .doi {background:#0033a0;color:#fff;font-size:.96rem;padding:.75rem 1rem;border-radius:4px;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.actions a svg,.related svg {flex:none}
+.related {margin-top:1.75rem;border-top:1px solid var(--line);padding-top:1rem}
+.related strong {font:500 .77rem var(--font-mono);text-transform:uppercase;color:var(--muted);letter-spacing:.06em}
+.actions a:is(:hover,:focus-visible),.related a:is(:hover,:focus-visible){text-decoration:underline}
+@media(max-width:46rem){
+  .index li {grid-template-columns:minmax(0,1fr);gap:1.15rem}
+  .index header {display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:baseline}
+  .index header p:first-child,.related strong {width:100%}
+  .related {gap:.25rem 1rem}
+}

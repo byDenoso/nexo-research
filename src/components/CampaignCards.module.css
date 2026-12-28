@@ -62,3 +62,22 @@
   .card:is(:hover,:focus-within) .title a svg {translate:5px}
 }
 @keyframes transit {from {translate:-60%} to {translate:72%}}
+
+.study h1,.grid .card .title {
+  font-family:var(--editorial);font-weight:510;letter-spacing:-.034em;line-height:1.13
+}
+.study .spread h2 {color:var(--accent);font-weight:600}
+.card .state,.study .state {display:inline-flex;align-items:center;gap:.5em}
+.state::before {content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;border:1.5px solid currentColor;flex:none}
+.state[data-state=done]::before {background:var(--accent);border-color:var(--accent)}
+.state[data-state=null]::before {border-radius:0;height:2px;border:0;background:currentColor}
+.state[data-state=running]::before {border-color:var(--accent)}
+.card .frame {background:#05070b}
+.card .frame small {background:var(--bg);margin:0;padding-top:.55rem}
+.card .title a {text-wrap:pretty}
+@media(max-width:42rem){
+  .card .meta {row-gap:.45rem}
+  .card .state {border:0;padding:0}
+  .grid .card .title {font-size:1.52rem}
+  .study {gap:1rem}
+}

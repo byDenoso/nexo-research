@@ -113,11 +113,12 @@ export function monthlyActivity(results: Result[]): Array<{month: string; count:
   return [...bins.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([month, count]) => ({month, count}));
 }
 
-const bibEscape = (text: string) => text.replace(/[{}\\]/g, '');
+const bibEscape = (text: string) => text.replace(/[{}\\]/g, '').replaceAll('∼', '$\\sim$');
 export function toBibtex(pub: Publication): string {
   const key = `${pub.authors[0]?.split(' ').at(-1)?.toLowerCase().replace(/[^a-z]/g, '') ?? 'nexo'}${pub.date.slice(0, 4)}${pub.id.replace(/[^a-z0-9]/g, '').slice(0, 8)}`;
   const fields: Array<[string, string | undefined]> = [
     ['title', `{${bibEscape(pub.title)}}`], ['author', bibEscape(pub.authors.join(' and '))], ['year', pub.date.slice(0, 4)],
+    ['note', pub.state === 'PREPRINT' ? 'Preprint' : undefined],
     [pub.state === 'UNDER_REVIEW' ? 'note' : 'journal', pub.venue ? bibEscape(pub.state === 'UNDER_REVIEW' ? 'Under editorial review at ' + pub.venue : pub.venue) : undefined], ['doi', pub.doi], ['eprint', pub.arxiv], ['archivePrefix', pub.arxiv ? 'arXiv' : undefined]
   ];
   const body = fields.filter((entry): entry is [string, string] => Boolean(entry[1])).map(([name, value]) => `  ${name} = ${name === 'title' ? value : `{${value}}`}`).join(',\n');
