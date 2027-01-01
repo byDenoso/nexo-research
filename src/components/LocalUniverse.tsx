@@ -133,7 +133,12 @@ export function LocalUniverse({locale,explorer=false}:{locale:Locale;explorer?:b
     return {x:width/2+pan.x+(c.x-width/2-blend*(focal.x-width/2))*zoom,
             y:height/2+pan.y+(c.y-height/2-blend*(focal.y-height/2))*zoom};
   };
-  const locate=(xyz:number[])=>position(project(xyz));
+  // Only round projected SVG coordinates. Browser and server math can
+  // differ at sub-pixel precision, causing hydration mismatches.
+  const locate=(xyz:number[])=>{
+    const {x,y}=position(project(xyz));
+    return {x:+x.toFixed(5), y:+y.toFixed(5)};
+  };
   const targets=(basin?[origin]:group).map(p=>({p,...locate(p.xyz),depth:project(p.xyz).depth,r:modeled?radius(appearance(p),zoom,width<480):0})).sort((l,r)=>l.depth-r.depth);
   const selected=targets.find(t=>t.p===gal)!;
   const marker=targets.find(t=>t.p.key===hover)??selected;
@@ -336,7 +341,7 @@ export function LocalUniverse({locale,explorer=false}:{locale:Locale;explorer?:b
                 accent={signature(p)} project={project} detail={zoom>=3&&visualRadius>=22}/>;
             }
             const r=isCentre(p)?6:p.key==='m_033'||p.key==='lmc'||p.key==='smc'?4.5:3.1;
-            return <g key={p.key} data-point={p.key} stroke={signature(p)} opacity={isCentre(p)||p===marker.p?1:.8+.2*Math.tanh(depth/150)}>
+            return <g key={p.key} data-point={p.key} stroke={signature(p)} opacity={isCentre(p)||p===marker.p?1:+(.8+.2*Math.tanh(depth/150)).toFixed(6)}>
               {isCentre(p)&&<circle cx={x} cy={y} r="11" fill="none" opacity=".65"/>}
               <circle cx={x} cy={y} r={r} strokeWidth={p.confirmed ? .6 : 1.6} fill={p.confirmed?signature(p):dark}/>
             </g>;

@@ -157,12 +157,17 @@ test('real WebGL2 draw, filtered viewport counts, gestures, export and both loca
   }
 });
 
-test('automatic 3D starts after paint, rotates only while visible and preserves manual pause', async ({page}) => {
+test('3D loads on demand on phones and after paint on desktop, and preserves manual pause', async ({page,isMobile}) => {
   await page.emulateMedia({reducedMotion: 'no-preference'});
   const requests: string[] = [];
   page.on('request', request => { if (/\/observatory\/.*\.bin$/.test(request.url())) requests.push(request.url()); });
   await page.goto('/pt/observatorio#estruturas');
   const stage = page.locator('.desi-stage');
+  if (isMobile) {
+    await page.waitForTimeout(750);
+    expect(requests).toHaveLength(0);
+    await page.locator('.desi-observatory').getByRole('button',{name:'Ativar 3D'}).click();
+  }
   await expect(stage).toHaveAttribute('data-backend', 'webgl2', {timeout: 30_000});
   await expect(stage).toHaveAttribute('data-renderer', 'worker');
   expect(requests).toHaveLength(5);
@@ -187,7 +192,7 @@ test('automatic 3D starts after paint, rotates only while visible and preserves 
   await expect(stage).toHaveAttribute('data-running', 'false');
 });
 
-test('WebGL unavailable retains the true poster and catalogue counts without fetching binaries', async ({page}) => {
+test('WebGL unavailable retains the true poster and catalogue counts without fetching binaries', async ({page,isMobile}) => {
   await forceMainRenderer(page);
   await page.addInitScript(() => {
     const getContext = HTMLCanvasElement.prototype.getContext;
@@ -200,6 +205,7 @@ test('WebGL unavailable retains the true poster and catalogue counts without fet
   page.on('request', request => { if (request.url().endsWith('.bin')) requests.push(request.url()); });
   await page.emulateMedia({reducedMotion: 'no-preference'});
   await page.goto('/en/observatorio#estruturas');
+  if (isMobile) await page.locator('.desi-observatory').getByRole('button',{name:'Enable 3D'}).click();
   await expect(page.getByText('Static preview. The 3D view is unavailable on this device.')).toBeVisible({timeout: 15000});
   const stage = page.locator('.desi-stage');
   await expect(stage.getByRole('img')).toBeVisible();
@@ -208,8 +214,8 @@ test('WebGL unavailable retains the true poster and catalogue counts without fet
   expect(requests).toHaveLength(0);
 });
 
-test('offscreen observatory avoids downloading the catalogue until it approaches the viewport', async ({page}) => {
-  await page.setViewportSize({width: 390, height: 240});
+test('offscreen observatory avoids downloading the catalogue until it approaches the viewport', async ({page,isMobile}) => {
+  await page.setViewportSize({width: isMobile?390:1280, height: 240});
   await page.emulateMedia({reducedMotion: 'no-preference'});
   const requests: string[] = [];
   page.on('request', request => {if (/\/observatory\/.*\.bin$/.test(request.url())) requests.push(request.url());});
@@ -219,6 +225,10 @@ test('offscreen observatory avoids downloading the catalogue until it approaches
   await page.waitForTimeout(600);
   expect(requests).toHaveLength(0);
   await stage.scrollIntoViewIfNeeded();
+  if (isMobile) {
+    await expect(page.locator('.desi-observatory')).toHaveAttribute('data-mode','preview');
+    await page.locator('.desi-observatory').getByRole('button',{name:'Ativar 3D'}).click();
+  }
   await expect(stage).toHaveAttribute('data-backend', 'webgl2', {timeout: 30_000});
   await expect(stage).toHaveAttribute('data-renderer', 'worker');
   expect(requests).toHaveLength(5);
@@ -231,6 +241,7 @@ test('packed catalogue failure falls back to the exact canonical coordinates', a
   const raw: string[] = [];
   page.on('request', request => {if (/\/observatory\/(desi|erosita)-.*\.bin$/.test(request.url())) raw.push(request.url());});
   await page.goto('/pt/observatorio#estruturas');
+  await expect(page.locator('html')).toHaveAttribute('data-lab-motion','');
   await page.locator('.desi-observatory').getByRole('button', {name: 'Ativar 3D'}).click();
   await expect(page.locator('.desi-stage')).toHaveAttribute('data-backend', 'webgl2', {timeout: 30_000});
   await expect(page.locator('.desi-stage')).toHaveAttribute('data-renderer', 'worker');

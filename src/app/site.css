@@ -57,3 +57,17 @@ body .site-footer:has(.institute-signature) {margin-top:0;border-top:1px solid v
   .institute-signature a:first-child {flex-basis:100%}
 }
 [data-stream] :is(#latest,#week,#observing-title,#campaigns,#programmes,#library-heading,#institute,#archive){scroll-margin-top:0}
+
+@font-face {
+  font-family:"Source Serif 4";
+  font-weight:200 900;
+  font-display:swap;
+  src:url(@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2) format("woff2");
+}
+:root {--editorial:"Source Serif 4",Georgia,serif}
+/* Keep a serif headline on phones without a second variable-font transfer. */
+@media screen and (max-width:53rem) {
+  :root {--editorial:"Iowan Old Style",Georgia,serif}
+}
+@media(max-width:69rem){.primary-nav .nav-publications {display:none}}
+.site-header .primary-nav a {min-height:44px;display:inline-flex;align-items:center}

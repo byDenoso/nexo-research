@@ -55,7 +55,7 @@ for (const lang of ['pt','en']) {
       await expect(link).toHaveAttribute('href',target);
       await expect(page.locator('#field-caption')).toHaveAttribute('href',target);
       if(i!==4) lastTopic=i;
-      await expect(page.locator('#week-display a')).toHaveAttribute('href','/'+lang+'/campaigns/'+ids[lastTopic]);
+      await expect(page.locator('#week-display a:not([href*=orbital-lab])')).toHaveAttribute('href','/'+lang+'/campaigns/'+ids[lastTopic]);
       expect(Math.abs(await position()-origin)).toBeLessThanOrEqual(1);
     }
     await link.click();
@@ -73,7 +73,7 @@ for (const lang of ['pt','en']) {
       await button.click();
       await expect(button).toHaveAttribute('aria-pressed','true');
       const panel=page.locator('#week-display');
-      await expect(panel.getByRole('link')).toHaveAttribute('href','/'+lang+'/campaigns/'+id);
+      await expect(panel.locator('a:not([href*=orbital-lab])')).toHaveAttribute('href','/'+lang+'/campaigns/'+id);
       await expect(panel).toContainText(patterns[i]!);
       expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(0);
     }

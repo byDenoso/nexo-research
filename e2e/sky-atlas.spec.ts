@@ -76,7 +76,10 @@ test('the Local Group and CF4 have separate scales, selections and rotation',asy
 
 test('English anchor links, mobile widths and theme keep the atlas inside the viewport',async({page,isMobile})=>{
   await page.goto('/en/observatorio');
-  await page.getByRole('link',{name:'Local Group · Laniakea'}).click();
+  const nav=page.getByRole('navigation',{name:'Choose observation',exact:true});
+  const group=nav.getByRole('link',{name:'Local Group',exact:true});
+  await expect(group).toHaveAttribute('href','#grupo-local');
+  await group.click();
   await expect(page).toHaveURL(/#grupo-local$/);
   await expect(page.locator('#grupo-local h3')).toHaveText('Milky Way');
   for(const width of isMobile?[320,390]:[768,1024,1440,1920]){

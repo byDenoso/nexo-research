@@ -233,3 +233,32 @@
   .preview .play:is(:hover,:focus-visible) svg {scale:1.19}
 }
 @media print,(prefers-reduced-motion:reduce) {.preview .play {display:none}}
+
+/* On phones the tools use the image margins, leaving five full touch targets. */
+@media screen and (max-width:40rem) {
+  .rail {position:relative}
+  .rail .play,.rail .expand {
+    position:absolute;bottom:calc(100% + 4rem);z-index:2;
+    width:44px;min-width:44px;height:44px;border-radius:50%;
+    background:#071022dd;border:1px solid var(--sky-line);color:white;
+  }
+  .rail .play {left:0}
+  .rail .expand {right:0}
+  .rail .switcher button {font-size:clamp(.72rem,3.2vw,.85rem);gap:.22rem}
+  .rail .switcher svg {width:1.6rem}
+  .plate .caption {font-size:.8125rem;line-height:1.36;min-height:3.5rem;padding:.35rem 0}
+}
+@media screen and (max-width:22.5rem) {
+  .rail .play,.rail .expand {bottom:calc(100% + 5rem)}
+  .plate .caption {min-height:4.6rem}
+}
+
+.orbitKey {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.surface[data-running] .orbitKey {visibility:hidden}
+@media(prefers-reduced-motion:no-preference) {
+  .orbitKey g:first-child {animation:register .6s var(--nx-cinematic-ease)}
+}
+@keyframes register {from {opacity:0}to {opacity:1}}
+@media(max-width:40rem){
+  .orbitKey text {font-size:65px;stroke-width:17px}
+}

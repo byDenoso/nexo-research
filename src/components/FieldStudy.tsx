@@ -10,6 +10,28 @@ import {FieldSurface, PlayField, usePlayback} from './FieldSurface';
 import {studyPath, useStudy} from './StudySelection';
 import styles from './FieldStudy.module.css';
 
+const plateSizes = '(min-width: 86rem) 43rem, (min-width: 53rem) 50vw, 92vw';
+
+// Match scripts/campaign-imagery.mjs. SVG and the image both use "contain",
+// so the scale and the pointer stay registered across letterboxing.
+function OrbitKey({locale}:{locale:Locale}) {
+  const pt = locale==='pt';
+  const pxPerAu = 11.4;
+  const x = 900 + 30.07*pxPerAu;
+  return <svg className={styles.orbitKey} viewBox="0 0 1800 1160" aria-hidden="true">
+    <g stroke="#b2dcff" strokeWidth="3" fill="none">
+      <path d={`M${x} 580h95l130-147h270`}/>
+      <circle cx={x} cy="580" r="9" fill="#8ecaff"/>
+      <path d={`M52 136h${10*pxPerAu}m0-13v26M52 123v26`}/>
+    </g>
+    <g fill="#cbe8ff" stroke="#05070b" strokeWidth="12" paintOrder="stroke" fontSize="46" fontWeight="570">
+      <text x="52" y="96">10 {pt?'ua':'au'}</text>
+      <text x="900" textAnchor="middle" y="685" fill="#ffe3b0">{pt?'Sol':'Sun'}</text>
+      <text x="1736" textAnchor="end" y="399">{pt?'Órbita de Netuno':'Neptune’s orbit'}</text>
+    </g>
+  </svg>;
+}
+
 // Each plate is a complete reference field, separate from the candidate counts.
 export function FieldStudy({locale}: {locale: Locale}) {
   const pt = locale === 'pt';
@@ -18,25 +40,25 @@ export function FieldStudy({locale}: {locale: Locale}) {
     {
       id:'tnos', name:pt?'Netuno' : 'Neptune', title:'Minor Planet Center',
       src:'/imagery/tno-belt.webp', width:1800, height:1160,
-      caption:pt?'Cinturão de Kuiper · órbita de Netuno em azul.':'Kuiper belt · Neptune’s orbit in blue.',
+      caption:pt?'Mapa de referência com objetos já catalogados.':'Reference map of previously catalogued objects.',
       credit:pt?'Projeção do NEXO com dados do Minor Planet Center':'NEXO projection using Minor Planet Center data',
     },
     {
       id:'quadruples', name:pt?'Pares':'Pairs', title:pt?'Sistema quádruplo':'Quadruple system',
       src:'/imagery/two-binaries.svg', width:1240, height:800,
-      caption:pt?'Duas binárias eclipsantes.':'Two eclipsing binaries.',
+      caption:pt?'Ilustração de dois pares de estrelas em eclipse.':'Illustration of two eclipsing binaries.',
       credit:pt?'Diagrama do NEXO':'NEXO diagram',
     },
     {
       id:'dusty-giants', name:pt?'Gigantes':'Giants', title:pt?'Estrela gigante':'Giant star',
       src:'/imagery/dusty-giant.svg', width:1240, height:800,
-      caption:pt?'Disco de poeira circunstelar.':'Circumstellar dust disc.',
+      caption:pt?'Ilustração de um disco de poeira ao redor da estrela.':'Illustration of a dust disc around the star.',
       credit:pt?'Diagrama do NEXO':'NEXO diagram',
     },
     {
       id:'compact-red', name:'Webb', title:'JWST · NIRCam',
       src:'/images/jades-gs-z14-0-field.jpg', width:3200, height:2133,
-      caption:pt?'Campo de JADES-GS-z14-0.':'JADES-GS-z14-0 field.',
+      caption:pt?'Imagem de referência do campo de JADES-GS-z14-0.':'Reference image of the JADES-GS-z14-0 field.',
       credit:'NASA, ESA, CSA, J. Olmsted (STScI), S. Carniani (Scuola Normale Superiore), JADES',
     },
     {
@@ -121,16 +143,18 @@ export function FieldStudy({locale}: {locale: Locale}) {
   }, [loaded, scale]);
 
   return <>
+    <link rel="preload" as="image" imageSrcSet={atlasSrcSet('/imagery/tno-belt.webp')} imageSizes={plateSizes} fetchPriority="high"/>
     <div id="sky-plate" className={styles.plate} aria-live="polite" aria-atomic="true">
       <div className={styles.mount}>
         <FieldSurface field={field} playing={playing}>
           <picture key={plate.src}>
             {plate.id==='desi' && <source type="image/webp" srcSet="/imagery/responsive/desi-hero-960.webp 960w, /imagery/responsive/desi-hero-1440.webp 1440w, /imagery/responsive/desi-hero-1800.webp 1800w"
-              sizes="(min-width: 86rem) 43rem, (min-width: 53rem) 50vw, 92vw" />}
-            <img src={plate.src} srcSet={atlasSrcSet(plate.src)} sizes="(min-width: 86rem) 43rem, (min-width: 53rem) 50vw, 92vw"
-              width={plate.width} height={plate.height} alt="" fetchPriority="high" className={styles.sky}
+              sizes={plateSizes} />}
+            <img src={plate.src} srcSet={atlasSrcSet(plate.src)} sizes={plateSizes}
+              width={plate.width} height={plate.height} alt={plate.id==='tnos'?(pt?'Projeção com o Sol ao centro e a órbita de Netuno em azul. A barra marca dez unidades astronômicas.':'Projection with the Sun at the centre and Neptune’s orbit in blue. Scale bar of ten astronomical units.'):''} fetchPriority="high" className={styles.sky}
               draggable={false} onClick={enlarge} />
           </picture>
+          {field==='tnos' && <OrbitKey locale={locale}/>}
         </FieldSurface>
       </div>
       <Link id="field-caption" className={styles.caption} href={studyPath(locale,field)} prefetch={false}>

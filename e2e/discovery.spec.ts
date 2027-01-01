@@ -36,7 +36,7 @@ test('the menu handles arrows and hands a scientific term to the catalogue', asy
   const search = menu.getByRole('searchbox');
   await search.press('ArrowDown');
   await expect(menu.getByRole('link', {name:'Explore results'})).toBeFocused();
-  const shortcuts = ['Results archive', 'Search and filters', 'Research areas', 'Observatories'];
+  const shortcuts = ['Campaigns', 'Publications', 'Search and filters', 'Research areas', 'Observatories', 'Results archive'];
   for(const name of shortcuts) {
     await page.keyboard.press('ArrowDown');
     await expect(menu.getByRole('link', {name, exact:true})).toBeFocused();

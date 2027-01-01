@@ -123,6 +123,9 @@ export function AstroWeek({locale,compact=false}:{compact?:boolean} & Props) {
             <h3>{n.title}</h3>
             <p>{n.finding}</p>
             <Link prefetch={false} href={studyUrl(locale,id)}>{n.link} <Arrow/></Link>
+            {id==='tnos' && <Link className={styles.orbitLink} prefetch={false} href={studyUrl(locale,id)+'#orbital-lab'}>
+              {pt?'Comparar órbitas dos planetas':'Compare planetary orbits'} <Arrow/>
+            </Link>}
           </div>
           <StudyChart key={id} id={id} locale={locale} title={n.caption}/>
         </>

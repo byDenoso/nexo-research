@@ -33,13 +33,13 @@ export default async function ObservatoryPage({params}: {params: Promise<{locale
     <header className={styles.intro}>
       <div className="wrap">
         <h1>{head.title[locale]}</h1>
-        <p>{head.lead[locale]}</p>
+        <p>{pt?'Encontre galáxias em azul e aglomerados em laranja. Gire o mapa em 3D ou explore a projeção em 2D.':'Find galaxies in blue and clusters in orange. Rotate the 3D map or explore the 2D projection.'}</p>
         <nav className={styles.index} aria-label={pt?'Escolher observação':'Choose observation'}>
-          <a href="#estruturas">DESI × eROSITA</a>
-          <a href="#cmb">{pt?'Esfera Planck':'Planck sphere'}</a>
-          <a href="#campo-cmb">{pt?'Mapas da CMB':'CMB maps'}</a>
-          <a href="#espectros">{pt?'Espectros':'Spectra'} TT · TE · EE</a>
-          <a href="#grupo-local">{pt?'Grupo Local':'Local Group'} · Laniakea</a>
+          <a href="#estruturas">{pt?'Galáxias':'Galaxies'}</a>
+          <a href="#cmb">Planck</a>
+          <a href="#campo-cmb">{pt?'Mapas':'Maps'}</a>
+          <a href="#espectros">{pt?'Espectros':'Spectra'}</a>
+          <a href="#grupo-local">{pt?'Grupo Local':'Local Group'}</a>
         </nav>
       </div>
     </header>

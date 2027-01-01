@@ -207,7 +207,7 @@
 :root{--nx-press:105ms;--nx-entrance:460ms;--nx-stagger:45ms}
 @media screen and (prefers-reduced-motion:no-preference){
  @keyframes nx-orbit-mark {from{clip-path:circle(0%);rotate:-30deg}to{clip-path:circle(76%);rotate:0deg}}
- @keyframes nx-line-in {from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+ @keyframes nx-line-in {from{transform:translateY(2px)}to{transform:none}}
  /* Keep foreground contrast constant when a filtered group enters an opening menu. */
  @keyframes nx-layer-in {from{translate:0 6px}to{translate:none}}
  @keyframes nx-route-line {from{transform:scaleX(0)}to{transform:scaleX(1)}}

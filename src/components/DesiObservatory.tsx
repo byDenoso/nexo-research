@@ -10,6 +10,13 @@ import type {SkyPick, EngineCallbacks} from './experiments/observatory-protocol'
 import type {Observatory, Selection} from './experiments/observatory-renderer';
 
 const defaultSelection: Selection = {min: 0.1, max: 0.4, layers: [true, true]};
+// Shortcuts use the same inclusive redshift limits as the two slider handles.
+const slices = [
+  {pt: 'Tudo', en: 'All', min: defaultSelection.min, max: defaultSelection.max},
+  {pt: 'Perto', en: 'Near', min: .1, max: .2},
+  {pt: 'Meio', en: 'Middle', min: .2, max: .3},
+  {pt: 'Longe', en: 'Far', min: .3, max: .4},
+] as const;
 const layerNames = ['DESI DR1', 'eROSITA eRASS1'] as const;
 const words = {
   pt: {
@@ -21,6 +28,9 @@ const words = {
     loading: 'Carregando catálogos…', fallback: 'Prévia estática. A visualização 3D está indisponível neste dispositivo.',
     instructions: 'Arraste ou use as setas para girar. Use a pinça, a roda com o mapa em foco ou os botões para ampliar.',
     redshift: 'Redshift', min: 'Redshift mínimo', max: 'Redshift máximo', catalogues: 'Camadas e objetos visíveis',
+    slices: 'Faixas de distância',
+    guide: 'Neste mapa, quanto maior o redshift, maior a distância estimada. Uma área sem pontos pode ficar fora da cobertura do levantamento.',
+    boundaries: 'As faixas incluem os dois limites. Um objeto na divisa aparece nas duas faixas vizinhas.',
     galaxies: 'galáxias', clusters: 'grupos e aglomerados',
     pause: 'Pausar rotação', play: 'Retomar rotação', reset: 'Restaurar câmera',
     zoomIn: 'Ampliar', zoomOut: 'Reduzir', full: 'Tela cheia', close: 'Sair da tela cheia',
@@ -39,6 +49,9 @@ const words = {
     loading: 'Loading catalogues…', fallback: 'Static preview. The 3D view is unavailable on this device.',
     instructions: 'Drag or use the arrow keys to rotate. Zoom with a pinch, with the wheel while the map is focused, or with the buttons.',
     redshift: 'Redshift', min: 'Minimum redshift', max: 'Maximum redshift', catalogues: 'Layers and visible objects',
+    slices: 'Distance ranges',
+    guide: 'On this map, higher redshift means a greater estimated distance. An area without points may fall outside the survey coverage.',
+    boundaries: 'Each range includes both endpoints. Objects on a shared boundary appear in both adjacent ranges.',
     galaxies: 'galaxies', clusters: 'groups and clusters',
     pause: 'Pause rotation', play: 'Resume rotation', reset: 'Reset camera',
     zoomIn: 'Zoom in', zoomOut: 'Zoom out', full: 'Fullscreen', close: 'Exit fullscreen',
@@ -137,6 +150,8 @@ export function DesiObservatory({locale}: {locale: Locale}) {
   const plane = mode === 'plane';
   const live = mode === 'live' || plane;
   const ruler = scale > 0 ? scaleBar(scale) : null;
+  const fullscreen = expanded || localFull;
+  const distanceNote = <p id="desi-distance-note">{t.guide}</p>;
 
   useEffect(() => {
     const host = stage.current!;
@@ -146,7 +161,10 @@ export function DesiObservatory({locale}: {locale: Locale}) {
     let started = false;
     let autoFailed = false;
     const connection = (navigator as Navigator & {connection?: {effectiveType?: string; saveData?: boolean}}).connection;
-    const constrained = () => connection?.saveData || ['slow-2g', '2g', '3g'].includes(connection?.effectiveType ?? '');
+    // The two catalogues cost 1.78 MB before rendering. Let touch and small
+    // screens choose 2D or 3D before transferring either catalogue.
+    const compact = window.matchMedia('(max-width: 48rem), (pointer: coarse)');
+    const constrained = () => compact.matches || connection?.saveData || ['slow-2g', '2g', '3g'].includes(connection?.effectiveType ?? '');
     const posterScale = () => {
       if (!observer.current && host.clientWidth && host.clientHeight) setScale(pixelsPerMpc(host.clientWidth, host.clientHeight));
     };
@@ -387,7 +405,7 @@ export function DesiObservatory({locale}: {locale: Locale}) {
     });
   }
 
-  return <figure ref={figure} className="desi-observatory" data-mode={mode} data-folded={folded} data-expanded={localFull || undefined}
+  return <figure ref={figure} className={`desi-observatory ${styles.instrument}`} data-mode={mode} data-folded={folded} data-expanded={localFull || undefined}
     role={localFull ? 'dialog' : undefined} aria-modal={localFull || undefined} aria-labelledby="desi-title">
     <div className="desi-heading">
       <h2 id="desi-title">{t.title}</h2>
@@ -410,7 +428,7 @@ export function DesiObservatory({locale}: {locale: Locale}) {
     {live && <span id="desi-instructions" className="sr-only">{plane
       ? (pt?'Arraste ou use as setas para deslocar a projeção. Use + e − para ajustar a escala.':'Drag or use arrow keys to pan. Use + and − to zoom.')
       : t.instructions}</span>}
-    <div className="desi-console">
+    <div className={`desi-console ${styles.controls}`}>
       <div className={styles.modes}>
         <div role="status">
           {mode==='loading' ? t.loading : mode==='failed2d' ? (pt?'Falha ao carregar os dados 2D.':'Unable to load the 2D data.') :
@@ -438,6 +456,20 @@ export function DesiObservatory({locale}: {locale: Locale}) {
           <output aria-live="off" data-count={counts[i]}>{number.format(counts[i]!)}</output>
         </label>)}
       </div>
+      {!folded && <div className={styles.depth}>
+        <div className={styles.slices} role="group" aria-label={t.slices} aria-describedby="desi-distance-note">
+          {slices.map(slice => {
+            const range = `z = ${zNumber.format(slice.min)}–${zNumber.format(slice.max)}`;
+            return <button key={slice.en} type="button" disabled={!live}
+              aria-pressed={selection.min === slice.min && selection.max === slice.max}
+              aria-label={`${slice[locale]} · ${range}`} title={range}
+              onClick={() => setSelection(current => ({...current, min: slice.min, max: slice.max}))}>
+              {slice[locale]}
+            </button>;
+          })}
+        </div>
+        <p className={styles.radial} aria-live="polite" aria-atomic="true">{t.radial} <b>{number.format(radial[0]!)}–{number.format(radial[1]!)} Mpc</b></p>
+      </div>}
       <div className="desi-toolbar">
         <div className="desi-ranges" role="group" aria-label={t.redshift}>
           <span aria-hidden="true">{t.redshift} <b>{zNumber.format(selection.min)}–{zNumber.format(selection.max)}</b></span>
@@ -449,18 +481,20 @@ export function DesiObservatory({locale}: {locale: Locale}) {
           <Tool icon="plus" label={t.zoomIn} disabled={!live} onClick={() => observer.current?.zoomBy(1.22)} />
           {!plane && <Tool icon={playing ? 'pause' : 'play'} label={playing ? t.pause : t.play} disabled={!live} onClick={() => setPlaying(v => !v)} />}
           <Tool icon="reset" label={t.reset} disabled={!live} onClick={() => observer.current?.reset()} />
-          <Tool icon={expanded || localFull ? 'shrink' : 'expand'} label={expanded || localFull ? t.close : t.full} onClick={toggleFull} />
+          <Tool icon={fullscreen ? 'shrink' : 'expand'} label={fullscreen ? t.close : t.full} onClick={toggleFull} />
           <Tool icon="download" label={t.export} disabled={!live} onClick={exportPNG} />
         </div>
       </div>
-      <p hidden={folded} className={styles.radial}>{t.radial} <b>{number.format(radial[0]!)}–{number.format(radial[1]!)} Mpc</b></p>
       {exportFailed && <p role="status">{t.exportFailed}</p>}
     </div>
     <figcaption>
+      {!fullscreen && !folded && distanceNote}
       <details><summary>{t.details}</summary>
+        {(fullscreen || folded) && distanceNote}
         <p>{t.coverage} <a href="https://erosita.mpe.mpg.de/dr1/">eROSITA-DE DR1</a></p>
         <p>{t.ruler} <a href="https://doi.org/10.48550/arXiv.astro-ph/9905116">Hogg (1999)</a></p>
         <p>{t.method}</p>
+        <p>{t.boundaries}</p>
         <p>{t.limits}</p>
         <p><a href="https://data.desi.lbl.gov/doc/releases/dr1/">DESI Collaboration · DR1</a> · <a href="https://erosita.mpe.mpg.de/dr1/AllSkySurveyData_dr1/Catalogues_dr1/BulbulE_DR1/erass1cl_primary_v3.2.html">eROSITA-DE · eRASS1</a></p>
         <p><a href="/observatory/provenance.json">{t.provenance}</a> · <a href="/observatory/credits.txt">{t.credits}</a></p>

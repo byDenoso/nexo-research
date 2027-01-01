@@ -35,11 +35,12 @@ const {giants,compactRed}=week;
 const copy = {
   pt: {
     title: BRAND_NAME,
+    mission: 'O NEXO investiga o Universo com dados públicos de telescópios.',
     introduction: {
-      tnos: `Selecionamos ${counts.tnos} candidatos a objetos transnetunianos em ${fields} campos do CFHT.`,
-      quadruples: `OGLE e Gaia revelam ${number(counts.quadruples,'pt')} possíveis sistemas quádruplos.`,
-      'dusty-giants': `Detectamos poeira em ${counts['dusty-giants']} de ${number(giants.rapidNoCloseCompanionDetected.sample,'pt')} gigantes rápidas sem companheira próxima detectada.`,
-      'compact-red': `O JWST registrou ${counts['compact-red']} fontes compactas com cores compatíveis com z > 7 em ${compactRed.firstSample.clusterFields} campos.`,
+      tnos: `Buscamos pontos que mudam de posição entre noites. Em ${fields} campos, selecionamos ${counts.tnos} candidatos.`,
+      quadruples: `Encontramos ${number(counts.quadruples,'pt')} possíveis sistemas de quatro estrelas ao comparar eclipses e movimentos no céu.`,
+      'dusty-giants': `Encontramos sinais de poeira em ${counts['dusty-giants']} de ${number(giants.rapidNoCloseCompanionDetected.sample,'pt')} gigantes rápidas sem companheira próxima detectada.`,
+      'compact-red': `Em ${compactRed.firstSample.clusterFields} campos do Webb, ${counts['compact-red']} fontes compactas têm cores que podem indicar galáxias do início do Universo.`,
       desi: 'Usamos dados do DESI e de supernovas para testar se a densidade da energia escura mudou com o tempo.'
     },
     explore: 'Explorar resultados',
@@ -60,9 +61,9 @@ const copy = {
     ],
     campaigns: 'Outras campanhas',
     featured: 'Cosmologia',
-    question: 'Degrau de calibração no Pantheon+',
+    question: 'A calibração das supernovas muda com a distância?',
     finding: 'das simulações sem degrau igualaram ou superaram o sinal observado nas supernovas',
-    method: 'Testamos 62 cortes em redshift no brilho padronizado das supernovas. A busca global é compatível com flutuações estatísticas.',
+    method: 'Usamos o brilho das supernovas para medir distâncias. Uma mudança na calibração poderia distorcer essas medidas. Testamos 62 divisões da amostra por redshift. O sinal mais forte é compatível com o acaso.',
     sourceLabel: 'Dados e figuras no Zenodo',
     figure: 'Simulações sem degrau de calibração',
     comparable: 'Sinal igual ou maior que nos dados',
@@ -70,11 +71,12 @@ const copy = {
   },
   en: {
     title: BRAND_NAME,
+    mission: 'NEXO studies the Universe using public telescope data.',
     introduction: {
-      tnos: `We tracked motion across ${fields} fields on different nights and selected ${counts.tnos} trans-Neptunian candidates.`,
-      quadruples: `OGLE and Gaia yielded ${number(counts.quadruples,'en')} candidate quadruple systems.`,
+      tnos: `We look for points of light that move from night to night. Across ${fields} fields, we selected ${counts.tnos} candidates.`,
+      quadruples: `We found ${number(counts.quadruples,'en')} possible four-star systems by studying eclipses and how stars move across the sky.`,
       'dusty-giants': `We found signs of dust around ${counts['dusty-giants']} of ${number(giants.rapidNoCloseCompanionDetected.sample,'en')} fast-spinning giants with no detected close companion.`,
-      'compact-red': `In ${compactRed.firstSample.clusterFields} JWST fields, ${counts['compact-red']} compact sources have colours consistent with z > 7.`,
+      'compact-red': `Across ${compactRed.firstSample.clusterFields} Webb fields, ${counts['compact-red']} compact sources have colours that could indicate galaxies from the early Universe.`,
       desi: 'We use DESI and supernova data to test whether the density of dark energy has changed over time.'
     },
     explore: 'Explore results',
@@ -95,9 +97,9 @@ const copy = {
     ],
     campaigns: 'Other campaigns',
     featured: 'Cosmology',
-    question: 'Calibration step in Pantheon+',
+    question: 'Does supernova calibration change with distance?',
     finding: 'of simulations without a step matched or exceeded the signal seen in the supernova data',
-    method: 'We tested standardised supernova brightness at 62 redshift cuts. The global search is consistent with statistical fluctuations.',
+    method: 'We use supernova brightness to measure distances. A shift in calibration could bias those measurements. We tested 62 ways of splitting the sample by redshift. The strongest signal is consistent with chance.',
     sourceLabel: 'Data and figures on Zenodo',
     figure: 'Simulations without a calibration step',
     comparable: 'Signal equal to or above the data',
@@ -162,6 +164,7 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
               <CoverTitle>{t.title}</CoverTitle>
               <div className={styles.edition}><StudyKicker locale={locale}/></div>
               <h2 className={styles.headline}><StudyHeadline locale={locale}/></h2>
+              <p className={styles.mission}>{t.mission}</p>
               <p className={styles.introduction}><StudyIntro copy={t.introduction}/></p>
               <div className={styles.actions}>
                 <StudyLink locale={locale} className={styles.explore}/>
@@ -189,7 +192,10 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
       </nav>
 
       <section className={`wrap ${styles.block}`} data-atlas-chapter aria-labelledby="programmes">
-        <h2 id="programmes" data-reveal>{t.programs}</h2>
+        <div className={styles.blockIntro} data-reveal>
+          <h2 id="programmes">{t.programs}</h2>
+          <Link className={styles.archiveLink} href={href(locale,'/research')} prefetch={false}>{pt?'Todas as linhas de pesquisa':'All research areas'} <Arrow/></Link>
+        </div>
         <div className={styles.tiles}>
           {t.tiles.map(([title, detail, path, image], index) => (
             <Link key={path} href={href(locale, path)} prefetch={false} className={styles.tile} data-image={image} data-reveal style={{'--i': index} as React.CSSProperties}>
@@ -210,7 +216,7 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
       <section className={`wrap ${styles.block}`} data-atlas-chapter aria-labelledby="campaigns">
         <div className={styles.blockIntro} data-reveal>
           <h2 id="campaigns">{t.campaigns}</h2>
-          <Link className={styles.archiveLink} href={href(locale,'#archive')} prefetch={false}>{pt?'Arquivo':'Archive'} · {records.length} {pt?'registros':'records'} ↓</Link>
+          <Link className={styles.archiveLink} href={href(locale,'/campaigns')} prefetch={false}>{pt?'Ver todas as campanhas':'View all campaigns'} <Arrow/></Link>
         </div>
         <CampaignCards locale={locale} skipWeekly/>
         <details className={styles.credit}>
@@ -247,7 +253,7 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
         </div>
         <div>
           {([
-            ['/publications',pt?'Publicações':'Publications',pt?'Artigos e DOI':'Papers and DOIs'],
+            ['/publications',pt?'Publicações':'Publications',pt?'Preprints e artigos':'Preprints and papers'],
             ['/data',pt?'Dados e métodos':'Data and methods',pt?'Catálogo e arquivos de análise':'Catalogue and analysis files'],
             ['/contact',pt?'Colabore com o NEXO':'Work with NEXO',pt?'Contato e colaborações':'Contact and collaborations']
           ] as const).map(([path,title,detail],i)=><Link key={path} href={href(locale,path)} prefetch={false} data-reveal style={{'--i':i} as React.CSSProperties}>

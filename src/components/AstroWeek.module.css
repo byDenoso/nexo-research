@@ -214,7 +214,7 @@
   .readout circle {transition:stroke-dashoffset .62s var(--nx-cinematic-ease)}
   /* The institutional stylesheet disables keyframes by default. Opt in here only. */
   .chart[data-shown] .dots path {animation:plot .51s var(--nx-cinematic-ease) var(--plot-delay) backwards !important}
-  .chart[data-shown] .track span {animation:plot .83s var(--nx-cinematic-ease) backwards !important}
+  .chart[data-shown] .track span {transform-origin:left;animation:fill-track .83s var(--nx-cinematic-ease) backwards !important}
   .chart[data-shown] .row+.row .track span {animation-delay:.14s !important}
   .chart[data-shown] :is(button:hover,button:focus-visible) .dots path {
     /* Preserve the completed reveal when the pointer leaves a column. */
@@ -233,9 +233,22 @@
   .index a img {transition:filter var(--nx-follow)}
   .index a:is(:hover,:focus-visible) img {filter:brightness(1.24) saturate(1.24)}
 }
-@keyframes plot {from {clip-path:inset(0 100% 0 0)} to {clip-path:inset(0)}}
+@keyframes plot {from {opacity:.45} to {opacity:1}}
+@keyframes fill-track {from {transform:scaleX(0)} to {transform:scaleX(1)}}
 @keyframes illuminate {0%,100% {opacity:1} 30% {opacity:.45;filter:drop-shadow(0 0 3px var(--accent))}}
 @keyframes scan {from {translate:-100%} to {translate:100%}}
 @keyframes select {from {transform:translateY(.07em)} to {transform:none}}
 @keyframes point {35% {translate:0 5px} 65% {translate:0 -1px} 100% {translate:0 0}}
 @media print {.chart button::after,.readout {display:none}}
+
+.week .mast h2,.week .story h3 {
+  font-family:var(--editorial);letter-spacing:-.035em;font-weight:515;
+}
+.choices button[aria-pressed=true] {background:color-mix(in srgb,var(--accent) 7%,var(--bg))}
+.choices button[aria-pressed=true]::after {height:2px}
+.choices strong {font-weight:510;letter-spacing:-.055em}
+.story a.orbitLink {display:flex;width:fit-content;min-height:44px;font-size:.96rem;margin-top:.3rem}
+@media(max-width:36rem){
+  .week:not(.compact){padding-top:1rem}
+  .week:not(.compact) .choices {margin-top:.64rem}
+}

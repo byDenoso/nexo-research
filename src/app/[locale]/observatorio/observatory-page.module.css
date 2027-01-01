@@ -26,3 +26,12 @@
 .index a {display:inline-flex;align-items:center;min-height:46px;font-weight:560;color:var(--accent);text-underline-offset:.28em}
 .index a:hover,.index a:focus-visible {text-decoration:underline}
 .atlas {padding-bottom:var(--section-space)}
+
+.intro h1 {font-family:var(--editorial);font-weight:490}
+.index a:focus-visible {outline-offset:2px}
+@media(max-width:48rem) {
+  .intro {padding:1.25rem 0 .9rem}
+  .intro p {font-size:1rem;line-height:1.4}
+  .index {margin-top:.85rem;gap:0 1.2rem}
+  .index a {min-height:44px;font-size:.94rem}
+}
